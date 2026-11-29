@@ -1331,10 +1331,3 @@ present at checkout, or without the member:basic:read permission.
 	"checkout_origin": "https://store.example.com"
 }
 ```
-
-
-## Related topics
-
-- [API Versions](https://docs.whop.com/developer/api/versioning.md)
-- [Payment Rules API](https://docs.whop.com/api-reference/payment-rules/payment-rule.md)
-- [Payment Quotes API](https://docs.whop.com/api-reference/payment-quotes/payment-quote.md)

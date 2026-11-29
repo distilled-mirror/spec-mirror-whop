@@ -21,9 +21,3 @@
 ## OpenAPI
 
 <!-- OpenAPI source: `post /payments/{id}/generate_pdf`, docs.whop.com/openapi/api-v1-native.json (inlined by docs.whop.com; stripped on download; see specs/openapi.json) -->
-
-## Related topics
-
-- [Payments API](https://docs.whop.com/api-reference/payments/payment.md)
-- [Generate Invoice PDF](https://docs.whop.com/api-reference/invoices/generate-invoice-pdf.md)
-- [API Versions](https://docs.whop.com/developer/api/versioning.md)
