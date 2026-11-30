@@ -21,9 +21,3 @@
 ## OpenAPI
 
 <!-- OpenAPI source: `get /users`, docs.whop.com/openapi/api-v1-native.json (inlined by docs.whop.com; stripped on download; see specs/openapi.json) -->
-
-## Related topics
-
-- [Users API](https://docs.whop.com/api-reference/users/user.md)
-- [List authorized users](https://docs.whop.com/api-reference/legacy/authorized-users/list-authorized-users.md)
-- [List Payments](https://docs.whop.com/api-reference/payments/list-payments.md)

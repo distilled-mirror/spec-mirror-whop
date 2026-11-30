@@ -290,10 +290,3 @@ The user behind this team membership. `null` for an invite sent to an email with
 	}
 }
 ```
-
-
-## Related topics
-
-- [Permissions API](https://docs.whop.com/api-reference/permissions/permission.md)
-- [Update Team Member](https://docs.whop.com/api-reference/team-members/update-team-member.md)
-- [List Team Members](https://docs.whop.com/api-reference/team-members/list-team-members.md)

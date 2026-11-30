@@ -21,9 +21,3 @@
 ## OpenAPI
 
 <!-- OpenAPI source: `get /users/me/preferences`, docs.whop.com/openapi/api-v1-native.json (inlined by docs.whop.com; stripped on download; see specs/openapi.json) -->
-
-## Related topics
-
-- [Retrieve User](https://docs.whop.com/api-reference/users/retrieve-user.md)
-- [Retrieve User Fees](https://docs.whop.com/api-reference/users/retrieve-user-fees.md)
-- [Retrieve authorized user](https://docs.whop.com/api-reference/legacy/authorized-users/retrieve-authorized-user.md)

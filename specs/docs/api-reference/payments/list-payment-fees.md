@@ -21,3 +21,9 @@
 ## OpenAPI
 
 <!-- OpenAPI source: `get /payments/{id}/fees`, docs.whop.com/openapi/api-v1-native.json (inlined by docs.whop.com; stripped on download; see specs/openapi.json) -->
+
+## Related topics
+
+- [List fees](https://docs.whop.com/api-reference/legacy/payments/list-fees.md)
+- [Payments API](https://docs.whop.com/api-reference/payments/payment.md)
+- [List Payments](https://docs.whop.com/api-reference/payments/list-payments.md)

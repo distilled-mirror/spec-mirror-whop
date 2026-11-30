@@ -21,9 +21,3 @@
 ## OpenAPI
 
 <!-- OpenAPI source: `patch /users/{id}`, docs.whop.com/openapi/api-v1-native.json (inlined by docs.whop.com; stripped on download; see specs/openapi.json) -->
-
-## Related topics
-
-- [Update User Preferences](https://docs.whop.com/api-reference/users/update.md)
-- [Users API](https://docs.whop.com/api-reference/users/user.md)
-- [Sync Users to Embedded Chat](https://docs.whop.com/developer/guides/chat/sync-users.md)

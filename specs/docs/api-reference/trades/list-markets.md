@@ -28,9 +28,3 @@ This endpoint is public: no API key is needed, and each IP address can make up t
 ## OpenAPI
 
 <!-- OpenAPI source: `get /trades/markets`, docs.whop.com/openapi/api-v1-native.json (inlined by docs.whop.com; stripped on download; see specs/openapi.json) -->
-
-## Related topics
-
-- [List Candles](https://docs.whop.com/api-reference/trades/list-candles.md)
-- [Trades API](https://docs.whop.com/api-reference/trades/trade.md)
-- [List Trades](https://docs.whop.com/api-reference/trades/list-trades.md)

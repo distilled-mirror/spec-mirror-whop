@@ -21,9 +21,3 @@
 ## OpenAPI
 
 <!-- OpenAPI source: `get /reviews`, docs.whop.com/openapi/api-v1-native.json (inlined by docs.whop.com; stripped on download; see specs/openapi.json) -->
-
-## Related topics
-
-- [List reviews](https://docs.whop.com/api-reference/legacy/reviews/list-reviews.md)
-- [List Review Reports](https://docs.whop.com/api-reference/review-reports/list-review-reports.md)
-- [Reviews API](https://docs.whop.com/api-reference/reviews/review.md)

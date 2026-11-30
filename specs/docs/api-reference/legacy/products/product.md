@@ -283,5 +283,5 @@ Available options: `visible`, `hidden`, `archived`, `quick_link`
 ## Related topics
 
 - [Products API](https://docs.whop.com/api-reference/products/product.md)
-- [Product created](https://docs.whop.com/api-reference/legacy/products/product-created.md)
 - [Product published](https://docs.whop.com/api-reference/legacy/products/product-published.md)
+- [Product unpublished](https://docs.whop.com/api-reference/legacy/products/product-unpublished.md)

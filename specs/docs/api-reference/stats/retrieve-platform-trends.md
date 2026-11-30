@@ -14,7 +14,7 @@
 
 # Retrieve Platform Trends
 
-> Retrieves payments across all of Whop for up to four windows at once. Pass `breakdown_by` to split them by business type, industry type, product category, account country or customer country. The report covers the whole platform, so it takes no `account_id`. Only users with Trends access can read it, from whop.com, the Whop apps, the Whop CLI or the Whop MCP.
+> Retrieves payments across all of Whop for up to four windows at once. Pass `breakdown_by` to split them by business type, industry type, product category, account country, or customer country. The report covers the whole platform, so it takes no `account_id`. Public mode requires no authentication.
 
 
 
@@ -24,6 +24,6 @@
 
 ## Related topics
 
+- [Whop Trends: Industry Revenue and Growth Data API](https://docs.whop.com/developer/guides/trends.md)
 - [Stats API Reference](https://docs.whop.com/api-reference/stats/stats.md)
 - [Retrieve membership](https://docs.whop.com/api-reference/legacy/memberships/retrieve-membership.md)
-- [Retrieve Account Fees](https://docs.whop.com/api-reference/accounts/retrieve-account-fees.md)

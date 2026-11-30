@@ -21,9 +21,3 @@
 ## OpenAPI
 
 <!-- OpenAPI source: `get /variants/{id}`, docs.whop.com/openapi/api-v1-native.json (inlined by docs.whop.com; stripped on download; see specs/openapi.json) -->
-
-## Related topics
-
-- [Variants API](https://docs.whop.com/api-reference/variants/variant.md)
-- [Retrieve Product](https://docs.whop.com/api-reference/products/retrieve-product.md)
-- [List Variants](https://docs.whop.com/api-reference/variants/list-variants.md)

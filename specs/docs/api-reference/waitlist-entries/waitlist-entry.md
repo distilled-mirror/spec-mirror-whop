@@ -332,10 +332,3 @@ The variant this signup belongs to, prefixed `plan_`.
 	"updated_at": "2026-09-13T08:02:44.000Z"
 }
 ```
-
-
-## Related topics
-
-- [Cancel Waitlist Entry](https://docs.whop.com/api-reference/waitlist-entries/cancel-waitlist-entry.md)
-- [List Waitlist Entries](https://docs.whop.com/api-reference/waitlist-entries/list-waitlist-entries.md)
-- [Retrieve Waitlist Entry](https://docs.whop.com/api-reference/waitlist-entries/retrieve-waitlist-entry.md)

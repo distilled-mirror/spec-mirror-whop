@@ -21,9 +21,3 @@
 ## OpenAPI
 
 <!-- OpenAPI source: `get /refunds`, docs.whop.com/openapi/api-v1-native.json (inlined by docs.whop.com; stripped on download; see specs/openapi.json) -->
-
-## Related topics
-
-- [List refunds](https://docs.whop.com/api-reference/legacy/refunds/list-refunds.md)
-- [Refunds and Disputes](https://docs.whop.com/developer/guides/refunds-and-disputes.md)
-- [Refunds API](https://docs.whop.com/api-reference/refunds/refund.md)

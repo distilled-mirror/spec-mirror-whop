@@ -26,4 +26,4 @@
 
 - [Update invoice](https://docs.whop.com/api-reference/legacy/invoices/update-invoice.md)
 - [Invoices](https://docs.whop.com/developer/guides/invoices.md)
-- [Migrate from Legacy Invoices](https://docs.whop.com/developer/guides/migrate-from-legacy-invoices.md)
+- [Invoices API](https://docs.whop.com/api-reference/invoices/invoice.md)

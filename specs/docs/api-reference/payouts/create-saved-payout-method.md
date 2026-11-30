@@ -21,3 +21,9 @@
 ## OpenAPI
 
 <!-- OpenAPI source: `post /payouts/methods`, docs.whop.com/openapi/api-v1-native.json (inlined by docs.whop.com; stripped on download; see specs/openapi.json) -->
+
+## Related topics
+
+- [Payouts API](https://docs.whop.com/api-reference/payouts/payout.md)
+- [Update Saved Payout Method](https://docs.whop.com/api-reference/payouts/update-saved-payout-method.md)
+- [Delete Saved Payout Method](https://docs.whop.com/api-reference/payouts/delete-saved-payout-method.md)

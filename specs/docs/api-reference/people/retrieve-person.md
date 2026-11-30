@@ -21,9 +21,3 @@
 ## OpenAPI
 
 <!-- OpenAPI source: `get /people/{id}`, docs.whop.com/openapi/api-v1-native.json (inlined by docs.whop.com; stripped on download; see specs/openapi.json) -->
-
-## Related topics
-
-- [People API](https://docs.whop.com/api-reference/people/person.md)
-- [Retrieve Metric Time Series](https://docs.whop.com/api-reference/stats/retrieve-metric-time-series.md)
-- [Retrieve Verification](https://docs.whop.com/api-reference/verifications/retrieve-verification.md)

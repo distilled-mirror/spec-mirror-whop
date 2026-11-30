@@ -25,9 +25,3 @@ Required permissions:
 ## OpenAPI
 
 <!-- OpenAPI source: `webhook product.deleted`, docs.whop.com/openapi/api-v1-native.json (inlined by docs.whop.com; stripped on download; see specs/openapi.json) -->
-
-## Related topics
-
-- [Product deleted](https://docs.whop.com/api-reference/legacy/products/product-deleted.md)
-- [Delete Product](https://docs.whop.com/api-reference/products/delete-product.md)
-- [Update webhook](https://docs.whop.com/api-reference/legacy/webhooks/update-webhook.md)

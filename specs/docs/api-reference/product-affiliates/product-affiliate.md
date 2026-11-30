@@ -160,10 +160,3 @@ The user enrolled as an affiliate.
 	"created_at": "2026-08-20T11:00:00.000Z"
 }
 ```
-
-
-## Related topics
-
-- [List Product Affiliates](https://docs.whop.com/api-reference/product-affiliates/list-product-affiliates.md)
-- [Products API](https://docs.whop.com/api-reference/products/product.md)
-- [Update product](https://docs.whop.com/api-reference/legacy/products/update-product.md)

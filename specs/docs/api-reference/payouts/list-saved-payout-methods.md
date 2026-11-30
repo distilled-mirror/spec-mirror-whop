@@ -21,3 +21,9 @@
 ## OpenAPI
 
 <!-- OpenAPI source: `get /payouts/methods`, docs.whop.com/openapi/api-v1-native.json (inlined by docs.whop.com; stripped on download; see specs/openapi.json) -->
+
+## Related topics
+
+- [Payouts API](https://docs.whop.com/api-reference/payouts/payout.md)
+- [API Versions](https://docs.whop.com/developer/api/versioning.md)
+- [List payout methods](https://docs.whop.com/api-reference/legacy/payout-methods/list-payout-methods.md)

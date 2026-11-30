@@ -305,10 +305,3 @@ owns it.
 	"completed_at": "2026-09-23T15:04:09.812Z"
 }
 ```
-
-
-## Related topics
-
-- [Cancel Trade](https://docs.whop.com/api-reference/trades/cancel-trade.md)
-- [Create Trade](https://docs.whop.com/api-reference/trades/create-trade.md)
-- [List Trades](https://docs.whop.com/api-reference/trades/list-trades.md)

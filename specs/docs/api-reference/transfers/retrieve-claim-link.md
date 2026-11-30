@@ -21,9 +21,3 @@
 ## OpenAPI
 
 <!-- OpenAPI source: `get /claim_links/{id}`, docs.whop.com/openapi/api-v1-native.json (inlined by docs.whop.com; stripped on download; see specs/openapi.json) -->
-
-## Related topics
-
-- [Transfers API](https://docs.whop.com/api-reference/transfers/transfer.md)
-- [Claim a Funded Link](https://docs.whop.com/api-reference/transfers/claim.md)
-- [Whop CLI Commands](https://docs.whop.com/cli/commands.md)

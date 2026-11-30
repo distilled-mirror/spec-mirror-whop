@@ -21,9 +21,3 @@
 ## OpenAPI
 
 <!-- OpenAPI source: `get /users/{id}/recommend_actions`, docs.whop.com/openapi/api-v1-native.json (inlined by docs.whop.com; stripped on download; see specs/openapi.json) -->
-
-## Related topics
-
-- [List Account Recommended Actions](https://docs.whop.com/api-reference/recommended-actions/list-recommended-actions.md)
-- [Recommended Actions API](https://docs.whop.com/api-reference/recommended-actions/recommended-action.md)
-- [Users API](https://docs.whop.com/api-reference/users/user.md)

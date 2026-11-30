@@ -21,9 +21,3 @@
 ## OpenAPI
 
 <!-- OpenAPI source: `post /swaps`, docs.whop.com/openapi/api-v1-native.json (inlined by docs.whop.com; stripped on download; see specs/openapi.json) -->
-
-## Related topics
-
-- [Create Swap Quote](https://docs.whop.com/api-reference/swaps/create-swap-quote.md)
-- [Swaps API](https://docs.whop.com/api-reference/swaps/swap.md)
-- [API Versions](https://docs.whop.com/developer/api/versioning.md)

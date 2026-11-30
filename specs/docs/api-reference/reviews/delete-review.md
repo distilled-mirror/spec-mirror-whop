@@ -21,9 +21,3 @@
 ## OpenAPI
 
 <!-- OpenAPI source: `delete /reviews/{id}`, docs.whop.com/openapi/api-v1-native.json (inlined by docs.whop.com; stripped on download; see specs/openapi.json) -->
-
-## Related topics
-
-- [Reviews API](https://docs.whop.com/api-reference/reviews/review.md)
-- [API Versions](https://docs.whop.com/developer/api/versioning.md)
-- [Delete Product](https://docs.whop.com/api-reference/products/delete-product.md)

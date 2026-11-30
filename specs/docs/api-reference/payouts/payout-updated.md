@@ -24,9 +24,3 @@ Required permissions:
 ## OpenAPI
 
 <!-- OpenAPI source: `webhook payout.updated`, docs.whop.com/openapi/api-v1-native.json (inlined by docs.whop.com; stripped on download; see specs/openapi.json) -->
-
-## Related topics
-
-- [Webhooks](https://docs.whop.com/developer/guides/webhooks.md)
-- [Update webhook](https://docs.whop.com/api-reference/legacy/webhooks/update-webhook.md)
-- [Create webhook](https://docs.whop.com/api-reference/legacy/webhooks/create-webhook.md)

@@ -21,9 +21,3 @@
 ## OpenAPI
 
 <!-- OpenAPI source: `post /webhooks/{id}/replay`, docs.whop.com/openapi/api-v1-native.json (inlined by docs.whop.com; stripped on download; see specs/openapi.json) -->
-
-## Related topics
-
-- [Webhooks API](https://docs.whop.com/api-reference/webhooks/webhook.md)
-- [Replay Delivery](https://docs.whop.com/api-reference/webhooks/replay-delivery.md)
-- [Delivery](https://docs.whop.com/elements/latest/delivery/overview.md)

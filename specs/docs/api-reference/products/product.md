@@ -14,7 +14,11 @@
 
 # Products API
 
-> A Product is a digital good or service sold on Whop. Products contain variants for pricing and may contain experiences for content delivery.
+> A Product is anything sold on Whop: a physical good shipped to the buyer, or a digital good or service.
+
+Products contain variants for pricing and may contain experiences for content delivery.
+
+For physical products, set `collect_shipping_address` on [Create Product](https://docs.whop.com/api-reference/products/create-product.md) so checkout asks for a shipping address, and set a physical-goods `product_tax_code_id` so tax is calculated correctly. Model options like size or color as [variants](https://docs.whop.com/api-reference/variants/variant) with `attributes`, `sku`, and `stock`. After a sale, read the payment's `shipping_address` and attach tracking with [Create Shipment](https://docs.whop.com/api-reference/shipments/create-shipment.md).
 
 Use the Products API to search the public marketplace, list an account's products, retrieve a product, and create, update, or delete products.
 
@@ -972,10 +976,3 @@ Whether the product is publicly visible, hidden, or archived.
 	"visibility": "visible"
 }
 ```
-
-
-## Related topics
-
-- [Product Affiliates API](https://docs.whop.com/api-reference/product-affiliates/product-affiliate.md)
-- [Product](https://docs.whop.com/api-reference/legacy/products/product.md)
-- [Delete product](https://docs.whop.com/api-reference/legacy/products/delete-product.md)

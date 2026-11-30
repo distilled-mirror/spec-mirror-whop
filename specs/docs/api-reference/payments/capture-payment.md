@@ -14,10 +14,16 @@
 
 # Capture Payment
 
-> Captures a card payment created with `capture: false` for its `total`. The payment must still be in `requires_capture` before `capture_expires_at`. An in-person payment's total can move away from its authorized amount when its line items change after the card was authorized. Above it, Whop captures the difference where Stripe allows it for the merchant's category, and otherwise raises the authorization first, which the card can decline. Capturing more or less than the authorized amount is off by default. Contact Whop support to turn it on for your account. Multiple captures are not supported.
+> Captures a card payment created with `capture: false` for its `total`. The payment must still be in `requires_capture` before `capture_expires_at`. An in-person payment's total can move away from its authorized amount when its line items change after the card was authorized. Above it, Whop captures the difference where the payment processor allows it for the merchant's category. Otherwise Whop raises the authorization first, and the card can decline that. Capturing more or less than the authorized amount is off by default. Contact Whop support to turn it on for your account. Multiple captures are not supported.
 
 
 
 ## OpenAPI
 
 <!-- OpenAPI source: `post /payments/{id}/capture`, docs.whop.com/openapi/api-v1-native.json (inlined by docs.whop.com; stripped on download; see specs/openapi.json) -->
+
+## Related topics
+
+- [Payments API](https://docs.whop.com/api-reference/payments/payment.md)
+- [Replace a Payment Rule](https://docs.whop.com/api-reference/payment-rules/replace-a-payment-rule.md)
+- [Retrieve a Payment Rule](https://docs.whop.com/api-reference/payment-rules/retrieve-a-payment-rule.md)

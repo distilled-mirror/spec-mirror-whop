@@ -258,7 +258,7 @@ The technical contract footage must be recorded against. Present only on `data_c
 > >
 > > **height** `integer` *required*
 > >
-> > Required frame height in pixels — recorded footage must match exactly.
+> > Required frame height in pixels. Recorded footage must match exactly.
 > >
 > > **min\_fov\_degrees** `integer` *required*
 > >
@@ -285,7 +285,7 @@ The technical contract footage must be recorded against. Present only on `data_c
 > >
 > > **width** `integer` *required*
 > >
-> > Required frame width in pixels — recorded footage must match exactly.
+> > Required frame width in pixels. Recorded footage must match exactly.
 
 **created\_at** `string` *required*
 

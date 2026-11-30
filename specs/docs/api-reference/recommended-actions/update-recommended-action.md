@@ -21,9 +21,3 @@
 ## OpenAPI
 
 <!-- OpenAPI source: `patch /recommended_actions/{id}`, docs.whop.com/openapi/api-v1-native.json (inlined by docs.whop.com; stripped on download; see specs/openapi.json) -->
-
-## Related topics
-
-- [Recommended Actions API](https://docs.whop.com/api-reference/recommended-actions/recommended-action.md)
-- [Dismiss Recommended Action](https://docs.whop.com/api-reference/recommended-actions/dismiss-recommended-action.md)
-- [Retrieve Recommended Action](https://docs.whop.com/api-reference/recommended-actions/retrieve-recommended-action.md)

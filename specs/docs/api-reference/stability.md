@@ -73,6 +73,6 @@ Account links · Affiliates · AI chats · Chat channels · Company token transa
 
 ## Related topics
 
-- [Products API](https://docs.whop.com/api-reference/products/product.md)
 - [Members API](https://docs.whop.com/api-reference/members/member.md)
 - [Verifications API](https://docs.whop.com/api-reference/verifications/verification.md)
+- [Memberships API](https://docs.whop.com/api-reference/memberships/membership.md)

@@ -590,5 +590,5 @@ The checkout elements:
 ## Related topics
 
 - [Enable Subaccount Payouts](https://docs.whop.com/developer/platforms/render-payout-portal.md)
-- [Enroll Subaccounts](https://docs.whop.com/developer/platforms/enroll-subaccounts.md)
 - [iOS Checkout SDK](https://docs.whop.com/developer/guides/ios/overview.md)
+- [Enroll Subaccounts](https://docs.whop.com/developer/platforms/enroll-subaccounts.md)

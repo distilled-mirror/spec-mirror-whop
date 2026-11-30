@@ -21,9 +21,3 @@
 ## OpenAPI
 
 <!-- OpenAPI source: `get /users/me/preferences/notifications/topics`, docs.whop.com/openapi/api-v1-native.json (inlined by docs.whop.com; stripped on download; see specs/openapi.json) -->
-
-## Related topics
-
-- [Users API](https://docs.whop.com/api-reference/users/user.md)
-- [List Notification Topics](https://docs.whop.com/api-reference/notifications/list-notification-topics.md)
-- [List Notifications](https://docs.whop.com/api-reference/notifications/list-notifications.md)

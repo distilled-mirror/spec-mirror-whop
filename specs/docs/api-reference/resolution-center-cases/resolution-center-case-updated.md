@@ -25,9 +25,3 @@ Required permissions:
 ## OpenAPI
 
 <!-- OpenAPI source: `webhook resolution_center_case.updated`, docs.whop.com/openapi/api-v1-native.json (inlined by docs.whop.com; stripped on download; see specs/openapi.json) -->
-
-## Related topics
-
-- [Resolution center case updated](https://docs.whop.com/api-reference/legacy/resolution-center-cases/resolution-center-case-updated.md)
-- [Webhooks](https://docs.whop.com/developer/guides/webhooks.md)
-- [Update webhook](https://docs.whop.com/api-reference/legacy/webhooks/update-webhook.md)

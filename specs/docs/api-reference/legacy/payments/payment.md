@@ -1295,4 +1295,4 @@ the payment is no longer eligible.
 
 - [Payments](https://docs.whop.com/elements/latest/payments/overview.md)
 - [Payments API](https://docs.whop.com/api-reference/payments/payment.md)
-- [Accept Payments](https://docs.whop.com/developer/guides/accept-payments.md)
+- [Void Payment](https://docs.whop.com/api-reference/payments/void-payment.md)

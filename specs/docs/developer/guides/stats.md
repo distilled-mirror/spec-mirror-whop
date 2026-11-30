@@ -16,7 +16,7 @@
 
 > List the metrics the Stats API offers and query an account's metrics over time, with filters and breakdowns.
 
-Use the Stats API to discover available metrics, then retrieve a time series for an account. The [Stats reference](https://docs.whop.com/api-reference/stats/stats) explains each metric, its units, and supported filters.
+Use the Stats API to discover available metrics, then retrieve a time series for an account. The [Stats reference](https://docs.whop.com/api-reference/stats/stats) explains each metric, its units, and supported filters. To read market-wide figures instead, see [Whop Trends](https://docs.whop.com/developer/guides/trends.md).
 
 > [!NOTE]
 >
@@ -74,5 +74,5 @@ Only use properties listed for the metric. An unsupported property returns `400`
 ## Related topics
 
 - [Stats API Reference](https://docs.whop.com/api-reference/stats/stats.md)
+- [Whop Trends: Industry Revenue and Growth Data API](https://docs.whop.com/developer/guides/trends.md)
 - [Get Experiment Results](https://docs.whop.com/api-reference/experiments/get-experiment-results.md)
-- [Create Experiment](https://docs.whop.com/api-reference/experiments/create-experiment.md)

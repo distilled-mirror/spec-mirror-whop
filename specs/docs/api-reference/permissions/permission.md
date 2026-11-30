@@ -25,10 +25,3 @@ Use the Permissions API to check an account, product, experience, or app, narrow
 | Endpoint | Request |
 | - | - |
 | [Check Permissions](https://docs.whop.com/api-reference/permissions/check-permissions.md) | GET `/permissions` |
-
-
-## Related topics
-
-- [Update App Permissions](https://docs.whop.com/api-reference/apps/update-app-permissions.md)
-- [Update API Key](https://docs.whop.com/api-reference/api-keys/update-api-key.md)
-- [Migrate from Previous Versions](https://docs.whop.com/developer/api/migrate-from-previous-versions.md)

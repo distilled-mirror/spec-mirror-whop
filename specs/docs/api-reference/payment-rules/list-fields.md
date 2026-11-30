@@ -21,3 +21,9 @@
 ## OpenAPI
 
 <!-- OpenAPI source: `get /payment_rules/fields`, docs.whop.com/openapi/api-v1-native.json (inlined by docs.whop.com; stripped on download; see specs/openapi.json) -->
+
+## Related topics
+
+- [Payment Rules API](https://docs.whop.com/api-reference/payment-rules/payment-rule.md)
+- [List Variants](https://docs.whop.com/api-reference/variants/list-variants.md)
+- [List Payments](https://docs.whop.com/api-reference/payments/list-payments.md)

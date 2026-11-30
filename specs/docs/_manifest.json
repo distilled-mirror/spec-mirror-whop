@@ -3,7 +3,7 @@
     "https://docs.whop.com/llms.txt",
     "https://docs.whop.com/sitemap.xml"
   ],
-  "count": 1129,
+  "count": 1130,
   "pages": [
     {
       "page": "https://docs.whop.com/account-settings/account-security/delete-your-account",
@@ -7521,6 +7521,14 @@
       "page": "https://docs.whop.com/developer/guides/tax-ids",
       "markdown": "https://docs.whop.com/developer/guides/tax-ids.md",
       "file": "developer/guides/tax-ids.md",
+      "indexes": [
+        "sitemap"
+      ]
+    },
+    {
+      "page": "https://docs.whop.com/developer/guides/trends",
+      "markdown": "https://docs.whop.com/developer/guides/trends.md",
+      "file": "developer/guides/trends.md",
       "indexes": [
         "sitemap"
       ]

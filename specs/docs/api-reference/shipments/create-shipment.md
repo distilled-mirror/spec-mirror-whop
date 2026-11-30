@@ -26,4 +26,4 @@
 
 - [Create shipment](https://docs.whop.com/api-reference/legacy/shipments/create-shipment.md)
 - [Shipments API](https://docs.whop.com/api-reference/shipments/shipment.md)
-- [Shipment created](https://docs.whop.com/api-reference/legacy/shipments/shipment-created.md)
+- [Products API](https://docs.whop.com/api-reference/products/product.md)

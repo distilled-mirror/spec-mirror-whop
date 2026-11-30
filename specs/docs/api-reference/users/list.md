@@ -21,9 +21,3 @@
 ## OpenAPI
 
 <!-- OpenAPI source: `get /users/me/passkeys`, docs.whop.com/openapi/api-v1-native.json (inlined by docs.whop.com; stripped on download; see specs/openapi.json) -->
-
-## Related topics
-
-- [Users API](https://docs.whop.com/api-reference/users/user.md)
-- [Delete Passkey](https://docs.whop.com/api-reference/users/delete.md)
-- [List Reviews](https://docs.whop.com/api-reference/reviews/list-reviews.md)

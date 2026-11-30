@@ -47,6 +47,19 @@ Business receiving the request, when one is assigned.
 >
 > Account ID, prefixed `biz_`.
 >
+> **banner\_image\_url** `string | null` *required*
+>
+> Account banner image URL. `null` when the account has not set one.
+>
+> **logo\_url** `string | null` *required*
+>
+> Account logo image URL. `null` when the account has not set one.
+>
+> **route** `string` *required*
+>
+> Account public route identifier, used in the `whop.com/\{route}` storefront
+> path.
+>
 > **title** `string` *required*
 >
 > Account display name.
@@ -393,7 +406,10 @@ The user an attribution request was sent to. Deprecated: requests to a user have
 	"max_redemptions": null,
 	"account": {
 		"id": "biz_xxxxxxxxxxxxxx",
-		"title": "Shine Time Auto Detailing"
+		"title": "Shine Time Auto Detailing",
+		"route": "shine-time-auto-detailing",
+		"logo_url": "https://cdn.whop.com/account.png",
+		"banner_image_url": "https://cdn.whop.com/account-banner.png"
 	},
 	"referring_account": {
 		"id": "biz_xxxxxxxxxxxxxx",

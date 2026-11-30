@@ -12623,7 +12623,7 @@
             "type": "integer"
           },
           "height": {
-            "description": "Required frame height in pixels — recorded footage must match exactly.",
+            "description": "Required frame height in pixels. Recorded footage must match exactly.",
             "example": 1080,
             "type": "integer"
           },
@@ -12658,7 +12658,7 @@
             "type": "boolean"
           },
           "width": {
-            "description": "Required frame width in pixels — recorded footage must match exactly.",
+            "description": "Required frame width in pixels. Recorded footage must match exactly.",
             "example": 1920,
             "type": "integer"
           }
@@ -32946,7 +32946,7 @@
             "description": "Business receiving the request, when one is assigned.",
             "oneOf": [
               {
-                "$ref": "#/components/schemas/AccountSummary"
+                "$ref": "#/components/schemas/StorefrontAccount"
               },
               {
                 "type": "null"
@@ -41177,10 +41177,10 @@
         "properties": {
           "data": {
             "$ref": "#/components/schemas/PaymentNextActionCollectCardPresentData",
-            "description": "What the Terminal SDK needs to collect this payment."
+            "description": "What the reader needs to collect this payment."
           },
           "type": {
-            "description": "Always `collect_card_present`: the buyer taps on the seller's reader. Hand `data.client_secret` to the Terminal SDK to collect and confirm the payment, then poll `status` until it moves.",
+            "description": "Always `collect_card_present`: the buyer taps on the seller's reader. Pass `data.client_secret` to the reader to collect the payment. Then read `status` until it changes.",
             "enum": [
               "collect_card_present"
             ],
@@ -41198,7 +41198,7 @@
       "PaymentNextActionCollectCardPresentData": {
         "properties": {
           "client_secret": {
-            "description": "The Stripe PaymentIntent client secret the Terminal SDK retrieves, collects and confirms this payment with. Treat it as a credential: together with a card-present connection token it is what a device needs to take the payment.",
+            "description": "The client secret the reader collects and confirms this payment with. Treat it as a secret.",
             "example": "pi_secret",
             "type": "string"
           }
@@ -140846,13 +140846,13 @@
                         ]
                       },
                       "payment_method": {
-                        "description": "A payment method named on this call rather than described by a confirmation token. `type` names it and the member named after it carries its details. Nothing is collected on this call: the payment is created first and the buyer or device then acts on the `next_action` the status endpoint serves. `card_present` (Tap to Pay): the reader collects against the payment with the client secret in `next_action`. `paypal`: the buyer approves on PayPal's page, reached through a `redirect` `next_action`, then returns to `return_url`; `member_id` or `email` names the buyer. Mutually exclusive with `confirmation_token` and `payment_method_id`, and with `member_id` except for `paypal`.",
+                        "description": "A payment method named on this call rather than described by a confirmation token. `type` names it and the member named after it carries its details. Nothing is collected on this call: the payment is created first and the buyer or device then acts on the `next_action` the status endpoint serves. `card_present` (Tap to Pay): the reader collects the payment with the `client_secret` from the `collect_card_present` `next_action`. `paypal`: the buyer approves on PayPal's page, reached through a `redirect` `next_action`, then returns to `return_url`. `member_id` or `email` names the buyer. Mutually exclusive with `confirmation_token` and `payment_method_id`, and with `member_id` except for `paypal`.",
                         "properties": {
                           "card_present": {
                             "description": "Required when `type` is `card_present`.",
                             "properties": {
                               "platform": {
-                                "description": "Which Tap to Pay SDK collects the payment. Stripe offers Tap to Pay in different countries per platform, so eligibility is checked for the named one, as it is for the connection-token session.",
+                                "description": "The platform the reader runs on. Tap to Pay is offered in different countries on each platform, so Whop checks the account against the named one, as the card_present session does.",
                                 "enum": [
                                   "ios",
                                   "android"
@@ -140920,7 +140920,7 @@
                         ]
                       },
                       "setup_future_usage": {
-                        "description": "Attests that the buyer was told the payment method will be saved for later charges. A `paypal` method is saved once the buyer approves on PayPal's page, and can then be charged with `member_id` and `payment_method_id`. A `card_present` method saves the tapped card when the reader collects it. The payment's `payment_method_id` then names the saved card. The point of sale must also pass the buyer's consent to the Terminal SDK as `allow_redisplay`. Omit it for a one-time payment that saves nothing. Other payment methods ignore it.",
+                        "description": "Attests that the buyer was told the payment method will be saved for later charges. A `paypal` method is saved once the buyer approves on PayPal's page, and can then be charged with `member_id` and `payment_method_id`. A `card_present` method saves the tapped card when the reader collects it. The payment's `payment_method_id` then names the saved card. The reader must also record the buyer's consent to save the card. Omit it for a one-time payment that saves nothing. Other payment methods ignore it.",
                         "enum": [
                           "off_session",
                           null
@@ -142790,7 +142790,7 @@
         }
       ],
       "post": {
-        "description": "Captures a card payment created with `capture: false` for its `total`. The payment must still be in `requires_capture` before `capture_expires_at`. An in-person payment's total can move away from its authorized amount when its line items change after the card was authorized. Above it, Whop captures the difference where Stripe allows it for the merchant's category, and otherwise raises the authorization first, which the card can decline. Capturing more or less than the authorized amount is off by default. Contact Whop support to turn it on for your account. Multiple captures are not supported.",
+        "description": "Captures a card payment created with `capture: false` for its `total`. The payment must still be in `requires_capture` before `capture_expires_at`. An in-person payment's total can move away from its authorized amount when its line items change after the card was authorized. Above it, Whop captures the difference where the payment processor allows it for the merchant's category. Otherwise Whop raises the authorization first, and the card can decline that. Capturing more or less than the authorized amount is off by default. Contact Whop support to turn it on for your account. Multiple captures are not supported.",
         "operationId": "capturePayment",
         "parameters": [
           {
@@ -143231,7 +143231,7 @@
         }
       ],
       "post": {
-        "description": "Voids or cancels an eligible payment. The request is rejected if the payment is no longer eligible. Some processors confirm the release of a card authorization asynchronously: the payment is then returned still `authorized`, and a `payment.canceled` webhook follows once the hold is released.",
+        "description": "Voids or cancels an eligible payment. The request is rejected if the payment is no longer eligible. Some processors confirm the release of a card authorization asynchronously: the payment is then returned still `authorized`, and a `payment.canceled` webhook follows once the hold is released. An in-person payment that the reader has not collected needs only `payment:charge`.",
         "operationId": "voidPayment",
         "parameters": [
           {
@@ -163012,7 +163012,7 @@
                                 "available_on": {
                                   "description": "Properties only. The breakdowns this property can ride along with.",
                                   "items": {
-                                    "example": "revenue_line",
+                                    "example": "industry_type",
                                     "type": "string"
                                   },
                                   "type": "array"
@@ -163096,22 +163096,22 @@
                           },
                           "description": {
                             "description": "What the report measures.",
-                            "example": "The revenue lines charged to the businesses a partner business's team referred, with the commission the partner business was paid on each. Lines that share an income source show that source's whole commission. A team member who is not an owner sees only their own line. While a day of the window is still being read, commission and paid are null on every row. A line may be missing. The days fill within minutes.",
+                            "example": "Payments across all of Whop, by business type, industry type, product category, account country or customer country.",
                             "type": "string"
                           },
                           "key": {
                             "description": "The report's key, which is also the last segment of its path.",
-                            "example": "partner_revenue_lines",
+                            "example": "platform_trends",
                             "type": "string"
                           },
                           "path": {
                             "description": "The path that retrieves the report.",
-                            "example": "/api/v1/stats/reports/partner_revenue_lines",
+                            "example": "/api/v1/stats/reports/platform_trends",
                             "type": "string"
                           },
                           "window_field": {
                             "description": "The timestamp a range window filters on, such as `paid_at`.",
-                            "example": "posted_at",
+                            "example": "paid_at",
                             "nullable": true,
                             "type": "string"
                           },
@@ -163522,7 +163522,7 @@
     },
     "/stats/reports/platform_trends": {
       "get": {
-        "description": "Retrieves payments across all of Whop for up to four windows at once. Pass `breakdown_by` to split them by business type, industry type, product category, account country or customer country. The report covers the whole platform, so it takes no `account_id`. Only users with Trends access can read it, from whop.com, the Whop apps, the Whop CLI or the Whop MCP.",
+        "description": "Retrieves payments across all of Whop for up to four windows at once. Pass `breakdown_by` to split them by business type, industry type, product category, account country, or customer country. The report covers the whole platform, so it takes no `account_id`. Public mode requires no authentication.",
         "operationId": "retrievePlatformTrendsReport",
         "parameters": [
           {
@@ -163536,7 +163536,13 @@
                 "industry_type",
                 "product_category",
                 "account_country",
-                "customer_country"
+                "customer_country",
+                "order_value_band",
+                "customer_age_band",
+                "owner_age_band",
+                "business_age_band",
+                "products_per_business_band",
+                "payments_per_customer_band"
               ],
               "type": "string"
             }
@@ -163587,7 +163593,16 @@
                 "new_customers",
                 "avg_business_age",
                 "avg_owner_age",
-                "avg_customer_age"
+                "avg_customer_age",
+                "p10_gross_revenue",
+                "p25_gross_revenue",
+                "p75_gross_revenue",
+                "p90_gross_revenue",
+                "whop_index",
+                "checkouts",
+                "payment_started",
+                "completed_checkouts",
+                "checkout_conversion"
               ],
               "type": "string"
             }
@@ -163942,6 +163957,26 @@
                                       "nullable": true,
                                       "type": "number"
                                     },
+                                    "business_age_band": {
+                                      "nullable": true,
+                                      "properties": {
+                                        "id": {
+                                          "description": "The value's id, such as `options_trading`.",
+                                          "example": "education",
+                                          "type": "string"
+                                        },
+                                        "name": {
+                                          "description": "The value's display name.",
+                                          "example": "Education",
+                                          "type": "string"
+                                        }
+                                      },
+                                      "required": [
+                                        "id",
+                                        "name"
+                                      ],
+                                      "type": "object"
+                                    },
                                     "business_type": {
                                       "nullable": true,
                                       "properties": {
@@ -163967,6 +164002,41 @@
                                       "example": 3,
                                       "nullable": true,
                                       "type": "integer"
+                                    },
+                                    "checkout_conversion": {
+                                      "description": "Completed checkouts over checkouts, as a fraction.",
+                                      "nullable": true,
+                                      "type": "number"
+                                    },
+                                    "checkouts": {
+                                      "description": "Checkout sessions opened in the window, by the industry of the business selling.",
+                                      "nullable": true,
+                                      "type": "integer"
+                                    },
+                                    "completed_checkouts": {
+                                      "description": "Of those checkouts, the ones that completed.",
+                                      "nullable": true,
+                                      "type": "integer"
+                                    },
+                                    "customer_age_band": {
+                                      "nullable": true,
+                                      "properties": {
+                                        "id": {
+                                          "description": "The value's id, such as `options_trading`.",
+                                          "example": "education",
+                                          "type": "string"
+                                        },
+                                        "name": {
+                                          "description": "The value's display name.",
+                                          "example": "Education",
+                                          "type": "string"
+                                        }
+                                      },
+                                      "required": [
+                                        "id",
+                                        "name"
+                                      ],
+                                      "type": "object"
                                     },
                                     "customer_country": {
                                       "nullable": true,
@@ -164024,6 +164094,27 @@
                                       ],
                                       "type": "object"
                                     },
+                                    "industry_type_group": {
+                                      "description": "Slug linking the row's `industry_type` with related industry types under other business types, such as trading courses and trading bots. Rides on `industry_type` rows.",
+                                      "nullable": true,
+                                      "properties": {
+                                        "id": {
+                                          "description": "The value's id, such as `options_trading`.",
+                                          "example": "education",
+                                          "type": "string"
+                                        },
+                                        "name": {
+                                          "description": "The value's display name.",
+                                          "example": "Education",
+                                          "type": "string"
+                                        }
+                                      },
+                                      "required": [
+                                        "id",
+                                        "name"
+                                      ],
+                                      "type": "object"
+                                    },
                                     "median_gross_revenue": {
                                       "description": "The median paid volume per business that sold.",
                                       "oneOf": [
@@ -164045,10 +164136,119 @@
                                       "nullable": true,
                                       "type": "integer"
                                     },
+                                    "order_value_band": {
+                                      "nullable": true,
+                                      "properties": {
+                                        "id": {
+                                          "description": "The value's id, such as `options_trading`.",
+                                          "example": "education",
+                                          "type": "string"
+                                        },
+                                        "name": {
+                                          "description": "The value's display name.",
+                                          "example": "Education",
+                                          "type": "string"
+                                        }
+                                      },
+                                      "required": [
+                                        "id",
+                                        "name"
+                                      ],
+                                      "type": "object"
+                                    },
+                                    "owner_age_band": {
+                                      "nullable": true,
+                                      "properties": {
+                                        "id": {
+                                          "description": "The value's id, such as `options_trading`.",
+                                          "example": "education",
+                                          "type": "string"
+                                        },
+                                        "name": {
+                                          "description": "The value's display name.",
+                                          "example": "Education",
+                                          "type": "string"
+                                        }
+                                      },
+                                      "required": [
+                                        "id",
+                                        "name"
+                                      ],
+                                      "type": "object"
+                                    },
+                                    "p10_gross_revenue": {
+                                      "description": "The 10th percentile of paid volume per business that sold.",
+                                      "oneOf": [
+                                        {
+                                          "$ref": "#/components/schemas/Money"
+                                        },
+                                        {
+                                          "type": "null"
+                                        }
+                                      ]
+                                    },
+                                    "p25_gross_revenue": {
+                                      "description": "The 25th percentile of paid volume per business that sold.",
+                                      "oneOf": [
+                                        {
+                                          "$ref": "#/components/schemas/Money"
+                                        },
+                                        {
+                                          "type": "null"
+                                        }
+                                      ]
+                                    },
+                                    "p75_gross_revenue": {
+                                      "description": "The 75th percentile of paid volume per business that sold.",
+                                      "oneOf": [
+                                        {
+                                          "$ref": "#/components/schemas/Money"
+                                        },
+                                        {
+                                          "type": "null"
+                                        }
+                                      ]
+                                    },
+                                    "p90_gross_revenue": {
+                                      "description": "The 90th percentile of paid volume per business that sold.",
+                                      "oneOf": [
+                                        {
+                                          "$ref": "#/components/schemas/Money"
+                                        },
+                                        {
+                                          "type": "null"
+                                        }
+                                      ]
+                                    },
+                                    "payment_started": {
+                                      "description": "Of those checkouts, the ones where a payment was submitted.",
+                                      "nullable": true,
+                                      "type": "integer"
+                                    },
                                     "payments": {
                                       "description": "Paid payments.",
                                       "nullable": true,
                                       "type": "integer"
+                                    },
+                                    "payments_per_customer_band": {
+                                      "nullable": true,
+                                      "properties": {
+                                        "id": {
+                                          "description": "The value's id, such as `options_trading`.",
+                                          "example": "education",
+                                          "type": "string"
+                                        },
+                                        "name": {
+                                          "description": "The value's display name.",
+                                          "example": "Education",
+                                          "type": "string"
+                                        }
+                                      },
+                                      "required": [
+                                        "id",
+                                        "name"
+                                      ],
+                                      "type": "object"
                                     },
                                     "product_category": {
                                       "nullable": true,
@@ -164075,10 +164275,35 @@
                                       "nullable": true,
                                       "type": "integer"
                                     },
+                                    "products_per_business_band": {
+                                      "nullable": true,
+                                      "properties": {
+                                        "id": {
+                                          "description": "The value's id, such as `options_trading`.",
+                                          "example": "education",
+                                          "type": "string"
+                                        },
+                                        "name": {
+                                          "description": "The value's display name.",
+                                          "example": "Education",
+                                          "type": "string"
+                                        }
+                                      },
+                                      "required": [
+                                        "id",
+                                        "name"
+                                      ],
+                                      "type": "object"
+                                    },
                                     "repeat_rate": {
                                       "description": "Share of customers who paid more than once, as a fraction.",
                                       "nullable": true,
                                       "type": "number"
+                                    },
+                                    "whop_index": {
+                                      "description": "Market opportunity score from 0 to 100. It weighs business earnings, businesses above $1,000 per month, customer growth, competition, and newcomers.",
+                                      "nullable": true,
+                                      "type": "integer"
                                     }
                                   },
                                   "type": "object"
@@ -164200,23 +164425,19 @@
           "400": {
             "$ref": "#/components/responses/InvalidParameters",
             "description": "The request parameters are invalid."
-          },
-          "403": {
-            "$ref": "#/components/responses/Forbidden",
-            "description": "The caller is not on whop.com or a Whop app."
           }
         },
         "security": [
+          {},
           {
-            "bearerAuth": []
+            "bearerAuth": [
+              "stats:read"
+            ]
           }
         ],
         "summary": "Retrieve Platform Trends",
         "tags": [
           "Stats"
-        ],
-        "x-whop-credentials": [
-          "oauth_token"
         ],
         "x-whop-docs-subgroup": "Reports"
       },
@@ -164345,7 +164566,7 @@
     },
     "/stats/time_series/{metric}": {
       "get": {
-        "description": "Retrieves a metric as a series of points over a time range for an account or user. For an aggregate that is not bucketed over time, use a report from `GET /stats/reports`. The `market_prices` metric is public and requires no authentication. Each metric takes its own scope: most need `stats:read`, the earnings, markup revenue and `platform_markup_amount` metrics need `company:balance:read`, `markup_earning_estimate` needs `company:update_child_fees`, `ad_delivery`, `ad_campaign_score`, `people` and `events` also accept `ad_campaign:read`, and `cashback` and `cashback_qualified_spend` also accept `payout:account:read`.",
+        "description": "Retrieves a metric as a series of points over a time range for an account or user. For an aggregate that is not bucketed over time, use a report from `GET /stats/reports`. The `market_prices` metric and `mode=public` reads are public and require no authentication. Each metric takes its own scope: most need `stats:read`, the earnings, markup revenue and `platform_markup_amount` metrics need `company:balance:read`, `markup_earning_estimate` needs `company:update_child_fees`, `ad_delivery`, `ad_campaign_score`, `people` and `events` also accept `ad_campaign:read`, and `cashback` and `cashback_qualified_spend` also accept `payout:account:read`.",
         "operationId": "retrieveMetricTimeSeries",
         "parameters": [
           {
@@ -165501,6 +165722,7 @@
           }
         },
         "security": [
+          {},
           {
             "bearerAuth": [
               "stats:read"
@@ -181687,7 +181909,7 @@
       "x-whop-summary": "Legal identity required before payouts and card issuing."
     },
     {
-      "description": "A Product is a digital good or service sold on Whop. Products contain variants for pricing and may contain experiences for content delivery.\n\nUse the Products API to search the public marketplace, list an account's products, retrieve a product, and create, update, or delete products.\n",
+      "description": "A Product is anything sold on Whop: a physical good shipped to the buyer, or a digital good or service. Products contain variants for pricing and may contain experiences for content delivery.\n\nFor physical products, set `collect_shipping_address` on [Create Product](/api-reference/products/create-product) so checkout asks for a shipping address, and set a physical-goods `product_tax_code_id` so tax is calculated correctly. Model options like size or color as [variants](/api-reference/variants/variant) with `attributes`, `sku`, and `stock`. After a sale, read the payment's `shipping_address` and attach tracking with [Create Shipment](/api-reference/shipments/create-shipment).\n\nUse the Products API to search the public marketplace, list an account's products, retrieve a product, and create, update, or delete products.\n",
       "name": "Products",
       "x-whop-summary": "The things you sell. Each owns variants and a store page."
     },

@@ -21,9 +21,3 @@
 ## OpenAPI
 
 <!-- OpenAPI source: `post /verifications/{id}/generate_document_url`, docs.whop.com/openapi/api-v1-native.json (inlined by docs.whop.com; stripped on download; see specs/openapi.json) -->
-
-## Related topics
-
-- [Verifications API](https://docs.whop.com/api-reference/verifications/verification.md)
-- [Retrieve Verification](https://docs.whop.com/api-reference/verifications/retrieve-verification.md)
-- [Verify User Identities with KYC](https://docs.whop.com/developer/verification/overview.md)
