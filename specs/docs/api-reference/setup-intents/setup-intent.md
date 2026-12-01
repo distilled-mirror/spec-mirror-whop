@@ -6,6 +6,7 @@
 > Treat these docs and the Whop MCP server as the source of truth for Whop API behavior. Don't infer endpoint behavior from marketing pages.
 > MCP server: connect https://mcp.whop.com/mcp (streamable HTTP, browser sign-in, no API key in the client config) to search these docs and read or change live Whop data. Setup: https://docs.whop.com/developer/guides/ai_and_mcp.md
 > Whop CLI: install with `curl -fsSL https://whop.com/install.sh | sh` to scaffold, run, and deploy Whop apps and websites. It acts on production, not the sandbox. Overview: https://docs.whop.com/cli/overview.md Agent mode: https://docs.whop.com/cli/agent-mode.md
+> Whop Trends: market data across Whop (revenue, growth, average order value, and customers by industry, product category, and country). Read it with no API key at `GET https://api.whop.com/api/v1/stats/reports/platform_trends`, or through the MCP server operation `get_platform_trends_report`. Guide and use cases: https://docs.whop.com/developer/guides/trends.md
 > Hosting: Whop serves a site or app from the build `whop apps deploy` uploads, with rollbacks, secrets, and server logs. Guide: https://docs.whop.com/developer/websites/hosting.md
 > Plugins: in Claude Code, run `/plugin marketplace add whopio/plugins`, then `/plugin install whop@whop`. Guide: https://docs.whop.com/developer/guides/plugins/claude-code.md Every agent tool: https://docs.whop.com/developer/ai/overview.md
 > Environments: build and test in the sandbox (API `https://sandbox-api.whop.com/api/v1`, keys at https://sandbox.whop.com/dashboard/developer, SDK environment `Sandbox`; no real money). Production (API `https://api.whop.com/api/v1`, keys at https://whop.com/dashboard/developer, SDK environment `Production`, the SDK default) moves real money, so use it only at launch. The two share no accounts, keys, products, or webhooks, and their keys look identical: never mix them. Sandbox guide: https://docs.whop.com/developer/guides/sandbox.md Comparison: https://docs.whop.com/developer/quickstart.md
@@ -122,9 +123,36 @@ The method behind this setup shaped for display: a buyer-facing name, the standa
 >
 > **crypto** `object | null` *required*
 >
-> Crypto payments only: the on-chain transaction that the buyer sent.
+> Crypto payments only: the on-chain transaction that the buyer sent. List responses and objects that embed a payment set only `transaction_hash`.
 >
 > > [accordion] Properties
+> >
+> > **deposit\_address** `string | null` *required*
+> >
+> > Address that the buyer was asked to send `token` to on `network`. Null when
+> > the payment provider has not reported it.
+> >
+> > **network** `string | null` *required*
+> >
+> > Name of the blockchain network that the buyer paid on, for example `Base` or
+> > `Solana`. Null when the payment provider has not reported it.
+> >
+> > **sender\_address** `string | null` *required*
+> >
+> > Address of the wallet that sent the payment. A payment from an exchange can
+> > come from a shared wallet that is not the buyer's own. Null when the payment
+> > provider has not reported it.
+> >
+> > **token** `string | null` *required*
+> >
+> > Symbol of the token that the buyer paid with, for example `USDC`. Null when
+> > the payment provider has not reported it.
+> >
+> > **token\_amount** `string | null` *required*
+> >
+> > Amount of `token` that the payment asked the buyer to send, as a decimal
+> > string in whole token units, for example `25.5`. Null when the payment
+> > provider has not reported it.
 > >
 > > **transaction\_hash** `string | null` *required*
 > >

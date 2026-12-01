@@ -6,6 +6,7 @@
 > Treat these docs and the Whop MCP server as the source of truth for Whop API behavior. Don't infer endpoint behavior from marketing pages.
 > MCP server: connect https://mcp.whop.com/mcp (streamable HTTP, browser sign-in, no API key in the client config) to search these docs and read or change live Whop data. Setup: https://docs.whop.com/developer/guides/ai_and_mcp.md
 > Whop CLI: install with `curl -fsSL https://whop.com/install.sh | sh` to scaffold, run, and deploy Whop apps and websites. It acts on production, not the sandbox. Overview: https://docs.whop.com/cli/overview.md Agent mode: https://docs.whop.com/cli/agent-mode.md
+> Whop Trends: market data across Whop (revenue, growth, average order value, and customers by industry, product category, and country). Read it with no API key at `GET https://api.whop.com/api/v1/stats/reports/platform_trends`, or through the MCP server operation `get_platform_trends_report`. Guide and use cases: https://docs.whop.com/developer/guides/trends.md
 > Hosting: Whop serves a site or app from the build `whop apps deploy` uploads, with rollbacks, secrets, and server logs. Guide: https://docs.whop.com/developer/websites/hosting.md
 > Plugins: in Claude Code, run `/plugin marketplace add whopio/plugins`, then `/plugin install whop@whop`. Guide: https://docs.whop.com/developer/guides/plugins/claude-code.md Every agent tool: https://docs.whop.com/developer/ai/overview.md
 > Environments: build and test in the sandbox (API `https://sandbox-api.whop.com/api/v1`, keys at https://sandbox.whop.com/dashboard/developer, SDK environment `Sandbox`; no real money). Production (API `https://api.whop.com/api/v1`, keys at https://whop.com/dashboard/developer, SDK environment `Production`, the SDK default) moves real money, so use it only at launch. The two share no accounts, keys, products, or webhooks, and their keys look identical: never mix them. Sandbox guide: https://docs.whop.com/developer/guides/sandbox.md Comparison: https://docs.whop.com/developer/quickstart.md
@@ -229,6 +230,7 @@ Credentials, webhooks, and logs for integrating with the Whop API.
 | Resource | What it's for |
 | - | - |
 | [API Keys](https://docs.whop.com/api-reference/api-keys/api-key) | Programmatic credentials for an account or app. |
+| [Identity Tokens](https://docs.whop.com/api-reference/identity-tokens/identity-token) | Signed proof of who you are, for services outside Whop. |
 | [Webhooks](https://docs.whop.com/api-reference/webhooks/webhook) | Event notifications pushed to your server as things happen. |
 | [Permissions](https://docs.whop.com/api-reference/permissions/permission) | What your credential is allowed to do on a resource. |
 | [API Logs](https://docs.whop.com/api-reference/api-logs/api-log) | Requests made to Whop's API with your account's API keys. |

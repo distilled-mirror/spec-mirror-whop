@@ -6,6 +6,7 @@
 > Treat these docs and the Whop MCP server as the source of truth for Whop API behavior. Don't infer endpoint behavior from marketing pages.
 > MCP server: connect https://mcp.whop.com/mcp (streamable HTTP, browser sign-in, no API key in the client config) to search these docs and read or change live Whop data. Setup: https://docs.whop.com/developer/guides/ai_and_mcp.md
 > Whop CLI: install with `curl -fsSL https://whop.com/install.sh | sh` to scaffold, run, and deploy Whop apps and websites. It acts on production, not the sandbox. Overview: https://docs.whop.com/cli/overview.md Agent mode: https://docs.whop.com/cli/agent-mode.md
+> Whop Trends: market data across Whop (revenue, growth, average order value, and customers by industry, product category, and country). Read it with no API key at `GET https://api.whop.com/api/v1/stats/reports/platform_trends`, or through the MCP server operation `get_platform_trends_report`. Guide and use cases: https://docs.whop.com/developer/guides/trends.md
 > Hosting: Whop serves a site or app from the build `whop apps deploy` uploads, with rollbacks, secrets, and server logs. Guide: https://docs.whop.com/developer/websites/hosting.md
 > Plugins: in Claude Code, run `/plugin marketplace add whopio/plugins`, then `/plugin install whop@whop`. Guide: https://docs.whop.com/developer/guides/plugins/claude-code.md Every agent tool: https://docs.whop.com/developer/ai/overview.md
 > Environments: build and test in the sandbox (API `https://sandbox-api.whop.com/api/v1`, keys at https://sandbox.whop.com/dashboard/developer, SDK environment `Sandbox`; no real money). Production (API `https://api.whop.com/api/v1`, keys at https://whop.com/dashboard/developer, SDK environment `Production`, the SDK default) moves real money, so use it only at launch. The two share no accounts, keys, products, or webhooks, and their keys look identical: never mix them. Sandbox guide: https://docs.whop.com/developer/guides/sandbox.md Comparison: https://docs.whop.com/developer/quickstart.md
@@ -220,6 +221,30 @@ Why the most recent attempt failed, in plain words, or null.
 
 For installment methods, how many payments the charge splits into.
 
+**financing\_max\_qualified\_amount** `object | null` *required*
+
+For financing methods, the most the buyer qualified to borrow from the lender. It is the latest amount the lender reported, so it can change. It can be more or less than `total`. Null when the lender reported no amount, or when you read the payment as its buyer.
+
+> [accordion] Properties
+>
+> **amount** `string` *required*
+>
+> The amount in major units, as an exact decimal string. For example, `"10.00"`
+> is ten dollars. It is a string so that no float rounds it in transit.
+>
+> **currency** `string` *required*
+>
+> Three-letter ISO 4217 currency code, lowercase.
+>
+> **decimals** `integer` *required*
+>
+> How many decimal places the amount carries. This is the precision the charge
+> itself runs at.
+>
+> **display\_decimals** `integer` *required*
+>
+> How many decimal places to SHOW. Usually equal to `decimals`, and deliberately not always: COP is charged in centavos but written in whole pesos, so it is `2` and `0`. Format the number in your own locale using this.
+
 **holds** `object[]` *required*
 
 The active holds on this payment. Each hold has its own release date, independent of `settlement_time_at`. Empty when nothing is held or you read the payment as its buyer; released holds are omitted.
@@ -266,6 +291,13 @@ The active holds on this payment. Each hold has its own release date, independen
 > The reason funds are held: `reserve`, `bnpl`, `sequra`, `fraud_hold`, or `preshipment_hold`.
 >
 > Available options: `reserve`, `bnpl`, `sequra`, `fraud_hold`, `preshipment_hold`
+
+**insured** `boolean | null` *required*
+
+True when the Whop Dispute Insurance Program covers fraud disputes on this
+payment. False when the account is in the program but this payment is not
+covered. Null when the account is not in the program, and when you read the
+payment as its buyer.
 
 **ip\_address** `string | null` *required*
 
@@ -452,9 +484,36 @@ The instrument shaped for display: a buyer-facing name, the standard icon set, a
 >
 > **crypto** `object | null` *required*
 >
-> Crypto payments only: the on-chain transaction that the buyer sent.
+> Crypto payments only: the on-chain transaction that the buyer sent. List responses and objects that embed a payment set only `transaction_hash`.
 >
 > > [accordion] Properties
+> >
+> > **deposit\_address** `string | null` *required*
+> >
+> > Address that the buyer was asked to send `token` to on `network`. Null when
+> > the payment provider has not reported it.
+> >
+> > **network** `string | null` *required*
+> >
+> > Name of the blockchain network that the buyer paid on, for example `Base` or
+> > `Solana`. Null when the payment provider has not reported it.
+> >
+> > **sender\_address** `string | null` *required*
+> >
+> > Address of the wallet that sent the payment. A payment from an exchange can
+> > come from a shared wallet that is not the buyer's own. Null when the payment
+> > provider has not reported it.
+> >
+> > **token** `string | null` *required*
+> >
+> > Symbol of the token that the buyer paid with, for example `USDC`. Null when
+> > the payment provider has not reported it.
+> >
+> > **token\_amount** `string | null` *required*
+> >
+> > Amount of `token` that the payment asked the buyer to send, as a decimal
+> > string in whole token units, for example `25.5`. Null when the payment
+> > provider has not reported it.
 > >
 > > **transaction\_hash** `string | null` *required*
 > >
@@ -1127,6 +1186,7 @@ present at checkout, or without the member:basic:read permission.
 	"dispute_created_at": null,
 	"failure_message": null,
 	"financing_installments_count": null,
+	"financing_max_qualified_amount": null,
 	"ip_address": "203.0.113.24",
 	"last_payment_attempt_at": "2026-01-01T12:00:00.000Z",
 	"line_items": [
@@ -1254,6 +1314,7 @@ present at checkout, or without the member:basic:read permission.
 			"release_at": "2026-04-01T00:00:00.000Z"
 		}
 	],
+	"insured": null,
 	"settlement_time_at": "2026-01-03T12:00:00.000Z",
 	"shipment_id": null,
 	"shipping_address": {

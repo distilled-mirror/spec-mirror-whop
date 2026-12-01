@@ -7,7 +7,7 @@
         "name": "Api-Version-Date",
         "required": false,
         "schema": {
-          "example": "2026-11-25",
+          "example": "2026-11-30",
           "type": "string"
         }
       },
@@ -4128,7 +4128,7 @@
             "type": "boolean"
           },
           "covers_subaccount_negative_balances": {
-            "description": "Whether this account covers its subaccounts' negative balances. When a subaccount's balance drops below zero (from refunds, disputes, or fees), this account's available balance in the same currency pays it back, up to what is available. Refunds on its subaccounts may also take them negative by up to this account's available balance. `null` when the account has no subaccounts.",
+            "description": "Whether this account covers its subaccounts' negative balances. When a subaccount's balance is below zero (from refunds, disputes, or fees), the same amount in USD is held as a reserve on this account. The reserve is released when the subaccount's balance is back to zero. Refunds on its subaccounts may also take them negative by up to this account's available balance. Once it is on, only Whop can turn it off. `null` when the account has no subaccounts.",
             "type": [
               "boolean",
               "null"
@@ -5573,7 +5573,7 @@
             "type": "string"
           },
           "url": {
-            "description": "The URL the ad links to, without its query string. Parameters belong in `url_parameters`; any you send on `url` are moved there.",
+            "description": "The URL the ad links to, without its query string. Parameters belong in `url_parameters`. Any you send on `url` are moved there.",
             "example": "https://shinetime.example/ceramic-coating",
             "type": [
               "string",
@@ -5734,10 +5734,11 @@
             ]
           },
           "campaign_type": {
-            "description": "The kind of campaign, fixed at creation. `standard` runs image and video ads; `search` shows text ads on search results for the ad groups' keywords.",
+            "description": "The type of campaign. It can't change after the campaign is created.",
             "enum": [
               "standard",
-              "search"
+              "search",
+              "physical"
             ],
             "example": "standard",
             "type": "string"
@@ -6749,6 +6750,19 @@
             "example": 4400,
             "type": "number"
           },
+          "medium": {
+            "description": "The object that shows the ad group's ads. `null` outside a `physical` campaign.",
+            "enum": [
+              "blimp",
+              "billboard",
+              null
+            ],
+            "example": "blimp",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
           "purchase_value": {
             "description": "USD value of pixel-attributed purchases.",
             "example": 7920,
@@ -6966,6 +6980,7 @@
           "audiences",
           "languages",
           "devices",
+          "medium",
           "ad_campaign",
           "created_at",
           "updated_at",
@@ -8523,9 +8538,10 @@
               "2026-11-23-1",
               "2026-11-23-2",
               "2026-11-23-3",
-              "2026-11-25"
+              "2026-11-25",
+              "2026-11-30"
             ],
-            "example": "2026-11-25",
+            "example": "2026-11-30",
             "type": "string"
           },
           "created_at": {
@@ -10875,6 +10891,19 @@
               "null"
             ]
           },
+          "purpose": {
+            "description": "Whether this step's message is `transactional` or `marketing`. `null` when its code is being classified.",
+            "enum": [
+              "transactional",
+              "marketing",
+              null
+            ],
+            "example": "transactional",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
           "sender": {
             "description": "The sender `config.sender_id` names. `null` on a `wait`, and when the step sends from the default sender.",
             "oneOf": [
@@ -10888,7 +10917,7 @@
           },
           "source_code": {
             "description": "An `email` or `message` step's code: a TSX module whose default export gets the member and returns `message.send()`, `message.skip()` or `message.exit()` from `whop:message`. An `email` step sends its `subject`, its `react` element as the body and its `text` as the plain-text part. A `message` step sends its `text`. The code can import `react` and `@react-email/components`. It reads the account through the `whop` client from `whop:message`, which can only read. That client holds every account-level `:read` permission that both the admin role and Whop AI hold, except `payout:account:read`, as listed for previewing a step. Setting it, or previewing the step, needs every one of those permissions. Up to 64,000 characters. `null` on a `wait`, and until it is written.",
-            "example": "export default () => message.send({ subject: \"Thanks!\", text: \"Thanks for your order!\" });",
+            "example": "export default () => message.skip();",
             "type": [
               "string",
               "null"
@@ -10920,6 +10949,7 @@
           "config",
           "sender",
           "source_code",
+          "purpose",
           "issues",
           "waiting_enrollments_count",
           "created_at",
@@ -13386,6 +13416,17 @@
       },
       "Channel": {
         "properties": {
+          "account": {
+            "description": "Account that owns the channel. `null` when the channel has no account or was removed from your channel list.",
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/ChannelAccount"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "account_id": {
             "example": "biz_xxxxxxxxxxxxxx",
             "type": [
@@ -13508,6 +13549,7 @@
           "icon",
           "notifications_enabled",
           "account_id",
+          "account",
           "experience_id",
           "created_at",
           "updated_at",
@@ -13520,10 +13562,49 @@
         ],
         "type": "object"
       },
+      "ChannelAccount": {
+        "properties": {
+          "id": {
+            "description": "Account ID, prefixed `biz_`.",
+            "example": "biz_xxxxxxxxxxxxxx",
+            "type": "string"
+          },
+          "logo_url": {
+            "description": "Account logo image URL. `null` when the account has not set one.",
+            "example": "https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "title": {
+            "description": "Account display name.",
+            "example": "Shine Time Auto Detailing",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "logo_url"
+        ],
+        "type": "object"
+      },
       "ChannelListItem": {
         "properties": {
+          "account": {
+            "description": "Account that owns the channel. `null` when the channel has no account or was removed from your channel list.",
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/ChannelAccount"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "account_id": {
-            "example": null,
+            "example": "biz_xxxxxxxxxxxxxx",
             "type": [
               "string",
               "null"
@@ -13543,7 +13624,7 @@
             ]
           },
           "experience_id": {
-            "example": null,
+            "example": "exp_xxxxxxxxxxxxxx",
             "type": [
               "string",
               "null"
@@ -13562,7 +13643,7 @@
           },
           "id": {
             "description": "Existing public channel ID, preserved across REST and chat clients.",
-            "example": "feed_xxxxxxxxxxxxxxxxxxxxxx",
+            "example": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
             "type": "string"
           },
           "kind": {
@@ -13571,7 +13652,7 @@
               "community",
               "support"
             ],
-            "example": "private",
+            "example": "community",
             "type": "string"
           },
           "last_message": {
@@ -13628,7 +13709,7 @@
             ]
           },
           "name": {
-            "example": null,
+            "example": "Name1",
             "type": [
               "string",
               "null"
@@ -13667,6 +13748,7 @@
           "icon",
           "notifications_enabled",
           "account_id",
+          "account",
           "experience_id",
           "created_at",
           "updated_at",
@@ -13796,10 +13878,12 @@
         "properties": {
           "ban_media": {
             "description": "Prevent members from posting media.",
+            "example": false,
             "type": "boolean"
           },
           "ban_urls": {
             "description": "Prevent members from posting links.",
+            "example": false,
             "type": "boolean"
           },
           "banned_words": {
@@ -13814,6 +13898,7 @@
           },
           "user_posts_cooldown_seconds": {
             "description": "Seconds a member must wait between messages. `0` or `null` turns the cooldown off.",
+            "example": null,
             "type": [
               "integer",
               "null"
@@ -21721,6 +21806,11 @@
             "nullable": true,
             "type": "object"
           },
+          "sample_size": {
+            "description": "How many entered the measure on this arm, such as the visitors shown this version for a funnel. `null` when the measure has no such count.",
+            "nullable": true,
+            "type": "integer"
+          },
           "statistically_significant": {
             "description": "Whether `lift_confidence_interval` excludes zero, so the lift is unlikely to be noise. `false` while the interval is unknown. `null` on the control.",
             "nullable": true,
@@ -26593,6 +26683,7 @@
               "account_settlement",
               "currency_conversion_outgoing",
               "currency_conversion_incoming",
+              "currency_conversion",
               "balance_reservation",
               "balance_reservation_hold",
               "balance_reservation_reversal",
@@ -28783,7 +28874,7 @@
           },
           "per_minute": {
             "items": {
-              "description": "Chat messages sent in each minute from `recording_started_at`, or `started_at` when the livestream was not recorded, to `ended_at`. Messages sent outside that span are left out.",
+              "description": "Chat messages sent in each minute from `recording_started_at`, or `started_at` when the livestream was not recorded, to `ended_at`, for at most the first 1440 minutes. Messages sent outside that span are left out.",
               "example": 4,
               "type": "integer"
             },
@@ -33179,7 +33270,7 @@
             "type": "string"
           },
           "website": {
-            "description": "The business's website. `null` when the business has none.",
+            "description": "The business's website. When the owner typed none but signed up with a company email address, that address's domain, such as `acme.com`. `null` when it has neither.",
             "type": [
               "string",
               "null"
@@ -33773,6 +33864,17 @@
               "null"
             ]
           },
+          "financing_max_qualified_amount": {
+            "description": "For financing methods, the most the buyer qualified to borrow from the lender. It is the latest amount the lender reported, so it can change. It can be more or less than `total`. Null when the lender reported no amount, or when you read the payment as its buyer.",
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Money"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "holds": {
             "items": {
               "$ref": "#/components/schemas/PaymentHold",
@@ -33784,6 +33886,14 @@
             "description": "Payment ID, prefixed `pay_`.",
             "example": "pay_xxxxxxxxxxxxxx",
             "type": "string"
+          },
+          "insured": {
+            "description": "True when the Whop Dispute Insurance Program covers fraud disputes on this payment. False when the account is in the program but this payment is not covered. Null when the account is not in the program, and when you read the payment as its buyer.",
+            "example": null,
+            "type": [
+              "boolean",
+              "null"
+            ]
           },
           "ip_address": {
             "description": "IP address that Whop captured from the buyer's browser at checkout. Null when the buyer was not present at checkout, for example a subscription renewal or a charge made without the buyer. Also null when you read the payment as its buyer.",
@@ -34279,6 +34389,7 @@
           "payment_rule_matches",
           "risk_signals",
           "financing_installments_count",
+          "financing_max_qualified_amount",
           "metadata",
           "created_at",
           "updated_at",
@@ -34293,6 +34404,7 @@
           "response_due_at",
           "settlement_time_at",
           "holds",
+          "insured",
           "client_secret"
         ],
         "type": "object"
@@ -34607,6 +34719,7 @@
           "blocked_by_cardholder",
           "test_mode_test_card",
           "try_again_later",
+          "card_not_activated",
           "transaction_not_allowed",
           "bank_insufficient_funds",
           "bank_account_not_found",
@@ -35203,7 +35316,7 @@
             ]
           },
           "crypto": {
-            "description": "Crypto payments only: the on-chain transaction that the buyer sent.",
+            "description": "Crypto payments only: the on-chain transaction that the buyer sent. List responses and objects that embed a payment set only `transaction_hash`.",
             "oneOf": [
               {
                 "$ref": "#/components/schemas/PaymentInstrumentCrypto"
@@ -35309,6 +35422,42 @@
       },
       "PaymentInstrumentCrypto": {
         "properties": {
+          "deposit_address": {
+            "description": "Address that the buyer was asked to send `token` to on `network`. Null when the payment provider has not reported it.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "network": {
+            "description": "Name of the blockchain network that the buyer paid on, for example `Base` or `Solana`. Null when the payment provider has not reported it.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "sender_address": {
+            "description": "Address of the wallet that sent the payment. A payment from an exchange can come from a shared wallet that is not the buyer's own. Null when the payment provider has not reported it.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "token": {
+            "description": "Symbol of the token that the buyer paid with, for example `USDC`. Null when the payment provider has not reported it.",
+            "example": "eyJhbGciOiJFUzI1NiJ9.xxxxxxxxxxxxxxxxxxxxxxxx.xxxxxxxxxxxxxxxxxxxxxxxx",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "token_amount": {
+            "description": "Amount of `token` that the payment asked the buyer to send, as a decimal string in whole token units, for example `25.5`. Null when the payment provider has not reported it.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
           "transaction_hash": {
             "description": "The hash of the on-chain transaction that the buyer sent to pay. Use it to find the payment from a hash that the buyer gives you. Null until the payment provider reports the transaction.",
             "type": [
@@ -35318,7 +35467,12 @@
           }
         },
         "required": [
-          "transaction_hash"
+          "transaction_hash",
+          "network",
+          "token",
+          "token_amount",
+          "deposit_address",
+          "sender_address"
         ],
         "type": "object"
       },
@@ -35400,6 +35554,7 @@
               "blocked_by_cardholder",
               "test_mode_test_card",
               "try_again_later",
+              "card_not_activated",
               "transaction_not_allowed",
               "bank_insufficient_funds",
               "bank_account_not_found",
@@ -42586,6 +42741,73 @@
         ],
         "type": "string"
       },
+      "PayoutFailureLimit": {
+        "description": "The provider limit that stopped the payout. `type` is `amount` for a monetary cap or `count` for a transaction count cap.",
+        "discriminator": {
+          "mapping": {
+            "amount": "#/components/schemas/PayoutFailureLimitAmount",
+            "count": "#/components/schemas/PayoutFailureLimitCount"
+          },
+          "propertyName": "type"
+        },
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/PayoutFailureLimitAmount"
+          },
+          {
+            "$ref": "#/components/schemas/PayoutFailureLimitCount"
+          }
+        ]
+      },
+      "PayoutFailureLimitAmount": {
+        "properties": {
+          "amount": {
+            "$ref": "#/components/schemas/Money",
+            "description": "Maximum payout volume allowed by the provider limit."
+          },
+          "type": {
+            "description": "Always `amount`. The provider limit is a monetary cap.",
+            "enum": [
+              "amount"
+            ],
+            "example": "amount",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "amount"
+        ],
+        "title": "Amount",
+        "type": "object"
+      },
+      "PayoutFailureLimitCount": {
+        "properties": {
+          "count": {
+            "description": "Maximum number of payouts allowed by the provider limit.",
+            "type": "integer"
+          },
+          "currency": {
+            "description": "Three-letter ISO 4217 currency code, lowercase, for the counted payouts.",
+            "type": "string"
+          },
+          "type": {
+            "description": "Always `count`. The provider limit is a transaction count cap.",
+            "enum": [
+              "count"
+            ],
+            "example": "count",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "count",
+          "currency"
+        ],
+        "title": "Count",
+        "type": "object"
+      },
       "PayoutMethod": {
         "description": "A configured payout destination where a user receives earned funds, such as a bank account or digital wallet.",
         "properties": {
@@ -43000,6 +43222,7 @@
           "iap:read",
           "identity:read",
           "identity:write",
+          "identity_token:create",
           "incorporation:read",
           "incorporation:write",
           "invoice:basic:export",
@@ -43039,6 +43262,7 @@
           "oauth:token_exchange",
           "openid",
           "partner:basic:read",
+          "partner:business:delete",
           "partner:commission_advance:accept",
           "partner:commission_advance:update",
           "partner:create",
@@ -43303,6 +43527,7 @@
           "IapRead",
           "IdentityRead",
           "IdentityWrite",
+          "IdentityTokenCreate",
           "IncorporationRead",
           "IncorporationWrite",
           "InvoiceBasicExport",
@@ -43342,6 +43567,7 @@
           "OauthTokenExchange",
           "Openid",
           "PartnerBasicRead",
+          "PartnerBusinessDelete",
           "PartnerCommissionAdvanceAccept",
           "PartnerCommissionAdvanceUpdate",
           "PartnerCreate",
@@ -50701,6 +50927,17 @@
             "example": "pay_xxxxxxxxxxxxxx",
             "type": "string"
           },
+          "product": {
+            "description": "The product bought with the payment this shipment fulfills. `null` when the payment has no product.",
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/ShipmentProduct"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "status": {
             "description": "The current delivery status of this shipment.",
             "enum": [
@@ -50743,6 +50980,7 @@
           "tracking_url",
           "checkpoints",
           "payment_id",
+          "product",
           "created_at",
           "updated_at"
         ],
@@ -50998,6 +51236,34 @@
         "required": [
           "payment_id",
           "shipment"
+        ],
+        "type": "object"
+      },
+      "ShipmentProduct": {
+        "properties": {
+          "id": {
+            "description": "Product ID, prefixed `prod_`.",
+            "example": "prod_xxxxxxxxxxxxxx",
+            "type": "string"
+          },
+          "image_url": {
+            "description": "The image of the variant that was bought, or the first image in the product's gallery. `null` when neither has an image.",
+            "example": null,
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "title": {
+            "description": "Product display name.",
+            "example": "Persevering actuating local...",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "image_url"
         ],
         "type": "object"
       },
@@ -56778,7 +57044,7 @@
     "termsOfService": "https://whop.com/tos-developer-api/",
     "title": "Whop API",
     "version": "1.0.0",
-    "x-api-version-date": "2026-11-25"
+    "x-api-version-date": "2026-11-30"
   },
   "openapi": "3.1.0",
   "paths": {
@@ -57212,6 +57478,105 @@
         ],
         "x-group-title": "Developer"
       }
+    },
+    "/access_tokens/identity": {
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/ApiVersionDate"
+        }
+      ],
+      "post": {
+        "description": "Creates a short-lived OIDC identity token for the app, account, or user that owns your API key. Send it to a service outside Whop to prove who is calling, with no shared secret. The `runtime` claim says where your code runs. It is `whop` when your app's server on Whop hosting created the token, and `external` for an API key used anywhere else. A `whop` token also has `env`, which is `production` for the live build and `preview` for any other build, and `app_build_id`, the build that runs. The `sub` claim joins these as `key:value` segments, from the runtime to the environment. An app on Whop hosting gets `runtime:whop:account:biz_xxxxxxxxxxxxx:app:app_xxxxxxxxxxxxx:env:production`. The same app's API key used anywhere else gets `runtime:external:account:biz_xxxxxxxxxxxxx:app:app_xxxxxxxxxxxxx`. An account API key gets `runtime:external:account:biz_xxxxxxxxxxxxx`, and a user API key gets `runtime:external:user:user_xxxxxxxxxxxxx`. A service that matches a subject by prefix must end the prefix on a full segment and its `:`. The `account_id`, `app_id` and `user_id` claims carry the same IDs one by one. The `typ` claim is always `identity`, which no other Whop token carries. The `api_key_id` claim is the API key that created the token. The `iss` claim is `https://api.whop.com`, and the service finds the signing keys through `https://api.whop.com/.well-known/openid-configuration`. Your app's server on Whop hosting can call this endpoint with no key of its own. A session, an OAuth token, or a token created from an API key cannot create an identity token.",
+        "operationId": "createIdentityToken",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "additionalProperties": false,
+                "properties": {
+                  "audience": {
+                    "description": "The service that verifies the token, as that service names itself. It becomes the `aud` claim. The service must reject a token with another audience. It must be a URL or a hostname, such as `https://database.example.com` or `sts.amazonaws.com`.",
+                    "example": "https://database.example.com",
+                    "maxLength": 255,
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "audience"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "expires_at": {
+                      "description": "When the identity token expires, as an ISO 8601 timestamp.",
+                      "example": "2026-01-01T12:00:00.000Z",
+                      "format": "date-time",
+                      "type": "string"
+                    },
+                    "token": {
+                      "description": "The identity token, a signed JWT. Send it to the service named in `audience`.",
+                      "example": "eyJhbGciOiJIUzI1NiJ9.xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "token",
+                    "expires_at"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "an identity token was created"
+          },
+          "400": {
+            "$ref": "#/components/responses/InvalidParameters",
+            "description": "the audience is missing, too long, or not a URL or a hostname"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized",
+            "description": "the request has no valid credential"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden",
+            "description": "the credential cannot create an identity token"
+          },
+          "409": {
+            "$ref": "#/components/responses/Conflict"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": [
+              "identity_token:create"
+            ]
+          }
+        ],
+        "summary": "Create Identity Token",
+        "tags": [
+          "Identity Tokens"
+        ],
+        "x-whop-credentials": [
+          "account_api_key",
+          "app_api_key",
+          "user_api_key"
+        ]
+      },
+      "x-whop-surface": "native"
     },
     "/account_links": {
       "post": {
@@ -60815,7 +61180,7 @@
                       "type": "boolean"
                     },
                     "covers_subaccount_negative_balances": {
-                      "description": "Whether this account covers its subaccounts' negative balances. When a subaccount's balance drops below zero (from refunds, disputes, or fees), this account's available balance in the same currency pays it back, up to what is available. Refunds on its subaccounts may also take them negative by up to this account's available balance. `null` when the account has no subaccounts.",
+                      "description": "Whether this account covers its subaccounts' negative balances. When a subaccount's balance is below zero (from refunds, disputes, or fees), the same amount in USD is held as a reserve on this account. The reserve is released when the subaccount's balance is back to zero. Refunds on its subaccounts may also take them negative by up to this account's available balance. Once it is on, only Whop can turn it off. `null` when the account has no subaccounts.",
                       "example": null,
                       "type": [
                         "boolean",
@@ -61381,7 +61746,7 @@
                     "type": "boolean"
                   },
                   "covers_subaccount_negative_balances": {
-                    "description": "Whether this account covers its subaccounts' negative balances. When a subaccount's balance drops below zero (from refunds, disputes, or fees), this account's available balance in the same currency pays it back, up to what is available. Only accounts with subaccounts can set it. Requires the `payout:account:update` scope on your API key.",
+                    "description": "Whether this account covers its subaccounts' negative balances. When a subaccount's balance is below zero (from refunds, disputes, or fees), the same amount in USD is held as a reserve on this account. The reserve is released when the subaccount's balance is back to zero. Once it is on, only Whop can turn it off. Only accounts with subaccounts can set it. Requires the `payout:account:update` scope on your API key.",
                     "example": true,
                     "type": "boolean"
                   },
@@ -61864,7 +62229,7 @@
                       "type": "boolean"
                     },
                     "covers_subaccount_negative_balances": {
-                      "description": "Whether this account covers its subaccounts' negative balances. When a subaccount's balance drops below zero (from refunds, disputes, or fees), this account's available balance in the same currency pays it back, up to what is available. Refunds on its subaccounts may also take them negative by up to this account's available balance. `null` when the account has no subaccounts.",
+                      "description": "Whether this account covers its subaccounts' negative balances. When a subaccount's balance is below zero (from refunds, disputes, or fees), the same amount in USD is held as a reserve on this account. The reserve is released when the subaccount's balance is back to zero. Refunds on its subaccounts may also take them negative by up to this account's available balance. Once it is on, only Whop can turn it off. `null` when the account has no subaccounts.",
                       "example": false,
                       "type": [
                         "boolean",
@@ -64128,7 +64493,8 @@
             "schema": {
               "enum": [
                 "standard",
-                "search"
+                "search",
+                "physical"
               ],
               "type": "string"
             }
@@ -64365,10 +64731,11 @@
                     "type": "string"
                   },
                   "campaign_type": {
-                    "description": "The kind of campaign to create. `standard` runs image and video ads; `search` shows text ads on search results for the ad groups' keywords. Defaults to `standard`. Can't be changed after creation.",
+                    "description": "The type of campaign. Defaults to `standard`. It can't change after the campaign is created.",
                     "enum": [
                       "standard",
-                      "search"
+                      "search",
+                      "physical"
                     ],
                     "example": "standard",
                     "type": "string"
@@ -64649,7 +65016,8 @@
                     "description": "Accepted only when it matches the campaign's current type, so a read can be sent back unchanged. The type is fixed at creation.",
                     "enum": [
                       "standard",
-                      "search"
+                      "search",
+                      "physical"
                     ],
                     "example": "standard",
                     "type": "string"
@@ -64681,7 +65049,7 @@
                     "type": "array"
                   },
                   "starts_at": {
-                    "description": "When the campaign starts delivering, as an ISO 8601 timestamp. Only for campaigns that own the budget.",
+                    "description": "When the campaign starts delivering, as an ISO 8601 timestamp. Only for campaigns that own the budget. Once the campaign has started, it can only move earlier.",
                     "example": "2026-01-01T12:00:00.000Z",
                     "type": "string"
                   },
@@ -65590,6 +65958,15 @@
                     },
                     "type": "array"
                   },
+                  "medium": {
+                    "description": "The object that shows the ad group's ads. Required in a `physical` campaign.",
+                    "enum": [
+                      "blimp",
+                      "billboard"
+                    ],
+                    "example": "blimp",
+                    "type": "string"
+                  },
                   "regions": {
                     "$ref": "#/components/schemas/AdGroupRegionsBody",
                     "description": "Locations to target and exclude."
@@ -66119,12 +66496,21 @@
                     },
                     "type": "array"
                   },
+                  "medium": {
+                    "description": "The object that shows the ad group's ads. Required in a `physical` campaign.",
+                    "enum": [
+                      "blimp",
+                      "billboard"
+                    ],
+                    "example": "blimp",
+                    "type": "string"
+                  },
                   "regions": {
                     "$ref": "#/components/schemas/AdGroupRegionsBody",
                     "description": "Locations to target and exclude."
                   },
                   "starts_at": {
-                    "description": "When the ad group starts delivering, as an ISO 8601 timestamp. Omit to start as soon as it's active.",
+                    "description": "When the ad group starts delivering, as an ISO 8601 timestamp. Once the ad group and its campaign have started, it can only move earlier.",
                     "example": "2026-01-01T12:00:00.000Z",
                     "type": "string"
                   },
@@ -75365,7 +75751,7 @@
         }
       ],
       "post": {
-        "description": "Creates an API key for an account, an app, or your own user. A user API key acts as you and can only grant `ad_campaign:basic:read`, `ad_campaign:update`, `ad_pixel:manage`, `member:journey:read`. The response is the only place the full `secret_key` is returned — store it immediately. Requires a user session; API keys cannot manage API keys.",
+        "description": "Creates an API key for an account, an app, or your own user. A user API key acts as you and can only grant `ad_campaign:basic:read`, `ad_campaign:update`, `ad_pixel:manage`, `identity_token:create`, `member:journey:read`. The response is the only place the full `secret_key` is returned, so store it immediately. This endpoint requires a user session. API keys cannot manage API keys.",
         "operationId": "createApiKey",
         "parameters": [
           {
@@ -75500,9 +75886,10 @@
                       "2026-11-23-1",
                       "2026-11-23-2",
                       "2026-11-23-3",
-                      "2026-11-25"
+                      "2026-11-25",
+                      "2026-11-30"
                     ],
-                    "example": "2026-11-25",
+                    "example": "2026-11-30",
                     "type": "string"
                   },
                   "expires_at": {
@@ -75984,9 +76371,10 @@
                       "2026-11-23-1",
                       "2026-11-23-2",
                       "2026-11-23-3",
-                      "2026-11-25"
+                      "2026-11-25",
+                      "2026-11-30"
                     ],
-                    "example": "2026-11-25",
+                    "example": "2026-11-30",
                     "type": "string"
                   },
                   "expires_at": {
@@ -116696,7 +117084,7 @@
                             "type": "string"
                           },
                           "line_category": {
-                            "description": "The ledger line category the row aggregates. Balance summary rows carry the balance bucket instead. A `savings_revaluation` row is the change in the value of savings shares above one dollar each.",
+                            "description": "The ledger line category the row aggregates. Balance summary rows carry the balance bucket instead. A `savings_revaluation` row is the change in the value of savings shares above one dollar each. A `currency_conversion` row is the gain or loss when the account moves its own funds between USD and a USD stablecoin.",
                             "enum": [
                               "accelerated_settlement_fee",
                               "account_settlement",
@@ -116773,6 +117161,7 @@
                               "connected_account_negative_balance",
                               "cross_border_percentage_fee",
                               "crypto",
+                              "currency_conversion",
                               "currency_conversion_incoming",
                               "currency_conversion_outgoing",
                               "dispute_alert_fee",
@@ -133262,6 +133651,68 @@
       "x-whop-surface": "native"
     },
     "/partners/businesses/{id}": {
+      "delete": {
+        "description": "Ends the authenticated partner's attribution on a referred business. The partner business stays readable with `status` `removed`. The partner earns no commission on activity after the removal. Whop cancels commissions that have not settled. When the partner is first tier, the call also removes the second-tier partner business for the same account. The call also removes the fees the partner set for the account. When the partner business came from a lead offer, the call also deletes that offer. The call fails while the partner business has an active commission advance. The call also fails while those fees apply to sales that have not settled.",
+        "operationId": "deletePartnerBusiness",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "deleted": {
+                      "description": "Always true.",
+                      "example": true,
+                      "type": "boolean"
+                    },
+                    "id": {
+                      "description": "ID of the deleted partner business.",
+                      "example": "coma_xxxxxxxxxxxxxx",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "deleted"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "partner business deleted"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized",
+            "description": "missing or invalid authentication"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden",
+            "description": "credential lacks the delete scope"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound",
+            "description": "the partner business belongs to another partner"
+          },
+          "409": {
+            "$ref": "#/components/responses/Conflict",
+            "description": "the partner business has an active commission advance"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": [
+              "partner:business:delete"
+            ]
+          }
+        ],
+        "summary": "Delete a partner business",
+        "tags": [
+          "Partners"
+        ],
+        "x-whop-credentials": [
+          "oauth_token"
+        ]
+      },
       "get": {
         "description": "Retrieves a single referred business and its referral terms. The original referrer or a caller with company:basic:read on the business credited for the referral can read it.",
         "operationId": "retrievePartnerBusiness",
@@ -140859,6 +141310,16 @@
                                 ],
                                 "example": "ios",
                                 "type": "string"
+                              },
+                              "reader": {
+                                "description": "The reader that collects the payment. Use `tap_to_pay` for the phone or tablet itself. Use `bluetooth_reader` for a card reader paired over Bluetooth. Use `smart_reader` for an internet-connected reader paired with a code. Omit it when the point of sale doesn't know.",
+                                "enum": [
+                                  "tap_to_pay",
+                                  "bluetooth_reader",
+                                  "smart_reader"
+                                ],
+                                "example": "bluetooth_reader",
+                                "type": "string"
                               }
                             },
                             "required": [
@@ -145063,6 +145524,17 @@
                                   "null"
                                 ]
                               },
+                              "limit": {
+                                "description": "The provider limit reached by the payout when `code` is `provider_daily_limit_reached`. `null` when the failure does not carry a limit.",
+                                "oneOf": [
+                                  {
+                                    "$ref": "#/components/schemas/PayoutFailureLimit"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
                               "message": {
                                 "description": "Human-readable explanation of the failure. Callers holding `payout:destination:read` may receive text personalized to the destination. Other callers get the generic catalog message.",
                                 "type": [
@@ -145092,7 +145564,8 @@
                               "code",
                               "message",
                               "next_step",
-                              "funds_returned_at"
+                              "funds_returned_at",
+                              "limit"
                             ],
                             "type": [
                               "object",
@@ -145682,6 +146155,17 @@
                             "null"
                           ]
                         },
+                        "limit": {
+                          "description": "The provider limit reached by the payout when `code` is `provider_daily_limit_reached`. `null` when the failure does not carry a limit.",
+                          "oneOf": [
+                            {
+                              "$ref": "#/components/schemas/PayoutFailureLimit"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
                         "message": {
                           "description": "Human-readable explanation of the failure. Callers holding `payout:destination:read` may receive text personalized to the destination. Other callers get the generic catalog message.",
                           "type": [
@@ -145711,7 +146195,8 @@
                         "code",
                         "message",
                         "next_step",
-                        "funds_returned_at"
+                        "funds_returned_at",
+                        "limit"
                       ],
                       "type": [
                         "object",
@@ -148920,6 +149405,17 @@
                             "null"
                           ]
                         },
+                        "limit": {
+                          "description": "The provider limit reached by the payout when `code` is `provider_daily_limit_reached`. `null` when the failure does not carry a limit.",
+                          "oneOf": [
+                            {
+                              "$ref": "#/components/schemas/PayoutFailureLimit"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
                         "message": {
                           "description": "Human-readable explanation of the failure. Callers holding `payout:destination:read` may receive text personalized to the destination. Other callers get the generic catalog message.",
                           "type": [
@@ -148949,7 +149445,8 @@
                         "code",
                         "message",
                         "next_step",
-                        "funds_returned_at"
+                        "funds_returned_at",
+                        "limit"
                       ],
                       "type": [
                         "object",
@@ -149465,6 +149962,18 @@
                             "null"
                           ]
                         },
+                        "limit": {
+                          "description": "The provider limit reached by the payout when `code` is `provider_daily_limit_reached`. `null` when the failure does not carry a limit.",
+                          "oneOf": [
+                            {
+                              "$ref": "#/components/schemas/PayoutFailureLimit"
+                            },
+                            {
+                              "example": null,
+                              "type": "null"
+                            }
+                          ]
+                        },
                         "message": {
                           "description": "Human-readable explanation of the failure. Callers holding `payout:destination:read` may receive text personalized to the destination. Other callers get the generic catalog message.",
                           "example": "Canceled by the account owner",
@@ -149495,7 +150004,8 @@
                         "code",
                         "message",
                         "next_step",
-                        "funds_returned_at"
+                        "funds_returned_at",
+                        "limit"
                       ],
                       "type": [
                         "object",
@@ -149887,6 +150397,17 @@
                             "null"
                           ]
                         },
+                        "limit": {
+                          "description": "The provider limit reached by the payout when `code` is `provider_daily_limit_reached`. `null` when the failure does not carry a limit.",
+                          "oneOf": [
+                            {
+                              "$ref": "#/components/schemas/PayoutFailureLimit"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
                         "message": {
                           "description": "Human-readable explanation of the failure. Callers holding `payout:destination:read` may receive text personalized to the destination. Other callers get the generic catalog message.",
                           "type": [
@@ -149916,7 +150437,8 @@
                         "code",
                         "message",
                         "next_step",
-                        "funds_returned_at"
+                        "funds_returned_at",
+                        "limit"
                       ],
                       "type": [
                         "object",
@@ -161803,11 +162325,11 @@
     },
     "/shipments": {
       "get": {
-        "description": "Lists an account's shipments.",
+        "description": "Lists an account's shipments. With `user_id` set to `me`, lists the shipments of the payments the authenticated user made instead.",
         "operationId": "listShipments",
         "parameters": [
           {
-            "description": "The account to list shipments for. Defaults to the acting account.",
+            "description": "The account to list shipments for. Defaults to the acting account. With `user_id`, only the user's shipments from this account.",
             "in": "query",
             "name": "account_id",
             "required": false,
@@ -161850,6 +162372,16 @@
               "type": "array"
             },
             "style": "form"
+          },
+          {
+            "description": "`me` lists the shipments of the payments the authenticated user made, across all accounts, and needs a user credential. A user ID, prefixed `user_`, narrows the account's shipments to that buyer's payments.",
+            "in": "query",
+            "name": "user_id",
+            "required": false,
+            "schema": {
+              "example": "me",
+              "type": "string"
+            }
           },
           {
             "description": "Return shipments created before this ISO 8601 timestamp.",
@@ -161988,7 +162520,7 @@
                 }
               }
             },
-            "description": "excludes the created_after boundary row"
+            "description": "narrows to one buyer"
           },
           "400": {
             "$ref": "#/components/responses/InvalidParameters",
@@ -165312,7 +165844,7 @@
             }
           },
           {
-            "description": "Read a partner metric for one team lead and everyone under them in today's org chart, for example user_AbC123. Needs referring_account_id or a global query. As breakdown_by=team_lead_id, figures sit under the highest lead above the partner who earned them, so each group matches that lead's team_lead_id filter and the groups add up to the total. With team_lead_id set, or for a caller who reads only their own team, the groups are the leads under that person, who keeps the rest. Anyone with no lead is in a null group. Available on metrics that list team_lead_id.",
+            "description": "Read a partner metric for a team lead and everyone under them in today's org chart, for example user_AbC123. Comma-separate up to 20 leads to read their teams together: a team inside another listed team counts once, and in an organization each team's earnings count at its own lead's share. Needs referring_account_id or a global query. As breakdown_by=team_lead_id, figures sit under the highest lead above the partner who earned them, so each group matches that lead's team_lead_id filter and the groups add up to the total. With team_lead_id set, or for a caller who reads only their own team, the groups are the leads under that person, who keeps the rest. Anyone with no lead is in a null group. Available on metrics that list team_lead_id.",
             "in": "query",
             "name": "team_lead_id",
             "required": false,
@@ -166520,7 +167052,7 @@
             }
           },
           {
-            "description": "Read a partner metric for one team lead and everyone under them in today's org chart, for example user_AbC123. Needs referring_account_id or a global query. As breakdown_by=team_lead_id, figures sit under the highest lead above the partner who earned them, so each group matches that lead's team_lead_id filter and the groups add up to the total. With team_lead_id set, or for a caller who reads only their own team, the groups are the leads under that person, who keeps the rest. Anyone with no lead is in a null group. Available on metrics that list team_lead_id.",
+            "description": "Read a partner metric for a team lead and everyone under them in today's org chart, for example user_AbC123. Comma-separate up to 20 leads to read their teams together: a team inside another listed team counts once, and in an organization each team's earnings count at its own lead's share. Needs referring_account_id or a global query. As breakdown_by=team_lead_id, figures sit under the highest lead above the partner who earned them, so each group matches that lead's team_lead_id filter and the groups add up to the total. With team_lead_id set, or for a caller who reads only their own team, the groups are the leads under that person, who keeps the rest. Anyone with no lead is in a null group. Available on metrics that list team_lead_id.",
             "in": "query",
             "name": "team_lead_id",
             "required": false,
@@ -169840,7 +170372,7 @@
                             ]
                           },
                           "status": {
-                            "description": "Current transfer status. A transfer can be created `processing` and settle a few seconds later; poll Retrieve Transfer or listen for the `transfer.completed` and `transfer.failed` webhooks instead of treating the create response as final. `succeeded` and `failed` are final.",
+                            "description": "Current transfer status. A transfer can be created `processing`. Most settle a few seconds later. A transfer held for review settles when the review decides. Most reviews decide within a minute. A few take several hours. Poll Retrieve Transfer or listen for the `transfer.completed` and `transfer.failed` webhooks instead of treating the create response as final. `succeeded` and `failed` are final.",
                             "enum": [
                               "processing",
                               "succeeded",
@@ -170392,7 +170924,7 @@
                           ]
                         },
                         "status": {
-                          "description": "Current transfer status. A transfer can be created `processing` and settle a few seconds later; poll Retrieve Transfer or listen for the `transfer.completed` and `transfer.failed` webhooks instead of treating the create response as final. `succeeded` and `failed` are final.",
+                          "description": "Current transfer status. A transfer can be created `processing`. Most settle a few seconds later. A transfer held for review settles when the review decides. Most reviews decide within a minute. A few take several hours. Poll Retrieve Transfer or listen for the `transfer.completed` and `transfer.failed` webhooks instead of treating the create response as final. `succeeded` and `failed` are final.",
                           "enum": [
                             "processing",
                             "succeeded",
@@ -171140,7 +171672,7 @@
                       ]
                     },
                     "status": {
-                      "description": "Current transfer status. A transfer can be created `processing` and settle a few seconds later; poll Retrieve Transfer or listen for the `transfer.completed` and `transfer.failed` webhooks instead of treating the create response as final. `succeeded` and `failed` are final.",
+                      "description": "Current transfer status. A transfer can be created `processing`. Most settle a few seconds later. A transfer held for review settles when the review decides. Most reviews decide within a minute. A few take several hours. Poll Retrieve Transfer or listen for the `transfer.completed` and `transfer.failed` webhooks instead of treating the create response as final. `succeeded` and `failed` are final.",
                       "enum": [
                         "processing",
                         "succeeded",
@@ -175403,6 +175935,31 @@
                                   },
                                   "type": "array"
                                 },
+                                "prescreen": {
+                                  "description": "How likely review is to accept the answer sent for this item. Present only in the response to an Update Verification request with `prescreen` set to `true`.",
+                                  "properties": {
+                                    "approval_likelihood": {
+                                      "description": "How likely review is to accept the answer. `low` means review will probably refuse it.",
+                                      "enum": [
+                                        "low",
+                                        "medium",
+                                        "high"
+                                      ],
+                                      "example": "low",
+                                      "type": "string"
+                                    },
+                                    "description": {
+                                      "description": "Why the answer got this likelihood, and what to change before you submit it.",
+                                      "example": "The shareholder registry has no shareholder name and no signature. Upload a registry that names each shareholder and is signed by a director.",
+                                      "type": "string"
+                                    }
+                                  },
+                                  "required": [
+                                    "approval_likelihood",
+                                    "description"
+                                  ],
+                                  "type": "object"
+                                },
                                 "requirement": {
                                   "description": "What is needed: a document name such as `bank_statement`, or a field key such as `ssn` or `identity_document`. Handle unrecognized values by `type`.",
                                   "example": "bank_statement",
@@ -176621,6 +177178,31 @@
                             },
                             "type": "array"
                           },
+                          "prescreen": {
+                            "description": "How likely review is to accept the answer sent for this item. Present only in the response to an Update Verification request with `prescreen` set to `true`.",
+                            "properties": {
+                              "approval_likelihood": {
+                                "description": "How likely review is to accept the answer. `low` means review will probably refuse it.",
+                                "enum": [
+                                  "low",
+                                  "medium",
+                                  "high"
+                                ],
+                                "example": "low",
+                                "type": "string"
+                              },
+                              "description": {
+                                "description": "Why the answer got this likelihood, and what to change before you submit it.",
+                                "example": "The shareholder registry has no shareholder name and no signature. Upload a registry that names each shareholder and is signed by a director.",
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "approval_likelihood",
+                              "description"
+                            ],
+                            "type": "object"
+                          },
                           "requirement": {
                             "description": "What is needed: a document name such as `bank_statement`, or a field key such as `ssn` or `identity_document`. Handle unrecognized values by `type`.",
                             "example": "bank_statement",
@@ -177208,6 +177790,31 @@
                               "type": "string"
                             },
                             "type": "array"
+                          },
+                          "prescreen": {
+                            "description": "How likely review is to accept the answer sent for this item. Present only in the response to an Update Verification request with `prescreen` set to `true`.",
+                            "properties": {
+                              "approval_likelihood": {
+                                "description": "How likely review is to accept the answer. `low` means review will probably refuse it.",
+                                "enum": [
+                                  "low",
+                                  "medium",
+                                  "high"
+                                ],
+                                "example": "low",
+                                "type": "string"
+                              },
+                              "description": {
+                                "description": "Why the answer got this likelihood, and what to change before you submit it.",
+                                "example": "The shareholder registry has no shareholder name and no signature. Upload a registry that names each shareholder and is signed by a director.",
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "approval_likelihood",
+                              "description"
+                            ],
+                            "type": "object"
                           },
                           "requirement": {
                             "description": "What is needed: a document name such as `bank_statement`, or a field key such as `ssn` or `identity_document`. Handle unrecognized values by `type`.",
@@ -177851,6 +178458,31 @@
                             },
                             "type": "array"
                           },
+                          "prescreen": {
+                            "description": "How likely review is to accept the answer sent for this item. Present only in the response to an Update Verification request with `prescreen` set to `true`.",
+                            "properties": {
+                              "approval_likelihood": {
+                                "description": "How likely review is to accept the answer. `low` means review will probably refuse it.",
+                                "enum": [
+                                  "low",
+                                  "medium",
+                                  "high"
+                                ],
+                                "example": "low",
+                                "type": "string"
+                              },
+                              "description": {
+                                "description": "Why the answer got this likelihood, and what to change before you submit it.",
+                                "example": "The shareholder registry has no shareholder name and no signature. Upload a registry that names each shareholder and is signed by a director.",
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "approval_likelihood",
+                              "description"
+                            ],
+                            "type": "object"
+                          },
                           "requirement": {
                             "description": "What is needed: a document name such as `bank_statement`, or a field key such as `ssn` or `identity_document`. Handle unrecognized values by `type`.",
                             "example": "bank_statement",
@@ -178188,6 +178820,11 @@
                       "phone": {
                         "description": "Phone number of the person, with country code.",
                         "type": "string"
+                      },
+                      "prescreen": {
+                        "description": "When `true`, checks the `requested_information` answers and does not submit them. Each answered item in the response gets a `prescreen`. Other fields in the request are ignored.",
+                        "example": true,
+                        "type": "boolean"
                       },
                       "requested_information": {
                         "description": "Answers to items in `requested_information`. Each entry pairs the item `id` with one answer payload matching its `type`.",
@@ -178653,6 +179290,11 @@
                       "place_of_incorporation": {
                         "description": "State or region where the business is incorporated. Sent to the verification provider and returned in the response; `requested_information` asks for it while it is still missing.",
                         "type": "string"
+                      },
+                      "prescreen": {
+                        "description": "When `true`, checks the `requested_information` answers and does not submit them. Each answered item in the response gets a `prescreen`. Other fields in the request are ignored.",
+                        "example": true,
+                        "type": "boolean"
                       },
                       "registration_number": {
                         "description": "Number the business was registered under in its place of incorporation, such as a state file number in the US or a Company Number in the UK. Sent to the verification provider and returned in the response; `requested_information` asks for it while it is still missing.",
@@ -179244,6 +179886,31 @@
                               "type": "string"
                             },
                             "type": "array"
+                          },
+                          "prescreen": {
+                            "description": "How likely review is to accept the answer sent for this item. Present only in the response to an Update Verification request with `prescreen` set to `true`.",
+                            "properties": {
+                              "approval_likelihood": {
+                                "description": "How likely review is to accept the answer. `low` means review will probably refuse it.",
+                                "enum": [
+                                  "low",
+                                  "medium",
+                                  "high"
+                                ],
+                                "example": "low",
+                                "type": "string"
+                              },
+                              "description": {
+                                "description": "Why the answer got this likelihood, and what to change before you submit it.",
+                                "example": "The shareholder registry has no shareholder name and no signature. Upload a registry that names each shareholder and is signed by a director.",
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "approval_likelihood",
+                              "description"
+                            ],
+                            "type": "object"
                           },
                           "requirement": {
                             "description": "What is needed: a document name such as `bank_statement`, or a field key such as `ssn` or `identity_document`. Handle unrecognized values by `type`.",
@@ -182139,6 +182806,11 @@
       "x-whop-summary": "Programmatic credentials for an account or app."
     },
     {
+      "description": "An Identity Token is a short-lived OIDC token that Whop signs for the app, account, or user that owns your API key. A service outside Whop verifies it against Whop's public keys, so you need no shared secret with that service.\n\nUse the Identity Tokens API to [create an identity token](/api-reference/identity-tokens/create-identity-token) for one audience. The service finds the signing keys through the discovery document at `https://api.whop.com/.well-known/openid-configuration`.\n",
+      "name": "Identity Tokens",
+      "x-whop-summary": "Signed proof of who you are, for services outside Whop."
+    },
+    {
       "description": "A Webhook is an endpoint on your server that Whop sends signed HTTP POST requests to when events happen, such as a payment succeeding or a membership going active. A webhook is attached to an account or an app and subscribes to the events you choose.\n\nUse the Webhooks API to create and update endpoints, send a test event, inspect the delivery log, and replay deliveries your server missed. See [Webhooks & Events](/developer/guides/webhooks) for verifying signatures and handling retries.\n",
       "name": "Webhooks",
       "x-whop-summary": "Event notifications pushed to your server as things happen."
@@ -182206,7 +182878,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-11-25",
+                "api_version_date": "2026-11-30",
                 "data": {
                   "ads_spend_usd": null,
                   "balances": [],
@@ -182538,7 +183210,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-11-25",
+                "api_version_date": "2026-11-30",
                 "data": {
                   "ads_spend_usd": null,
                   "balances": [],
@@ -182870,7 +183542,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-11-25",
+                "api_version_date": "2026-11-30",
                 "data": {
                   "account_id": "biz_xxxxxxxxxxxxxx",
                   "disabled_at": "2026-01-01T12:00:00.000Z",
@@ -183003,7 +183675,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-11-25",
+                "api_version_date": "2026-11-30",
                 "data": {
                   "ads_spend_usd": null,
                   "balances": [],
@@ -183341,7 +184013,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-11-25",
+                "api_version_date": "2026-11-30",
                 "data": {
                   "ad_campaign": {
                     "id": "adcamp_xxxxxxxxxxxxxx"
@@ -183555,7 +184227,7 @@
                         "type": "string"
                       },
                       "url": {
-                        "description": "The URL the ad links to, without its query string. Parameters belong in `url_parameters`; any you send on `url` are moved there.",
+                        "description": "The URL the ad links to, without its query string. Parameters belong in `url_parameters`. Any you send on `url` are moved there.",
                         "example": "https://shinetime.example/ceramic-coating",
                         "type": [
                           "string",
@@ -183681,7 +184353,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-11-25",
+                "api_version_date": "2026-11-30",
                 "data": {
                   "account": {
                     "banner_image_url": null,
@@ -183799,10 +184471,11 @@
                         ]
                       },
                       "campaign_type": {
-                        "description": "The kind of campaign, fixed at creation. `standard` runs image and video ads; `search` shows text ads on search results for the ad groups' keywords.",
+                        "description": "The type of campaign. It can't change after the campaign is created.",
                         "enum": [
                           "standard",
-                          "search"
+                          "search",
+                          "physical"
                         ],
                         "example": "standard",
                         "type": "string"
@@ -184049,7 +184722,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-11-25",
+                "api_version_date": "2026-11-30",
                 "data": {
                   "account": {
                     "banner_image_url": null,
@@ -184170,10 +184843,11 @@
                         ]
                       },
                       "campaign_type": {
-                        "description": "The kind of campaign, fixed at creation. `standard` runs image and video ads; `search` shows text ads on search results for the ad groups' keywords.",
+                        "description": "The type of campaign. It can't change after the campaign is created.",
                         "enum": [
                           "standard",
-                          "search"
+                          "search",
+                          "physical"
                         ],
                         "example": "standard",
                         "type": "string"
@@ -184423,7 +185097,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-11-25",
+                "api_version_date": "2026-11-30",
                 "data": {
                   "ad_campaign": {
                     "id": "adcamp_xxxxxxxxxxxxxx"
@@ -184457,6 +185131,7 @@
                   "issues": [],
                   "languages": [],
                   "learning_progress": null,
+                  "medium": null,
                   "regions": {
                     "exclude": {
                       "cities": [],
@@ -184670,6 +185345,19 @@
                           }
                         ]
                       },
+                      "medium": {
+                        "description": "The object that shows the ad group's ads. `null` outside a `physical` campaign.",
+                        "enum": [
+                          "blimp",
+                          "billboard",
+                          null
+                        ],
+                        "example": "blimp",
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
                       "regions": {
                         "$ref": "#/components/schemas/AdGroupRegions",
                         "description": "Locations targeted and excluded."
@@ -184728,6 +185416,7 @@
                       "audiences",
                       "languages",
                       "devices",
+                      "medium",
                       "ad_campaign",
                       "created_at",
                       "updated_at",
@@ -184826,7 +185515,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-11-25",
+                "api_version_date": "2026-11-30",
                 "data": {
                   "account": {
                     "id": "biz_xxxxxxxxxxxxx2",
@@ -184972,7 +185661,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-11-25",
+                "api_version_date": "2026-11-30",
                 "data": {
                   "account": {
                     "id": "biz_xxxxxxxxxxxxx2",
@@ -185118,7 +185807,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-11-25",
+                "api_version_date": "2026-11-30",
                 "data": {
                   "billing": null,
                   "canceled_at": null,
@@ -185539,7 +186228,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-11-25",
+                "api_version_date": "2026-11-30",
                 "data": {
                   "billing": null,
                   "canceled_at": null,
@@ -185960,7 +186649,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-11-25",
+                "api_version_date": "2026-11-30",
                 "data": {
                   "billing": null,
                   "canceled_at": null,
@@ -186381,7 +187070,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-11-25",
+                "api_version_date": "2026-11-30",
                 "data": {
                   "billing": null,
                   "canceled_at": null,
@@ -186802,7 +187491,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-11-25",
+                "api_version_date": "2026-11-30",
                 "data": {
                   "hosted_url": null,
                   "id": "ciac_xxxxxxxxxxxxxx",
@@ -186971,7 +187660,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-11-25",
+                "api_version_date": "2026-11-30",
                 "data": {
                   "hosted_url": null,
                   "id": "ciac_xxxxxxxxxxxxxx",
@@ -187140,7 +187829,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-11-25",
+                "api_version_date": "2026-11-30",
                 "data": {
                   "hosted_url": null,
                   "id": "ciac_xxxxxxxxxxxxxx",
@@ -187309,7 +187998,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-11-25",
+                "api_version_date": "2026-11-30",
                 "data": {
                   "hosted_url": null,
                   "id": "ciac_xxxxxxxxxxxxxx",
@@ -187478,7 +188167,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-11-25",
+                "api_version_date": "2026-11-30",
                 "data": {
                   "card_id": "icrd_xxxxxxxxxxxxxx",
                   "cardholder_id": null,
@@ -187619,7 +188308,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-11-25",
+                "api_version_date": "2026-11-30",
                 "data": {
                   "card_id": "icrd_xxxxxxxxxxxxxx",
                   "cardholder_id": null,
@@ -187760,7 +188449,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-11-25",
+                "api_version_date": "2026-11-30",
                 "data": {
                   "card_id": "icrd_xxxxxxxxxxxxxx",
                   "cardholder_id": null,
@@ -187901,7 +188590,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-11-25",
+                "api_version_date": "2026-11-30",
                 "data": {
                   "card_id": "icrd_xxxxxxxxxxxxxx",
                   "cardholder_id": null,
@@ -188042,7 +188731,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-11-25",
+                "api_version_date": "2026-11-30",
                 "data": {
                   "card_id": "icrd_xxxxxxxxxxxxxx",
                   "cardholder_id": null,
@@ -188183,7 +188872,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-11-25",
+                "api_version_date": "2026-11-30",
                 "data": {
                   "audience": {
                     "type": "channel",
@@ -188440,7 +189129,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-11-25",
+                "api_version_date": "2026-11-30",
                 "data": {
                   "audience": {
                     "type": "channel",
@@ -188711,7 +189400,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-11-25",
+                "api_version_date": "2026-11-30",
                 "data": {
                   "completed": true,
                   "course": {
@@ -188855,7 +189544,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-11-25",
+                "api_version_date": "2026-11-30",
                 "data": {
                   "amount": "75000000000",
                   "available_at": null,
@@ -188996,7 +189685,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-11-25",
+                "api_version_date": "2026-11-30",
                 "data": {
                   "acceptable": true,
                   "account_id": "biz_xxxxxxxxxxxxxx",
@@ -189189,7 +189878,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-11-25",
+                "api_version_date": "2026-11-30",
                 "data": {
                   "acceptable": false,
                   "account_id": "biz_xxxxxxxxxxxxxx",
@@ -189382,7 +190071,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-11-25",
+                "api_version_date": "2026-11-30",
                 "data": {
                   "account_id": null,
                   "amount": 25,
@@ -189523,7 +190212,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-11-25",
+                "api_version_date": "2026-11-30",
                 "data": {
                   "account_id": "biz_xxxxxxxxxxxxxx",
                   "apple_pay": null,
@@ -189668,7 +190357,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-11-25",
+                "api_version_date": "2026-11-30",
                 "data": {
                   "account_id": "biz_xxxxxxxxxxxxxx",
                   "apple_pay": null,
@@ -189813,7 +190502,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-11-25",
+                "api_version_date": "2026-11-30",
                 "data": {
                   "account_id": "biz_xxxxxxxxxxxxxx",
                   "apple_pay": null,
@@ -189958,7 +190647,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-11-25",
+                "api_version_date": "2026-11-30",
                 "data": {
                   "created_at": "2026-01-01T12:00:00.000Z",
                   "custom_field_responses": [
@@ -190103,7 +190792,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-11-25",
+                "api_version_date": "2026-11-30",
                 "data": {
                   "created_at": "2026-01-01T12:00:00.000Z",
                   "custom_field_responses": [
@@ -190248,7 +190937,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-11-25",
+                "api_version_date": "2026-11-30",
                 "data": {
                   "created_at": "2026-01-01T12:00:00.000Z",
                   "custom_field_responses": [
@@ -190393,7 +191082,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-11-25",
+                "api_version_date": "2026-11-30",
                 "data": {
                   "created_at": "2026-01-01T12:00:00.000Z",
                   "custom_field_responses": [
@@ -190538,7 +191227,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-11-25",
+                "api_version_date": "2026-11-30",
                 "data": {
                   "events": [
                     {
@@ -190961,7 +191650,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-11-25",
+                "api_version_date": "2026-11-30",
                 "data": {
                   "created_at": "2026-01-01T12:00:00.000Z",
                   "download_url": "https://s3.amazonaws.com/uploads/exports/members-export.csv",
@@ -191091,7 +191780,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-11-25",
+                "api_version_date": "2026-11-30",
                 "data": {
                   "created_at": "2026-01-01T12:00:00.000Z",
                   "download_url": null,
@@ -191221,7 +191910,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-11-25",
+                "api_version_date": "2026-11-30",
                 "data": {
                   "amount": "512345000000",
                   "available_at": "2026-01-01T12:00:00.000Z",
@@ -191361,7 +192050,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-11-25",
+                "api_version_date": "2026-11-30",
                 "data": {
                   "id": "idpf_xxxxxxxxxxxxxx"
                 },
@@ -191494,7 +192183,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-11-25",
+                "api_version_date": "2026-11-30",
                 "data": {
                   "automatically_finalizes_at": null,
                   "charge_buyer_fee": false,
@@ -191678,7 +192367,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-11-25",
+                "api_version_date": "2026-11-30",
                 "data": {
                   "automatically_finalizes_at": null,
                   "charge_buyer_fee": false,
@@ -191862,7 +192551,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-11-25",
+                "api_version_date": "2026-11-30",
                 "data": {
                   "automatically_finalizes_at": null,
                   "charge_buyer_fee": false,
@@ -192046,7 +192735,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-11-25",
+                "api_version_date": "2026-11-30",
                 "data": {
                   "automatically_finalizes_at": null,
                   "charge_buyer_fee": false,
@@ -192230,7 +192919,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-11-25",
+                "api_version_date": "2026-11-30",
                 "data": {
                   "automatically_finalizes_at": null,
                   "charge_buyer_fee": false,
@@ -192414,7 +193103,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-11-25",
+                "api_version_date": "2026-11-30",
                 "data": {
                   "balances": [
                     {
@@ -192558,7 +193247,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-11-25",
+                "api_version_date": "2026-11-30",
                 "data": {
                   "access_level": "customer",
                   "account_id": "biz_xxxxxxxxxxxxxx",
@@ -192724,7 +193413,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-11-25",
+                "api_version_date": "2026-11-30",
                 "data": {
                   "access_level": "customer",
                   "account_id": "biz_xxxxxxxxxxxxxx",
@@ -192890,7 +193579,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-11-25",
+                "api_version_date": "2026-11-30",
                 "data": {
                   "account": {
                     "banner_image_url": null,
@@ -193067,7 +193756,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-11-25",
+                "api_version_date": "2026-11-30",
                 "data": {
                   "account": {
                     "banner_image_url": null,
@@ -193244,7 +193933,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-11-25",
+                "api_version_date": "2026-11-30",
                 "data": {
                   "account": {
                     "banner_image_url": null,
@@ -193421,7 +194110,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-11-25",
+                "api_version_date": "2026-11-30",
                 "data": {
                   "account_id": "biz_xxxxxxxxxxxxxx",
                   "amount_after_fees": {
@@ -193454,8 +194143,10 @@
                   "dispute_created_at": null,
                   "failure_message": null,
                   "financing_installments_count": null,
+                  "financing_max_qualified_amount": null,
                   "holds": [],
                   "id": "pay_xxxxxxxxxxxxxx",
+                  "insured": null,
                   "ip_address": null,
                   "last_payment_attempt_at": null,
                   "line_items": [
@@ -193732,7 +194423,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-11-25",
+                "api_version_date": "2026-11-30",
                 "data": {
                   "account_id": "biz_xxxxxxxxxxxxxx",
                   "amount_after_fees": {
@@ -193765,8 +194456,10 @@
                   "dispute_created_at": null,
                   "failure_message": null,
                   "financing_installments_count": null,
+                  "financing_max_qualified_amount": null,
                   "holds": [],
                   "id": "pay_xxxxxxxxxxxxxx",
+                  "insured": null,
                   "ip_address": null,
                   "last_payment_attempt_at": null,
                   "line_items": [
@@ -194043,7 +194736,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-11-25",
+                "api_version_date": "2026-11-30",
                 "data": {
                   "account_id": "biz_xxxxxxxxxxxxxx",
                   "amount_after_fees": {
@@ -194076,8 +194769,10 @@
                   "dispute_created_at": null,
                   "failure_message": null,
                   "financing_installments_count": null,
+                  "financing_max_qualified_amount": null,
                   "holds": [],
                   "id": "pay_xxxxxxxxxxxxxx",
+                  "insured": null,
                   "ip_address": null,
                   "last_payment_attempt_at": null,
                   "line_items": [
@@ -194354,7 +195049,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-11-25",
+                "api_version_date": "2026-11-30",
                 "data": {
                   "account_id": "biz_xxxxxxxxxxxxxx",
                   "amount_after_fees": {
@@ -194387,8 +195082,10 @@
                   "dispute_created_at": null,
                   "failure_message": "Your card was declined.",
                   "financing_installments_count": null,
+                  "financing_max_qualified_amount": null,
                   "holds": [],
                   "id": "pay_xxxxxxxxxxxxxx",
+                  "insured": null,
                   "ip_address": null,
                   "last_payment_attempt_at": "2026-01-01T12:00:00.000Z",
                   "line_items": [
@@ -194665,7 +195362,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-11-25",
+                "api_version_date": "2026-11-30",
                 "data": {
                   "account_id": "biz_xxxxxxxxxxxxxx",
                   "amount_after_fees": {
@@ -194698,8 +195395,10 @@
                   "dispute_created_at": null,
                   "failure_message": null,
                   "financing_installments_count": null,
+                  "financing_max_qualified_amount": null,
                   "holds": [],
                   "id": "pay_xxxxxxxxxxxxxx",
+                  "insured": null,
                   "ip_address": null,
                   "last_payment_attempt_at": null,
                   "line_items": [
@@ -194969,7 +195668,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-11-25",
+                "api_version_date": "2026-11-30",
                 "data": {
                   "account_id": "biz_xxxxxxxxxxxxxx",
                   "amount_after_fees": {
@@ -195002,8 +195701,10 @@
                   "dispute_created_at": null,
                   "failure_message": null,
                   "financing_installments_count": null,
+                  "financing_max_qualified_amount": null,
                   "holds": [],
                   "id": "pay_xxxxxxxxxxxxxx",
+                  "insured": null,
                   "ip_address": null,
                   "last_payment_attempt_at": null,
                   "line_items": [
@@ -195280,7 +195981,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-11-25",
+                "api_version_date": "2026-11-30",
                 "data": {
                   "account_id": "biz_xxxxxxxxxxxxxx",
                   "amount_after_fees": {
@@ -195313,8 +196014,10 @@
                   "dispute_created_at": null,
                   "failure_message": null,
                   "financing_installments_count": null,
+                  "financing_max_qualified_amount": null,
                   "holds": [],
                   "id": "pay_xxxxxxxxxxxxxx",
+                  "insured": null,
                   "ip_address": null,
                   "last_payment_attempt_at": null,
                   "line_items": [
@@ -195591,7 +196294,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-11-25",
+                "api_version_date": "2026-11-30",
                 "data": {
                   "amount": "10.0",
                   "cancelable": false,
@@ -195766,6 +196469,17 @@
                               "null"
                             ]
                           },
+                          "limit": {
+                            "description": "The provider limit reached by the payout when `code` is `provider_daily_limit_reached`. `null` when the failure does not carry a limit.",
+                            "oneOf": [
+                              {
+                                "$ref": "#/components/schemas/PayoutFailureLimit"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
                           "message": {
                             "description": "Human-readable explanation of the failure. Callers holding `payout:destination:read` may receive text personalized to the destination. Other callers get the generic catalog message.",
                             "type": [
@@ -195795,7 +196509,8 @@
                           "code",
                           "message",
                           "next_step",
-                          "funds_returned_at"
+                          "funds_returned_at",
+                          "limit"
                         ],
                         "type": [
                           "object",
@@ -196134,7 +196849,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-11-25",
+                "api_version_date": "2026-11-30",
                 "data": {
                   "amount": "10.0",
                   "cancelable": false,
@@ -196148,6 +196863,7 @@
                   "failure": {
                     "code": null,
                     "funds_returned_at": "2026-01-01T12:00:00.000Z",
+                    "limit": null,
                     "message": null,
                     "next_step": null
                   },
@@ -196306,6 +197022,17 @@
                               "null"
                             ]
                           },
+                          "limit": {
+                            "description": "The provider limit reached by the payout when `code` is `provider_daily_limit_reached`. `null` when the failure does not carry a limit.",
+                            "oneOf": [
+                              {
+                                "$ref": "#/components/schemas/PayoutFailureLimit"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
                           "message": {
                             "description": "Human-readable explanation of the failure. Callers holding `payout:destination:read` may receive text personalized to the destination. Other callers get the generic catalog message.",
                             "type": [
@@ -196335,7 +197062,8 @@
                           "code",
                           "message",
                           "next_step",
-                          "funds_returned_at"
+                          "funds_returned_at",
+                          "limit"
                         ],
                         "type": [
                           "object",
@@ -196674,7 +197402,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-11-25",
+                "api_version_date": "2026-11-30",
                 "data": {
                   "amount": "10.0",
                   "cancelable": false,
@@ -196841,6 +197569,17 @@
                               "null"
                             ]
                           },
+                          "limit": {
+                            "description": "The provider limit reached by the payout when `code` is `provider_daily_limit_reached`. `null` when the failure does not carry a limit.",
+                            "oneOf": [
+                              {
+                                "$ref": "#/components/schemas/PayoutFailureLimit"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
                           "message": {
                             "description": "Human-readable explanation of the failure. Callers holding `payout:destination:read` may receive text personalized to the destination. Other callers get the generic catalog message.",
                             "type": [
@@ -196870,7 +197609,8 @@
                           "code",
                           "message",
                           "next_step",
-                          "funds_returned_at"
+                          "funds_returned_at",
+                          "limit"
                         ],
                         "type": [
                           "object",
@@ -197209,7 +197949,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-11-25",
+                "api_version_date": "2026-11-30",
                 "data": {
                   "address": {
                     "city": "Austin",
@@ -197351,7 +198091,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-11-25",
+                "api_version_date": "2026-11-30",
                 "data": {
                   "account_reference": "4483",
                   "bank_verification_state": null,
@@ -197958,7 +198698,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-11-25",
+                "api_version_date": "2026-11-30",
                 "data": {
                   "account": {
                     "id": "biz_xxxxxxxxxxxxxx",
@@ -198275,7 +199015,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-11-25",
+                "api_version_date": "2026-11-30",
                 "data": {
                   "account": {
                     "id": "biz_xxxxxxxxxxxxxx",
@@ -198592,7 +199332,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-11-25",
+                "api_version_date": "2026-11-30",
                 "data": {
                   "account": {
                     "id": "biz_xxxxxxxxxxxxxx",
@@ -198909,7 +199649,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-11-25",
+                "api_version_date": "2026-11-30",
                 "data": {
                   "account": {
                     "id": "biz_xxxxxxxxxxxxxx",
@@ -199072,7 +199812,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-11-25",
+                "api_version_date": "2026-11-30",
                 "data": {
                   "account": {
                     "id": "biz_xxxxxxxxxxxxxx",
@@ -199235,7 +199975,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-11-25",
+                "api_version_date": "2026-11-30",
                 "data": {
                   "account": {
                     "id": "biz_xxxxxxxxxxxxxx",
@@ -199398,7 +200138,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-11-25",
+                "api_version_date": "2026-11-30",
                 "data": {
                   "account": {
                     "id": "biz_xxxxxxxxxxxxxx",
@@ -199561,7 +200301,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-11-25",
+                "api_version_date": "2026-11-30",
                 "data": {
                   "account": {
                     "id": "biz_xxxxxxxxxxxxxx",
@@ -199724,7 +200464,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-11-25",
+                "api_version_date": "2026-11-30",
                 "data": {
                   "amount": 50,
                   "created_at": "2026-01-01T12:00:00.000Z",
@@ -199894,7 +200634,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-11-25",
+                "api_version_date": "2026-11-30",
                 "data": {
                   "amount": 50,
                   "created_at": "2026-01-01T12:00:00.000Z",
@@ -200064,7 +200804,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-11-25",
+                "api_version_date": "2026-11-30",
                 "data": {
                   "account": {
                     "id": "biz_xxxxxxxxxxxxxx",
@@ -200240,7 +200980,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-11-25",
+                "api_version_date": "2026-11-30",
                 "data": {
                   "account": {
                     "id": "biz_xxxxxxxxxxxxxx",
@@ -200412,7 +201152,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-11-25",
+                "api_version_date": "2026-11-30",
                 "data": {
                   "account": {
                     "id": "biz_xxxxxxxxxxxxxx",
@@ -200584,7 +201324,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-11-25",
+                "api_version_date": "2026-11-30",
                 "data": {
                   "account_id": "biz_xxxxxxxxxxxxxx",
                   "checkout_configuration_id": null,
@@ -200735,7 +201475,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-11-25",
+                "api_version_date": "2026-11-30",
                 "data": {
                   "account_id": "biz_xxxxxxxxxxxxxx",
                   "checkout_configuration_id": null,
@@ -200883,7 +201623,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-11-25",
+                "api_version_date": "2026-11-30",
                 "data": {
                   "account_id": "biz_xxxxxxxxxxxxxx",
                   "checkout_configuration_id": null,
@@ -201074,7 +201814,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-11-25",
+                "api_version_date": "2026-11-30",
                 "data": {
                   "account_id": "biz_xxxxxxxxxxxxxx",
                   "carrier": "ups",
@@ -201082,6 +201822,11 @@
                   "created_at": "2026-01-01T12:00:00.000Z",
                   "id": "ship_xxxxxxxxxxxxxx",
                   "payment_id": "pay_xxxxxxxxxxxxxx",
+                  "product": {
+                    "id": "prod_xxxxxxxxxxxxxx",
+                    "image_url": null,
+                    "title": "Ceramic Coating Package"
+                  },
                   "status": "pre_transit",
                   "tracking_number": "1Z999AA10123456784",
                   "tracking_url": "https://track.aftership.com/trk_xxxxxxxxxxxxxxxxxxxxxxxx",
@@ -201207,7 +201952,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-11-25",
+                "api_version_date": "2026-11-30",
                 "data": {
                   "account_id": "biz_xxxxxxxxxxxxxx",
                   "carrier": "ups",
@@ -201215,6 +201960,11 @@
                   "created_at": "2026-01-01T12:00:00.000Z",
                   "id": "ship_xxxxxxxxxxxxxx",
                   "payment_id": "pay_xxxxxxxxxxxxxx",
+                  "product": {
+                    "id": "prod_xxxxxxxxxxxxxx",
+                    "image_url": null,
+                    "title": "Ceramic Coating Package"
+                  },
                   "status": "delivered",
                   "tracking_number": "1Z999AA10123456784",
                   "tracking_url": "https://track.aftership.com/trk_xxxxxxxxxxxxxxxxxxxxxxxx",
@@ -201340,7 +202090,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-11-25",
+                "api_version_date": "2026-11-30",
                 "data": {
                   "amount": {
                     "amount": "-1234.56",
@@ -201526,7 +202276,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-11-25",
+                "api_version_date": "2026-11-30",
                 "data": {
                   "account": {
                     "id": "biz_xxxxxxxxxxxxxx",
@@ -201779,7 +202529,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-11-25",
+                "api_version_date": "2026-11-30",
                 "data": {
                   "amount": {
                     "amount": "250.00",
@@ -202026,7 +202776,7 @@
                         ]
                       },
                       "status": {
-                        "description": "Current transfer status. A transfer can be created `processing` and settle a few seconds later; poll Retrieve Transfer or listen for the `transfer.completed` and `transfer.failed` webhooks instead of treating the create response as final. `succeeded` and `failed` are final.",
+                        "description": "Current transfer status. A transfer can be created `processing`. Most settle a few seconds later. A transfer held for review settles when the review decides. Most reviews decide within a minute. A few take several hours. Poll Retrieve Transfer or listen for the `transfer.completed` and `transfer.failed` webhooks instead of treating the create response as final. `succeeded` and `failed` are final.",
                         "enum": [
                           "processing",
                           "succeeded",
@@ -202169,7 +202919,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-11-25",
+                "api_version_date": "2026-11-30",
                 "data": {
                   "amount": {
                     "amount": "250.00",
@@ -202416,7 +203166,7 @@
                         ]
                       },
                       "status": {
-                        "description": "Current transfer status. A transfer can be created `processing` and settle a few seconds later; poll Retrieve Transfer or listen for the `transfer.completed` and `transfer.failed` webhooks instead of treating the create response as final. `succeeded` and `failed` are final.",
+                        "description": "Current transfer status. A transfer can be created `processing`. Most settle a few seconds later. A transfer held for review settles when the review decides. Most reviews decide within a minute. A few take several hours. Poll Retrieve Transfer or listen for the `transfer.completed` and `transfer.failed` webhooks instead of treating the create response as final. `succeeded` and `failed` are final.",
                         "enum": [
                           "processing",
                           "succeeded",
@@ -202559,7 +203309,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-11-25",
+                "api_version_date": "2026-11-30",
                 "data": {
                   "amount": null,
                   "created_at": "2026-01-01T12:00:00.000Z",
@@ -202794,7 +203544,7 @@
                         ]
                       },
                       "status": {
-                        "description": "Current transfer status. A transfer can be created `processing` and settle a few seconds later; poll Retrieve Transfer or listen for the `transfer.completed` and `transfer.failed` webhooks instead of treating the create response as final. `succeeded` and `failed` are final.",
+                        "description": "Current transfer status. A transfer can be created `processing`. Most settle a few seconds later. A transfer held for review settles when the review decides. Most reviews decide within a minute. A few take several hours. Poll Retrieve Transfer or listen for the `transfer.completed` and `transfer.failed` webhooks instead of treating the create response as final. `succeeded` and `failed` are final.",
                         "enum": [
                           "processing",
                           "succeeded",
@@ -202937,7 +203687,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-11-25",
+                "api_version_date": "2026-11-30",
                 "data": {
                   "id": "verf_xxxxxxxxxxxxxx",
                   "last_error_code": null,
@@ -203168,6 +203918,7 @@
       "name": "Developer",
       "tags": [
         "API Keys",
+        "Identity Tokens",
         "Webhooks",
         "Permissions",
         "Api Logs",

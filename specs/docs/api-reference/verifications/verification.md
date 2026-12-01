@@ -6,6 +6,7 @@
 > Treat these docs and the Whop MCP server as the source of truth for Whop API behavior. Don't infer endpoint behavior from marketing pages.
 > MCP server: connect https://mcp.whop.com/mcp (streamable HTTP, browser sign-in, no API key in the client config) to search these docs and read or change live Whop data. Setup: https://docs.whop.com/developer/guides/ai_and_mcp.md
 > Whop CLI: install with `curl -fsSL https://whop.com/install.sh | sh` to scaffold, run, and deploy Whop apps and websites. It acts on production, not the sandbox. Overview: https://docs.whop.com/cli/overview.md Agent mode: https://docs.whop.com/cli/agent-mode.md
+> Whop Trends: market data across Whop (revenue, growth, average order value, and customers by industry, product category, and country). Read it with no API key at `GET https://api.whop.com/api/v1/stats/reports/platform_trends`, or through the MCP server operation `get_platform_trends_report`. Guide and use cases: https://docs.whop.com/developer/guides/trends.md
 > Hosting: Whop serves a site or app from the build `whop apps deploy` uploads, with rollbacks, secrets, and server logs. Guide: https://docs.whop.com/developer/websites/hosting.md
 > Plugins: in Claude Code, run `/plugin marketplace add whopio/plugins`, then `/plugin install whop@whop`. Guide: https://docs.whop.com/developer/guides/plugins/claude-code.md Every agent tool: https://docs.whop.com/developer/ai/overview.md
 > Environments: build and test in the sandbox (API `https://sandbox-api.whop.com/api/v1`, keys at https://sandbox.whop.com/dashboard/developer, SDK environment `Sandbox`; no real money). Production (API `https://api.whop.com/api/v1`, keys at https://whop.com/dashboard/developer, SDK environment `Production`, the SDK default) moves real money, so use it only at launch. The two share no accounts, keys, products, or webhooks, and their keys look identical: never mix them. Sandbox guide: https://docs.whop.com/developer/guides/sandbox.md Comparison: https://docs.whop.com/developer/quickstart.md
@@ -284,6 +285,22 @@ What Whop still needs before review can continue, with one requirement per entry
 > The values `value` may take on a `select` item. On an `id_document` item these
 > are the ID types accepted, and the chosen one decides which `documents` slots
 > to send. Absent when the item has no choice to make.
+>
+> **prescreen** `object`
+>
+> How likely review is to accept the answer sent for this item. Present only in the response to an Update Verification request with `prescreen` set to `true`.
+>
+> > [accordion] Properties
+> >
+> > **approval\_likelihood** `string` *required*
+> >
+> > How likely review is to accept the answer. `low` means review will probably refuse it.
+> >
+> > Available options: `low`, `medium`, `high`
+> >
+> > **description** `string` *required*
+> >
+> > Why the answer got this likelihood, and what to change before you submit it.
 >
 > **requirement** `string` *required*
 >
@@ -571,3 +588,10 @@ When the verification profile was last updated, as an ISO 8601 timestamp.
 	"updated_at": "2026-06-02T12:00:00Z"
 }
 ```
+
+
+## Related topics
+
+- [Verifications](https://docs.whop.com/elements/latest/verifications/overview.md)
+- [Verify User Identities with KYC](https://docs.whop.com/developer/verification/overview.md)
+- [Verification](https://docs.whop.com/api-reference/legacy/verifications/verification.md)

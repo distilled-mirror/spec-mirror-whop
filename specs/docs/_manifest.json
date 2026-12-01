@@ -3,7 +3,7 @@
     "https://docs.whop.com/llms.txt",
     "https://docs.whop.com/sitemap.xml"
   ],
-  "count": 1130,
+  "count": 1134,
   "pages": [
     {
       "page": "https://docs.whop.com/account-settings/account-security/delete-your-account",
@@ -2161,6 +2161,22 @@
       "page": "https://docs.whop.com/api-reference/financing-applications/update-financing-application",
       "markdown": "https://docs.whop.com/api-reference/financing-applications/update-financing-application.md",
       "file": "api-reference/financing-applications/update-financing-application.md",
+      "indexes": [
+        "sitemap"
+      ]
+    },
+    {
+      "page": "https://docs.whop.com/api-reference/identity-tokens/create-identity-token",
+      "markdown": "https://docs.whop.com/api-reference/identity-tokens/create-identity-token.md",
+      "file": "api-reference/identity-tokens/create-identity-token.md",
+      "indexes": [
+        "sitemap"
+      ]
+    },
+    {
+      "page": "https://docs.whop.com/api-reference/identity-tokens/identity-token",
+      "markdown": "https://docs.whop.com/api-reference/identity-tokens/identity-token.md",
+      "file": "api-reference/identity-tokens/identity-token.md",
       "indexes": [
         "sitemap"
       ]
@@ -5023,6 +5039,14 @@
       ]
     },
     {
+      "page": "https://docs.whop.com/api-reference/partners/delete-a-partner-business",
+      "markdown": "https://docs.whop.com/api-reference/partners/delete-a-partner-business.md",
+      "file": "api-reference/partners/delete-a-partner-business.md",
+      "indexes": [
+        "sitemap"
+      ]
+    },
+    {
       "page": "https://docs.whop.com/api-reference/partners/enroll-as-a-whop-partner",
       "markdown": "https://docs.whop.com/api-reference/partners/enroll-as-a-whop-partner.md",
       "file": "api-reference/partners/enroll-as-a-whop-partner.md",
@@ -7529,6 +7553,15 @@
       "page": "https://docs.whop.com/developer/guides/trends",
       "markdown": "https://docs.whop.com/developer/guides/trends.md",
       "file": "developer/guides/trends.md",
+      "indexes": [
+        "llms.txt",
+        "sitemap"
+      ]
+    },
+    {
+      "page": "https://docs.whop.com/developer/guides/trends-metrics",
+      "markdown": "https://docs.whop.com/developer/guides/trends-metrics.md",
+      "file": "developer/guides/trends-metrics.md",
       "indexes": [
         "sitemap"
       ]
