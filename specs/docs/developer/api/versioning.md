@@ -50,6 +50,12 @@ When upgrading, review every entry after your current pin through your target ve
 
 The TypeScript SDK releases listed below use the API version in that entry by default. Overriding `apiVersionDate` changes the response version, but not the SDK types.
 
+**2026-12-01**
+
+Invoices group their quote fields in a `quote` object
+
+On [invoices](https://docs.whop.com/api-reference/invoices/invoice), the `quote_*` fields are now in a `quote` object, without the `quote_` prefix. For example, `quote_sent_at` is now `quote.sent_at`, and `quote_invoice_ids` is now `quote.invoice_ids`. `quote` is `null` until the draft is sent as a quote. In the object, `sent_at`, `amount_remaining`, and `amount_paid` are never `null`. [Send invoice](https://docs.whop.com/api-reference/invoices/send-invoice.md) takes the deposit as `quote.deposit_percentage` or `quote.deposit_amount` instead of `quote_deposit_percentage` or `quote_deposit_amount`.
+
 **2026-11-30**
 
 Covering subaccounts holds a reserve that only Whop can turn off
@@ -1090,5 +1096,4 @@ Requests without `Api-Version-Date` use this version so existing integrations ke
 
 ## Related topics
 
-- [Migrate from Previous Versions](https://docs.whop.com/developer/api/migrate-from-previous-versions.md)
 - [Automations API](https://docs.whop.com/api-reference/automations/automation.md)

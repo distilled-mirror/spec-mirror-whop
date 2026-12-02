@@ -15,7 +15,7 @@
 
 # Membership updated
 
-> Sent whenever a membership changes: it activates or deactivates, cancel_at_period_end flips, or the seller edits its billing period, price or renewal date. previous_attributes carries the values that changed from. membership.activated is also delivered as a membership.updated, so you can subscribe to this single event and read the current status from the payload.
+> Sent when a membership activates or deactivates, `cancel_at_period_end` changes, or the seller edits its billing period, price, or renewal date. It also fires when `metadata` changes, for example when a member resets a license key. `previous_attributes` carries the values before the change. `membership.activated` is also delivered as `membership.updated`, so you can subscribe to this single event and read the current status from the payload.
 
 Required permissions:
 

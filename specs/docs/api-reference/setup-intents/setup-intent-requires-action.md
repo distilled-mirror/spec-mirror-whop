@@ -28,9 +28,3 @@ Required permissions:
 ## OpenAPI
 
 <!-- OpenAPI source: `webhook setup_intent.requires_action`, docs.whop.com/openapi/api-v1-native.json (inlined by docs.whop.com; stripped on download; see specs/openapi.json) -->
-
-## Related topics
-
-- [Setup intent requires action](https://docs.whop.com/api-reference/legacy/setup-intents/setup-intent-requires-action.md)
-- [API Versions](https://docs.whop.com/developer/api/versioning.md)
-- [Webhooks](https://docs.whop.com/developer/guides/webhooks.md)

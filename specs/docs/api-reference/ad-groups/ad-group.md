@@ -505,7 +505,7 @@ Whop pixel. Counted the same way on every ad platform.
 
 The object that shows the ad group's ads. `null` outside a `physical` campaign.
 
-Available options: `blimp`, `billboard`
+Available options: `billboard`, `screen`, `poster`, `bus`, `truck`, `blimp`
 
 **purchase\_value** `number` *required*
 

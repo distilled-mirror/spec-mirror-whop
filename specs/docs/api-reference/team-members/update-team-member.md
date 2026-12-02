@@ -22,9 +22,3 @@
 ## OpenAPI
 
 <!-- OpenAPI source: `patch /team_members/{id}`, docs.whop.com/openapi/api-v1-native.json (inlined by docs.whop.com; stripped on download; see specs/openapi.json) -->
-
-## Related topics
-
-- [Team Members API](https://docs.whop.com/api-reference/team-members/team-member.md)
-- [Update Member](https://docs.whop.com/api-reference/members/update-member.md)
-- [Update Channel Member](https://docs.whop.com/api-reference/channel-members/update-channel-member.md)

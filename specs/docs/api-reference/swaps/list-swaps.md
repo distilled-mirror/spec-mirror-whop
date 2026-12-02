@@ -22,9 +22,3 @@
 ## OpenAPI
 
 <!-- OpenAPI source: `get /swaps`, docs.whop.com/openapi/api-v1-native.json (inlined by docs.whop.com; stripped on download; see specs/openapi.json) -->
-
-## Related topics
-
-- [Swaps API](https://docs.whop.com/api-reference/swaps/swap.md)
-- [List Trades](https://docs.whop.com/api-reference/trades/list-trades.md)
-- [List webhooks](https://docs.whop.com/api-reference/legacy/webhooks/list-webhooks.md)

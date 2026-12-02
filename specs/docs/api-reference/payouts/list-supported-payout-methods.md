@@ -22,9 +22,3 @@
 ## OpenAPI
 
 <!-- OpenAPI source: `get /payouts/supported_methods`, docs.whop.com/openapi/api-v1-native.json (inlined by docs.whop.com; stripped on download; see specs/openapi.json) -->
-
-## Related topics
-
-- [Payouts API](https://docs.whop.com/api-reference/payouts/payout.md)
-- [Connect a PayPal Payout Method](https://docs.whop.com/developer/guides/connect-paypal-payout-method.md)
-- [List Saved Payout Methods](https://docs.whop.com/api-reference/payouts/list-saved-payout-methods.md)

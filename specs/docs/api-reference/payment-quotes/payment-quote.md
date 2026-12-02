@@ -510,10 +510,3 @@ What the buyer pays: the subtotal less the discount, plus `tax_amount` when tax 
 	"created_at": "2026-10-11T19:02:20.389Z"
 }
 ```
-
-
-## Related topics
-
-- [Retrieve Payment Quote](https://docs.whop.com/api-reference/payment-quotes/retrieve-payment-quote.md)
-- [Create Payment Quote](https://docs.whop.com/api-reference/payment-quotes/create-payment-quote.md)
-- [Payments API](https://docs.whop.com/api-reference/payments/payment.md)

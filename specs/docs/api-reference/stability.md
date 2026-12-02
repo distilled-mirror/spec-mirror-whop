@@ -70,10 +70,3 @@ These exist on the Legacy API and the Current API. Build new integrations agains
 These have no Current API successor. Using them is fine, and they stay supported.
 
 Account links · Affiliates · AI chats · Chat channels · Company token transactions · Course chapters · Course lesson interactions · Course lessons · Course students · Courses · DM channels · DM members · Experiences · Forum posts · Forums · Invoices · Leads · Messages · Reactions · Reviews · Support channels
-
-
-## Related topics
-
-- [Members API](https://docs.whop.com/api-reference/members/member.md)
-- [Verifications API](https://docs.whop.com/api-reference/verifications/verification.md)
-- [Memberships API](https://docs.whop.com/api-reference/memberships/membership.md)

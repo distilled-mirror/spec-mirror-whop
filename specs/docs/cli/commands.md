@@ -40,7 +40,7 @@ Build and deploy fully hosted web apps on Whop, served at `*.whop.site` and any 
 | `whop apps init` | Start an app's code: register a new app (or take a never-deployed one with `--app`), scaffold, and link a project. `--account_id` registers it on another business, and `--template storefront` starts a complete shop |
 | `whop apps dev` | Run the local dev server for this app |
 | `whop apps deploy` | Build, upload and ship this app live, first moving its `@whop/cli` to the newest release (`--preview` uploads without promoting) |
-| `whop apps pull` | Fetch the app's deployed source and merge it into this directory |
+| `whop apps pull` | Fetch the app's deployed source and merge it into this directory. `--app` takes an app id or the site's address, such as `acme.whop.site` |
 | `whop apps create` / `get` / `list` / `update` / `delete` | Manage app records |
 | `whop apps builds get` / `list` / `promote` | Manage app builds, promoting an older build is how you roll back |
 | `whop apps secrets list` / `set` / `unset` | Manage app secrets, injected as environment bindings into the hosted runtime |

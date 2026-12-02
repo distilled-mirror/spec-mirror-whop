@@ -30,4 +30,4 @@ Required permissions:
 
 - [Update course chapter](https://docs.whop.com/api-reference/legacy/course-chapters/update-course-chapter.md)
 - [Update course lesson](https://docs.whop.com/api-reference/legacy/course-lessons/update-course-lesson.md)
-- [Delete course](https://docs.whop.com/api-reference/legacy/courses/delete-course.md)
+- [Create course](https://docs.whop.com/api-reference/legacy/courses/create-course.md)

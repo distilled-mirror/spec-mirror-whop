@@ -26,9 +26,3 @@ Required permissions:
 ## OpenAPI
 
 <!-- OpenAPI source: `webhook product.created`, docs.whop.com/openapi/api-v1-native.json (inlined by docs.whop.com; stripped on download; see specs/openapi.json) -->
-
-## Related topics
-
-- [Product created](https://docs.whop.com/api-reference/legacy/products/product-created.md)
-- [Create Product](https://docs.whop.com/api-reference/products/create-product.md)
-- [Entry created](https://docs.whop.com/api-reference/legacy/entries/entry-created.md)

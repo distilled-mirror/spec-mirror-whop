@@ -388,122 +388,127 @@ The payment methods the customer can choose from when paying through the invoice
 
 **payment\_method\_id** `string | null` *required*
 
-**quote\_accepted\_at** `string | null` *required*
+**quote** `object | null` *required*
 
-When the customer accepted and signed the quote, as an ISO 8601 timestamp. An
-edit to the draft clears it, unless the edit changes only `recipient_emails`.
-`null` when the quote was not accepted.
-
-**quote\_amount\_paid** `object | null` *required*
-
-How much of the quote its paid invoices in `quote_invoice_ids` cover, before tax. `null` when the invoice was never sent as a quote.
+The quote this draft was emailed as: when it was sent and signed, its deposit, and the invoices that bill it. `null` until the draft is first sent with `send_as` set to `quote`. That send also sets the deposit, so an invoice without a quote has no deposit.
 
 > [accordion] Properties
 >
-> **amount** `string` *required*
+> **accepted\_at** `string | null` *required*
 >
-> The amount in major units, as an exact decimal string. For example, `"10.00"`
-> is ten dollars. It is a string so that no float rounds it in transit.
+> When the customer accepted and signed the quote, as an ISO 8601 timestamp. An
+> edit to the draft clears it, unless the edit changes only `recipient_emails`.
+> `null` when the quote was not accepted.
 >
-> **currency** `string` *required*
+> **amount\_paid** `object` *required*
 >
-> Three-letter ISO 4217 currency code, lowercase.
+> How much of the quote its paid invoices in `invoice_ids` cover, before tax.
 >
-> **decimals** `integer` *required*
+> > [accordion] Properties
+> >
+> > **amount** `string` *required*
+> >
+> > The amount in major units, as an exact decimal string. For example, `"10.00"`
+> > is ten dollars. It is a string so that no float rounds it in transit.
+> >
+> > **currency** `string` *required*
+> >
+> > Three-letter ISO 4217 currency code, lowercase.
+> >
+> > **decimals** `integer` *required*
+> >
+> > How many decimal places the amount carries. This is the precision the charge
+> > itself runs at.
+> >
+> > **display\_decimals** `integer` *required*
+> >
+> > How many decimal places to SHOW. Usually equal to `decimals`, and deliberately not always: COP is charged in centavos but written in whole pesos, so it is `2` and `0`. Format the number in your own locale using this.
 >
-> How many decimal places the amount carries. This is the precision the charge
-> itself runs at.
+> **amount\_remaining** `object` *required*
 >
-> **display\_decimals** `integer` *required*
+> How much of the quote is not yet billed: its line items before tax, minus every invoice in `invoice_ids`.
 >
-> How many decimal places to SHOW. Usually equal to `decimals`, and deliberately not always: COP is charged in centavos but written in whole pesos, so it is `2` and `0`. Format the number in your own locale using this.
-
-**quote\_amount\_remaining** `object | null` *required*
-
-How much of the quote is not yet billed: its line items before tax, minus every invoice in `quote_invoice_ids`. `null` when the invoice was never sent as a quote.
-
-> [accordion] Properties
+> > [accordion] Properties
+> >
+> > **amount** `string` *required*
+> >
+> > The amount in major units, as an exact decimal string. For example, `"10.00"`
+> > is ten dollars. It is a string so that no float rounds it in transit.
+> >
+> > **currency** `string` *required*
+> >
+> > Three-letter ISO 4217 currency code, lowercase.
+> >
+> > **decimals** `integer` *required*
+> >
+> > How many decimal places the amount carries. This is the precision the charge
+> > itself runs at.
+> >
+> > **display\_decimals** `integer` *required*
+> >
+> > How many decimal places to SHOW. Usually equal to `decimals`, and deliberately not always: COP is charged in centavos but written in whole pesos, so it is `2` and `0`. Format the number in your own locale using this.
 >
-> **amount** `string` *required*
+> **deposit\_amount** `object | null` *required*
 >
-> The amount in major units, as an exact decimal string. For example, `"10.00"`
-> is ten dollars. It is a string so that no float rounds it in transit.
+> How much is billed as a deposit when the customer signs, before tax. `null` when the quote has no deposit.
 >
-> **currency** `string` *required*
+> > [accordion] Properties
+> >
+> > **amount** `string` *required*
+> >
+> > The amount in major units, as an exact decimal string. For example, `"10.00"`
+> > is ten dollars. It is a string so that no float rounds it in transit.
+> >
+> > **currency** `string` *required*
+> >
+> > Three-letter ISO 4217 currency code, lowercase.
+> >
+> > **decimals** `integer` *required*
+> >
+> > How many decimal places the amount carries. This is the precision the charge
+> > itself runs at.
+> >
+> > **display\_decimals** `integer` *required*
+> >
+> > How many decimal places to SHOW. Usually equal to `decimals`, and deliberately not always: COP is charged in centavos but written in whole pesos, so it is `2` and `0`. Format the number in your own locale using this.
 >
-> Three-letter ISO 4217 currency code, lowercase.
+> **deposit\_percentage** `number | null` *required*
 >
-> **decimals** `integer` *required*
+> The share of the quote billed as a deposit when the customer signs, such as
+> `30` for 30%. `null` when the deposit is a fixed amount or there is none.
 >
-> How many decimal places the amount carries. This is the precision the charge
-> itself runs at.
+> **invoice\_ids** `string[]` *required*
 >
-> **display\_decimals** `integer` *required*
+> The invoices that bill this quote, such as a deposit and then the balance,
+> oldest first, each prefixed `pay_`. Empty when the quote was never billed.
 >
-> How many decimal places to SHOW. Usually equal to `decimals`, and deliberately not always: COP is charged in centavos but written in whole pesos, so it is `2` and `0`. Format the number in your own locale using this.
-
-**quote\_deposit\_amount** `object | null` *required*
-
-How much is billed as a deposit when the customer signs, before tax. `null` when the quote has no deposit.
-
-> [accordion] Properties
+> **payment\_url** `string | null` *required*
 >
-> **amount** `string` *required*
+> Where the customer pays the next unpaid invoice in `invoice_ids`. Only
+> returned when the quote is read with its customer `token`. `null` otherwise,
+> and when nothing is waiting to be paid.
 >
-> The amount in major units, as an exact decimal string. For example, `"10.00"`
-> is ten dollars. It is a string so that no float rounds it in transit.
+> **sent\_at** `string` *required*
 >
-> **currency** `string` *required*
+> When the draft was last emailed to its recipients as a quote, as an ISO 8601
+> timestamp. A quote stays a draft and cannot be paid. It is not issued on its
+> `due_at`.
 >
-> Three-letter ISO 4217 currency code, lowercase.
+> **signature\_url** `string | null` *required*
 >
-> **decimals** `integer` *required*
+> A link to the signature the customer drew, as a PNG image with a transparent
+> background. The link expires after a short time. `null` when the quote was not
+> accepted, and for a credential without the member:basic:read permission.
 >
-> How many decimal places the amount carries. This is the precision the charge
-> itself runs at.
+> **signer\_email** `string | null` *required*
 >
-> **display\_decimals** `integer` *required*
+> The email address of the Whop user who signed the quote. `null` when the quote
+> was not accepted, when the signer was not signed in to Whop, and without the
+> member:email:read permission.
 >
-> How many decimal places to SHOW. Usually equal to `decimals`, and deliberately not always: COP is charged in centavos but written in whole pesos, so it is `2` and `0`. Format the number in your own locale using this.
-
-**quote\_deposit\_percentage** `number | null` *required*
-
-The share of the quote billed as a deposit when the customer signs, such as
-`30` for 30%. `null` when the deposit is a fixed amount or there is none.
-
-**quote\_invoice\_ids** `string[]` *required*
-
-The invoices that bill this quote, such as a deposit and then the balance,
-oldest first, each prefixed `pay_`. Empty when the quote was never billed.
-
-**quote\_payment\_url** `string | null` *required*
-
-Where the customer pays the next unpaid invoice in `quote_invoice_ids`. Only
-returned when the quote is read with its customer `token`. `null` otherwise,
-and when nothing is waiting to be paid.
-
-**quote\_sent\_at** `string | null` *required*
-
-When the draft was last emailed to its recipients as a quote, as an ISO 8601
-timestamp. A quote stays a draft and cannot be paid. It is not issued on its
-`due_at`. `null` when the invoice was never sent as a quote.
-
-**quote\_signature\_url** `string | null` *required*
-
-A link to the signature the customer drew, as a PNG image with a transparent
-background. The link expires after a short time. `null` when the quote was not
-accepted, and for a credential without the member:basic:read permission.
-
-**quote\_signer\_email** `string | null` *required*
-
-The email address of the Whop user who signed the quote. `null` when the quote
-was not accepted, when the signer was not signed in to Whop, and without the
-member:email:read permission.
-
-**quote\_signer\_name** `string | null` *required*
-
-The full name the customer typed to sign the quote. `null` when the quote was
-not accepted, and for a credential without the member:basic:read permission.
+> **signer\_name** `string | null` *required*
+>
+> The full name the customer typed to sign the quote. `null` when the quote was not accepted, and for a credential without the member:basic:read permission.
 
 **recipient\_emails** `string[]` *required*
 
@@ -654,17 +659,7 @@ Available options: `estimated`, `final`
 	"scheduled_charge_at": null,
 	"scheduled_collection_method": "send_invoice",
 	"sends_on_due_date": false,
-	"quote_sent_at": null,
-	"quote_accepted_at": null,
-	"quote_signer_name": null,
-	"quote_signer_email": null,
-	"quote_signature_url": null,
-	"quote_invoice_ids": [],
-	"quote_amount_remaining": null,
-	"quote_amount_paid": null,
-	"quote_payment_url": null,
-	"quote_deposit_percentage": null,
-	"quote_deposit_amount": null,
+	"quote": null,
 	"customer_name": "Dana Whitfield",
 	"recipient_emails": ["dana@shinetime.example"],
 	"email_address": "dana@shinetime.example",

@@ -227,10 +227,3 @@ The API calls the action makes when it runs. `null` while the action is `prepari
 	]
 }
 ```
-
-
-## Related topics
-
-- [Retrieve Recommended Action](https://docs.whop.com/api-reference/recommended-actions/retrieve-recommended-action.md)
-- [Execute Recommended Action](https://docs.whop.com/api-reference/recommended-actions/execute-recommended-action.md)
-- [Dismiss Recommended Action](https://docs.whop.com/api-reference/recommended-actions/dismiss-recommended-action.md)

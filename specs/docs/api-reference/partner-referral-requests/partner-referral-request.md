@@ -458,10 +458,3 @@ The user an attribution request was sent to. Deprecated: requests to a user have
 	"expires_at": null
 }
 ```
-
-
-## Related topics
-
-- [Create a Partner Referral Request](https://docs.whop.com/api-reference/partner-referral-requests/create-a-partner-referral-request.md)
-- [Retrieve a Partner Referral Request](https://docs.whop.com/api-reference/partner-referral-requests/retrieve-a-partner-referral-request.md)
-- [List Partner Referral Requests](https://docs.whop.com/api-reference/partner-referral-requests/list-partner-referral-requests.md)

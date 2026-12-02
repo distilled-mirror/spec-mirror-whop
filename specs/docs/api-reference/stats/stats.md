@@ -254,10 +254,3 @@ These metrics track a business against the card networks' monitoring programs: V
 Cohorted metrics attribute each dispute to the date of its original paid receipt. The attribution window in the metric name controls how long after purchase a dispute can count. The `snapshot_window` controls how many consecutive sales days contribute to a point. Use `7d` for a more reactive series or `28d` for a smoother denominator.
 
 Each captured point uses the latest sales cohort whose complete attribution window has elapsed. For a snapshot captured on date `D`, its cohort ends on `D - attribution days - 1 day`. The extra day ensures the final attribution day is complete. To reproduce a cohort-end-date chart, plot each point on that inferred cohort end date. Comparing 7d, 14d, and 28d attribution values at the same raw API timestamp compares different mature cohorts. Align them by cohort end date before expecting `7d ≤ 14d ≤ 28d`.
-
-
-## Related topics
-
-- [Stats API](https://docs.whop.com/developer/guides/stats.md)
-- [API Logs Reference](https://docs.whop.com/api-reference/api-logs/api-log.md)
-- [API Keys Reference](https://docs.whop.com/api-reference/api-keys/api-key.md)

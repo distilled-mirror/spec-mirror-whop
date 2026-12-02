@@ -25,6 +25,6 @@
 
 ## Related topics
 
-- [Retrieve Automation Step](https://docs.whop.com/api-reference/automation-steps/retrieve-automation-step.md)
 - [Retrieve Automation Enrollment](https://docs.whop.com/api-reference/automation-enrollments/retrieve-automation-enrollment.md)
+- [Retrieve Automation Step](https://docs.whop.com/api-reference/automation-steps/retrieve-automation-step.md)
 - [Automations API](https://docs.whop.com/api-reference/automations/automation.md)

@@ -22,9 +22,3 @@
 ## OpenAPI
 
 <!-- OpenAPI source: `post /payment_rules/{id}/replace`, docs.whop.com/openapi/api-v1-native.json (inlined by docs.whop.com; stripped on download; see specs/openapi.json) -->
-
-## Related topics
-
-- [Payment Rules API](https://docs.whop.com/api-reference/payment-rules/payment-rule.md)
-- [Update a Payment Rule](https://docs.whop.com/api-reference/payment-rules/update-a-payment-rule.md)
-- [Delete a Payment Rule](https://docs.whop.com/api-reference/payment-rules/delete-a-payment-rule.md)

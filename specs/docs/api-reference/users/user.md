@@ -1538,10 +1538,3 @@ program and suspended users.
 	]
 }
 ```
-
-
-## Related topics
-
-- [Users](https://docs.whop.com/api-reference/legacy/users/user.md)
-- [Create API Key](https://docs.whop.com/api-reference/api-keys/create-api-key.md)
-- [API Versions](https://docs.whop.com/developer/api/versioning.md)

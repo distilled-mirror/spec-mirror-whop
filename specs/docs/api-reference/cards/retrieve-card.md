@@ -27,4 +27,4 @@
 
 - [Retrieve Card Transaction](https://docs.whop.com/api-reference/cards/retrieve-card-transaction.md)
 - [Retrieve card transaction](https://docs.whop.com/api-reference/legacy/card-transactions/retrieve-card-transaction.md)
-- [Cards API](https://docs.whop.com/api-reference/cards/card.md)
+- [Retrieve Card Present Onboarding](https://docs.whop.com/api-reference/payment-method-types/retrieve-card-present-onboarding.md)

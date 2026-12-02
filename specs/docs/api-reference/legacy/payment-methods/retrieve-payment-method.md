@@ -29,5 +29,5 @@ Required permissions:
 ## Related topics
 
 - [Retrieve payment](https://docs.whop.com/api-reference/legacy/payments/retrieve-payment.md)
+- [Payment Method Types API](https://docs.whop.com/api-reference/payment-method-types/payment-method-type.md)
 - [Save Payment Methods](https://docs.whop.com/developer/guides/save-payment-methods.md)
-- [Retrieve Payment](https://docs.whop.com/api-reference/payments/retrieve-payment.md)

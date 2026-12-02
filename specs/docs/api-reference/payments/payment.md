@@ -32,6 +32,7 @@ Use the Payments API to charge buyers, list and retrieve payments, and refund, v
 | [Retrieve payment status](https://docs.whop.com/api-reference/payments/retrieve-payment-status.md) | GET `/payments/{payment_id}/status` |
 | [Retrieve Payment Summary](https://docs.whop.com/api-reference/payments/retrieve-payment-summary.md) | GET `/payments/summary` |
 | [Create Payment](https://docs.whop.com/api-reference/payments/create-payment.md) | POST `/payments` |
+| [Attach a buyer to an in-person payment](https://docs.whop.com/api-reference/payments/attach-a-buyer-to-an-in-person-payment.md) | POST `/payments/{id}/attach_buyer` |
 | [Capture payment](https://docs.whop.com/api-reference/payments/capture-payment.md) | POST `/payments/{id}/capture` |
 | [Generate Payment PDF](https://docs.whop.com/api-reference/payments/generate-payment-pdf.md) | POST `/payments/{id}/generate_pdf` |
 | [Refund Payment](https://docs.whop.com/api-reference/payments/refund-payment.md) | POST `/payments/{id}/refund` |
@@ -147,7 +148,8 @@ The billing address the buyer entered, or null.
 **billing\_reason** `string | null` *required*
 
 Why the charge was created: a first purchase, a renewal, a one-time payment,
-or a manual charge.
+or a manual charge. `add_on` is a one-time charge that added items to an
+existing membership.
 
 **capture\_expires\_at** `string | null` *required*
 

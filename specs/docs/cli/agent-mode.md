@@ -27,13 +27,15 @@ AI agents can drive the whole Whop CLI. There is no separate `agent` command. Ag
 
 Connect the [Whop MCP server](https://docs.whop.com/developer/guides/ai_and_mcp.md) at `https://mcp.whop.com/mcp`. It signs in through the browser, needs no API key in the client config, and asks before it runs consequential operations.
 
-Use the CLI alongside it for the things the API doesn't do: scaffolding a project, running a dev server, and deploying.
+Use the CLI alongside it for the things the API doesn't do: scaffolding a project, running a dev server, and deploying. With a shell and the `whop` skill, an agent uses the CLI for that work even alongside the MCP server.
 
 `whop mcp add` registers the CLI itself as a local MCP server instead. Its tools are the CLI's commands, except sign-in: `auth`, `login`, and `logout` aren't exposed, so run `whop login` or set `WHOP_API_KEY` before the agent starts.
 
 ## Skills
 
-`whop skills add` syncs Whop's skill files into your agent: one `whop` skill plus playbook references that teach the agent Whop's payment, app, and ads flows. `whop skills list` shows what's installed.
+The CLI installs Whop's skill into your agents the first time it runs. It installs it again whenever an update changes it. The skill teaches the agent Whop's payment, app, and ads flows through one `whop` skill and its playbook references.
+
+`whop skills add` syncs it by hand, and `whop skills list` shows what's installed. Set `WHOP_SKILLS_AUTO_SYNC=0` to turn off the automatic install. It's also off in CI.
 
 ## Machine-readable output
 

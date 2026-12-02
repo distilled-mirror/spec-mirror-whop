@@ -22,9 +22,3 @@
 ## OpenAPI
 
 <!-- OpenAPI source: `get /partner_referral_requests/{id}`, docs.whop.com/openapi/api-v1-native.json (inlined by docs.whop.com; stripped on download; see specs/openapi.json) -->
-
-## Related topics
-
-- [Partner Referral Requests API](https://docs.whop.com/api-reference/partner-referral-requests/partner-referral-request.md)
-- [Create a Partner Referral Request](https://docs.whop.com/api-reference/partner-referral-requests/create-a-partner-referral-request.md)
-- [List Partner Referral Requests](https://docs.whop.com/api-reference/partner-referral-requests/list-partner-referral-requests.md)

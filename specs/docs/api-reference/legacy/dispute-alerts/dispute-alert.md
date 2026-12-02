@@ -151,7 +151,7 @@ The payment associated with the dispute alert.
 
 The machine-readable reason this charge was created, such as initial subscription purchase, renewal cycle, or one-time payment.
 
-Available options: `subscription_create`, `subscription_cycle`, `subscription_update`, `one_time`, `manual`, `subscription`
+Available options: `subscription_create`, `subscription_cycle`, `subscription_update`, `one_time`, `manual`, `subscription`, `add_on`
 
 **card\_brand** `CardBrands | null` *required*
 

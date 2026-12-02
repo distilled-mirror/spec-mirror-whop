@@ -427,7 +427,7 @@ Subscribe via [webhooks](https://docs.whop.com/developer/guides/webhooks.md). Th
 | Event | When it fires |
 | - | - |
 | [`membership.activated`](https://docs.whop.com/api-reference/memberships/membership-activated) | Membership becomes valid (initial purchase or renewal payment succeeds). |
-| [`membership.updated`](https://docs.whop.com/api-reference/memberships/membership-updated) | Something on the membership changed. It went invalid (failed payment, immediate cancel, period-end cancel landing, or the user left). The user toggled cancellation on or off. The seller edited the billing period, price, or renewal date. `previous_attributes` carries the values that changed from. Activations are delivered as `membership.updated` too. |
+| [`membership.updated`](https://docs.whop.com/api-reference/memberships/membership-updated) | Something on the membership changed. It went invalid (failed payment, immediate cancel, period-end cancel landing, or the user left). The user toggled cancellation on or off. The seller edited the billing period, price, or renewal date. The membership's `metadata` changed, for example when a member reset a license key. `previous_attributes` carries the values that changed from. Activations are delivered as `membership.updated` too. |
 
 For `pause` / `resume` / `extend`, the membership status doesn't flip, so no activation/deactivation event fires. If you need to confirm the mutation succeeded, retrieve the membership after the call or poll on your own schedule.
 

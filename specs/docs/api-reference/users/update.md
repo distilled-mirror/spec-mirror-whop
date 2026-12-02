@@ -22,9 +22,3 @@
 ## OpenAPI
 
 <!-- OpenAPI source: `patch /users/me/preferences`, docs.whop.com/openapi/api-v1-native.json (inlined by docs.whop.com; stripped on download; see specs/openapi.json) -->
-
-## Related topics
-
-- [Update User](https://docs.whop.com/api-reference/users/update-user.md)
-- [Retrieve User Preferences](https://docs.whop.com/api-reference/users/retrieve.md)
-- [Update Account Preferences](https://docs.whop.com/api-reference/accounts/update-account-preferences.md)

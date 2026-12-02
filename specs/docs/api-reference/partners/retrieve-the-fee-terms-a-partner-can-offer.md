@@ -22,9 +22,3 @@
 ## OpenAPI
 
 <!-- OpenAPI source: `get /partners/fee_options`, docs.whop.com/openapi/api-v1-native.json (inlined by docs.whop.com; stripped on download; see specs/openapi.json) -->
-
-## Related topics
-
-- [Partners API](https://docs.whop.com/api-reference/partners/partner.md)
-- [Retrieve a Partner](https://docs.whop.com/api-reference/partners/retrieve-a-partner.md)
-- [Retrieve a Referred Business](https://docs.whop.com/api-reference/partners/retrieve-a-referred-business.md)

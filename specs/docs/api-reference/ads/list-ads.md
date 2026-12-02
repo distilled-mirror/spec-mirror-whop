@@ -27,4 +27,4 @@
 
 - [Ads API](https://docs.whop.com/api-reference/ads/ad.md)
 - [List Audiences](https://docs.whop.com/api-reference/audiences/list-audiences.md)
-- [List Ad Groups](https://docs.whop.com/api-reference/ad-groups/list-ad-groups.md)
+- [List Ad Campaigns](https://docs.whop.com/api-reference/ad-campaigns/list-ad-campaigns.md)

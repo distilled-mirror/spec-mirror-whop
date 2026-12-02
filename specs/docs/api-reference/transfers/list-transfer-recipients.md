@@ -22,9 +22,3 @@
 ## OpenAPI
 
 <!-- OpenAPI source: `get /transfers/recipients`, docs.whop.com/openapi/api-v1-native.json (inlined by docs.whop.com; stripped on download; see specs/openapi.json) -->
-
-## Related topics
-
-- [Transfers API](https://docs.whop.com/api-reference/transfers/transfer.md)
-- [List Transfers](https://docs.whop.com/api-reference/transfers/list-transfers.md)
-- [SendElement](https://docs.whop.com/elements/latest/wallet/send.md)

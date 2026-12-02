@@ -977,10 +977,3 @@ Whether the product is publicly visible, hidden, or archived.
 	"visibility": "visible"
 }
 ```
-
-
-## Related topics
-
-- [Product Affiliates API](https://docs.whop.com/api-reference/product-affiliates/product-affiliate.md)
-- [Product](https://docs.whop.com/api-reference/legacy/products/product.md)
-- [Delete product](https://docs.whop.com/api-reference/legacy/products/delete-product.md)

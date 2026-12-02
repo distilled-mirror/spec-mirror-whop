@@ -189,10 +189,3 @@ Resolution.
 	"updated_at": "2026-09-15T14:30:05.000Z"
 }
 ```
-
-
-## Related topics
-
-- [Refund](https://docs.whop.com/api-reference/legacy/refunds/refund.md)
-- [List refunds](https://docs.whop.com/api-reference/legacy/refunds/list-refunds.md)
-- [Retrieve refund](https://docs.whop.com/api-reference/legacy/refunds/retrieve-refund.md)

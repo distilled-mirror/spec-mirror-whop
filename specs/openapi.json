@@ -7,7 +7,7 @@
         "name": "Api-Version-Date",
         "required": false,
         "schema": {
-          "example": "2026-11-30",
+          "example": "2026-12-01",
           "type": "string"
         }
       },
@@ -271,6 +271,14 @@
               "null"
             ]
           },
+          "deleted_at": {
+            "description": "When the account was deleted, as an ISO 8601 timestamp. `null` when the account is not deleted.",
+            "example": "2026-01-01T12:00:00.000Z",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
           "description": {
             "description": "Account promotional description.",
             "example": "Mobile ceramic coating, paint correction, and interior detailing across the Austin metro.",
@@ -288,6 +296,14 @@
             "description": "Whether Whop assembles and files dispute evidence for this account. Enabling it opts the account into the success fee charged on disputes it wins.",
             "example": false,
             "type": "boolean"
+          },
+          "dispute_rate": {
+            "description": "Share of the account's paid receipts that were disputed, as a percentage (`1.0` is 1%). Computed only on `list` for callers with `stats:read` on the account, and `null` otherwise.",
+            "example": 0,
+            "type": [
+              "number",
+              "null"
+            ]
           },
           "economic_intelligence": {
             "description": "Whether Economic Intelligence is on for the account. It turns off automatically when its committed period ends. While it is off, the account can't activate an experiment or run a recommendation.",
@@ -875,11 +891,13 @@
           "total_earned_usd",
           "status",
           "status_reason",
+          "deleted_at",
           "funds_release_at",
           "volume_usd",
           "volume_l30d_usd",
           "customers_l30d",
           "ads_spend_usd",
+          "dispute_rate",
           "level",
           "capabilities",
           "payment_controls",
@@ -4079,6 +4097,13 @@
             "description": "The account's Whop Ads services and payment authorization agreement. `status` is `not_required`, `pending_signature` (a signature has been requested and campaign launch is blocked until it is provided), or `signed`. While pending, read the fields to answer from `GET /verifications/{id}` and sign by submitting them via `PATCH /verifications/{id}`.",
             "type": "object"
           },
+          "ads_certifications": {
+            "items": {
+              "description": "The account's advertising certifications, one entry per certification type Whop offers. `status` is `not_started`, `pending_information` (an application is open and waiting for answers), `approved`, or `denied`. Start an application by setting a type's `status` to `pending_information` here, then answer the fields it requests via `GET`/`PATCH /verifications/{id}`. The application is approved when every field is answered. While a certification is approved, every ad on the account must link to its `url`'s domain.",
+              "type": "object"
+            },
+            "type": "array"
+          },
           "ads_payment_methods": {
             "description": "How the account pays for Whop Ads spend. `primary` is charged first; `backup` covers the charge when it fails. Each entry has a `type` of `platform_balance` (id `ldgr_`) or `card` (id `payt_`), plus display fields so the configured source renders even for a viewer who doesn't own it. `backup` is `null` when only one method is configured. `null` until ads billing has been configured.",
             "type": [
@@ -4225,6 +4250,10 @@
             "description": "Whether all of this account's payment rules apply to off-session charges, including subscription renewals. Off by default, when renewals skip the rules and other off-session charges use only block and allow rules. Off-session payments still skip 3D Secure rule actions, and review requires an eligible card payment.",
             "type": "boolean"
           },
+          "pos_receipt": {
+            "$ref": "#/components/schemas/PosReceiptPreferences",
+            "description": "The receipt that every register of the account's point of sale prints. Defaults apply to each field the account has not set."
+          },
           "preferred_settlement_currency": {
             "description": "Lowercase ISO currency code every new sale settles into, regardless of the plan's currency or what the buyer paid in. Sales converted this way carry an additional 0.5% FX fee. `null` when the account settles each sale in its plan's currency.",
             "enum": [
@@ -4285,6 +4314,7 @@
           "ads_reporting_currency",
           "ads_scheduling_timezone",
           "ads_agreement",
+          "ads_certifications",
           "ads_triple_whale_integration",
           "cards_auto_top_up",
           "cards_notifications",
@@ -4312,7 +4342,8 @@
           "off_session_payment_rules",
           "card_surcharge",
           "apple_iap_fee_payer",
-          "affiliate_program"
+          "affiliate_program",
+          "pos_receipt"
         ],
         "type": "object"
       },
@@ -5676,6 +5707,13 @@
               }
             ]
           },
+          "account_ads_certifications": {
+            "items": {
+              "$ref": "#/components/schemas/AdsCertification",
+              "description": "The account's approved advertising certifications, one per type, such as its LegitScript certification for prescription drug ads. Set on campaigns you run or can claim for another account. Empty on your own account's campaigns and when the account has none."
+            },
+            "type": "array"
+          },
           "added_to_cart_value": {
             "description": "USD value attributed to add-to-cart events. Sums the value sent with each event, normalized to USD; events without a value contribute 0.",
             "example": 12650,
@@ -6219,6 +6257,7 @@
           "created_at",
           "updated_at",
           "account",
+          "account_ads_certifications",
           "target_cost_per_result",
           "target_result_event",
           "issues"
@@ -6753,11 +6792,15 @@
           "medium": {
             "description": "The object that shows the ad group's ads. `null` outside a `physical` campaign.",
             "enum": [
-              "blimp",
               "billboard",
+              "screen",
+              "poster",
+              "bus",
+              "truck",
+              "blimp",
               null
             ],
-            "example": "blimp",
+            "example": "billboard",
             "type": [
               "string",
               "null"
@@ -7898,6 +7941,61 @@
         ],
         "type": "object"
       },
+      "AdsCertification": {
+        "properties": {
+          "business_name": {
+            "description": "The business name on the certification.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "business_type": {
+            "description": "The kind of certified business.",
+            "enum": [
+              "online_pharmacy",
+              "pharmaceutical_manufacturer",
+              "telehealth_provider",
+              null
+            ],
+            "example": "online_pharmacy",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "certification_type": {
+            "description": "The certification, such as `prescription_drug_ads` for a LegitScript certification.",
+            "enum": [
+              "prescription_drug_ads"
+            ],
+            "example": "prescription_drug_ads",
+            "type": "string"
+          },
+          "countries": {
+            "items": {
+              "description": "Countries the certification covers, as ISO 3166-1 alpha-2 codes.",
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "url": {
+            "description": "The LegitScript-certified website. Every ad on the account links to this domain.",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "certification_type",
+          "business_name",
+          "url",
+          "business_type",
+          "countries"
+        ],
+        "type": "object"
+      },
       "Affiliate": {
         "description": "An affiliate tracks a user's referral performance and commission earnings for a company, including retention rates, revenue metrics, and payout configurations.",
         "properties": {
@@ -8308,7 +8406,8 @@
         "description": "The AI agent that handles an AI chat.",
         "enum": [
           "general",
-          "support"
+          "support",
+          "automation_editor"
         ],
         "type": "string"
       },
@@ -8539,9 +8638,10 @@
               "2026-11-23-2",
               "2026-11-23-3",
               "2026-11-25",
-              "2026-11-30"
+              "2026-11-30",
+              "2026-12-01"
             ],
-            "example": "2026-11-30",
+            "example": "2026-12-01",
             "type": "string"
           },
           "created_at": {
@@ -8958,6 +9058,17 @@
               "null"
             ]
           },
+          "migrated_from_website": {
+            "description": "The owner's own website that Whop is rebuilding, or rebuilt, as this website for the owner to publish, with how fast each loads. `null` when there is none, once the website has a published build, or when the caller lacks the `developer:manage_builds` permission on the app's account.",
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/AppMigratedFromWebsite"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "name": {
             "description": "Display name shown on the app store and in experience navigation.",
             "example": "Shine Time Booking",
@@ -9165,6 +9276,7 @@
           "published_reviews_count",
           "average_review_rating",
           "is_whop_app",
+          "migrated_from_website",
           "app_store_description",
           "requested_permissions",
           "api_key",
@@ -9878,6 +9990,17 @@
             "example": false,
             "type": "boolean"
           },
+          "migrated_from_website": {
+            "description": "The owner's own website that Whop is rebuilding, or rebuilt, as this website for the owner to publish, with how fast each loads. `null` when there is none, once the website has a published build, or when the caller lacks the `developer:manage_builds` permission on the app's account.",
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/AppMigratedFromWebsite"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "name": {
             "description": "Display name shown on the app store and in experience navigation.",
             "example": "Shine Time Booking",
@@ -9974,7 +10097,46 @@
           "category",
           "published_reviews_count",
           "average_review_rating",
-          "is_whop_app"
+          "is_whop_app",
+          "migrated_from_website"
+        ],
+        "type": "object"
+      },
+      "AppMigratedFromWebsite": {
+        "properties": {
+          "load_ms": {
+            "description": "Milliseconds this website's draft took to send its home page from Whop's servers, timed alongside `source_load_ms`. `null` while `building` or when it could not be timed.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "source_load_ms": {
+            "description": "Milliseconds the owner's own website took to send its home page from Whop's servers, the middle of three timings. `null` while `building` or when it could not be timed.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "source_url": {
+            "description": "The address of the owner's own website that Whop rebuilt this website from, such as `https://shop.example.com`.",
+            "type": "string"
+          },
+          "status": {
+            "description": "`building` while Whop is still rebuilding the site, `ready` once the rebuilt site is drafted and waiting for the owner to publish it.",
+            "enum": [
+              "building",
+              "ready"
+            ],
+            "example": "building",
+            "type": "string"
+          }
+        },
+        "required": [
+          "status",
+          "source_url",
+          "source_load_ms",
+          "load_ms"
         ],
         "type": "object"
       },
@@ -11194,7 +11356,8 @@
           "subscription_update",
           "one_time",
           "manual",
-          "subscription"
+          "subscription",
+          "add_on"
         ],
         "example": "subscription_create",
         "type": "string"
@@ -12786,6 +12949,118 @@
           "declined"
         ],
         "type": "string"
+      },
+      "CardPresentOnboarding": {
+        "description": "Where an account stands with in-person collection on one Tap to Pay platform. `platform` picks the variant, so switching on it gives you exactly that platform's answer.",
+        "discriminator": {
+          "mapping": {
+            "android": "#/components/schemas/CardPresentOnboardingAndroid",
+            "ios": "#/components/schemas/CardPresentOnboardingIos"
+          },
+          "propertyName": "platform"
+        },
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/CardPresentOnboardingIos"
+          },
+          {
+            "$ref": "#/components/schemas/CardPresentOnboardingAndroid"
+          }
+        ]
+      },
+      "CardPresentOnboardingAndroid": {
+        "properties": {
+          "object": {
+            "description": "Always `card_present_onboarding`.",
+            "enum": [
+              "card_present_onboarding"
+            ],
+            "example": "card_present_onboarding",
+            "type": "string"
+          },
+          "platform": {
+            "description": "Always `android`: this answer is for Tap to Pay on Android.",
+            "enum": [
+              "android"
+            ],
+            "example": "android",
+            "type": "string"
+          },
+          "status": {
+            "description": "Whether the account can collect in-person payments. `active`: the account can collect. `needs_onboarding`: the account is eligible but not enabled, so request onboarding. `pending`: onboarding was requested and Whop is still enabling card payments on the account. `unsupported`: the country, the account state, or the payment account does not allow it.",
+            "enum": [
+              "unsupported",
+              "needs_onboarding",
+              "pending",
+              "active"
+            ],
+            "example": "unsupported",
+            "type": "string"
+          },
+          "supported_countries": {
+            "items": {
+              "description": "The seller countries Tap to Pay on Android is offered in. Two-letter ISO 3166-1 codes.",
+              "example": "GB",
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "object",
+          "platform",
+          "status",
+          "supported_countries"
+        ],
+        "title": "Android",
+        "type": "object"
+      },
+      "CardPresentOnboardingIos": {
+        "properties": {
+          "object": {
+            "description": "Always `card_present_onboarding`.",
+            "enum": [
+              "card_present_onboarding"
+            ],
+            "example": "card_present_onboarding",
+            "type": "string"
+          },
+          "platform": {
+            "description": "Always `ios`: this answer is for Tap to Pay on iPhone.",
+            "enum": [
+              "ios"
+            ],
+            "example": "ios",
+            "type": "string"
+          },
+          "status": {
+            "description": "Whether the account can collect in-person payments. `active`: the account can collect. `needs_onboarding`: the account is eligible but not enabled, so request onboarding. `pending`: onboarding was requested and Whop is still enabling card payments on the account. `unsupported`: the country, the account state, or the payment account does not allow it.",
+            "enum": [
+              "unsupported",
+              "needs_onboarding",
+              "pending",
+              "active"
+            ],
+            "example": "active",
+            "type": "string"
+          },
+          "supported_countries": {
+            "items": {
+              "description": "The seller countries Tap to Pay on iPhone is offered in. Two-letter ISO 3166-1 codes.",
+              "example": "AT",
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "object",
+          "platform",
+          "status",
+          "supported_countries"
+        ],
+        "title": "iOS",
+        "type": "object"
       },
       "CardSurchargePreferences": {
         "properties": {
@@ -25003,100 +25278,15 @@
               "null"
             ]
           },
-          "quote_accepted_at": {
-            "description": "When the customer accepted and signed the quote, as an ISO 8601 timestamp. An edit to the draft clears it, unless the edit changes only `recipient_emails`. `null` when the quote was not accepted.",
-            "example": "2026-01-01T12:00:00.000Z",
-            "type": [
-              "string",
-              "null"
-            ]
-          },
-          "quote_amount_paid": {
-            "description": "How much of the quote its paid invoices in `quote_invoice_ids` cover, before tax. `null` when the invoice was never sent as a quote.",
+          "quote": {
+            "description": "The quote this draft was emailed as: when it was sent and signed, its deposit, and the invoices that bill it. `null` until the draft is first sent with `send_as` set to `quote`. That send also sets the deposit, so an invoice without a quote has no deposit.",
             "oneOf": [
               {
-                "$ref": "#/components/schemas/Money"
+                "$ref": "#/components/schemas/InvoiceQuote"
               },
               {
                 "type": "null"
               }
-            ]
-          },
-          "quote_amount_remaining": {
-            "description": "How much of the quote is not yet billed: its line items before tax, minus every invoice in `quote_invoice_ids`. `null` when the invoice was never sent as a quote.",
-            "oneOf": [
-              {
-                "$ref": "#/components/schemas/Money"
-              },
-              {
-                "type": "null"
-              }
-            ]
-          },
-          "quote_deposit_amount": {
-            "description": "How much is billed as a deposit when the customer signs, before tax. `null` when the quote has no deposit.",
-            "oneOf": [
-              {
-                "$ref": "#/components/schemas/Money"
-              },
-              {
-                "type": "null"
-              }
-            ]
-          },
-          "quote_deposit_percentage": {
-            "description": "The share of the quote billed as a deposit when the customer signs, such as `30` for 30%. `null` when the deposit is a fixed amount or there is none.",
-            "example": null,
-            "type": [
-              "number",
-              "null"
-            ]
-          },
-          "quote_invoice_ids": {
-            "items": {
-              "description": "The invoices that bill this quote, such as a deposit and then the balance, oldest first, each prefixed `pay_`. Empty when the quote was never billed.",
-              "type": "string"
-            },
-            "type": "array"
-          },
-          "quote_payment_url": {
-            "description": "Where the customer pays the next unpaid invoice in `quote_invoice_ids`. Only returned when the quote is read with its customer `token`. `null` otherwise, and when nothing is waiting to be paid.",
-            "example": null,
-            "type": [
-              "string",
-              "null"
-            ]
-          },
-          "quote_sent_at": {
-            "description": "When the draft was last emailed to its recipients as a quote, as an ISO 8601 timestamp. A quote stays a draft and cannot be paid. It is not issued on its `due_at`. `null` when the invoice was never sent as a quote.",
-            "example": "2026-01-01T12:00:00.000Z",
-            "type": [
-              "string",
-              "null"
-            ]
-          },
-          "quote_signature_url": {
-            "description": "A link to the signature the customer drew, as a PNG image with a transparent background. The link expires after a short time. `null` when the quote was not accepted, and for a credential without the member:basic:read permission.",
-            "example": "https://whop-assets-example.s3.amazonaws.com/xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
-            "type": [
-              "string",
-              "null"
-            ]
-          },
-          "quote_signer_email": {
-            "description": "The email address of the Whop user who signed the quote. `null` when the quote was not accepted, when the signer was not signed in to Whop, and without the member:email:read permission.",
-            "example": null,
-            "type": [
-              "string",
-              "null"
-            ]
-          },
-          "quote_signer_name": {
-            "description": "The full name the customer typed to sign the quote. `null` when the quote was not accepted, and for a credential without the member:basic:read permission.",
-            "example": "Dana Whitfield",
-            "type": [
-              "string",
-              "null"
             ]
           },
           "recipient_emails": {
@@ -25217,17 +25407,7 @@
           "scheduled_charge_at",
           "scheduled_collection_method",
           "sends_on_due_date",
-          "quote_sent_at",
-          "quote_accepted_at",
-          "quote_signer_name",
-          "quote_signer_email",
-          "quote_signature_url",
-          "quote_invoice_ids",
-          "quote_amount_remaining",
-          "quote_amount_paid",
-          "quote_payment_url",
-          "quote_deposit_percentage",
-          "quote_deposit_amount",
+          "quote",
           "customer_name",
           "recipient_emails",
           "email_address",
@@ -25850,6 +26030,103 @@
         "required": [
           "url",
           "expires_at"
+        ],
+        "type": "object"
+      },
+      "InvoiceQuote": {
+        "properties": {
+          "accepted_at": {
+            "description": "When the customer accepted and signed the quote, as an ISO 8601 timestamp. An edit to the draft clears it, unless the edit changes only `recipient_emails`. `null` when the quote was not accepted.",
+            "example": "2026-01-01T12:00:00.000Z",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "amount_paid": {
+            "$ref": "#/components/schemas/Money",
+            "description": "How much of the quote its paid invoices in `invoice_ids` cover, before tax."
+          },
+          "amount_remaining": {
+            "$ref": "#/components/schemas/Money",
+            "description": "How much of the quote is not yet billed: its line items before tax, minus every invoice in `invoice_ids`."
+          },
+          "deposit_amount": {
+            "description": "How much is billed as a deposit when the customer signs, before tax. `null` when the quote has no deposit.",
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Money"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "deposit_percentage": {
+            "description": "The share of the quote billed as a deposit when the customer signs, such as `30` for 30%. `null` when the deposit is a fixed amount or there is none.",
+            "example": null,
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "invoice_ids": {
+            "items": {
+              "description": "The invoices that bill this quote, such as a deposit and then the balance, oldest first, each prefixed `pay_`. Empty when the quote was never billed.",
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "payment_url": {
+            "description": "Where the customer pays the next unpaid invoice in `invoice_ids`. Only returned when the quote is read with its customer `token`. `null` otherwise, and when nothing is waiting to be paid.",
+            "example": null,
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "sent_at": {
+            "description": "When the draft was last emailed to its recipients as a quote, as an ISO 8601 timestamp. A quote stays a draft and cannot be paid. It is not issued on its `due_at`.",
+            "example": "2026-01-01T12:00:00.000Z",
+            "type": "string"
+          },
+          "signature_url": {
+            "description": "A link to the signature the customer drew, as a PNG image with a transparent background. The link expires after a short time. `null` when the quote was not accepted, and for a credential without the member:basic:read permission.",
+            "example": "https://whop-assets-example.s3.amazonaws.com/xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "signer_email": {
+            "description": "The email address of the Whop user who signed the quote. `null` when the quote was not accepted, when the signer was not signed in to Whop, and without the member:email:read permission.",
+            "example": null,
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "signer_name": {
+            "description": "The full name the customer typed to sign the quote. `null` when the quote was not accepted, and for a credential without the member:basic:read permission.",
+            "example": "Dana Whitfield",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "sent_at",
+          "accepted_at",
+          "signer_name",
+          "signer_email",
+          "signature_url",
+          "invoice_ids",
+          "amount_remaining",
+          "amount_paid",
+          "payment_url",
+          "deposit_percentage",
+          "deposit_amount"
         ],
         "type": "object"
       },
@@ -32371,6 +32648,11 @@
               "null"
             ]
           },
+          "email_default_value": {
+            "description": "Whether this topic's email is on by default when the user has not set an `email` preference. Usually equals `default_preference_value`; topics that would send an email per payment default off.",
+            "example": false,
+            "type": "boolean"
+          },
           "email_delivery": {
             "description": "How the topic sends email. `optional` means a preference with channel `email` turns its emails on or off. `always` means its emails are sent whatever the preferences say. `unavailable` means the topic sends no email.",
             "enum": [
@@ -32436,7 +32718,8 @@
           "default_preference_value",
           "email_delivery",
           "push_delivery",
-          "every_channel_covers_email"
+          "every_channel_covers_email",
+          "email_default_value"
         ],
         "type": "object"
       },
@@ -33735,7 +34018,7 @@
             ]
           },
           "billing_reason": {
-            "description": "Why the charge was created: a first purchase, a renewal, a one-time payment, or a manual charge.",
+            "description": "Why the charge was created: a first purchase, a renewal, a one-time payment, or a manual charge. `add_on` is a one-time charge that added items to an existing membership.",
             "oneOf": [
               {
                 "$ref": "#/components/schemas/BillingReasons"
@@ -41107,6 +41390,49 @@
         ],
         "type": "object"
       },
+      "PaymentMethodTypeSessionCardPresent": {
+        "$ref": "#/components/schemas/PaymentMethodTypeSessionCardPresentReader",
+        "description": "The credentials a reader connects with."
+      },
+      "PaymentMethodTypeSessionCardPresentReader": {
+        "properties": {
+          "location_id": {
+            "description": "The location the reader registers against. Pass it with `secret` when the reader connects.",
+            "example": "tml_abc",
+            "type": "string"
+          },
+          "on_behalf_of_account": {
+            "description": "The account the reader settles payments on. Pass it with `secret` when the reader connects. `null` when Whop settles the payment in the seller's country.",
+            "example": null,
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "platform": {
+            "description": "The platform the session was created for.",
+            "enum": [
+              "ios",
+              "android"
+            ],
+            "example": "android",
+            "type": "string"
+          },
+          "secret": {
+            "description": "The short-lived secret the reader connects with. It expires after one hour. Create a new session for each reader connection.",
+            "example": "pst_test_abc",
+            "type": "string"
+          }
+        },
+        "required": [
+          "platform",
+          "secret",
+          "location_id",
+          "on_behalf_of_account"
+        ],
+        "title": "Reader",
+        "type": "object"
+      },
       "PaymentMethodTypes": {
         "description": "The different types of payment methods that can be used.",
         "enum": [
@@ -44724,6 +45050,154 @@
           "one_time"
         ],
         "type": "string"
+      },
+      "PosReceiptLogo": {
+        "properties": {
+          "file_id": {
+            "description": "File ID of the uploaded logo, prefixed `file_`. `null` when the receipt prints the account logo.",
+            "example": null,
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "file_url": {
+            "description": "Link to download the uploaded logo. `null` when the receipt prints the account logo.",
+            "example": null,
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "size": {
+            "description": "Size of the printed logo.",
+            "enum": [
+              "small",
+              "medium",
+              "large"
+            ],
+            "example": "medium",
+            "type": "string"
+          },
+          "style": {
+            "description": "Black and white conversion of the logo. `shaded` keeps gray tones as dots. `sharp` prints each pixel black or white.",
+            "enum": [
+              "shaded",
+              "sharp"
+            ],
+            "example": "shaded",
+            "type": "string"
+          }
+        },
+        "required": [
+          "file_id",
+          "file_url",
+          "size",
+          "style"
+        ],
+        "type": "object"
+      },
+      "PosReceiptPreferences": {
+        "properties": {
+          "footer_message": {
+            "description": "Message printed at the bottom of the receipt, up to 300 characters. An empty string prints no message.",
+            "example": "",
+            "type": "string"
+          },
+          "header_message": {
+            "description": "Message printed under the business name, up to 120 characters. An empty string prints no message.",
+            "example": "",
+            "type": "string"
+          },
+          "logo": {
+            "description": "Logo printed at the top of the receipt. `null` when the receipt prints no logo.",
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/PosReceiptLogo"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "paper_width": {
+            "description": "Width of the receipt paper. `null` when each register uses the width of its own printer.",
+            "enum": [
+              "mm58",
+              "mm80",
+              null
+            ],
+            "example": "mm58",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "print_after_sales": {
+            "description": "Whether each register prints a receipt when a sale completes. `false` by default.",
+            "example": false,
+            "type": "boolean"
+          },
+          "qr_codes": {
+            "items": {
+              "$ref": "#/components/schemas/PosReceiptQrCode",
+              "description": "QR codes printed at the bottom of the receipt, in order. A receipt holds up to 3 codes."
+            },
+            "type": "array"
+          },
+          "return_policy": {
+            "description": "Return policy printed at the bottom of the receipt, up to 500 characters. An empty string prints no policy.",
+            "example": "",
+            "type": "string"
+          },
+          "show_address": {
+            "description": "Whether the receipt prints the business address. `false` by default.",
+            "example": false,
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "header_message",
+          "footer_message",
+          "return_policy",
+          "show_address",
+          "qr_codes",
+          "logo",
+          "paper_width",
+          "print_after_sales"
+        ],
+        "type": "object"
+      },
+      "PosReceiptQrCode": {
+        "properties": {
+          "label": {
+            "description": "Text printed under the QR code, up to 40 characters. An empty string prints a default label for the `type`.",
+            "type": "string"
+          },
+          "type": {
+            "description": "Destination of the QR code. `reviews` and `website` open the account's store page. `instagram`, `tiktok` and `x` open the profile in `value`. `custom` opens the HTTPS link in `value`.",
+            "enum": [
+              "reviews",
+              "website",
+              "instagram",
+              "tiktok",
+              "x",
+              "custom"
+            ],
+            "example": "reviews",
+            "type": "string"
+          },
+          "value": {
+            "description": "Social handle or HTTPS link that the QR code opens, up to 200 characters. Empty for `reviews` and `website`.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "value",
+          "label"
+        ],
+        "type": "object"
       },
       "Product": {
         "properties": {
@@ -49221,6 +49695,10 @@
               "null"
             ]
           },
+          "profile_picture": {
+            "$ref": "#/components/schemas/UserProfilePicture",
+            "description": "The user's avatar. Its `url` is always present. It is a generated placeholder when the user set no picture."
+          },
           "username": {
             "description": "The user's unique username shown on their public profile.",
             "example": "danawhitfield",
@@ -49230,7 +49708,8 @@
         "required": [
           "id",
           "name",
-          "username"
+          "username",
+          "profile_picture"
         ],
         "type": "object"
       },
@@ -52537,6 +53016,14 @@
             "example": "joined",
             "type": "string"
           },
+          "team_name": {
+            "description": "The name of the team this member leads, up to 64 characters. `null` when the team has no name, and for invites.",
+            "example": null,
+            "type": [
+              "string",
+              "null"
+            ]
+          },
           "updated_at": {
             "description": "When the membership was last updated, as an ISO 8601 timestamp.",
             "example": "2026-01-01T12:00:00.000Z",
@@ -52567,6 +53054,7 @@
           "authorized_role",
           "reports_to_id",
           "direct_reports_count",
+          "team_name",
           "reports_to_chain",
           "legal_name",
           "user"
@@ -52607,6 +53095,14 @@
               "null"
             ]
           },
+          "team_name": {
+            "description": "The name of the team this manager leads, up to 64 characters. `null` when the team has no name.",
+            "example": null,
+            "type": [
+              "string",
+              "null"
+            ]
+          },
           "user": {
             "$ref": "#/components/schemas/UserSummary",
             "description": "The user behind the manager's team membership."
@@ -52615,6 +53111,7 @@
         "required": [
           "id",
           "legal_name",
+          "team_name",
           "user"
         ],
         "type": "object"
@@ -57044,7 +57541,7 @@
     "termsOfService": "https://whop.com/tos-developer-api/",
     "title": "Whop API",
     "version": "1.0.0",
-    "x-api-version-date": "2026-11-30"
+    "x-api-version-date": "2026-12-01"
   },
   "openapi": "3.1.0",
   "paths": {
@@ -58040,7 +58537,7 @@
             }
           },
           {
-            "description": "The field to sort accounts by. `volume` requires `stats:read` on the parent account.",
+            "description": "The field to sort accounts by. `volume` and `dispute_rate` require `stats:read` on the parent account, and `dispute_rate` requires `parent_account_id`.",
             "in": "query",
             "name": "order",
             "required": false,
@@ -58048,7 +58545,8 @@
               "default": "created_at",
               "enum": [
                 "created_at",
-                "volume"
+                "volume",
+                "dispute_rate"
               ],
               "type": "string"
             }
@@ -58441,13 +58939,13 @@
           },
           "403": {
             "$ref": "#/components/responses/Forbidden",
-            "description": "credential lacks the required balance-read scope"
+            "description": "credential lacks the required basic-read scope"
           }
         },
         "security": [
           {
             "bearerAuth": [
-              "company:balance:read"
+              "company:basic:read"
             ]
           }
         ],
@@ -60939,6 +61437,97 @@
                       ],
                       "type": "object"
                     },
+                    "ads_certifications": {
+                      "description": "The account's advertising certifications, one entry per certification type Whop offers. Start an application by setting a type's `status` to `pending_information` via `PATCH`, then answer the fields it requests via `GET`/`PATCH /verifications/{id}`. The application is approved when every field is answered.",
+                      "items": {
+                        "properties": {
+                          "business_name": {
+                            "description": "The business name on the latest application.",
+                            "example": null,
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "business_type": {
+                            "description": "The kind of business on the latest application. `null` until the account applies.",
+                            "enum": [
+                              "online_pharmacy",
+                              "pharmaceutical_manufacturer",
+                              "telehealth_provider",
+                              null
+                            ],
+                            "example": "online_pharmacy",
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "certification_type": {
+                            "description": "The certification this entry describes.",
+                            "enum": [
+                              "prescription_drug_ads"
+                            ],
+                            "example": "prescription_drug_ads",
+                            "type": "string"
+                          },
+                          "countries": {
+                            "description": "Countries the latest application covers, as ISO 3166-1 alpha-2 codes.",
+                            "items": {
+                              "type": "string"
+                            },
+                            "type": "array"
+                          },
+                          "denial_reason": {
+                            "description": "Why the latest application was denied. `null` unless `status` is `denied`.",
+                            "example": null,
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "request_id": {
+                            "description": "The latest application's request ID, prefixed `inrq_`. `null` until the account applies.",
+                            "example": null,
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "status": {
+                            "description": "`not_started` until the account applies, `pending_information` while an application waits for answers, and `approved` once every field is answered. `denied` appears only on applications Whop closed.",
+                            "enum": [
+                              "not_started",
+                              "pending_information",
+                              "approved",
+                              "denied"
+                            ],
+                            "example": "not_started",
+                            "type": "string"
+                          },
+                          "url": {
+                            "description": "The LegitScript-certified website on the latest application. While the certification is approved, every ad on the account must link to this domain.",
+                            "example": null,
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "certification_type",
+                          "status",
+                          "request_id",
+                          "business_name",
+                          "url",
+                          "business_type",
+                          "countries",
+                          "denial_reason"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array"
+                    },
                     "ads_payment_methods": {
                       "description": "How the account pays for Whop Ads spend. `primary` is charged first; `backup` covers the charge when the primary fails. `null` until ads billing has been configured.",
                       "properties": {
@@ -61381,6 +61970,10 @@
                       "example": false,
                       "type": "boolean"
                     },
+                    "pos_receipt": {
+                      "$ref": "#/components/schemas/PosReceiptPreferences",
+                      "description": "The receipt that every register of the account's point of sale prints. Defaults apply to each field the account has not set."
+                    },
                     "preferred_settlement_currency": {
                       "description": "Lowercase ISO currency code every new sale settles into, regardless of the plan's currency or what the buyer paid in. Sales converted this way carry an additional 0.5% FX fee. `null` when the account settles each sale in its plan's currency.",
                       "enum": [
@@ -61448,6 +62041,7 @@
                     "ads_reporting_currency",
                     "ads_scheduling_timezone",
                     "ads_agreement",
+                    "ads_certifications",
                     "ads_triple_whale_integration",
                     "merchant_of_record",
                     "cards_auto_top_up",
@@ -61473,7 +62067,8 @@
                     "subscription_failure_behavior",
                     "customer_tracking",
                     "off_session_payment_rules",
-                    "apple_iap_fee_payer"
+                    "apple_iap_fee_payer",
+                    "pos_receipt"
                   ],
                   "type": "object"
                 }
@@ -61534,7 +62129,7 @@
         }
       ],
       "patch": {
-        "description": "Updates the account's preferences. Keys left out keep their current values. In `affiliate_program` and `ads_triple_whale_integration`, only the fields you send change. `customer_tracking`, `card_surcharge` and `ads_payment_methods` replace their stored value as a whole.\n\nThe required scope depends on which preferences you update.\n\n- `ad_campaign:create`: `ads_payment_methods`, `ads_reporting_currency`, `ads_scheduling_timezone`, `ads_triple_whale_integration`.\n- `payout:account:update`: `cards_auto_top_up`, `cards_notifications`, `covers_subaccount_negative_balances`, `merchant_of_record`.\n- `payment:manage`: `off_session_payment_rules`.\n- `payment:dispute`: `dispute_fighter_enabled`.\n- `company:update`: `economic_intelligence_duration_key`, `economic_intelligence_auto_renew`, `review_request_emails`, `cancellation_emails`, `renewal_reminder_emails`, `failed_payment_emails`, `subaccount_notifications`, `subaccount_team_view_only`, `card_surcharge`, `apple_iap_fee_payer`.\n- `company:manage_checkout`: `feedback_options`, `customer_tracking`.\n- `affiliate:update`: `affiliate_program`.\n\nTo update keys under more than one scope, the API key needs all of those scopes.\n",
+        "description": "Updates the account's preferences. Keys left out keep their current values. In `affiliate_program` and `ads_triple_whale_integration`, only the fields you send change. `customer_tracking`, `card_surcharge` and `ads_payment_methods` replace their stored value as a whole.\n\nThe required scope depends on which preferences you update.\n\n- `ad_campaign:create`: `ads_payment_methods`, `ads_reporting_currency`, `ads_scheduling_timezone`, `ads_triple_whale_integration`, `ads_certifications`.\n- `payout:account:update`: `cards_auto_top_up`, `cards_notifications`, `covers_subaccount_negative_balances`, `merchant_of_record`.\n- `payment:manage`: `off_session_payment_rules`.\n- `payment:dispute`: `dispute_fighter_enabled`.\n- `company:update`: `economic_intelligence_duration_key`, `economic_intelligence_auto_renew`, `review_request_emails`, `cancellation_emails`, `renewal_reminder_emails`, `failed_payment_emails`, `subaccount_notifications`, `subaccount_team_view_only`, `card_surcharge`, `apple_iap_fee_payer`.\n- `company:manage_checkout`: `feedback_options`, `customer_tracking`, `pos_receipt`.\n- `affiliate:update`: `affiliate_program`.\n\nTo update keys under more than one scope, the API key needs all of those scopes.\n",
         "operationId": "updateAccountPreferences",
         "parameters": [
           {
@@ -61546,6 +62141,30 @@
             "application/json": {
               "schema": {
                 "properties": {
+                  "ads_certifications": {
+                    "additionalProperties": {
+                      "properties": {
+                        "status": {
+                          "description": "Must be `pending_information`.",
+                          "enum": [
+                            "pending_information"
+                          ],
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "status"
+                      ],
+                      "type": "object"
+                    },
+                    "description": "Opens an advertising certification application, keyed by certification type (`prescription_drug_ads`). Set the entry's `status` to `pending_information` to start, then answer the requested fields with `PATCH /verifications/{id}`. The application is approved when every field is answered. Only one application per type can be open at a time. Requires the `ad_campaign:create` scope on your API key.",
+                    "example": {
+                      "prescription_drug_ads": {
+                        "status": "pending_information"
+                      }
+                    },
+                    "type": "object"
+                  },
                   "ads_payment_methods": {
                     "description": "How the account pays for Whop Ads spend. Requires `primary`; `backup` is optional and covers the charge when the primary fails. Requires the `ad_campaign:create` scope on your API key. Configuring a `card` requires a user token; account API keys can configure only `platform_balance` sources.",
                     "properties": {
@@ -61884,6 +62503,140 @@
                     "example": true,
                     "type": "boolean"
                   },
+                  "pos_receipt": {
+                    "additionalProperties": false,
+                    "description": "Receipt that every register of the account's point of sale prints. Requires the `company:manage_checkout` scope on your API key.",
+                    "properties": {
+                      "footer_message": {
+                        "description": "Message printed at the bottom of the receipt. Pass `null` or an empty string to print no message.",
+                        "maxLength": 300,
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "header_message": {
+                        "description": "Message printed under the business name. Pass `null` or an empty string to print no message.",
+                        "maxLength": 120,
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "logo": {
+                        "additionalProperties": false,
+                        "description": "Logo printed at the top of the receipt. Its fields merge with the saved logo. Pass `null` to print no logo.",
+                        "properties": {
+                          "file_id": {
+                            "description": "File ID of a PNG or JPEG of at most 5 MB, prefixed `file_`. Upload it with [Create File](/api-reference/files/create-file). Pass `null` to print the account logo.",
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "size": {
+                            "description": "Size of the printed logo.",
+                            "enum": [
+                              "small",
+                              "medium",
+                              "large"
+                            ],
+                            "example": "small",
+                            "type": "string"
+                          },
+                          "style": {
+                            "description": "Black and white conversion of the logo.",
+                            "enum": [
+                              "shaded",
+                              "sharp"
+                            ],
+                            "example": "shaded",
+                            "type": "string"
+                          }
+                        },
+                        "type": [
+                          "object",
+                          "null"
+                        ]
+                      },
+                      "paper_width": {
+                        "description": "Width of the receipt paper. Pass `null` to use the width of each register's printer.",
+                        "enum": [
+                          "mm58",
+                          "mm80",
+                          null
+                        ],
+                        "example": "mm58",
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "print_after_sales": {
+                        "description": "Whether each register prints a receipt when a sale completes.",
+                        "type": "boolean"
+                      },
+                      "qr_codes": {
+                        "description": "QR codes printed at the bottom of the receipt, in order. The list is replaced as a whole. Pass `null` or an empty list to print no codes.",
+                        "items": {
+                          "additionalProperties": false,
+                          "properties": {
+                            "label": {
+                              "description": "Text printed under the QR code. An empty string prints a default label for the `type`.",
+                              "maxLength": 40,
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            },
+                            "type": {
+                              "description": "Destination of the QR code.",
+                              "enum": [
+                                "reviews",
+                                "website",
+                                "instagram",
+                                "tiktok",
+                                "x",
+                                "custom"
+                              ],
+                              "example": "reviews",
+                              "type": "string"
+                            },
+                            "value": {
+                              "description": "Social handle or HTTPS link that the QR code opens.",
+                              "maxLength": 200,
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "type"
+                          ],
+                          "type": "object"
+                        },
+                        "maxItems": 3,
+                        "type": [
+                          "array",
+                          "null"
+                        ]
+                      },
+                      "return_policy": {
+                        "description": "Return policy printed at the bottom of the receipt. Pass `null` or an empty string to print no policy.",
+                        "maxLength": 500,
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "show_address": {
+                        "description": "Whether the receipt prints the business address.",
+                        "type": "boolean"
+                      }
+                    },
+                    "type": "object"
+                  },
                   "preferred_settlement_currency": {
                     "description": "Settle every new sale into this currency, regardless of the plan's currency or what the buyer paid in; sales converted this way carry an additional 0.5% FX fee. Pass `null` to go back to settling each sale in its plan's currency. Changing it never converts money already in your balances, and it can change at most once a day (see `preferred_settlement_currency_changeable_at`). Requires the `payout:account:update` scope on your API key.",
                     "enum": [
@@ -61987,6 +62740,97 @@
                         "accepted_at"
                       ],
                       "type": "object"
+                    },
+                    "ads_certifications": {
+                      "description": "The account's advertising certifications, one entry per certification type Whop offers. Start an application by setting a type's `status` to `pending_information` via `PATCH`, then answer the fields it requests via `GET`/`PATCH /verifications/{id}`. The application is approved when every field is answered.",
+                      "items": {
+                        "properties": {
+                          "business_name": {
+                            "description": "The business name on the latest application.",
+                            "example": null,
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "business_type": {
+                            "description": "The kind of business on the latest application. `null` until the account applies.",
+                            "enum": [
+                              "online_pharmacy",
+                              "pharmaceutical_manufacturer",
+                              "telehealth_provider",
+                              null
+                            ],
+                            "example": "online_pharmacy",
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "certification_type": {
+                            "description": "The certification this entry describes.",
+                            "enum": [
+                              "prescription_drug_ads"
+                            ],
+                            "example": "prescription_drug_ads",
+                            "type": "string"
+                          },
+                          "countries": {
+                            "description": "Countries the latest application covers, as ISO 3166-1 alpha-2 codes.",
+                            "items": {
+                              "type": "string"
+                            },
+                            "type": "array"
+                          },
+                          "denial_reason": {
+                            "description": "Why the latest application was denied. `null` unless `status` is `denied`.",
+                            "example": null,
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "request_id": {
+                            "description": "The latest application's request ID, prefixed `inrq_`. `null` until the account applies.",
+                            "example": "inrq_xxxxxxxxxxxxxx",
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "status": {
+                            "description": "`not_started` until the account applies, `pending_information` while an application waits for answers, and `approved` once every field is answered. `denied` appears only on applications Whop closed.",
+                            "enum": [
+                              "not_started",
+                              "pending_information",
+                              "approved",
+                              "denied"
+                            ],
+                            "example": "not_started",
+                            "type": "string"
+                          },
+                          "url": {
+                            "description": "The LegitScript-certified website on the latest application. While the certification is approved, every ad on the account must link to this domain.",
+                            "example": null,
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "certification_type",
+                          "status",
+                          "request_id",
+                          "business_name",
+                          "url",
+                          "business_type",
+                          "countries",
+                          "denial_reason"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array"
                     },
                     "ads_payment_methods": {
                       "description": "How the account pays for Whop Ads spend. `primary` is charged first; `backup` covers the charge when the primary fails. `null` until ads billing has been configured.",
@@ -62428,6 +63272,10 @@
                       "example": false,
                       "type": "boolean"
                     },
+                    "pos_receipt": {
+                      "$ref": "#/components/schemas/PosReceiptPreferences",
+                      "description": "The receipt that every register of the account's point of sale prints. Defaults apply to each field the account has not set."
+                    },
                     "preferred_settlement_currency": {
                       "description": "Lowercase ISO currency code every new sale settles into, regardless of the plan's currency or what the buyer paid in. Sales converted this way carry an additional 0.5% FX fee. `null` when the account settles each sale in its plan's currency.",
                       "enum": [
@@ -62495,6 +63343,7 @@
                     "ads_reporting_currency",
                     "ads_scheduling_timezone",
                     "ads_agreement",
+                    "ads_certifications",
                     "ads_triple_whale_integration",
                     "merchant_of_record",
                     "cards_auto_top_up",
@@ -62520,7 +63369,8 @@
                     "subscription_failure_behavior",
                     "customer_tracking",
                     "off_session_payment_rules",
-                    "apple_iap_fee_payer"
+                    "apple_iap_fee_payer",
+                    "pos_receipt"
                   ],
                   "type": "object"
                 }
@@ -62543,6 +63393,10 @@
           "404": {
             "$ref": "#/components/responses/NotFound",
             "description": "account not found"
+          },
+          "409": {
+            "$ref": "#/components/responses/Conflict",
+            "description": "an application for that certification is already open"
           }
         },
         "security": [
@@ -65961,10 +66815,13 @@
                   "medium": {
                     "description": "The object that shows the ad group's ads. Required in a `physical` campaign.",
                     "enum": [
-                      "blimp",
-                      "billboard"
+                      "billboard",
+                      "screen",
+                      "poster",
+                      "bus",
+                      "truck"
                     ],
-                    "example": "blimp",
+                    "example": "billboard",
                     "type": "string"
                   },
                   "regions": {
@@ -66499,10 +67356,13 @@
                   "medium": {
                     "description": "The object that shows the ad group's ads. Required in a `physical` campaign.",
                     "enum": [
-                      "blimp",
-                      "billboard"
+                      "billboard",
+                      "screen",
+                      "poster",
+                      "bus",
+                      "truck"
                     ],
-                    "example": "blimp",
+                    "example": "billboard",
                     "type": "string"
                   },
                   "regions": {
@@ -75887,9 +76747,10 @@
                       "2026-11-23-2",
                       "2026-11-23-3",
                       "2026-11-25",
-                      "2026-11-30"
+                      "2026-11-30",
+                      "2026-12-01"
                     ],
-                    "example": "2026-11-30",
+                    "example": "2026-12-01",
                     "type": "string"
                   },
                   "expires_at": {
@@ -76372,9 +77233,10 @@
                       "2026-11-23-2",
                       "2026-11-23-3",
                       "2026-11-25",
-                      "2026-11-30"
+                      "2026-11-30",
+                      "2026-12-01"
                     ],
-                    "example": "2026-11-30",
+                    "example": "2026-12-01",
                     "type": "string"
                   },
                   "expires_at": {
@@ -117084,7 +117946,7 @@
                             "type": "string"
                           },
                           "line_category": {
-                            "description": "The ledger line category the row aggregates. Balance summary rows carry the balance bucket instead. A `savings_revaluation` row is the change in the value of savings shares above one dollar each. A `currency_conversion` row is the gain or loss when the account moves its own funds between USD and a USD stablecoin.",
+                            "description": "The ledger line category the row aggregates. Balance summary rows carry the balance bucket instead. A `savings_revaluation` row is the interest that savings shares earn while they are held. A `currency_conversion` row is the gain or loss when the account moves its own funds between USD and a USD stablecoin.",
                             "enum": [
                               "accelerated_settlement_fee",
                               "account_settlement",
@@ -117476,6 +118338,66 @@
                         "type": "object"
                       },
                       "type": "array"
+                    },
+                    "savings": {
+                      "description": "Savings shares and share prices behind the `savings_revaluation` rows. Present on USD `balance_activity` reports for one account when the account held or swapped savings shares in the period. Absent when the request filters by `line_types` or `direction`. To rebuild the `savings_revaluation` total, start with the closing shares times the closing price. Subtract the opening shares times the opening price and the `value_swapped_in` amount, then add the `value_swapped_out` amount.",
+                      "properties": {
+                        "closing_share_price": {
+                          "description": "USD price of one savings share at the end of the report, as a decimal string with six decimal places. `null` when the account held no shares then.",
+                          "example": "1.012456",
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "closing_shares": {
+                          "description": "Savings shares the account held at the end of the report, as a decimal string.",
+                          "example": "595059.289957",
+                          "type": "string"
+                        },
+                        "opening_share_price": {
+                          "description": "USD price of one savings share at the start of the report, as a decimal string with six decimal places. `null` when the account held no shares then.",
+                          "example": "1.006773",
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "opening_shares": {
+                          "description": "Savings shares the account held at the start of the report, as a decimal string.",
+                          "example": "447636.747365",
+                          "type": "string"
+                        },
+                        "shares_swapped_in": {
+                          "description": "Savings shares that swaps added during the report, as a decimal string.",
+                          "example": "840474.554687",
+                          "type": "string"
+                        },
+                        "shares_swapped_out": {
+                          "description": "Savings shares that swaps removed during the report, as a decimal string.",
+                          "example": "693052.012095",
+                          "type": "string"
+                        },
+                        "value_swapped_in": {
+                          "$ref": "#/components/schemas/Money",
+                          "description": "USD value of the shares that swaps added, to eight decimal places. Each swap uses the share price when the swap posted."
+                        },
+                        "value_swapped_out": {
+                          "$ref": "#/components/schemas/Money",
+                          "description": "USD value of the shares that swaps removed, to eight decimal places. Each swap uses the share price when the swap posted."
+                        }
+                      },
+                      "required": [
+                        "opening_shares",
+                        "opening_share_price",
+                        "shares_swapped_in",
+                        "value_swapped_in",
+                        "shares_swapped_out",
+                        "value_swapped_out",
+                        "closing_shares",
+                        "closing_share_price"
+                      ],
+                      "type": "object"
                     },
                     "total": {
                       "example": 23750.55,
@@ -125705,22 +126627,32 @@
                       "null"
                     ]
                   },
-                  "quote_deposit_amount": {
-                    "description": "A fixed amount in the invoice's currency to bill as a deposit when the customer signs, such as `200` for $200.00. It must be less than the quote total. Mutually exclusive with `quote_deposit_percentage`. Only with `send_as` set to `quote`.",
-                    "example": 200,
-                    "exclusiveMinimum": 0,
+                  "quote": {
+                    "additionalProperties": false,
+                    "description": "The quote's deposit. Only with `send_as` set to `quote`. Left out or `null`, a quote sent again keeps its deposit.",
+                    "properties": {
+                      "deposit_amount": {
+                        "description": "A fixed amount in the invoice's currency to bill as a deposit when the customer signs, such as `200` for $200.00. It must be less than the quote total. Mutually exclusive with `deposit_percentage`.",
+                        "example": 200,
+                        "exclusiveMinimum": 0,
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "deposit_percentage": {
+                        "description": "The share of the quote to bill as a deposit when the customer signs, such as `30` for 30%. The customer is then taken to pay it.",
+                        "example": 30,
+                        "exclusiveMaximum": 100,
+                        "exclusiveMinimum": 0,
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      }
+                    },
                     "type": [
-                      "number",
-                      "null"
-                    ]
-                  },
-                  "quote_deposit_percentage": {
-                    "description": "The share of the quote to bill as a deposit when the customer signs, such as `30` for 30%. The customer is then taken to pay it. Only with `send_as` set to `quote`.",
-                    "example": 30,
-                    "exclusiveMaximum": 100,
-                    "exclusiveMinimum": 0,
-                    "type": [
-                      "number",
+                      "object",
                       "null"
                     ]
                   },
@@ -133051,6 +133983,20 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "description": "Only the referrals these team members made, plus the ones they were added to as deal participants. User IDs, prefixed `user_`. Repeat the parameter for each one. Combines with `earning_partner_id`, up to 20 in all. With more than one, each referral's earnings read at the caller's own share, not a team member's cut. Requires `referring_account_id`.",
+            "explode": true,
+            "in": "query",
+            "name": "earning_partner_ids",
+            "required": false,
+            "schema": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "style": "form"
           }
         ],
         "responses": {
@@ -137193,6 +138139,167 @@
       },
       "x-whop-surface": "native"
     },
+    "/payment_method_types/card_present/onboarding": {
+      "get": {
+        "description": "Returns whether the account can collect in-person payments with Tap to Pay on the named platform. `status` is `active` when the account can collect, and `needs_onboarding` when it is eligible but not enabled yet. It is `pending` while Whop enables card payments on the account, and `unsupported` otherwise. Tap to Pay is offered in different countries on each platform.",
+        "operationId": "retrieveCardPresentOnboarding",
+        "parameters": [
+          {
+            "description": "The account (`biz_`) to answer for. Defaults to the caller's own account.",
+            "in": "query",
+            "name": "account_id",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "The Tap to Pay platform to answer for.",
+            "in": "query",
+            "name": "platform",
+            "required": true,
+            "schema": {
+              "enum": [
+                "ios",
+                "android"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CardPresentOnboarding"
+                }
+              }
+            },
+            "description": "Onboarding state retrieved"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized",
+            "description": "Unauthorized"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Retrieve Card Present onboarding",
+        "tags": [
+          "Payment Method Types"
+        ]
+      },
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/ApiVersionDate"
+        }
+      ],
+      "x-whop-surface": "native"
+    },
+    "/payment_method_types/card_present/session": {
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/ApiVersionDate"
+        }
+      ],
+      "post": {
+        "description": "Creates the short-lived credentials a device needs to collect in-person payments for the account. The credentials let a device collect payments for the account, so the caller must hold `payment:charge` on it. Create a new session for each reader connection.",
+        "operationId": "createCardPresentPaymentMethodTypeSession",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "account_id": {
+                    "description": "The account (`biz_`) the device collects for. The caller must hold `payment:charge` on it.",
+                    "example": "biz_xxxxxxxxxxxxxx",
+                    "type": "string"
+                  },
+                  "platform": {
+                    "description": "The platform the reader runs on. Tap to Pay is offered in different countries on each platform, so Whop checks the account against the named one.",
+                    "enum": [
+                      "ios",
+                      "android"
+                    ],
+                    "example": "ios",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "platform",
+                  "account_id"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "description": "A short-lived provider grant for collecting one payment method type.",
+                  "properties": {
+                    "object": {
+                      "enum": [
+                        "payment_method_type_session"
+                      ],
+                      "example": "payment_method_type_session",
+                      "type": "string"
+                    },
+                    "session": {
+                      "$ref": "#/components/schemas/PaymentMethodTypeSessionCardPresent"
+                    },
+                    "type": {
+                      "enum": [
+                        "card_present"
+                      ],
+                      "example": "card_present",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "object",
+                    "type",
+                    "session"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "card present connection token for Android"
+          },
+          "400": {
+            "$ref": "#/components/responses/InvalidParameters",
+            "description": "a session without a platform"
+          },
+          "409": {
+            "$ref": "#/components/responses/Conflict"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Create Card Present Session",
+        "tags": [
+          "Payment Method Types"
+        ]
+      },
+      "x-whop-surface": "native"
+    },
     "/payment_methods": {
       "get": {
         "description": "Returns a paginated list of saved payment methods for a member or account, or for the authenticated user when you pass neither.\n\nRequired permissions:\n - `member:payment_methods:read`",
@@ -139992,7 +141099,8 @@
                 "subscription_update",
                 "one_time",
                 "manual",
-                "subscription"
+                "subscription",
+                "add_on"
               ],
               "type": "string"
             }
@@ -140168,7 +141276,8 @@
                   "subscription_update",
                   "one_time",
                   "manual",
-                  "subscription"
+                  "subscription",
+                  "add_on"
                 ],
                 "example": "subscription_cycle",
                 "type": "string"
@@ -140738,6 +141847,14 @@
                           "null"
                         ]
                       },
+                      "allow_multiple_free_memberships": {
+                        "description": "Lets you charge a free plan to a member who already owns it. Free plans allow one membership per user per product by default. Applies only to REST charges of `member_id` and `payment_method_id`. Defaults to false.",
+                        "example": false,
+                        "type": [
+                          "boolean",
+                          "null"
+                        ]
+                      },
                       "apply_surcharge": {
                         "description": "Adds the account's card surcharge, set in `card_surcharge` on the account's preferences, when the card is a credit card. Send it only after you have shown the buyer the surcharge. Whop calculates the amount. You cannot send an amount. With a `confirmation_token`, the surcharge is a line of its own, calculated on the purchase after discounts and before tax. With a `card_present` `payment_method`, the surcharge is added after the reader reads the card, with `POST /payments/{id}/apply_surcharge`. A debit or prepaid card, or an account that cannot surcharge, pays no surcharge. The payment still goes ahead. Only for a one-time purchase, and not with `quote_id`. Defaults to false.",
                         "example": true,
@@ -141275,6 +142392,14 @@
                           "null"
                         ]
                       },
+                      "membership_id": {
+                        "description": "The order to add this payment to as a one-time add-on, prefixed `mem_`. Only with `member_id` and `payment_method_id`. The membership must belong to the member and be `active`, `trialing` or `completed`. A membership that renews, expires or has no items is not supported yet. Every variant must be one-time, in stock, not free, without `expiration_days`, and priced in the membership's currency. The membership's first paid payment must be less than 24 hours old. Once the payment is paid, each item becomes a line on the membership. An item whose variant the membership already has adds to that line's quantity. The membership's status, renewal dates and payment method do not change. When `shipping_address` is left out, the payment ships to the address of the membership's last paid payment. Cannot be combined with `promo_code`, `promo_code_id`, `affiliate_code` or `quote_id`.",
+                        "example": "mem_xxxxxxxxxxxxxx",
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
                       "metadata": {
                         "additionalProperties": {
                           "type": "string"
@@ -141290,7 +142415,7 @@
                       },
                       "off_session": {
                         "description": "Whether the buyer is absent from your checkout and can't authenticate. Pass true when you charge the card without the buyer, such as a renewal on your own schedule. Pass false when the buyer is present, such as a one-click upsell right after checkout: the charge is processed as a customer-initiated card-on-file payment, and if the issuer asks the buyer to authenticate, the payment's status is `requires_action` with a `next_action` to send them to, after which they return to `return_url`. From API version 2026-10-07-1 it defaults to false when `return_url` is provided and to true otherwise; before that version it defaults to true. A saved Apple Pay, Google Pay or PayPal payment method is always charged with `off_session` true. Ignored unless `member_id` and `payment_method_id` are provided.",
-                        "example": true,
+                        "example": false,
                         "type": [
                           "boolean",
                           "null"
@@ -142362,7 +143487,8 @@
                   "subscription_update",
                   "one_time",
                   "manual",
-                  "subscription"
+                  "subscription",
+                  "add_on"
                 ],
                 "example": "subscription_cycle",
                 "type": "string"
@@ -143238,6 +144364,85 @@
           }
         ],
         "summary": "Update Payment",
+        "tags": [
+          "Payments"
+        ]
+      },
+      "x-whop-surface": "native"
+    },
+    "/payments/{id}/attach_buyer": {
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/ApiVersionDate"
+        }
+      ],
+      "post": {
+        "description": "Attaches the buyer's email address to an in-person payment after the card was tapped. When the payment is `paid`, Whop sends its order confirmation email to the buyer. When the email belongs to a Whop account, the payment and any membership move to that account. Otherwise the anonymous in-person customer takes the email, and a membership sends its `membership.activated` webhook again. The request is refused for a payment taken online, and for a payment that the buyer's card already linked to their Whop account. A retry with the same `Idempotency-Key` returns the first response. A retry with a new key sends the email again.",
+        "operationId": "attachBuyerPayment",
+        "parameters": [
+          {
+            "description": "The unique identifier of the payment.",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "email": {
+                    "description": "The buyer's email address, as the buyer gave it at the point of sale.",
+                    "example": "buyer@shinetime.example",
+                    "type": "string"
+                  }
+                },
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaymentStatus"
+                }
+              }
+            },
+            "description": "Buyer attached"
+          },
+          "400": {
+            "$ref": "#/components/responses/InvalidParameters",
+            "description": "Missing email"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized",
+            "description": "Unauthorized"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound",
+            "description": "Payment not found"
+          },
+          "409": {
+            "$ref": "#/components/responses/Conflict"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Attach a buyer to an in-person payment",
         "tags": [
           "Payments"
         ]
@@ -147155,6 +148360,7 @@
                                 "rmi_clear",
                                 "identity_rfi_clear",
                                 "guardian_id_clear",
+                                "payout_providers_verified",
                                 "block_move_money_out",
                                 "block_move_money_out_set_by_parent",
                                 "no_available_balance",
@@ -151148,6 +152354,15 @@
             }
           },
           {
+            "description": "Set to `true` to return the number of matching results in `page_info.total_count`. Send `first=0` as well to return the count without any results.",
+            "in": "query",
+            "name": "include_total_count",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
             "description": "Column to sort by. Defaults to last_seen_at.",
             "in": "query",
             "name": "order",
@@ -151715,11 +152930,24 @@
                             "string",
                             "null"
                           ]
+                        },
+                        "total_count": {
+                          "description": "Number of results matching the filters, across every page. Counting stops at 10,000. `null` when `include_total_count` isn't `true`, or when the count ran out of time.",
+                          "type": [
+                            "integer",
+                            "null"
+                          ]
+                        },
+                        "total_count_capped": {
+                          "description": "Whether counting stopped at the limit. `true` means `total_count` is 10,000 or more.",
+                          "type": "boolean"
                         }
                       },
                       "required": [
                         "has_next_page",
-                        "has_previous_page"
+                        "has_previous_page",
+                        "total_count",
+                        "total_count_capped"
                       ],
                       "type": "object"
                     },
@@ -154481,6 +155709,10 @@
           "403": {
             "$ref": "#/components/responses/Forbidden",
             "description": "the sort or filter needs read access to the account"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound",
+            "description": "the account does not exist"
           }
         },
         "security": [
@@ -155388,11 +156620,12 @@
                     "type": "string"
                   },
                   "amount_off": {
-                    "description": "The discount. For `percentage`, a whole percent from 0.01 to 100 (25 means 25% off). Responses return it as a fraction, 0.25. For `flat_amount`, an amount in `base_currency` units, such as dollars (5 means $5.00).",
+                    "description": "The discount. For `percentage`, a whole percent from 1 to 100 (25 means 25% off). Responses return it as a fraction, 0.25. For `flat_amount`, an amount in `base_currency` units, such as dollars (5 means $5.00).",
                     "example": 25,
                     "type": "number"
                   },
                   "base_currency": {
+                    "description": "Defaults to the currency of the account's country, or `usd`.",
                     "enum": [
                       "usd",
                       "sgd",
@@ -155510,6 +156743,7 @@
                     ]
                   },
                   "new_users_only": {
+                    "description": "Defaults to false.",
                     "example": true,
                     "type": "boolean"
                   },
@@ -155525,7 +156759,7 @@
                     ]
                   },
                   "promo_duration_months": {
-                    "description": "How many billing cycles the discount applies to: 0 for every payment, 1 for the first payment only, N to cover the first N payments.",
+                    "description": "How many billing cycles the discount applies to: 0 for every payment, 1 for the first payment only, N to cover the first N payments. Defaults to 0.",
                     "example": 3,
                     "type": "integer"
                   },
@@ -155561,10 +156795,7 @@
                 "required": [
                   "account_id",
                   "amount_off",
-                  "base_currency",
                   "code",
-                  "new_users_only",
-                  "promo_duration_months",
                   "promo_type"
                 ],
                 "type": "object"
@@ -161052,6 +162283,16 @@
             }
           },
           {
+            "description": "Whether to list reviews with written text before star-only reviews. Each group uses the requested sort order.",
+            "in": "query",
+            "name": "written_first",
+            "required": false,
+            "schema": {
+              "default": false,
+              "type": "boolean"
+            }
+          },
+          {
             "description": "Number of results to return from the start of the range.",
             "in": "query",
             "name": "first",
@@ -165867,6 +167108,42 @@
             }
           },
           {
+            "description": "User ID of one partner, prefixed `user_`. The metric keeps only the figures credited to that partner. On payout metrics, it also keeps the payouts of deals they were added to. Use it with `referring_account_id` on metrics that list both. Available on metrics that list `earning_partner_id`.",
+            "in": "query",
+            "name": "earning_partner_id",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Start of a range for the first paid sale of a referred business, as an ISO 8601 timestamp, for example `2026-01-01T00:00:00Z`. The metric keeps only the figures of referred businesses whose first paid sale is after this time. A paid sale counts only when its amount is above zero. Available on metrics that list `first_sale_after`.",
+            "in": "query",
+            "name": "first_sale_after",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "End of a range for the first paid sale of a referred business, as an ISO 8601 timestamp, for example `2026-02-01T00:00:00Z`. The metric keeps only the figures of referred businesses whose first paid sale is before this time. Available on metrics that list `first_sale_before`.",
+            "in": "query",
+            "name": "first_sale_before",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Comma-separated list of income sources to keep, for example `sales,ad_spend`. The metric counts only payouts from the listed sources. Available on metrics that list `income_source`.",
+            "in": "query",
+            "name": "income_source",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
             "description": "With a single breakdown_by, keep this many groups with the highest whole-range values. Every other group folds into one entry named other. A rate or an average ranks its groups by the deals it divides by. The other entry is measured from the underlying rows, so a distinct count or a rate stays exact rather than being added up from groups.",
             "in": "query",
             "name": "breakdown_limit",
@@ -167071,6 +168348,42 @@
                 "earning",
                 "not_earning"
               ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "User ID of one partner, prefixed `user_`. The metric keeps only the figures credited to that partner. On payout metrics, it also keeps the payouts of deals they were added to. Use it with `referring_account_id` on metrics that list both. Available on metrics that list `earning_partner_id`.",
+            "in": "query",
+            "name": "earning_partner_id",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Start of a range for the first paid sale of a referred business, as an ISO 8601 timestamp, for example `2026-01-01T00:00:00Z`. The metric keeps only the figures of referred businesses whose first paid sale is after this time. A paid sale counts only when its amount is above zero. Available on metrics that list `first_sale_after`.",
+            "in": "query",
+            "name": "first_sale_after",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "End of a range for the first paid sale of a referred business, as an ISO 8601 timestamp, for example `2026-02-01T00:00:00Z`. The metric keeps only the figures of referred businesses whose first paid sale is before this time. Available on metrics that list `first_sale_before`.",
+            "in": "query",
+            "name": "first_sale_before",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Comma-separated list of income sources to keep, for example `sales,ad_spend`. The metric counts only payouts from the listed sources. Available on metrics that list `income_source`.",
+            "in": "query",
+            "name": "income_source",
+            "required": false,
+            "schema": {
               "type": "string"
             }
           },
@@ -182485,6 +183798,11 @@
       "x-whop-summary": "A short-lived reference to payment details collected from a buyer."
     },
     {
+      "description": "A Payment Method Type is one way a buyer can pay an account. Examples are a card, a wallet, and a card tapped on the seller's phone (`card_present`).\n\nUse the Payment Method Types API to [check whether an account can take in-person payments](/api-reference/payment-method-types/retrieve-card-present-onboarding) with Tap to Pay. Then [create the short-lived credentials](/api-reference/payment-method-types/create-card-present-session) that a reader connects with. After the reader connects, [create a payment](/api-reference/payments/create-payment) with a `card_present` payment method. To send the buyer a receipt, [attach their email](/api-reference/payments/attach-a-buyer-to-an-in-person-payment).\n",
+      "name": "Payment Method Types",
+      "x-whop-summary": "The ways a buyer can pay, and what a seller's phone needs to take a card in person."
+    },
+    {
       "description": "A Payment Quote prices a purchase exactly as a payment for it will be charged: the same line pricing, promo code, and tax, for a buyer located by the address, country, or IP address you send. A quote is priced once, can be consumed by one payment, and expires.\n\nUse the Payment Quotes API to show a buyer the total, tax, and currency before they pay, then pass the quote's `id` as `quote_id` when you create the payment to charge exactly that quote. Quote again whenever the cart, promo code, or address changes.\n",
       "name": "Payment Quotes",
       "x-whop-summary": "A purchase priced before it is paid: its lines, promo code and tax."
@@ -182878,7 +184196,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-11-30",
+                "api_version_date": "2026-12-01",
                 "data": {
                   "ads_spend_usd": null,
                   "balances": [],
@@ -182910,8 +184228,10 @@
                   "country": "us",
                   "created_at": "2026-01-01T12:00:00.000Z",
                   "customers_l30d": null,
+                  "deleted_at": null,
                   "description": "Mobile ceramic coating, paint correction, and interior detailing across the Austin metro.",
                   "dispute_fighter_enabled": false,
+                  "dispute_rate": null,
                   "economic_intelligence": false,
                   "email": "marcus@shinetime.example",
                   "eula": null,
@@ -183210,7 +184530,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-11-30",
+                "api_version_date": "2026-12-01",
                 "data": {
                   "ads_spend_usd": null,
                   "balances": [],
@@ -183242,8 +184562,10 @@
                   "country": "us",
                   "created_at": "2026-01-01T12:00:00.000Z",
                   "customers_l30d": null,
+                  "deleted_at": null,
                   "description": "Mobile ceramic coating, paint correction, and interior detailing across the Austin metro.",
                   "dispute_fighter_enabled": false,
+                  "dispute_rate": null,
                   "economic_intelligence": false,
                   "email": "marcus@shinetime.example",
                   "eula": null,
@@ -183542,7 +184864,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-11-30",
+                "api_version_date": "2026-12-01",
                 "data": {
                   "account_id": "biz_xxxxxxxxxxxxxx",
                   "disabled_at": "2026-01-01T12:00:00.000Z",
@@ -183675,7 +184997,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-11-30",
+                "api_version_date": "2026-12-01",
                 "data": {
                   "ads_spend_usd": null,
                   "balances": [],
@@ -183707,8 +185029,10 @@
                   "country": "us",
                   "created_at": "2026-01-01T12:00:00.000Z",
                   "customers_l30d": null,
+                  "deleted_at": null,
                   "description": "Mobile ceramic coating, paint correction, and interior detailing across the Austin metro.",
                   "dispute_fighter_enabled": false,
+                  "dispute_rate": null,
                   "economic_intelligence": false,
                   "email": "marcus@shinetime.example",
                   "eula": null,
@@ -184013,7 +185337,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-11-30",
+                "api_version_date": "2026-12-01",
                 "data": {
                   "ad_campaign": {
                     "id": "adcamp_xxxxxxxxxxxxxx"
@@ -184353,7 +185677,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-11-30",
+                "api_version_date": "2026-12-01",
                 "data": {
                   "account": {
                     "banner_image_url": null,
@@ -184362,6 +185686,7 @@
                     "route": "biz_xxxxxxxxxxxxxx",
                     "title": "Shine Time Auto Detailing"
                   },
+                  "account_ads_certifications": [],
                   "budget_amount": 50,
                   "budget_amount_local": 50,
                   "budget_currency": "usd",
@@ -184422,6 +185747,13 @@
                             "type": "null"
                           }
                         ]
+                      },
+                      "account_ads_certifications": {
+                        "items": {
+                          "$ref": "#/components/schemas/AdsCertification",
+                          "description": "The account's approved advertising certifications, one per type, such as its LegitScript certification for prescription drug ads. Set on campaigns you run or can claim for another account. Empty on your own account's campaigns and when the account has none."
+                        },
+                        "type": "array"
                       },
                       "budget_amount": {
                         "description": "The campaign's budget in USD, which is what it is stored and billed in. `null` when each ad group sets its own budget instead.",
@@ -184628,6 +185960,7 @@
                       "created_at",
                       "updated_at",
                       "account",
+                      "account_ads_certifications",
                       "target_cost_per_result",
                       "target_result_event",
                       "issues"
@@ -184722,7 +186055,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-11-30",
+                "api_version_date": "2026-12-01",
                 "data": {
                   "account": {
                     "banner_image_url": null,
@@ -184731,6 +186064,7 @@
                     "route": "biz_xxxxxxxxxxxxxx",
                     "title": "Shine Time Auto Detailing"
                   },
+                  "account_ads_certifications": [],
                   "budget_amount": 50,
                   "budget_amount_local": 50,
                   "budget_currency": "usd",
@@ -184794,6 +186128,13 @@
                             "type": "null"
                           }
                         ]
+                      },
+                      "account_ads_certifications": {
+                        "items": {
+                          "$ref": "#/components/schemas/AdsCertification",
+                          "description": "The account's approved advertising certifications, one per type, such as its LegitScript certification for prescription drug ads. Set on campaigns you run or can claim for another account. Empty on your own account's campaigns and when the account has none."
+                        },
+                        "type": "array"
                       },
                       "budget_amount": {
                         "description": "The campaign's budget in USD, which is what it is stored and billed in. `null` when each ad group sets its own budget instead.",
@@ -185000,6 +186341,7 @@
                       "created_at",
                       "updated_at",
                       "account",
+                      "account_ads_certifications",
                       "target_cost_per_result",
                       "target_result_event",
                       "issues"
@@ -185097,7 +186439,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-11-30",
+                "api_version_date": "2026-12-01",
                 "data": {
                   "ad_campaign": {
                     "id": "adcamp_xxxxxxxxxxxxxx"
@@ -185348,11 +186690,15 @@
                       "medium": {
                         "description": "The object that shows the ad group's ads. `null` outside a `physical` campaign.",
                         "enum": [
-                          "blimp",
                           "billboard",
+                          "screen",
+                          "poster",
+                          "bus",
+                          "truck",
+                          "blimp",
                           null
                         ],
-                        "example": "blimp",
+                        "example": "billboard",
                         "type": [
                           "string",
                           "null"
@@ -185515,7 +186861,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-11-30",
+                "api_version_date": "2026-12-01",
                 "data": {
                   "account": {
                     "id": "biz_xxxxxxxxxxxxx2",
@@ -185661,7 +187007,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-11-30",
+                "api_version_date": "2026-12-01",
                 "data": {
                   "account": {
                     "id": "biz_xxxxxxxxxxxxx2",
@@ -185807,7 +187153,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-11-30",
+                "api_version_date": "2026-12-01",
                 "data": {
                   "billing": null,
                   "canceled_at": null,
@@ -186228,7 +187574,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-11-30",
+                "api_version_date": "2026-12-01",
                 "data": {
                   "billing": null,
                   "canceled_at": null,
@@ -186649,7 +187995,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-11-30",
+                "api_version_date": "2026-12-01",
                 "data": {
                   "billing": null,
                   "canceled_at": null,
@@ -187070,7 +188416,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-11-30",
+                "api_version_date": "2026-12-01",
                 "data": {
                   "billing": null,
                   "canceled_at": null,
@@ -187491,7 +188837,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-11-30",
+                "api_version_date": "2026-12-01",
                 "data": {
                   "hosted_url": null,
                   "id": "ciac_xxxxxxxxxxxxxx",
@@ -187660,7 +189006,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-11-30",
+                "api_version_date": "2026-12-01",
                 "data": {
                   "hosted_url": null,
                   "id": "ciac_xxxxxxxxxxxxxx",
@@ -187829,7 +189175,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-11-30",
+                "api_version_date": "2026-12-01",
                 "data": {
                   "hosted_url": null,
                   "id": "ciac_xxxxxxxxxxxxxx",
@@ -187998,7 +189344,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-11-30",
+                "api_version_date": "2026-12-01",
                 "data": {
                   "hosted_url": null,
                   "id": "ciac_xxxxxxxxxxxxxx",
@@ -188167,7 +189513,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-11-30",
+                "api_version_date": "2026-12-01",
                 "data": {
                   "card_id": "icrd_xxxxxxxxxxxxxx",
                   "cardholder_id": null,
@@ -188308,7 +189654,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-11-30",
+                "api_version_date": "2026-12-01",
                 "data": {
                   "card_id": "icrd_xxxxxxxxxxxxxx",
                   "cardholder_id": null,
@@ -188449,7 +189795,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-11-30",
+                "api_version_date": "2026-12-01",
                 "data": {
                   "card_id": "icrd_xxxxxxxxxxxxxx",
                   "cardholder_id": null,
@@ -188590,7 +189936,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-11-30",
+                "api_version_date": "2026-12-01",
                 "data": {
                   "card_id": "icrd_xxxxxxxxxxxxxx",
                   "cardholder_id": null,
@@ -188731,7 +190077,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-11-30",
+                "api_version_date": "2026-12-01",
                 "data": {
                   "card_id": "icrd_xxxxxxxxxxxxxx",
                   "cardholder_id": null,
@@ -188872,7 +190218,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-11-30",
+                "api_version_date": "2026-12-01",
                 "data": {
                   "audience": {
                     "type": "channel",
@@ -189129,7 +190475,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-11-30",
+                "api_version_date": "2026-12-01",
                 "data": {
                   "audience": {
                     "type": "channel",
@@ -189400,7 +190746,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-11-30",
+                "api_version_date": "2026-12-01",
                 "data": {
                   "completed": true,
                   "course": {
@@ -189544,7 +190890,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-11-30",
+                "api_version_date": "2026-12-01",
                 "data": {
                   "amount": "75000000000",
                   "available_at": null,
@@ -189685,7 +191031,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-11-30",
+                "api_version_date": "2026-12-01",
                 "data": {
                   "acceptable": true,
                   "account_id": "biz_xxxxxxxxxxxxxx",
@@ -189878,7 +191224,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-11-30",
+                "api_version_date": "2026-12-01",
                 "data": {
                   "acceptable": false,
                   "account_id": "biz_xxxxxxxxxxxxxx",
@@ -190071,7 +191417,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-11-30",
+                "api_version_date": "2026-12-01",
                 "data": {
                   "account_id": null,
                   "amount": 25,
@@ -190212,7 +191558,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-11-30",
+                "api_version_date": "2026-12-01",
                 "data": {
                   "account_id": "biz_xxxxxxxxxxxxxx",
                   "apple_pay": null,
@@ -190357,7 +191703,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-11-30",
+                "api_version_date": "2026-12-01",
                 "data": {
                   "account_id": "biz_xxxxxxxxxxxxxx",
                   "apple_pay": null,
@@ -190502,7 +191848,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-11-30",
+                "api_version_date": "2026-12-01",
                 "data": {
                   "account_id": "biz_xxxxxxxxxxxxxx",
                   "apple_pay": null,
@@ -190647,7 +191993,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-11-30",
+                "api_version_date": "2026-12-01",
                 "data": {
                   "created_at": "2026-01-01T12:00:00.000Z",
                   "custom_field_responses": [
@@ -190792,7 +192138,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-11-30",
+                "api_version_date": "2026-12-01",
                 "data": {
                   "created_at": "2026-01-01T12:00:00.000Z",
                   "custom_field_responses": [
@@ -190937,7 +192283,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-11-30",
+                "api_version_date": "2026-12-01",
                 "data": {
                   "created_at": "2026-01-01T12:00:00.000Z",
                   "custom_field_responses": [
@@ -191082,7 +192428,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-11-30",
+                "api_version_date": "2026-12-01",
                 "data": {
                   "created_at": "2026-01-01T12:00:00.000Z",
                   "custom_field_responses": [
@@ -191227,7 +192573,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-11-30",
+                "api_version_date": "2026-12-01",
                 "data": {
                   "events": [
                     {
@@ -191650,7 +192996,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-11-30",
+                "api_version_date": "2026-12-01",
                 "data": {
                   "created_at": "2026-01-01T12:00:00.000Z",
                   "download_url": "https://s3.amazonaws.com/uploads/exports/members-export.csv",
@@ -191780,7 +193126,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-11-30",
+                "api_version_date": "2026-12-01",
                 "data": {
                   "created_at": "2026-01-01T12:00:00.000Z",
                   "download_url": null,
@@ -191910,7 +193256,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-11-30",
+                "api_version_date": "2026-12-01",
                 "data": {
                   "amount": "512345000000",
                   "available_at": "2026-01-01T12:00:00.000Z",
@@ -192050,7 +193396,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-11-30",
+                "api_version_date": "2026-12-01",
                 "data": {
                   "id": "idpf_xxxxxxxxxxxxxx"
                 },
@@ -192183,7 +193529,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-11-30",
+                "api_version_date": "2026-12-01",
                 "data": {
                   "automatically_finalizes_at": null,
                   "charge_buyer_fee": false,
@@ -192367,7 +193713,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-11-30",
+                "api_version_date": "2026-12-01",
                 "data": {
                   "automatically_finalizes_at": null,
                   "charge_buyer_fee": false,
@@ -192551,7 +193897,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-11-30",
+                "api_version_date": "2026-12-01",
                 "data": {
                   "automatically_finalizes_at": null,
                   "charge_buyer_fee": false,
@@ -192735,7 +194081,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-11-30",
+                "api_version_date": "2026-12-01",
                 "data": {
                   "automatically_finalizes_at": null,
                   "charge_buyer_fee": false,
@@ -192919,7 +194265,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-11-30",
+                "api_version_date": "2026-12-01",
                 "data": {
                   "automatically_finalizes_at": null,
                   "charge_buyer_fee": false,
@@ -193103,7 +194449,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-11-30",
+                "api_version_date": "2026-12-01",
                 "data": {
                   "balances": [
                     {
@@ -193247,7 +194593,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-11-30",
+                "api_version_date": "2026-12-01",
                 "data": {
                   "access_level": "customer",
                   "account_id": "biz_xxxxxxxxxxxxxx",
@@ -193413,7 +194759,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-11-30",
+                "api_version_date": "2026-12-01",
                 "data": {
                   "access_level": "customer",
                   "account_id": "biz_xxxxxxxxxxxxxx",
@@ -193579,7 +194925,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-11-30",
+                "api_version_date": "2026-12-01",
                 "data": {
                   "account": {
                     "banner_image_url": null,
@@ -193756,7 +195102,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-11-30",
+                "api_version_date": "2026-12-01",
                 "data": {
                   "account": {
                     "banner_image_url": null,
@@ -193894,7 +195240,7 @@
     },
     "membership.updated": {
       "post": {
-        "description": "Sent whenever a membership changes: it activates or deactivates, cancel_at_period_end flips, or the seller edits its billing period, price or renewal date. previous_attributes carries the values that changed from. membership.activated is also delivered as a membership.updated, so you can subscribe to this single event and read the current status from the payload.\n\nRequired permissions:\n - `member:basic:read`\n - `member:email:read`\n - `webhook_receive:memberships`",
+        "description": "Sent when a membership activates or deactivates, `cancel_at_period_end` changes, or the seller edits its billing period, price, or renewal date. It also fires when `metadata` changes, for example when a member resets a license key. `previous_attributes` carries the values before the change. `membership.activated` is also delivered as `membership.updated`, so you can subscribe to this single event and read the current status from the payload.\n\nRequired permissions:\n - `member:basic:read`\n - `member:email:read`\n - `webhook_receive:memberships`",
         "parameters": [
           {
             "in": "header",
@@ -193933,7 +195279,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-11-30",
+                "api_version_date": "2026-12-01",
                 "data": {
                   "account": {
                     "banner_image_url": null,
@@ -194110,7 +195456,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-11-30",
+                "api_version_date": "2026-12-01",
                 "data": {
                   "account_id": "biz_xxxxxxxxxxxxxx",
                   "amount_after_fees": {
@@ -194423,7 +195769,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-11-30",
+                "api_version_date": "2026-12-01",
                 "data": {
                   "account_id": "biz_xxxxxxxxxxxxxx",
                   "amount_after_fees": {
@@ -194736,7 +196082,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-11-30",
+                "api_version_date": "2026-12-01",
                 "data": {
                   "account_id": "biz_xxxxxxxxxxxxxx",
                   "amount_after_fees": {
@@ -195049,7 +196395,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-11-30",
+                "api_version_date": "2026-12-01",
                 "data": {
                   "account_id": "biz_xxxxxxxxxxxxxx",
                   "amount_after_fees": {
@@ -195362,7 +196708,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-11-30",
+                "api_version_date": "2026-12-01",
                 "data": {
                   "account_id": "biz_xxxxxxxxxxxxxx",
                   "amount_after_fees": {
@@ -195668,7 +197014,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-11-30",
+                "api_version_date": "2026-12-01",
                 "data": {
                   "account_id": "biz_xxxxxxxxxxxxxx",
                   "amount_after_fees": {
@@ -195981,7 +197327,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-11-30",
+                "api_version_date": "2026-12-01",
                 "data": {
                   "account_id": "biz_xxxxxxxxxxxxxx",
                   "amount_after_fees": {
@@ -196294,7 +197640,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-11-30",
+                "api_version_date": "2026-12-01",
                 "data": {
                   "amount": "10.0",
                   "cancelable": false,
@@ -196849,7 +198195,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-11-30",
+                "api_version_date": "2026-12-01",
                 "data": {
                   "amount": "10.0",
                   "cancelable": false,
@@ -197402,7 +198748,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-11-30",
+                "api_version_date": "2026-12-01",
                 "data": {
                   "amount": "10.0",
                   "cancelable": false,
@@ -197949,7 +199295,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-11-30",
+                "api_version_date": "2026-12-01",
                 "data": {
                   "address": {
                     "city": "Austin",
@@ -198091,7 +199437,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-11-30",
+                "api_version_date": "2026-12-01",
                 "data": {
                   "account_reference": "4483",
                   "bank_verification_state": null,
@@ -198698,7 +200044,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-11-30",
+                "api_version_date": "2026-12-01",
                 "data": {
                   "account": {
                     "id": "biz_xxxxxxxxxxxxxx",
@@ -199015,7 +200361,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-11-30",
+                "api_version_date": "2026-12-01",
                 "data": {
                   "account": {
                     "id": "biz_xxxxxxxxxxxxxx",
@@ -199332,7 +200678,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-11-30",
+                "api_version_date": "2026-12-01",
                 "data": {
                   "account": {
                     "id": "biz_xxxxxxxxxxxxxx",
@@ -199649,7 +200995,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-11-30",
+                "api_version_date": "2026-12-01",
                 "data": {
                   "account": {
                     "id": "biz_xxxxxxxxxxxxxx",
@@ -199812,7 +201158,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-11-30",
+                "api_version_date": "2026-12-01",
                 "data": {
                   "account": {
                     "id": "biz_xxxxxxxxxxxxxx",
@@ -199975,7 +201321,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-11-30",
+                "api_version_date": "2026-12-01",
                 "data": {
                   "account": {
                     "id": "biz_xxxxxxxxxxxxxx",
@@ -200138,7 +201484,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-11-30",
+                "api_version_date": "2026-12-01",
                 "data": {
                   "account": {
                     "id": "biz_xxxxxxxxxxxxxx",
@@ -200301,7 +201647,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-11-30",
+                "api_version_date": "2026-12-01",
                 "data": {
                   "account": {
                     "id": "biz_xxxxxxxxxxxxxx",
@@ -200464,7 +201810,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-11-30",
+                "api_version_date": "2026-12-01",
                 "data": {
                   "amount": 50,
                   "created_at": "2026-01-01T12:00:00.000Z",
@@ -200634,7 +201980,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-11-30",
+                "api_version_date": "2026-12-01",
                 "data": {
                   "amount": 50,
                   "created_at": "2026-01-01T12:00:00.000Z",
@@ -200804,7 +202150,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-11-30",
+                "api_version_date": "2026-12-01",
                 "data": {
                   "account": {
                     "id": "biz_xxxxxxxxxxxxxx",
@@ -200980,7 +202326,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-11-30",
+                "api_version_date": "2026-12-01",
                 "data": {
                   "account": {
                     "id": "biz_xxxxxxxxxxxxxx",
@@ -201152,7 +202498,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-11-30",
+                "api_version_date": "2026-12-01",
                 "data": {
                   "account": {
                     "id": "biz_xxxxxxxxxxxxxx",
@@ -201324,7 +202670,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-11-30",
+                "api_version_date": "2026-12-01",
                 "data": {
                   "account_id": "biz_xxxxxxxxxxxxxx",
                   "checkout_configuration_id": null,
@@ -201475,7 +202821,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-11-30",
+                "api_version_date": "2026-12-01",
                 "data": {
                   "account_id": "biz_xxxxxxxxxxxxxx",
                   "checkout_configuration_id": null,
@@ -201623,7 +202969,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-11-30",
+                "api_version_date": "2026-12-01",
                 "data": {
                   "account_id": "biz_xxxxxxxxxxxxxx",
                   "checkout_configuration_id": null,
@@ -201814,7 +203160,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-11-30",
+                "api_version_date": "2026-12-01",
                 "data": {
                   "account_id": "biz_xxxxxxxxxxxxxx",
                   "carrier": "ups",
@@ -201952,7 +203298,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-11-30",
+                "api_version_date": "2026-12-01",
                 "data": {
                   "account_id": "biz_xxxxxxxxxxxxxx",
                   "carrier": "ups",
@@ -202051,7 +203397,7 @@
     },
     "shipping_address.changed": {
       "post": {
-        "description": "Sent while a buyer picks a shipping address on PayPal's page, for a purchase the seller prices. Whop calls the account's oldest enabled `https` webhook with this event and waits up to 4 seconds for the reply: a Money total for every line in `line_items`, tax and shipping included, or `{ \"decline\": true }`. A late, failed or invalid reply refuses the address, and the buyer picks another. The call isn't retried and has no test event",
+        "description": "Sent while a buyer picks a shipping address on PayPal's page, for a purchase the seller prices. Whop calls every enabled `https` webhook subscribed to this event, up to 5, oldest first. The calls go out at the same time, and Whop waits up to 4 seconds for the replies. A valid reply is a Money total for every line in `line_items`, tax and shipping included. The first valid total prices the address. A webhook can reply `{ \"decline\": true }` instead. A decline refuses the address only when no webhook replies with a total. A late, failed or invalid reply is ignored. If no webhook replies with a total, the buyer picks another address. Each request is signed with that webhook's own secret. The calls aren't retried and have no test event",
         "parameters": [
           {
             "in": "header",
@@ -202090,7 +203436,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-11-30",
+                "api_version_date": "2026-12-01",
                 "data": {
                   "amount": {
                     "amount": "-1234.56",
@@ -202276,7 +203622,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-11-30",
+                "api_version_date": "2026-12-01",
                 "data": {
                   "account": {
                     "id": "biz_xxxxxxxxxxxxxx",
@@ -202529,7 +203875,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-11-30",
+                "api_version_date": "2026-12-01",
                 "data": {
                   "amount": {
                     "amount": "250.00",
@@ -202919,7 +204265,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-11-30",
+                "api_version_date": "2026-12-01",
                 "data": {
                   "amount": {
                     "amount": "250.00",
@@ -203309,7 +204655,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-11-30",
+                "api_version_date": "2026-12-01",
                 "data": {
                   "amount": null,
                   "created_at": "2026-01-01T12:00:00.000Z",
@@ -203687,7 +205033,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-11-30",
+                "api_version_date": "2026-12-01",
                 "data": {
                   "id": "verf_xxxxxxxxxxxxxx",
                   "last_error_code": null,
@@ -203794,6 +205140,7 @@
         "Payments",
         "Invoices",
         "Confirmation Tokens",
+        "Payment Method Types",
         "Payment Quotes",
         "Setup Intents",
         "Refunds",

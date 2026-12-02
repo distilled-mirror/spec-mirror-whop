@@ -3,7 +3,7 @@
     "https://docs.whop.com/llms.txt",
     "https://docs.whop.com/sitemap.xml"
   ],
-  "count": 1134,
+  "count": 1138,
   "pages": [
     {
       "page": "https://docs.whop.com/account-settings/account-security/delete-your-account",
@@ -5127,6 +5127,30 @@
       ]
     },
     {
+      "page": "https://docs.whop.com/api-reference/payment-method-types/create-card-present-session",
+      "markdown": "https://docs.whop.com/api-reference/payment-method-types/create-card-present-session.md",
+      "file": "api-reference/payment-method-types/create-card-present-session.md",
+      "indexes": [
+        "sitemap"
+      ]
+    },
+    {
+      "page": "https://docs.whop.com/api-reference/payment-method-types/payment-method-type",
+      "markdown": "https://docs.whop.com/api-reference/payment-method-types/payment-method-type.md",
+      "file": "api-reference/payment-method-types/payment-method-type.md",
+      "indexes": [
+        "sitemap"
+      ]
+    },
+    {
+      "page": "https://docs.whop.com/api-reference/payment-method-types/retrieve-card-present-onboarding",
+      "markdown": "https://docs.whop.com/api-reference/payment-method-types/retrieve-card-present-onboarding.md",
+      "file": "api-reference/payment-method-types/retrieve-card-present-onboarding.md",
+      "indexes": [
+        "sitemap"
+      ]
+    },
+    {
       "page": "https://docs.whop.com/api-reference/payment-quotes/create-payment-quote",
       "markdown": "https://docs.whop.com/api-reference/payment-quotes/create-payment-quote.md",
       "file": "api-reference/payment-quotes/create-payment-quote.md",
@@ -5226,6 +5250,14 @@
       "page": "https://docs.whop.com/api-reference/payment-rules/update-a-payment-rule",
       "markdown": "https://docs.whop.com/api-reference/payment-rules/update-a-payment-rule.md",
       "file": "api-reference/payment-rules/update-a-payment-rule.md",
+      "indexes": [
+        "sitemap"
+      ]
+    },
+    {
+      "page": "https://docs.whop.com/api-reference/payments/attach-a-buyer-to-an-in-person-payment",
+      "markdown": "https://docs.whop.com/api-reference/payments/attach-a-buyer-to-an-in-person-payment.md",
+      "file": "api-reference/payments/attach-a-buyer-to-an-in-person-payment.md",
       "indexes": [
         "sitemap"
       ]

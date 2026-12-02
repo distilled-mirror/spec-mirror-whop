@@ -595,6 +595,11 @@ refreshed every few hours. Computed only on `retrieve` for callers with
 `stats:read` on the account; `null` otherwise, and when the count is
 unavailable.
 
+**deleted\_at** `string | null` *required*
+
+When the account was deleted, as an ISO 8601 timestamp. `null` when the
+account is not deleted.
+
 **description** `string | null` *required*
 
 Account promotional description.
@@ -608,6 +613,12 @@ them. Present on single-account reads.
 
 Whether Whop assembles and files dispute evidence for this account. Enabling
 it opts the account into the success fee charged on disputes it wins.
+
+**dispute\_rate** `number | null` *required*
+
+Share of the account's paid receipts that were disputed, as a percentage
+(`1.0` is 1%). Computed only on `list` for callers with `stats:read` on the
+account, and `null` otherwise.
 
 **economic\_intelligence** `boolean` *required*
 
@@ -2995,6 +3006,7 @@ turns Whop Partner mode on by sending `whop_partner_enabled: true` on update.
 	"show_user_directory": false,
 	"status": "active",
 	"status_reason": null,
+	"deleted_at": null,
 	"funds_release_at": null,
 	"terms_of_service": null,
 	"three_ds_level": "mandate_challenge",
@@ -3002,6 +3014,7 @@ turns Whop Partner mode on by sending `whop_partner_enabled: true` on update.
 	"merchant_of_record": "whop",
 	"total_earned_usd": 3450,
 	"ads_spend_usd": 180.25,
+	"dispute_rate": 0.8,
 	"volume_usd": 4250.5,
 	"volume_l30d_usd": 1200,
 	"customers_l30d": 24,

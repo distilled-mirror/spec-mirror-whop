@@ -15,16 +15,10 @@
 
 # Shipping address changed
 
-> Sent while a buyer picks a shipping address on PayPal's page, for a purchase the seller prices. Whop calls the account's oldest enabled `https` webhook with this event and waits up to 4 seconds for the reply: a Money total for every line in `line_items`, tax and shipping included, or `{ "decline": true }`. A late, failed or invalid reply refuses the address, and the buyer picks another. The call isn't retried and has no test event
+> Sent while a buyer picks a shipping address on PayPal's page, for a purchase the seller prices. Whop calls every enabled `https` webhook subscribed to this event, up to 5, oldest first. The calls go out at the same time, and Whop waits up to 4 seconds for the replies. A valid reply is a Money total for every line in `line_items`, tax and shipping included. The first valid total prices the address. A webhook can reply `{ "decline": true }` instead. A decline refuses the address only when no webhook replies with a total. A late, failed or invalid reply is ignored. If no webhook replies with a total, the buyer picks another address. Each request is signed with that webhook's own secret. The calls aren't retried and have no test event
 
 
 
 ## OpenAPI
 
 <!-- OpenAPI source: `webhook shipping_address.changed`, docs.whop.com/openapi/api-v1-native.json (inlined by docs.whop.com; stripped on download; see specs/openapi.json) -->
-
-## Related topics
-
-- [CheckoutSession](https://docs.whop.com/elements/latest/checkout/checkoutSession.md)
-- [Checkout](https://docs.whop.com/elements/latest/checkout/overview.md)
-- [Update webhook](https://docs.whop.com/api-reference/legacy/webhooks/update-webhook.md)

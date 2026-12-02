@@ -22,9 +22,3 @@
 ## OpenAPI
 
 <!-- OpenAPI source: `get /permissions`, docs.whop.com/openapi/api-v1-native.json (inlined by docs.whop.com; stripped on download; see specs/openapi.json) -->
-
-## Related topics
-
-- [Permissions API](https://docs.whop.com/api-reference/permissions/permission.md)
-- [Request App Permissions](https://docs.whop.com/developer/guides/permissions.md)
-- [Retrieve checkout configuration](https://docs.whop.com/api-reference/legacy/checkout-configurations/retrieve-checkout-configuration.md)

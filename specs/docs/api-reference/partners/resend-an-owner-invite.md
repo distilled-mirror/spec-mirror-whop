@@ -22,9 +22,3 @@
 ## OpenAPI
 
 <!-- OpenAPI source: `post /partners/businesses/{id}/resend_invite`, docs.whop.com/openapi/api-v1-native.json (inlined by docs.whop.com; stripped on download; see specs/openapi.json) -->
-
-## Related topics
-
-- [Partners API](https://docs.whop.com/api-reference/partners/partner.md)
-- [Transfer Account Ownership](https://docs.whop.com/api-reference/accounts/transfer-account-ownership.md)
-- [Resend invoice](https://docs.whop.com/api-reference/legacy/invoices/resend-invoice.md)

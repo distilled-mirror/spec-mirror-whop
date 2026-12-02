@@ -167,7 +167,7 @@ Subaccounts that a platform creates through the API start with customer emails t
 | **Membership canceled** | When you or the member cancels a membership, even if access continues until the end of the billing period. |
 | **Refund** | When you refund a payment. |
 
-For a free trial, the upcoming renewal email is the trial-ending reminder. Whop doesn't send a separate welcome email. To welcome new members by email, set up a [**User joins** message](https://docs.whop.com/manage-your-business/growth-marketing/automated-messaging.md) and check **Send email to user when triggered**.
+For a free trial, the upcoming renewal email is the trial-ending reminder. Whop doesn't send a separate welcome email. To welcome new members by email, add a **Send an email** step to the [**User joins** automation](https://docs.whop.com/manage-your-business/growth-marketing/automated-messaging.md).
 
 ### Turn off customer emails
 

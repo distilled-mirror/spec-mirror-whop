@@ -299,10 +299,3 @@ reference is available, and on payouts that have none.
 	"trace_code": "021000021234567"
 }
 ```
-
-
-## Related topics
-
-- [API Versions](https://docs.whop.com/developer/api/versioning.md)
-- [Manual Payouts to Subaccounts](https://docs.whop.com/developer/platforms/manual-payouts.md)
-- [Payout created](https://docs.whop.com/api-reference/payouts/payout-created.md)

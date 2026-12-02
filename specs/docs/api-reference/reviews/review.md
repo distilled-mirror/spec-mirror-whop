@@ -145,6 +145,16 @@ The user account of the person who wrote this review.
 >
 > The user's display name shown on their public profile.
 >
+> **profile\_picture** `object` *required*
+>
+> The user's avatar. Its `url` is always present. It is a generated placeholder when the user set no picture.
+>
+> > [accordion] Properties
+> >
+> > **url** `string` *required*
+> >
+> > Avatar image URL. Always present. It is a generated placeholder when the user set no picture.
+>
 > **username** `string` *required*
 >
 > The user's unique username shown on their public profile.
@@ -164,7 +174,10 @@ The user account of the person who wrote this review.
 	"user": {
 		"id": "user_xxxxxxxxxxxxxx",
 		"name": "Dana Whitfield",
-		"username": "danawhitfield"
+		"username": "danawhitfield",
+		"profile_picture": {
+			"url": "https://img.whop.com/uploads/dana-whitfield.png"
+		}
 	},
 	"attachments": [
 		{
@@ -185,10 +198,3 @@ The user account of the person who wrote this review.
 	}
 }
 ```
-
-
-## Related topics
-
-- [Review Reports API](https://docs.whop.com/api-reference/review-reports/review-report.md)
-- [Review](https://docs.whop.com/api-reference/legacy/reviews/review.md)
-- [API Versions](https://docs.whop.com/developer/api/versioning.md)

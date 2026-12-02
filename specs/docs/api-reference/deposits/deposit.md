@@ -198,6 +198,6 @@ Available deposit methods for destination.
 
 ## Related topics
 
+- [API Versions](https://docs.whop.com/developer/api/versioning.md)
 - [Deposit succeeded](https://docs.whop.com/api-reference/deposits/deposit-succeeded.md)
 - [Create Deposit](https://docs.whop.com/api-reference/deposits/create-deposit.md)
-- [Reverse Deposit](https://docs.whop.com/api-reference/deposits/reverse-deposit.md)

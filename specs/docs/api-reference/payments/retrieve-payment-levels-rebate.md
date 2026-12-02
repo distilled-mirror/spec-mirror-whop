@@ -22,9 +22,3 @@
 ## OpenAPI
 
 <!-- OpenAPI source: `get /payments/{payment_id}/levels_rebate`, docs.whop.com/openapi/api-v1-native.json (inlined by docs.whop.com; stripped on download; see specs/openapi.json) -->
-
-## Related topics
-
-- [Payments API](https://docs.whop.com/api-reference/payments/payment.md)
-- [Retrieve Payment](https://docs.whop.com/api-reference/payments/retrieve-payment.md)
-- [Retrieve payment](https://docs.whop.com/api-reference/legacy/payments/retrieve-payment.md)

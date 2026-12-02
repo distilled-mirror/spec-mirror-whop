@@ -33,7 +33,7 @@ info:
   termsOfService: https://whop.com/tos-developer-api/
   title: Whop API
   version: 1.0.0
-  x-api-version-date: '2026-11-30'
+  x-api-version-date: '2026-12-01'
 servers:
   - description: Production Whop API
     url: https://api.whop.com/api/v1
@@ -179,6 +179,25 @@ tags:
       it is still usable.
     name: Confirmation Tokens
     x-whop-summary: A short-lived reference to payment details collected from a buyer.
+  - description: >
+      A Payment Method Type is one way a buyer can pay an account. Examples are
+      a card, a wallet, and a card tapped on the seller's phone
+      (`card_present`).
+
+
+      Use the Payment Method Types API to [check whether an account can take
+      in-person
+      payments](/api-reference/payment-method-types/retrieve-card-present-onboarding)
+      with Tap to Pay. Then [create the short-lived
+      credentials](/api-reference/payment-method-types/create-card-present-session)
+      that a reader connects with. After the reader connects, [create a
+      payment](/api-reference/payments/create-payment) with a `card_present`
+      payment method. To send the buyer a receipt, [attach their
+      email](/api-reference/payments/attach-a-buyer-to-an-in-person-payment).
+    name: Payment Method Types
+    x-whop-summary: >-
+      The ways a buyer can pay, and what a seller's phone needs to take a card
+      in person.
   - description: >
       A Payment Quote prices a purchase exactly as a payment for it will be
       charged: the same line pricing, promo code, and tax, for a buyer located
@@ -1469,7 +1488,7 @@ components:
       name: Api-Version-Date
       required: false
       schema:
-        example: '2026-11-30'
+        example: '2026-12-01'
         type: string
     IdempotencyKey:
       description: >-

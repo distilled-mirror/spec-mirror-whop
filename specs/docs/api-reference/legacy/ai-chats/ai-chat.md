@@ -38,7 +38,7 @@
 
 The AI agent that handles this chat. Set when the chat is created and fixed for its lifetime.
 
-Available options: `general`, `support`
+Available options: `general`, `support`, `automation_editor`
 
 **blended\_token\_usage** `string` *required*
 

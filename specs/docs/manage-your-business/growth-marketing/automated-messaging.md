@@ -15,71 +15,39 @@
 
 # Send Automated Messages to Members
 
-> Send automatic DMs and emails when someone joins or leaves your whop, with personalized variables, media, and a chosen team member as the sender.
+> Message members automatically when they join your whop or set their membership to cancel, with the User joins and User leaves automations.
 
-You can set up automated messages on Whop to send personalized DMs and emails when:
+Whop can message members automatically when:
 
-1. Someone joins your whop.
-2. Someone leaves your whop.
+1. Someone joins your whop, with the **User joins** automation.
+2. Someone sets their membership to cancel, with the **User leaves** automation. It's off until you turn it on.
 
-## How to find the Support chats settings
+## Find your automated messages
 
-1. **Open your Dashboard**: From your Whop account, select **Dashboard** on the left side of your screen to access your whop's advanced settings.
-2. **Find Support chats**: Under the **Marketing** section in your sidebar, select **Support chats**.
+1. Open your **Dashboard**.
+2. Select **Settings** at the bottom of the sidebar, then **Automations**.
 
-Here, you'll see two automated message options: User joined and User left.
+**User joins** and **User leaves** are in the list with any automations you created.
 
-## How to set up 'User joined' messages
+## Turn a message on or off
 
-Send welcome messages automatically when new members join your whop. Use this feature to greet new members, share their next steps, or upsell higher-priced offers with a discount code.
+Open **User joins** or **User leaves**. Select **Resume** to turn it on, or **Turn off** to stop it.
 
-### 1. Enable the automation
+## Change a message
 
-Select **Enable automation** on the **User joined** card to activate this automated message.
+### 1. Open the automation
 
-### 2. Set up your automated message
+Select **User joins** or **User leaves**. Each step shows a preview of what members get.
 
-After enabling, you'll see several customization options:
+### 2. Make your change
 
-* **Toggle button**: Turn this on or off anytime (top right)
-* **Message field**: Write the message that's sent to new members
-* **Variables**: Add these variables to personalize the message:
-  * `recipient_name` - Shows their actual name
-  * `whop_name` - Shows your whop's name
-* **Add media**: Upload images or videos to your message
-* **Send email to user when triggered**: Check this box to send users both an email notification and a DM on Whop
-* **Send message as**: Select which team member the message should appear to come from
+Select **Ask AI** and say what to change, such as the wording or a discount code to include. To change who the message comes from, choose another team member on the step. To email members as well, select **Add a step**, then **Send an email**.
 
-### 3. Save your settings
+### 3. Publish your change
 
-Select **Save** to activate your User joined automation.
+Select **Publish**. Publishing needs Economic Intelligence turned on for your business. If it's off, Whop asks you to turn it on first.
 
-## How to set up 'User left' messages
-
-Send a message when someone leaves your whop and decides they don't want to be a member anymore. Use this feature to gather feedback (to learn why they left), or even try entice them back with a discount.
-
-### 1. Enable the automation
-
-Select **Enable automation** on the **User left** card to activate this automated message.
-
-### 2. Set up your automated message
-
-After enabling, you'll see several customization options:
-
-* **Toggle button**: Turn this on or off anytime (top right)
-* **Message field**: Write the message to send to churned members
-* **Variables**: Add these variables to personalize the message:
-  * `recipient_name` - Shows their actual name
-  * `whop_name` - Shows your whop's name
-* **Add media**: Upload images or videos to your message
-* **Send email to user when triggered**: Check this box to send users both an email notification and a DM on Whop
-* **Send message as**: Select which team member the message should appear to come from
-
-### 3. Save your settings
-
-Select **Save** to activate your User left automation.
-
-You can return to these settings anytime to change your messages or turn automated messages on and off.
+To message members at other times, such as after a failed payment or before a trial ends, select **New automation** and choose what it **Starts when**.
 
 
 ## Related topics

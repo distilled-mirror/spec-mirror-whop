@@ -22,9 +22,3 @@
 ## OpenAPI
 
 <!-- OpenAPI source: `post /partners/businesses/{id}/accept_commission_advance`, docs.whop.com/openapi/api-v1-native.json (inlined by docs.whop.com; stripped on download; see specs/openapi.json) -->
-
-## Related topics
-
-- [Partners API](https://docs.whop.com/api-reference/partners/partner.md)
-- [Save CPA Projections](https://docs.whop.com/api-reference/partners/save-cpa-projections.md)
-- [Accept a Partner Referral Request](https://docs.whop.com/api-reference/partner-referral-requests/accept-a-partner-referral-request.md)

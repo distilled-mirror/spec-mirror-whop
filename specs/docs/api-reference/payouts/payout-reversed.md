@@ -25,9 +25,3 @@ Required permissions:
 ## OpenAPI
 
 <!-- OpenAPI source: `webhook payout.reversed`, docs.whop.com/openapi/api-v1-native.json (inlined by docs.whop.com; stripped on download; see specs/openapi.json) -->
-
-## Related topics
-
-- [Webhooks](https://docs.whop.com/developer/guides/webhooks.md)
-- [Update webhook](https://docs.whop.com/api-reference/legacy/webhooks/update-webhook.md)
-- [Card transaction reversed](https://docs.whop.com/api-reference/cards/card-transaction-reversed.md)

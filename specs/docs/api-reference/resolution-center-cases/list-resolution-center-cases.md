@@ -22,9 +22,3 @@
 ## OpenAPI
 
 <!-- OpenAPI source: `get /resolution_center_cases`, docs.whop.com/openapi/api-v1-native.json (inlined by docs.whop.com; stripped on download; see specs/openapi.json) -->
-
-## Related topics
-
-- [List resolution center cases](https://docs.whop.com/api-reference/legacy/resolution-center-cases/list-resolution-center-cases.md)
-- [List Resolution Center Case Events](https://docs.whop.com/api-reference/resolution-center-cases/list-resolution-center-case-events.md)
-- [Resolution Center Cases API](https://docs.whop.com/api-reference/resolution-center-cases/resolution-center-case.md)

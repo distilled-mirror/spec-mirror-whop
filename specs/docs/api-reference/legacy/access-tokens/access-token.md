@@ -40,4 +40,4 @@ headers.
 
 - [Create access token](https://docs.whop.com/api-reference/legacy/access-tokens/create-access-token.md)
 - [Identity Tokens API](https://docs.whop.com/api-reference/identity-tokens/identity-token.md)
-- [Chat Quickstart](https://docs.whop.com/developer/guides/chat/quickstart.md)
+- [Chat Authentication](https://docs.whop.com/developer/guides/chat/authentication.md)

@@ -26,5 +26,5 @@
 ## Related topics
 
 - [Members API](https://docs.whop.com/api-reference/members/member.md)
-- [List Member Notes](https://docs.whop.com/api-reference/members/list-member-notes.md)
 - [Create Member Note](https://docs.whop.com/api-reference/members/create-member-note.md)
+- [List Member Notes](https://docs.whop.com/api-reference/members/list-member-notes.md)

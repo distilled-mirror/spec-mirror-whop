@@ -135,6 +135,11 @@ The managers above this member, nearest first: the member they report to, then t
 > key when listing a partner account's team. `null` when the manager has a
 > profile name or no approved verification, and for other callers.
 >
+> **team\_name** `string | null` *required*
+>
+> The name of the team this manager leads, up to 64 characters. `null` when the
+> team has no name.
+>
 > **user** `object` *required*
 >
 > The user behind the manager's team membership.
@@ -192,6 +197,11 @@ Available options: `owner`, `admin`, `partner`, `sales_manager`, `moderator`, `a
 `joined` for accepted members, `pending` while the invite is pending.
 
 Available options: `joined`, `pending`
+
+**team\_name** `string | null` *required*
+
+The name of the team this member leads, up to 64 characters. `null` when the
+team has no name, and for invites.
 
 **updated\_at** `string` *required*
 
@@ -256,11 +266,13 @@ The user behind this team membership. `null` for an invite sent to an email with
 	"updated_at": "2026-07-01T00:00:00.000Z",
 	"reports_to_id": "ausr_xxxxxxxxxxxxy",
 	"direct_reports_count": 0,
+	"team_name": null,
 	"legal_name": null,
 	"reports_to_chain": [
 		{
 			"id": "ausr_xxxxxxxxxxxxy",
 			"legal_name": "Samuel Lee",
+			"team_name": "Ecommerce",
 			"user": {
 				"id": "user_xxxxxxxxxxxy",
 				"name": "",
@@ -291,10 +303,3 @@ The user behind this team membership. `null` for an invite sent to an email with
 	}
 }
 ```
-
-
-## Related topics
-
-- [Permissions API](https://docs.whop.com/api-reference/permissions/permission.md)
-- [Update Team Member](https://docs.whop.com/api-reference/team-members/update-team-member.md)
-- [List Team Members](https://docs.whop.com/api-reference/team-members/list-team-members.md)

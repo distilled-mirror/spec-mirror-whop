@@ -69,6 +69,36 @@ The business running this campaign, with the name and logo its ads show.
 >
 > Account display name.
 
+**account\_ads\_certifications** `object[]` *required*
+
+The account's approved advertising certifications, one per type, such as its LegitScript certification for prescription drug ads. Set on campaigns you run or can claim for another account. Empty on your own account's campaigns and when the account has none.
+
+> [accordion] Properties
+>
+> **business\_name** `string | null` *required*
+>
+> The business name on the certification.
+>
+> **business\_type** `string | null` *required*
+>
+> The kind of certified business.
+>
+> Available options: `online_pharmacy`, `pharmaceutical_manufacturer`, `telehealth_provider`
+>
+> **certification\_type** `string` *required*
+>
+> The certification, such as `prescription_drug_ads` for a LegitScript certification.
+>
+> Available options: `prescription_drug_ads`
+>
+> **countries** `string[]` *required*
+>
+> Countries the certification covers, as ISO 3166-1 alpha-2 codes.
+>
+> **url** `string | null` *required*
+>
+> The LegitScript-certified website. Every ad on the account links to this domain.
+
 **added\_to\_cart\_value** `number` *required*
 
 USD value attributed to add-to-cart events. Sums the value sent with each
@@ -424,6 +454,15 @@ Whop pixel-attributed view-content events, last-click.
 		"logo_url": "https://img.whop.com/shine-time-auto-detailing-logo.png",
 		"banner_image_url": "https://img.whop.com/shine-time-auto-detailing-banner.png"
 	},
+	"account_ads_certifications": [
+		{
+			"certification_type": "prescription_drug_ads",
+			"business_name": "Example Pharmacy",
+			"url": "https://pharmacy.example.com",
+			"business_type": "online_pharmacy",
+			"countries": ["US", "CA"]
+		}
+	],
 	"added_to_cart_value": 2100,
 	"added_to_carts": 42,
 	"budget_amount": 250,

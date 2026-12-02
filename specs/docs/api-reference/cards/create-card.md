@@ -25,6 +25,6 @@
 
 ## Related topics
 
+- [Create Card Present Session](https://docs.whop.com/api-reference/payment-method-types/create-card-present-session.md)
 - [CardElement](https://docs.whop.com/elements/latest/payments/card.md)
 - [Cards API](https://docs.whop.com/api-reference/cards/card.md)
-- [Payments](https://docs.whop.com/elements/latest/payments/overview.md)

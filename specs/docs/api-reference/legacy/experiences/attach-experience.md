@@ -29,5 +29,5 @@ Required permissions:
 ## Related topics
 
 - [Embedded Chat Channels](https://docs.whop.com/developer/guides/chat/channels.md)
-- [Check Permissions](https://docs.whop.com/api-reference/permissions/check-permissions.md)
 - [Create experience](https://docs.whop.com/api-reference/legacy/experiences/create-experience.md)
+- [Duplicate experience](https://docs.whop.com/api-reference/legacy/experiences/duplicate-experience.md)

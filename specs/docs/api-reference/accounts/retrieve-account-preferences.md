@@ -27,4 +27,4 @@
 
 - [Accounts API](https://docs.whop.com/api-reference/accounts/account.md)
 - [API Versions](https://docs.whop.com/developer/api/versioning.md)
-- [Retrieve Account](https://docs.whop.com/api-reference/accounts/retrieve-account.md)
+- [Retrieve Account Customer Tracking](https://docs.whop.com/api-reference/accounts/retrieve-account-customer-tracking.md)

@@ -77,6 +77,6 @@ Example: `Getting Started`
 
 ## Related topics
 
-- [Delete course chapter](https://docs.whop.com/api-reference/legacy/course-chapters/delete-course-chapter.md)
 - [Retrieve course chapter](https://docs.whop.com/api-reference/legacy/course-chapters/retrieve-course-chapter.md)
 - [Update course chapter](https://docs.whop.com/api-reference/legacy/course-chapters/update-course-chapter.md)
+- [Delete course chapter](https://docs.whop.com/api-reference/legacy/course-chapters/delete-course-chapter.md)

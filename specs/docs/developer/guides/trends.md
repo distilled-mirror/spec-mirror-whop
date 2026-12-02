@@ -17,11 +17,9 @@
 
 > Economic data from payments across Whop: industry revenue, growth, average order value, and customers, free through the API, CLI, and MCP server.
 
-Whop Trends is live revenue and growth data for online businesses, drawn from payments across Whop. It covers about 1,000 industries and thousands of product categories across seven business models, and it's free: no API key, no payment. The numbers describe businesses that sell on Whop, not the whole internet.
-
 <video controls autoPlay muted loop playsInline poster="/images/trends-launch-poster.jpg" src="https://mintcdn.com/whop/PGw4prn7WBst9ISn/how-to-videos/trends-launch.mp4?fit=max&auto=format&n=PGw4prn7WBst9ISn&q=85&s=ef30ae99fb9534600aff7d0e6681d319" alt="Whop Trends launch video: trending industries, market maps, and an industry page" />
 
-Use it to see which markets are growing, how much businesses in a niche earn, and what customers pay. Browse it at [whop.com/trends](https://whop.com/trends/), or follow this guide to pull the same figures into an AI agent, your own code, or your terminal.
+Whop Trends covers about 1,000 industries and thousands of product categories across seven business models. Use it to see which markets are growing, how much businesses in a niche earn, and what customers pay. Browse it at [whop.com/trends](https://whop.com/trends/), or follow this guide to pull the same figures into an AI agent, your own code, or your terminal.
 
 ## Get your first answer
 

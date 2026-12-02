@@ -22,9 +22,3 @@
 ## OpenAPI
 
 <!-- OpenAPI source: `get /payments/{payment_id}/status`, docs.whop.com/openapi/api-v1-native.json (inlined by docs.whop.com; stripped on download; see specs/openapi.json) -->
-
-## Related topics
-
-- [Payments API](https://docs.whop.com/api-reference/payments/payment.md)
-- [Create Payment](https://docs.whop.com/api-reference/payments/create-payment.md)
-- [Retrieve Setup Status](https://docs.whop.com/api-reference/setup-intents/retrieve-setup-status.md)

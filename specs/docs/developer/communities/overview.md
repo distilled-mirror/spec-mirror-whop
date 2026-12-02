@@ -53,4 +53,4 @@ Chat channel, message, forum, forum post, notification. Each is defined in [Core
 
 - [Embedded Chat Channels](https://docs.whop.com/developer/guides/chat/channels.md)
 - [Chat API](https://docs.whop.com/developer/guides/chat.md)
-- [Chat Quickstart](https://docs.whop.com/developer/guides/chat/quickstart.md)
+- [Chat Authentication](https://docs.whop.com/developer/guides/chat/authentication.md)
