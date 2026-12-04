@@ -575,7 +575,7 @@ The payment being disputed.
 > >
 > > **card** `object | null` *required*
 > >
-> > Card, Apple Pay, and Google Pay payments only: the card's network, last four, issuer identification number, expiry, and network transaction id.
+> > Card, Apple Pay, and Google Pay payments only: the card's network, last four, issuer identification number, issuing country, expiry, and network transaction id.
 > >
 > > > [accordion] Properties
 > > >
@@ -598,6 +598,12 @@ The payment being disputed.
 > > > The issuer identification number, also called the BIN: the card's leading six
 > > > or eight digits, which identify the issuing bank. Null when the processor did
 > > > not report it.
+> > >
+> > > **issuing\_country** `string | null` *required*
+> > >
+> > > The country of the bank that issued the card, as an ISO 3166-1 alpha-2 code,
+> > > such as `US`. Null for Apple Pay and Google Pay, for a removed payment method,
+> > > and when the issuing country is not known.
 > > >
 > > > **last4** `string | null` *required*
 > > >
@@ -937,6 +943,7 @@ The variant the disputed payment was made on, prefixed `plan_`.
 				"brand": "visa",
 				"last4": "4242",
 				"issuer_identification_number": "41111111",
+				"issuing_country": "US",
 				"exp_month": 11,
 				"exp_year": 2030,
 				"network_transaction_id": "016153570198200"
@@ -976,6 +983,6 @@ The variant the disputed payment was made on, prefixed `plan_`.
 
 ## Related topics
 
+- [Dispute (Legacy API)](https://docs.whop.com/api-reference/legacy/disputes/dispute.md)
 - [Refunds and Disputes](https://docs.whop.com/developer/guides/refunds-and-disputes.md)
 - [Dispute Alerts API](https://docs.whop.com/api-reference/dispute-alerts/dispute-alert.md)
-- [Dispute](https://docs.whop.com/api-reference/legacy/disputes/dispute.md)

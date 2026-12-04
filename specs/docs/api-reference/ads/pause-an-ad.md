@@ -15,7 +15,7 @@
 
 # Pause an Ad
 
-> Pauses an active ad.
+> Pauses an active ad. Also pauses its ad group when every other ad in the ad group is paused.
 
 
 
@@ -25,6 +25,6 @@
 
 ## Related topics
 
-- [Pause an Ad Campaign](https://docs.whop.com/api-reference/ad-campaigns/pause-an-ad-campaign.md)
 - [Pause an Ad Group](https://docs.whop.com/api-reference/ad-groups/pause-an-ad-group.md)
+- [Pause an Ad Campaign](https://docs.whop.com/api-reference/ad-campaigns/pause-an-ad-campaign.md)
 - [Ad Campaigns API](https://docs.whop.com/api-reference/ad-campaigns/ad-campaign.md)

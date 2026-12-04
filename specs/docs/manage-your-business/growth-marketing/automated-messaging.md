@@ -41,17 +41,10 @@ Select **User joins** or **User leaves**. Each step shows a preview of what memb
 
 ### 2. Make your change
 
-Select **Ask AI** and say what to change, such as the wording or a discount code to include. To change who the message comes from, choose another team member on the step. To email members as well, select **Add a step**, then **Send an email**.
+Select **Ask AI** and say what to change, such as the wording or a discount code to include. You can switch a send step between email and message. The trigger stays fixed. To change who the message comes from, choose another team member on the step. To add another step, turn on Economic Intelligence. To email members as well, select **Add a step**, then **Send an email**.
 
 ### 3. Publish your change
 
-Select **Publish**. Publishing needs Economic Intelligence turned on for your business. If it's off, Whop asks you to turn it on first.
+Select **Publish**. You can publish your business’s copy of a Whop default without Economic Intelligence.
 
-To message members at other times, such as after a failed payment or before a trial ends, select **New automation** and choose what it **Starts when**.
-
-
-## Related topics
-
-- [Checkout Branding](https://docs.whop.com/manage-your-business/payment-processing/checkout-branding.md)
-- [Team Management](https://docs.whop.com/manage-your-business/team-management/manage-team-roles.md)
-- [Transfer a Membership](https://docs.whop.com/memberships-and-access/accessing-your-purchase/transfer-a-membership.md)
+To message members at other times, such as after a failed payment or before a trial ends, select **New automation** and choose what it **Starts when**. You can save a new automation as a draft. Publishing it requires Economic Intelligence.

@@ -26,5 +26,5 @@
 ## Related topics
 
 - [Memberships API](https://docs.whop.com/api-reference/memberships/membership.md)
-- [Resync access membership](https://docs.whop.com/api-reference/legacy/memberships/resync-access-membership.md)
 - [Resync Membership Access](https://docs.whop.com/api-reference/memberships/resync-membership-access.md)
+- [Memberships](https://docs.whop.com/developer/guides/memberships.md)

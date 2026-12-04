@@ -13,9 +13,13 @@
 > API: send `Authorization: Bearer <API_KEY>` from your server only, and pin a dated version with the `Api-Version-Date` header. OpenAPI spec: https://api.whop.com/api/v1/openapi.json
 > Which API: build on the Current API, whose pages live under https://docs.whop.com/api-reference/ (start at https://docs.whop.com/api-reference/overview.md). Pages under /api-reference/legacy/ are the Legacy API. Use one only when https://docs.whop.com/api-reference/stability.md lists the resource as Legacy-only.
 
-# Update requested permissions
+# Update Requested Permissions (Legacy API)
 
 > Updates the permission requirements for an app
+
+> [!NOTE]
+>
+> This page documents the Legacy API, which is still supported. Before you start a new integration, check [API Stability](https://docs.whop.com/api-reference/stability.md) to see whether a newer version of this resource exists.
 
 Required permissions:
 
@@ -28,6 +32,6 @@ Required permissions:
 
 ## Related topics
 
-- [Update App Permissions](https://docs.whop.com/api-reference/apps/update-app-permissions.md)
-- [Request App Permissions](https://docs.whop.com/developer/guides/permissions.md)
-- [Update app](https://docs.whop.com/api-reference/legacy/apps/update-app.md)
+- [Update App (Legacy API)](https://docs.whop.com/api-reference/legacy/apps/update-app.md)
+- [Update Product (Legacy API)](https://docs.whop.com/api-reference/legacy/products/update-product.md)
+- [Update Webhook (Legacy API)](https://docs.whop.com/api-reference/legacy/webhooks/update-webhook.md)

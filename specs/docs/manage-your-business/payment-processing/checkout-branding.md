@@ -181,10 +181,3 @@ For a free trial, the upcoming renewal email is the trial-ending reminder. Whop 
 This stops the emails in this table. Invoice emails and notices about billing schedule changes still go out, and so do your automated messages.
 
 You can't edit the wording of Whop's emails. To send your own emails, trigger them from [webhooks](https://docs.whop.com/developer/guides/webhooks.md).
-
-
-## Related topics
-
-- [Access Higher Checkout Links](https://docs.whop.com/manage-your-business/payment-processing/access-higher-checkout-links.md)
-- [Create Checkout Links for Your Products](https://docs.whop.com/payments/create-checkout-link.md)
-- [Create a Checkout Link to Accept Payments](https://docs.whop.com/manage-your-business/payment-processing/create-checkout-link.md)

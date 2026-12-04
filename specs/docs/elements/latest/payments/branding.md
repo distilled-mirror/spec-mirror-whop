@@ -200,10 +200,3 @@ Renders immediately. It has no data to load and no states of its own.
 > [!NOTE]
 >
 > Wrap your app in `<WhopElements getToken={…}>` once, then mount `<Payments>` around the elements. See [Getting started](https://docs.whop.com/elements/latest/getting-started.md) and [Appearance](https://docs.whop.com/elements/latest/appearance.md).
-
-
-## Related topics
-
-- [CardExpiryElement](https://docs.whop.com/elements/latest/payments/cardFields-cardExpiry.md)
-- [CardCvcElement](https://docs.whop.com/elements/latest/payments/cardFields-cardCvc.md)
-- [CardNumberElement](https://docs.whop.com/elements/latest/payments/cardFields-cardNumber.md)

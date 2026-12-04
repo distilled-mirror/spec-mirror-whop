@@ -22,3 +22,9 @@
 ## OpenAPI
 
 <!-- OpenAPI source: `get /stats/reports/partner_revenue_lines`, docs.whop.com/openapi/api-v1-native.json (inlined by docs.whop.com; stripped on download; see specs/openapi.json) -->
+
+## Related topics
+
+- [Stats API Reference](https://docs.whop.com/api-reference/stats/stats.md)
+- [Retrieve a Partner](https://docs.whop.com/api-reference/partners/retrieve-a-partner.md)
+- [Retrieve a Partner Referral Request](https://docs.whop.com/api-reference/partner-referral-requests/retrieve-a-partner-referral-request.md)

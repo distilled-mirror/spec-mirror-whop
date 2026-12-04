@@ -13,15 +13,14 @@
 > API: send `Authorization: Bearer <API_KEY>` from your server only, and pin a dated version with the `Api-Version-Date` header. OpenAPI spec: https://api.whop.com/api/v1/openapi.json
 > Which API: build on the Current API, whose pages live under https://docs.whop.com/api-reference/ (start at https://docs.whop.com/api-reference/overview.md). Pages under /api-reference/legacy/ are the Legacy API. Use one only when https://docs.whop.com/api-reference/stability.md lists the resource as Legacy-only.
 
-# Card Transaction
+# Card Transaction (Legacy API)
 
 > A card transaction record.
 
 > [!NOTE]
 >
-> This resource has a successor in the [Whop
-> API](https://docs.whop.com/api-reference/cards/list-card-transactions.md). This page stays fully
-> supported.
+> This page documents the Legacy API. For new integrations, use [Cards
+> API](https://docs.whop.com/api-reference/cards/card).
 
 ```json Example theme={null}
 {
@@ -150,6 +149,6 @@ Example: `6.9`
 
 ## Related topics
 
-- [List Card Transactions](https://docs.whop.com/api-reference/cards/list-card-transactions.md)
-- [Retrieve Card Transaction](https://docs.whop.com/api-reference/cards/retrieve-card-transaction.md)
-- [Card transaction reversed](https://docs.whop.com/api-reference/legacy/card-transactions/card-transaction-reversed.md)
+- [Retrieve Card Transaction (Legacy API)](https://docs.whop.com/api-reference/legacy/card-transactions/retrieve-card-transaction.md)
+- [Card Transaction Updated (Legacy API)](https://docs.whop.com/api-reference/legacy/card-transactions/card-transaction-updated.md)
+- [Card Transaction Created (Legacy API)](https://docs.whop.com/api-reference/legacy/card-transactions/card-transaction-created.md)

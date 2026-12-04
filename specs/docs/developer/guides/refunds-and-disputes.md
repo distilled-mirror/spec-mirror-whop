@@ -497,4 +497,4 @@ Add these from the [Permissions guide](https://docs.whop.com/developer/guides/pe
 
 - [Preferred Settlement Currency](https://docs.whop.com/developer/payouts/preferred-settlement-currency.md)
 - [Collect Payments for Subaccounts](https://docs.whop.com/developer/platforms/collect-payments-for-subaccounts.md)
-- [Payments Overview](https://docs.whop.com/developer/payments/overview.md)
+- [Tap to Pay Troubleshooting and FAQ](https://docs.whop.com/tap-to-pay/troubleshooting.md)

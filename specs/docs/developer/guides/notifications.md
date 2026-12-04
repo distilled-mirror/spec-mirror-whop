@@ -558,6 +558,6 @@ This is useful for social features where you want to show who performed an actio
 
 ## Related topics
 
-- [Create notification](https://docs.whop.com/api-reference/legacy/notifications/create-notification.md)
+- [Create Notification (Legacy API)](https://docs.whop.com/api-reference/legacy/notifications/create-notification.md)
 - [Migrate from Previous Versions](https://docs.whop.com/developer/api/migrate-from-previous-versions.md)
 - [Chat API](https://docs.whop.com/developer/guides/chat.md)

@@ -13,9 +13,13 @@
 > API: send `Authorization: Bearer <API_KEY>` from your server only, and pin a dated version with the `Api-Version-Date` header. OpenAPI spec: https://api.whop.com/api/v1/openapi.json
 > Which API: build on the Current API, whose pages live under https://docs.whop.com/api-reference/ (start at https://docs.whop.com/api-reference/overview.md). Pages under /api-reference/legacy/ are the Legacy API. Use one only when https://docs.whop.com/api-reference/stability.md lists the resource as Legacy-only.
 
-# Setup intent requires action
+# Setup Intent Requires Action (Legacy API)
 
 > Sent when a setup intent is requires action
+
+> [!NOTE]
+>
+> This page documents the Legacy API. For new integrations, use [Setup Intent Requires Action](https://docs.whop.com/api-reference/setup-intents/setup-intent-requires-action.md).
 
 Required permissions:
 
@@ -32,5 +36,5 @@ Required permissions:
 ## Related topics
 
 - [Setup intent requires action](https://docs.whop.com/api-reference/setup-intents/setup-intent-requires-action.md)
-- [API Versions](https://docs.whop.com/developer/api/versioning.md)
-- [Webhooks](https://docs.whop.com/developer/guides/webhooks.md)
+- [Setup Intent (Legacy API)](https://docs.whop.com/api-reference/legacy/setup-intents/setup-intent.md)
+- [Setup Intent Canceled (Legacy API)](https://docs.whop.com/api-reference/legacy/setup-intents/setup-intent-canceled.md)

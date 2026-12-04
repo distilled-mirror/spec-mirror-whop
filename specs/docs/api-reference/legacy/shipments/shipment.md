@@ -13,15 +13,14 @@
 > API: send `Authorization: Bearer <API_KEY>` from your server only, and pin a dated version with the `Api-Version-Date` header. OpenAPI spec: https://api.whop.com/api/v1/openapi.json
 > Which API: build on the Current API, whose pages live under https://docs.whop.com/api-reference/ (start at https://docs.whop.com/api-reference/overview.md). Pages under /api-reference/legacy/ are the Legacy API. Use one only when https://docs.whop.com/api-reference/stability.md lists the resource as Legacy-only.
 
-# Shipment
+# Shipment (Legacy API)
 
 > A physical shipment associated with a payment, including carrier details and tracking information.
 
 > [!NOTE]
 >
-> This resource has a successor in the [Whop
-> API](https://docs.whop.com/api-reference/legacy/shipments/list-shipments.md), the versioned API that
-> new integrations should build on. This page stays fully supported.
+> This page documents the Legacy API. For new integrations, use [Shipments
+> API](https://docs.whop.com/api-reference/shipments/shipment).
 
 ```json Example theme={null}
 {
@@ -102,6 +101,6 @@ Example: `2023-12-01T05:00:00.401Z`
 
 ## Related topics
 
-- [Shipments API](https://docs.whop.com/api-reference/shipments/shipment.md)
-- [List Shipments](https://docs.whop.com/api-reference/shipments/list-shipments.md)
-- [Shipment created](https://docs.whop.com/api-reference/legacy/shipments/shipment-created.md)
+- [Retrieve Shipment (Legacy API)](https://docs.whop.com/api-reference/legacy/shipments/retrieve-shipment.md)
+- [Create Shipment (Legacy API)](https://docs.whop.com/api-reference/legacy/shipments/create-shipment.md)
+- [Shipment Created (Legacy API)](https://docs.whop.com/api-reference/legacy/shipments/shipment-created.md)

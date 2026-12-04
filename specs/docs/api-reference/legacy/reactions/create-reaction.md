@@ -13,9 +13,13 @@
 > API: send `Authorization: Bearer <API_KEY>` from your server only, and pin a dated version with the `Api-Version-Date` header. OpenAPI spec: https://api.whop.com/api/v1/openapi.json
 > Which API: build on the Current API, whose pages live under https://docs.whop.com/api-reference/ (start at https://docs.whop.com/api-reference/overview.md). Pages under /api-reference/legacy/ are the Legacy API. Use one only when https://docs.whop.com/api-reference/stability.md lists the resource as Legacy-only.
 
-# Create reaction
+# Create Reaction (Legacy API)
 
 > Add an emoji reaction or poll vote to a message or forum post. In forums, the reaction is always a like.
+
+> [!NOTE]
+>
+> This page documents the Legacy API, which is still supported. Before you start a new integration, check [API Stability](https://docs.whop.com/api-reference/stability.md) to see whether a newer version of this resource exists.
 
 Required permissions (one of):
 
@@ -32,6 +36,6 @@ Required permissions (one of):
 
 ## Related topics
 
-- [Chat reaction created](https://docs.whop.com/api-reference/legacy/reactions/chat-reaction-created.md)
-- [Create message](https://docs.whop.com/api-reference/legacy/messages/create-message.md)
-- [Reaction](https://docs.whop.com/api-reference/legacy/reactions/reaction.md)
+- [Chat Reaction Created (Legacy API)](https://docs.whop.com/api-reference/legacy/reactions/chat-reaction-created.md)
+- [Create Message (Legacy API)](https://docs.whop.com/api-reference/legacy/messages/create-message.md)
+- [Reaction (Legacy API)](https://docs.whop.com/api-reference/legacy/reactions/reaction.md)

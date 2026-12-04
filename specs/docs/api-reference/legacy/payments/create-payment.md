@@ -13,13 +13,13 @@
 > API: send `Authorization: Bearer <API_KEY>` from your server only, and pin a dated version with the `Api-Version-Date` header. OpenAPI spec: https://api.whop.com/api/v1/openapi.json
 > Which API: build on the Current API, whose pages live under https://docs.whop.com/api-reference/ (start at https://docs.whop.com/api-reference/overview.md). Pages under /api-reference/legacy/ are the Legacy API. Use one only when https://docs.whop.com/api-reference/stability.md lists the resource as Legacy-only.
 
-# Create payment
+# Create Payment (Legacy API)
 
 > Charge a buyer on-session with a `confirmation_token` for the method they selected, or charge an existing member off-session using a stored payment method. You can provide an existing plan or create one inline. The endpoint returns a payment immediately, but processing continues asynchronously. Use webhooks to learn whether it succeeds or fails, and poll the payment's status endpoint for any step the buyer must complete.
 
 > [!NOTE]
 >
-> This page documents the Legacy API. For new integrations, use [Create Payment](https://docs.whop.com/api-reference/payments/create-payment.md) in the Current API.
+> This page documents the Legacy API. For new integrations, use [Create Payment](https://docs.whop.com/api-reference/payments/create-payment.md).
 
 Required permissions:
 
@@ -44,6 +44,6 @@ Required permissions:
 
 ## Related topics
 
-- [Create Payment](https://docs.whop.com/api-reference/payments/create-payment.md)
-- [Create Payment Quote](https://docs.whop.com/api-reference/payment-quotes/create-payment-quote.md)
-- [Payments API](https://docs.whop.com/api-reference/payments/payment.md)
+- [Payment Created (Legacy API)](https://docs.whop.com/api-reference/legacy/payments/payment-created.md)
+- [Create Invoice (Legacy API)](https://docs.whop.com/api-reference/legacy/invoices/create-invoice.md)
+- [Create Shipment (Legacy API)](https://docs.whop.com/api-reference/legacy/shipments/create-shipment.md)

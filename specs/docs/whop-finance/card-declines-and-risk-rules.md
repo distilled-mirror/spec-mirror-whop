@@ -129,10 +129,3 @@ Whop Cards block certain merchant category codes and specific merchants by defau
 > [card] [Whop Cards](https://docs.whop.com/whop-finance/cards.md)
 >
 > Spend your balance instantly and earn cashback on select merchants
-
-
-## Related topics
-
-- [Whop Cards](https://docs.whop.com/whop-finance/cards.md)
-- [Blocked Categories & Merchants](https://docs.whop.com/whop-finance/blocked-categories-and-merchants.md)
-- [Payment Decline Codes Explained](https://docs.whop.com/payments-and-billing/payment-issues/payment-decline-reasons.md)

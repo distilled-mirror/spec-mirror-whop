@@ -151,9 +151,11 @@ Event notifications pushed to your server as things happen.
 
 Aggregated financial, audience, and traffic reporting.
 
-`time-series`: `list` (the metric catalog) · `get` (one metric, with filters, breakdowns, and intervals)
+`list` (the metrics of the new stats system)
 
-`reports`: `list` · `platform_trends`
+`time-series`: `build` (a time series of the metrics you name) · `get` (one metric, with filters, breakdowns, and intervals)
+
+`reports`: `build` · `platform_trends`
 
 Array flags repeat (`--ad_campaign_ids adcamp_a --ad_campaign_ids adcamp_b`). Object flags take JSON, such as the ordered steps of a funnel:
 

@@ -13,9 +13,13 @@
 > API: send `Authorization: Bearer <API_KEY>` from your server only, and pin a dated version with the `Api-Version-Date` header. OpenAPI spec: https://api.whop.com/api/v1/openapi.json
 > Which API: build on the Current API, whose pages live under https://docs.whop.com/api-reference/ (start at https://docs.whop.com/api-reference/overview.md). Pages under /api-reference/legacy/ are the Legacy API. Use one only when https://docs.whop.com/api-reference/stability.md lists the resource as Legacy-only.
 
-# Update evidence
+# Update Evidence (Legacy API)
 
 > Update a dispute with evidence data to attempt to win the dispute.
+
+> [!NOTE]
+>
+> This page documents the Legacy API, which is still supported. Before you start a new integration, check [API Stability](https://docs.whop.com/api-reference/stability.md) to see whether a newer version of this resource exists.
 
 Required permissions:
 
@@ -35,6 +39,6 @@ Required permissions:
 
 ## Related topics
 
-- [Whop CLI Commands](https://docs.whop.com/cli/commands.md)
-- [Update Dispute](https://docs.whop.com/api-reference/disputes/update-dispute.md)
-- [Dispute updated](https://docs.whop.com/api-reference/disputes/dispute-updated.md)
+- [Submit Evidence (Legacy API)](https://docs.whop.com/api-reference/legacy/disputes/submit-evidence.md)
+- [Update Webhook (Legacy API)](https://docs.whop.com/api-reference/legacy/webhooks/update-webhook.md)
+- [Update Override (Legacy API)](https://docs.whop.com/api-reference/legacy/affiliates/update-override.md)

@@ -25,6 +25,6 @@
 
 ## Related topics
 
-- [List memberships](https://docs.whop.com/api-reference/legacy/memberships/list-memberships.md)
+- [List Memberships (Legacy API)](https://docs.whop.com/api-reference/legacy/memberships/list-memberships.md)
 - [Memberships API](https://docs.whop.com/api-reference/memberships/membership.md)
 - [Retrieve Membership](https://docs.whop.com/api-reference/memberships/retrieve-membership.md)

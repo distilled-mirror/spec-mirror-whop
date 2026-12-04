@@ -109,10 +109,3 @@ If you encounter content or behavior that violates these guidelines, follow [Rep
 > [card] [Account suspensions](https://docs.whop.com/trust-and-safety/suspensions/account-suspensions.md)
 >
 > Learn what happens when an account is suspended and how appeals work.
-
-
-## Related topics
-
-- [Prohibited Businesses](https://docs.whop.com/trust-and-safety/trust-safety-overview/what-is-not-allowed-on-whop.md)
-- [Paid Groups](https://docs.whop.com/supported-business-models/paid-groups.md)
-- [Account Suspensions](https://docs.whop.com/trust-and-safety/suspensions/account-suspensions.md)

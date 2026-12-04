@@ -41,10 +41,3 @@ event.
 
 Copy your product checkout link and share it anywhere—your website, socials,
 email, or DMs.
-
-
-## Related topics
-
-- [Brick and Mortar](https://docs.whop.com/supported-business-models/brick-and-mortar.md)
-- [Newsletters](https://docs.whop.com/supported-business-models/newsletters.md)
-- [Whop Ads](https://docs.whop.com/manage-your-business/growth-marketing/ads.md)

@@ -74,10 +74,3 @@ If you enter more than you have left of your daily instant limit, the withdraw s
 > [card] [Troubleshoot payouts](https://docs.whop.com/manage-your-business/manage-payouts/troubleshoot-payouts.md)
 >
 > Check payout statuses and fix failed payouts.
-
-
-## Related topics
-
-- [Payout Methods](https://docs.whop.com/manage-your-business/manage-payouts/payout-methods.md)
-- [Account Suspensions](https://docs.whop.com/trust-and-safety/suspensions/account-suspensions.md)
-- [Whop Cards](https://docs.whop.com/whop-finance/cards.md)

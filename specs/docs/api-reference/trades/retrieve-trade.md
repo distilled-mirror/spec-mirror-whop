@@ -22,3 +22,9 @@
 ## OpenAPI
 
 <!-- OpenAPI source: `get /trades/{id}`, docs.whop.com/openapi/api-v1-native.json (inlined by docs.whop.com; stripped on download; see specs/openapi.json) -->
+
+## Related topics
+
+- [Trades API](https://docs.whop.com/api-reference/trades/trade.md)
+- [Retrieve User](https://docs.whop.com/api-reference/users/retrieve-user.md)
+- [Retrieve Account](https://docs.whop.com/api-reference/accounts/retrieve-account.md)

@@ -699,6 +699,6 @@ Each override includes a `total_referral_earnings_usd` field that reflects cumul
 
 ## Related topics
 
-- [Affiliate](https://docs.whop.com/api-reference/legacy/affiliates/affiliate.md)
-- [Create affiliate](https://docs.whop.com/api-reference/legacy/affiliates/create-affiliate.md)
-- [Archive affiliate](https://docs.whop.com/api-reference/legacy/affiliates/archive-affiliate.md)
+- [List Product Affiliates](https://docs.whop.com/api-reference/product-affiliates/list-product-affiliates.md)
+- [Product Affiliates API](https://docs.whop.com/api-reference/product-affiliates/product-affiliate.md)
+- [Assign Affiliate to Membership](https://docs.whop.com/api-reference/memberships/assign-affiliate-to-membership.md)

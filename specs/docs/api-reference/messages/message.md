@@ -19,6 +19,8 @@
 
 Use the Messages API to [send](https://docs.whop.com/api-reference/messages/send-message.md), [edit](https://docs.whop.com/api-reference/messages/update-message.md), [delete](https://docs.whop.com/api-reference/messages/delete-message.md) and [pin](https://docs.whop.com/api-reference/messages/pin-message.md) messages. [List a channel's messages](https://docs.whop.com/api-reference/messages/list-messages.md) to read its history and to sync edits and deletions. You can also [react](https://docs.whop.com/api-reference/messages/react-to-message.md) with an emoji, [list who reacted](https://docs.whop.com/api-reference/messages/list-message-reactions.md), and [vote](https://docs.whop.com/api-reference/messages/vote-on-message.md) once on a poll. Each message shows its reaction and vote counts and whether you reacted or voted, but not who else voted.
 
+[Search messages](https://docs.whop.com/api-reference/messages/search-messages.md) across your chats and direct messages with optional account, experience, or channel filters. An account filter includes only chat messages and direct messages belonging to that account.
+
 ## Endpoints
 
 | Endpoint | Request |
@@ -26,6 +28,7 @@ Use the Messages API to [send](https://docs.whop.com/api-reference/messages/send
 | [List Messages](https://docs.whop.com/api-reference/messages/list-messages.md) | GET `/messages` |
 | [Retrieve Message](https://docs.whop.com/api-reference/messages/retrieve-message.md) | GET `/messages/{id}` |
 | [List Message Reactions](https://docs.whop.com/api-reference/messages/list-message-reactions.md) | GET `/messages/{id}/reactions` |
+| [Search Messages](https://docs.whop.com/api-reference/messages/search-messages.md) | GET `/messages/search` |
 | [Send Message](https://docs.whop.com/api-reference/messages/send-message.md) | POST `/messages` |
 | [Pin Message](https://docs.whop.com/api-reference/messages/pin-message.md) | POST `/messages/{id}/pin` |
 | [React to Message](https://docs.whop.com/api-reference/messages/react-to-message.md) | POST `/messages/{id}/react` |
@@ -584,6 +587,11 @@ deleted
 >
 > The Unicode emoji for an emoji reaction. For other reaction kinds, the reaction's value.
 
+**reply\_count** `integer` *required*
+
+Number of direct replies in the same channel, excluding deleted replies. Zero
+for a deleted message.
+
 **replying\_to\_message** `object | null`
 
 The replied-to message. Omitted unless `include_replying_to_message=true`.
@@ -736,6 +744,7 @@ Experience view count. `null` for DM-backed channels.
 			"reacted": false
 		}
 	],
+	"reply_count": 3,
 	"view_count": 182,
 	"external_message": null,
 	"automation": null,
@@ -748,6 +757,6 @@ Experience view count. `null` for DM-backed channels.
 
 ## Related topics
 
+- [Message (Legacy API)](https://docs.whop.com/api-reference/legacy/messages/message.md)
 - [Chat API](https://docs.whop.com/developer/guides/chat.md)
-- [Message](https://docs.whop.com/api-reference/legacy/messages/message.md)
-- [API Versions](https://docs.whop.com/developer/api/versioning.md)
+- [Delete Message (Legacy API)](https://docs.whop.com/api-reference/legacy/messages/delete-message.md)

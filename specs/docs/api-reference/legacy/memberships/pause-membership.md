@@ -13,13 +13,13 @@
 > API: send `Authorization: Bearer <API_KEY>` from your server only, and pin a dated version with the `Api-Version-Date` header. OpenAPI spec: https://api.whop.com/api/v1/openapi.json
 > Which API: build on the Current API, whose pages live under https://docs.whop.com/api-reference/ (start at https://docs.whop.com/api-reference/overview.md). Pages under /api-reference/legacy/ are the Legacy API. Use one only when https://docs.whop.com/api-reference/stability.md lists the resource as Legacy-only.
 
-# Pause membership
+# Pause Membership (Legacy API)
 
 > Pause a membership's recurring payments. The customer retains access but will not be charged until the membership is resumed.
 
 > [!NOTE]
 >
-> This page documents the Legacy API. For new integrations, use [Pause Membership](https://docs.whop.com/api-reference/memberships/pause-membership.md) in the Current API.
+> This page documents the Legacy API. For new integrations, use [Pause Membership](https://docs.whop.com/api-reference/memberships/pause-membership.md).
 
 Required permissions:
 
@@ -34,6 +34,6 @@ Required permissions:
 
 ## Related topics
 
-- [Pause Membership](https://docs.whop.com/api-reference/memberships/pause-membership.md)
-- [Memberships API](https://docs.whop.com/api-reference/memberships/membership.md)
-- [Zapier](https://docs.whop.com/third-party-integrations/zapier.md)
+- [Membership (Legacy API)](https://docs.whop.com/api-reference/legacy/memberships/membership.md)
+- [Membership Activated (Legacy API)](https://docs.whop.com/api-reference/legacy/memberships/membership-activated.md)
+- [Retrieve Membership (Legacy API)](https://docs.whop.com/api-reference/legacy/memberships/retrieve-membership.md)

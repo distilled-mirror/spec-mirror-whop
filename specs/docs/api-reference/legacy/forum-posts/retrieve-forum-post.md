@@ -13,9 +13,13 @@
 > API: send `Authorization: Bearer <API_KEY>` from your server only, and pin a dated version with the `Api-Version-Date` header. OpenAPI spec: https://api.whop.com/api/v1/openapi.json
 > Which API: build on the Current API, whose pages live under https://docs.whop.com/api-reference/ (start at https://docs.whop.com/api-reference/overview.md). Pages under /api-reference/legacy/ are the Legacy API. Use one only when https://docs.whop.com/api-reference/stability.md lists the resource as Legacy-only.
 
-# Retrieve forum post
+# Retrieve Forum Post (Legacy API)
 
 > Retrieves the details of an existing forum post.
+
+> [!NOTE]
+>
+> This page documents the Legacy API, which is still supported. Before you start a new integration, check [API Stability](https://docs.whop.com/api-reference/stability.md) to see whether a newer version of this resource exists.
 
 Required permissions:
 
@@ -28,6 +32,6 @@ Required permissions:
 
 ## Related topics
 
-- [Retrieve forum](https://docs.whop.com/api-reference/legacy/forums/retrieve-forum.md)
-- [Forum Post](https://docs.whop.com/api-reference/legacy/forum-posts/forum-post.md)
-- [List forum posts](https://docs.whop.com/api-reference/legacy/forum-posts/list-forum-posts.md)
+- [Retrieve Forum (Legacy API)](https://docs.whop.com/api-reference/legacy/forums/retrieve-forum.md)
+- [Forum Post (Legacy API)](https://docs.whop.com/api-reference/legacy/forum-posts/forum-post.md)
+- [List Forum Posts (Legacy API)](https://docs.whop.com/api-reference/legacy/forum-posts/list-forum-posts.md)

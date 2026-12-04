@@ -50,6 +50,24 @@ When upgrading, review every entry after your current pin through your target ve
 
 The TypeScript SDK releases listed below use the API version in that entry by default. Overriding `apiVersionDate` changes the response version, but not the SDK types.
 
+**2026-12-03-2**
+
+Financial reports group Whop Levels activity under `levels` and card activity under `cards`
+
+Financial-report rows for Whop Levels now use the `levels` grouping. That covers the rows that used `levels_points`, the `levels_rebate` rows that used `wallets_and_balance`, and the `marketing_expense` rows that used `operational_costs`. Rows for Whop cards now use the `cards` grouping. That covers the rows that used `card_spend`, and the card load, card unload and card interchange rows that used `crypto`.
+
+**2026-12-03-1**
+
+Team members and accounts group report counts under `reports`
+
+On [team members](https://docs.whop.com/api-reference/team-members/team-member) and [accounts](https://docs.whop.com/api-reference/accounts/account), `direct_reports_count` is now a `reports` object. Read `reports.direct_count` for direct reports and `reports.total_count` for everyone at every level.
+
+**2026-12-03**
+
+The stats endpoints serve the new stats system
+
+[List metrics](https://docs.whop.com/api-reference/stats/list-metrics.md) (`GET /stats`) lists the metrics of the new stats system, with each property as a `key` and a `description`. [Build time series](https://docs.whop.com/api-reference/stats/build-time-series.md) (`GET /stats/time_series`) builds a time series of the `metrics` you name. [Build report](https://docs.whop.com/api-reference/stats/build-report.md) (`GET /stats/reports`) builds a report of the `metrics` you name. Other metrics move to the new system one at a time. Until a metric moves, read it with `GET /stats/time_series/{metric}`. The named reports, such as `GET /stats/reports/platform_trends`, don't change.
+
 **2026-12-01**
 
 Invoices group their quote fields in a `quote` object
@@ -1092,8 +1110,3 @@ Original version
 The original Current API behavior before dated versioning existed.
 
 Requests without `Api-Version-Date` use this version so existing integrations keep working.
-
-
-## Related topics
-
-- [Automations API](https://docs.whop.com/api-reference/automations/automation.md)

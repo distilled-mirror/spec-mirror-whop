@@ -13,9 +13,13 @@
 > API: send `Authorization: Bearer <API_KEY>` from your server only, and pin a dated version with the `Api-Version-Date` header. OpenAPI spec: https://api.whop.com/api/v1/openapi.json
 > Which API: build on the Current API, whose pages live under https://docs.whop.com/api-reference/ (start at https://docs.whop.com/api-reference/overview.md). Pages under /api-reference/legacy/ are the Legacy API. Use one only when https://docs.whop.com/api-reference/stability.md lists the resource as Legacy-only.
 
-# List course lessons
+# List Course Lessons (Legacy API)
 
 > Returns a paginated list of lessons within a course or chapter, ordered by position.
+
+> [!NOTE]
+>
+> This page documents the Legacy API, which is still supported. Before you start a new integration, check [API Stability](https://docs.whop.com/api-reference/stability.md) to see whether a newer version of this resource exists.
 
 Required permissions:
 
@@ -28,6 +32,6 @@ Required permissions:
 
 ## Related topics
 
-- [List course lesson interactions](https://docs.whop.com/api-reference/legacy/course-lesson-interactions/list-course-lesson-interactions.md)
-- [List courses](https://docs.whop.com/api-reference/legacy/courses/list-courses.md)
-- [List course students](https://docs.whop.com/api-reference/legacy/course-students/list-course-students.md)
+- [List Course Lesson Interactions (Legacy API)](https://docs.whop.com/api-reference/legacy/course-lesson-interactions/list-course-lesson-interactions.md)
+- [List Courses (Legacy API)](https://docs.whop.com/api-reference/legacy/courses/list-courses.md)
+- [List Course Students (Legacy API)](https://docs.whop.com/api-reference/legacy/course-students/list-course-students.md)

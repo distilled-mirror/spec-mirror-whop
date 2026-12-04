@@ -13,13 +13,13 @@
 > API: send `Authorization: Bearer <API_KEY>` from your server only, and pin a dated version with the `Api-Version-Date` header. OpenAPI spec: https://api.whop.com/api/v1/openapi.json
 > Which API: build on the Current API, whose pages live under https://docs.whop.com/api-reference/ (start at https://docs.whop.com/api-reference/overview.md). Pages under /api-reference/legacy/ are the Legacy API. Use one only when https://docs.whop.com/api-reference/stability.md lists the resource as Legacy-only.
 
-# List apps
+# List Apps (Legacy API)
 
 > Returns a paginated list of apps on the Whop platform, with optional filtering by company, type, view support, and search query.
 
 > [!NOTE]
 >
-> This page documents the Legacy API. For new integrations, use [List Apps](https://docs.whop.com/api-reference/apps/list-apps.md) in the Current API.
+> This page documents the Legacy API. For new integrations, use [List Apps](https://docs.whop.com/api-reference/apps/list-apps.md).
 
 
 ## OpenAPI
@@ -28,6 +28,6 @@
 
 ## Related topics
 
-- [List Apps](https://docs.whop.com/api-reference/apps/list-apps.md)
-- [List App Installations](https://docs.whop.com/api-reference/app-installations/list-app-installations.md)
-- [List App Categories](https://docs.whop.com/api-reference/apps/list-app-categories.md)
+- [List App Builds (Legacy API)](https://docs.whop.com/api-reference/legacy/app-builds/list-app-builds.md)
+- [List Experiences (Legacy API)](https://docs.whop.com/api-reference/legacy/experiences/list-experiences.md)
+- [List Webhooks (Legacy API)](https://docs.whop.com/api-reference/legacy/webhooks/list-webhooks.md)

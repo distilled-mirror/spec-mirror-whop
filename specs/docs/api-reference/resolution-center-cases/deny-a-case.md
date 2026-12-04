@@ -22,3 +22,9 @@
 ## OpenAPI
 
 <!-- OpenAPI source: `post /resolution_center_cases/{id}/deny`, docs.whop.com/openapi/api-v1-native.json (inlined by docs.whop.com; stripped on download; see specs/openapi.json) -->
+
+## Related topics
+
+- [Resolution Center Cases API](https://docs.whop.com/api-reference/resolution-center-cases/resolution-center-case.md)
+- [Request Information from the Customer](https://docs.whop.com/api-reference/resolution-center-cases/request-information-from-the-customer.md)
+- [Whop CLI Commands](https://docs.whop.com/cli/commands.md)

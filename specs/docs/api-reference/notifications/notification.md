@@ -211,6 +211,6 @@ Topic category the notification belongs to, used for grouping and preference man
 
 ## Related topics
 
-- [Create notification](https://docs.whop.com/api-reference/legacy/notifications/create-notification.md)
+- [Create Notification (Legacy API)](https://docs.whop.com/api-reference/legacy/notifications/create-notification.md)
 - [List Notifications](https://docs.whop.com/api-reference/notifications/list-notifications.md)
 - [Send Notification](https://docs.whop.com/api-reference/notifications/send-notification.md)

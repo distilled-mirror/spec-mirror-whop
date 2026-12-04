@@ -13,13 +13,13 @@
 > API: send `Authorization: Bearer <API_KEY>` from your server only, and pin a dated version with the `Api-Version-Date` header. OpenAPI spec: https://api.whop.com/api/v1/openapi.json
 > Which API: build on the Current API, whose pages live under https://docs.whop.com/api-reference/ (start at https://docs.whop.com/api-reference/overview.md). Pages under /api-reference/legacy/ are the Legacy API. Use one only when https://docs.whop.com/api-reference/stability.md lists the resource as Legacy-only.
 
-# List fees
+# List Fees (Legacy API)
 
 > Returns the list of fees associated with a specific payment, including platform fees and processing fees.
 
 > [!NOTE]
 >
-> This page documents the Legacy API. For new integrations, use [List Payment Fees](https://docs.whop.com/api-reference/payments/list-payment-fees.md) in the Current API.
+> This page documents the Legacy API. For new integrations, use [List Payment Fees](https://docs.whop.com/api-reference/payments/list-payment-fees.md).
 
 Required permissions:
 
@@ -32,6 +32,6 @@ Required permissions:
 
 ## Related topics
 
-- [List fee markups](https://docs.whop.com/api-reference/legacy/fee-markups/list-fee-markups.md)
-- [List Payment Fees](https://docs.whop.com/api-reference/payments/list-payment-fees.md)
-- [List Financial Activity](https://docs.whop.com/api-reference/ledgers/list-financial-activity.md)
+- [List Fee Markups (Legacy API)](https://docs.whop.com/api-reference/legacy/fee-markups/list-fee-markups.md)
+- [List Payments (Legacy API)](https://docs.whop.com/api-reference/legacy/payments/list-payments.md)
+- [List Overrides (Legacy API)](https://docs.whop.com/api-reference/legacy/affiliates/list-overrides.md)

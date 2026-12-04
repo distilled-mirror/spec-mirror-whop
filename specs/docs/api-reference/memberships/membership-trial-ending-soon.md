@@ -30,6 +30,6 @@ Required permissions:
 
 ## Related topics
 
-- [Membership trial ending soon](https://docs.whop.com/api-reference/legacy/memberships/membership-trial-ending-soon.md)
+- [Membership Trial Ending Soon (Legacy API)](https://docs.whop.com/api-reference/legacy/memberships/membership-trial-ending-soon.md)
 - [Create Automation](https://docs.whop.com/api-reference/automations/create-automation.md)
 - [Update Automation](https://docs.whop.com/api-reference/automations/update-automation.md)

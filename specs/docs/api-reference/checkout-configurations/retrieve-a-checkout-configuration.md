@@ -25,6 +25,6 @@
 
 ## Related topics
 
-- [Retrieve checkout configuration](https://docs.whop.com/api-reference/legacy/checkout-configurations/retrieve-checkout-configuration.md)
+- [Retrieve Checkout Configuration (Legacy API)](https://docs.whop.com/api-reference/legacy/checkout-configurations/retrieve-checkout-configuration.md)
 - [Checkout Configurations API](https://docs.whop.com/api-reference/checkout-configurations/checkout-configuration.md)
-- [Checkout Configuration](https://docs.whop.com/api-reference/legacy/checkout-configurations/checkout-configuration.md)
+- [Delete a Checkout Configuration](https://docs.whop.com/api-reference/checkout-configurations/delete-a-checkout-configuration.md)

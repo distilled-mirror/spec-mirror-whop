@@ -22,3 +22,9 @@
 ## OpenAPI
 
 <!-- OpenAPI source: `post /payment_quotes`, docs.whop.com/openapi/api-v1-native.json (inlined by docs.whop.com; stripped on download; see specs/openapi.json) -->
+
+## Related topics
+
+- [Payment Quotes API](https://docs.whop.com/api-reference/payment-quotes/payment-quote.md)
+- [API Versions](https://docs.whop.com/developer/api/versioning.md)
+- [Create Payment](https://docs.whop.com/api-reference/payments/create-payment.md)

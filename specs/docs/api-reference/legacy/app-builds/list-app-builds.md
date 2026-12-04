@@ -13,13 +13,13 @@
 > API: send `Authorization: Bearer <API_KEY>` from your server only, and pin a dated version with the `Api-Version-Date` header. OpenAPI spec: https://api.whop.com/api/v1/openapi.json
 > Which API: build on the Current API, whose pages live under https://docs.whop.com/api-reference/ (start at https://docs.whop.com/api-reference/overview.md). Pages under /api-reference/legacy/ are the Legacy API. Use one only when https://docs.whop.com/api-reference/stability.md lists the resource as Legacy-only.
 
-# List app builds
+# List App Builds (Legacy API)
 
 > Returns a paginated list of build artifacts for a given app, with optional filtering by platform, status, and creation date.
 
 > [!NOTE]
 >
-> This page documents the Legacy API. For new integrations, use [List App Builds](https://docs.whop.com/api-reference/app-builds/list-app-builds.md) in the Current API.
+> This page documents the Legacy API. For new integrations, use [List App Builds](https://docs.whop.com/api-reference/app-builds/list-app-builds.md).
 
 Required permissions:
 
@@ -32,6 +32,6 @@ Required permissions:
 
 ## Related topics
 
-- [List App Builds](https://docs.whop.com/api-reference/app-builds/list-app-builds.md)
 - [App Builds API](https://docs.whop.com/api-reference/app-builds/app-build.md)
-- [List Apps](https://docs.whop.com/api-reference/apps/list-apps.md)
+- [List Apps (Legacy API)](https://docs.whop.com/api-reference/legacy/apps/list-apps.md)
+- [Create App Build (Legacy API)](https://docs.whop.com/api-reference/legacy/app-builds/create-app-build.md)

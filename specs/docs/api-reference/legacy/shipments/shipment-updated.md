@@ -13,9 +13,13 @@
 > API: send `Authorization: Bearer <API_KEY>` from your server only, and pin a dated version with the `Api-Version-Date` header. OpenAPI spec: https://api.whop.com/api/v1/openapi.json
 > Which API: build on the Current API, whose pages live under https://docs.whop.com/api-reference/ (start at https://docs.whop.com/api-reference/overview.md). Pages under /api-reference/legacy/ are the Legacy API. Use one only when https://docs.whop.com/api-reference/stability.md lists the resource as Legacy-only.
 
-# Shipment updated
+# Shipment Updated (Legacy API)
 
 > Sent when a shipment is updated
+
+> [!NOTE]
+>
+> This page documents the Legacy API. For new integrations, use [Shipment Updated](https://docs.whop.com/api-reference/shipments/shipment-updated.md).
 
 Required permissions:
 
@@ -30,6 +34,6 @@ Required permissions:
 
 ## Related topics
 
-- [Shipment updated](https://docs.whop.com/api-reference/shipments/shipment-updated.md)
-- [Update Shipment](https://docs.whop.com/api-reference/shipments/update-shipment.md)
-- [Look Up Shipment](https://docs.whop.com/api-reference/shipments/look-up-shipment.md)
+- [Shipment Created (Legacy API)](https://docs.whop.com/api-reference/legacy/shipments/shipment-created.md)
+- [Retrieve Shipment (Legacy API)](https://docs.whop.com/api-reference/legacy/shipments/retrieve-shipment.md)
+- [Create Shipment (Legacy API)](https://docs.whop.com/api-reference/legacy/shipments/create-shipment.md)

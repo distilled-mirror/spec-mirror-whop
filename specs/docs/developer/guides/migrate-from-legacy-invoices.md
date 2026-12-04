@@ -194,5 +194,5 @@ Native invoices can also be `authorized`, `pending`, or `unresolved`. Treat thes
 ## Related topics
 
 - [Legacy Invoice](https://docs.whop.com/api-reference/legacy/invoices/legacy-invoice.md)
-- [Invoices](https://docs.whop.com/developer/guides/invoices.md)
-- [Delete invoice](https://docs.whop.com/api-reference/legacy/invoices/delete-invoice.md)
+- [Create Invoice (Legacy API)](https://docs.whop.com/api-reference/legacy/invoices/create-invoice.md)
+- [Delete Invoice (Legacy API)](https://docs.whop.com/api-reference/legacy/invoices/delete-invoice.md)

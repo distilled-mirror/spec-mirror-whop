@@ -13,13 +13,13 @@
 > API: send `Authorization: Bearer <API_KEY>` from your server only, and pin a dated version with the `Api-Version-Date` header. OpenAPI spec: https://api.whop.com/api/v1/openapi.json
 > Which API: build on the Current API, whose pages live under https://docs.whop.com/api-reference/ (start at https://docs.whop.com/api-reference/overview.md). Pages under /api-reference/legacy/ are the Legacy API. Use one only when https://docs.whop.com/api-reference/stability.md lists the resource as Legacy-only.
 
-# Refund payment
+# Refund Payment (Legacy API)
 
 > Issue a full or partial refund for a payment. The refund is processed through the original payment processor and the membership status is updated accordingly.
 
 > [!NOTE]
 >
-> This page documents the Legacy API. For new integrations, use [Refund Payment](https://docs.whop.com/api-reference/payments/refund-payment.md) in the Current API.
+> This page documents the Legacy API. For new integrations, use [Refund Payment](https://docs.whop.com/api-reference/payments/refund-payment.md).
 
 Required permissions:
 
@@ -41,6 +41,6 @@ Required permissions:
 
 ## Related topics
 
-- [Refund Payment](https://docs.whop.com/api-reference/payments/refund-payment.md)
-- [Refunds and Disputes](https://docs.whop.com/developer/guides/refunds-and-disputes.md)
-- [Refunds API](https://docs.whop.com/api-reference/refunds/refund.md)
+- [Refund (Legacy API)](https://docs.whop.com/api-reference/legacy/refunds/refund.md)
+- [Refund Created (Legacy API)](https://docs.whop.com/api-reference/legacy/refunds/refund-created.md)
+- [Refund Updated (Legacy API)](https://docs.whop.com/api-reference/legacy/refunds/refund-updated.md)

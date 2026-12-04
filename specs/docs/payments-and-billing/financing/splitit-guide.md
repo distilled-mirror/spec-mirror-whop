@@ -181,10 +181,3 @@ Refunds and leftover installment cancellations for Splitit purchases go through 
 Request a refund from your [Orders page](https://whop.com/@me/settings/orders/) under your Account Settings.
 
 For help, contact [Whop support](https://whop.com/support).
-
-
-## Related topics
-
-- [Whop Partner Program Guide](https://docs.whop.com/partners.md)
-- [Reserves](https://docs.whop.com/trust-and-safety/account-health/reserves.md)
-- [SeQura Guide](https://docs.whop.com/payments-and-billing/financing/sequra-guide.md)

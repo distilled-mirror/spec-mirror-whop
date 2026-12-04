@@ -26,5 +26,5 @@
 ## Related topics
 
 - [Exports API](https://docs.whop.com/api-reference/exports/export.md)
-- [Retrieve webhook](https://docs.whop.com/api-reference/legacy/webhooks/retrieve-webhook.md)
 - [Retrieve Webhook](https://docs.whop.com/api-reference/webhooks/retrieve-webhook.md)
+- [Invoices](https://docs.whop.com/developer/guides/invoices.md)

@@ -127,7 +127,7 @@ that have ended.
 
 The webhook event that enrolls the member it's about, such as `payment.succeeded`. `null` for an automation that only `POST /automations/\{id}/trigger` enrolls into. Fixed once the automation has been published.
 
-Available options: `payment.succeeded`, `payment.failed`, `membership.activated`, `membership.trial_ending_soon`, `membership.cancel_at_period_end_changed`, `member.created`, `invoice.created`, `invoice.paid`, `invoice.past_due`, `refund.created`, `dispute.created`, `resolution_center_case.created`, `resolution_center_case.decided`, `course_lesson_interaction.completed`
+Available options: `payment.succeeded`, `payment.failed`, `membership.activated`, `membership.trial_ending_soon`, `membership.cancel_at_period_end_changed`, `member.created`, `invoice.created`, `invoice.paid`, `invoice.past_due`, `refund.created`, `dispute.created`, `resolution_center_case.created`, `resolution_center_case.decided`, `course_lesson_interaction.completed`, `events.created`
 
 **updated\_at** `string` *required*
 

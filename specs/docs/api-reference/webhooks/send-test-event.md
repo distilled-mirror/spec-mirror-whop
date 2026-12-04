@@ -25,6 +25,6 @@
 
 ## Related topics
 
-- [Send test event](https://docs.whop.com/api-reference/legacy/webhooks/send-test-event.md)
+- [Send Test Event (Legacy API)](https://docs.whop.com/api-reference/legacy/webhooks/send-test-event.md)
 - [Webhooks API](https://docs.whop.com/api-reference/webhooks/webhook.md)
 - [Send Server-Side Events](https://docs.whop.com/developer/ads/events-api.md)

@@ -27,4 +27,4 @@
 
 - [Experiments API](https://docs.whop.com/api-reference/experiments/experiment.md)
 - [Whop CLI Commands](https://docs.whop.com/cli/commands.md)
-- [List Account Recommended Actions](https://docs.whop.com/api-reference/recommended-actions/list-recommended-actions.md)
+- [Activate Experiment](https://docs.whop.com/api-reference/experiments/activate-experiment.md)

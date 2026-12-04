@@ -27,4 +27,4 @@
 
 - [API Keys Reference](https://docs.whop.com/api-reference/api-keys/api-key.md)
 - [Create API Key](https://docs.whop.com/api-reference/api-keys/create-api-key.md)
-- [API Versions](https://docs.whop.com/developer/api/versioning.md)
+- [Update App (Legacy API)](https://docs.whop.com/api-reference/legacy/apps/update-app.md)

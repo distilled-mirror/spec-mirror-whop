@@ -67,10 +67,3 @@ Issue cards to your team in seconds. Set custom spending limits per card to keep
 > [card] [Blocked categories & merchants](https://docs.whop.com/whop-finance/blocked-categories-and-merchants.md)
 >
 > See the merchant categories and merchants that Whop Cards block by default
-
-
-## Related topics
-
-- [Whop Card Supported Regions](https://docs.whop.com/whop-finance/supported-regions.md)
-- [Whop Ads](https://docs.whop.com/manage-your-business/growth-marketing/ads.md)
-- [Card Declines & Risk Rules](https://docs.whop.com/whop-finance/card-declines-and-risk-rules.md)

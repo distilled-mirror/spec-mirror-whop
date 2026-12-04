@@ -25,6 +25,6 @@
 
 ## Related topics
 
-- [Create file](https://docs.whop.com/api-reference/legacy/files/create-file.md)
+- [Create File (Legacy API)](https://docs.whop.com/api-reference/legacy/files/create-file.md)
 - [Create Audience](https://docs.whop.com/api-reference/audiences/create-audience.md)
 - [Files API](https://docs.whop.com/api-reference/files/file.md)

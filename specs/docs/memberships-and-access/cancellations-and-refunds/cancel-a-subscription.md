@@ -40,10 +40,3 @@ After you cancel, you'll still have access until the period you already paid for
 To get money back for the current period, you may need to [request a refund](https://docs.whop.com/memberships-and-access/cancellations-and-refunds/request-a-refund.md) (subject to the creator's refund policy).
 
 If you're leaving Whop entirely, cancel each membership this way first, then [delete your account](https://docs.whop.com/account-settings/account-security/delete-your-account.md).
-
-
-## Related topics
-
-- [Delete Your Account](https://docs.whop.com/account-settings/account-security/delete-your-account.md)
-- [Billing Portal](https://docs.whop.com/payments-and-billing/manage-billing/billing-portal.md)
-- [Failed Subscription Payments](https://docs.whop.com/payments-and-billing/payment-issues/troubleshoot-failed-payments.md)

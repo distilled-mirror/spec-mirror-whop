@@ -13,15 +13,14 @@
 > API: send `Authorization: Bearer <API_KEY>` from your server only, and pin a dated version with the `Api-Version-Date` header. OpenAPI spec: https://api.whop.com/api/v1/openapi.json
 > Which API: build on the Current API, whose pages live under https://docs.whop.com/api-reference/ (start at https://docs.whop.com/api-reference/overview.md). Pages under /api-reference/legacy/ are the Legacy API. Use one only when https://docs.whop.com/api-reference/stability.md lists the resource as Legacy-only.
 
-# Webhook
+# Webhook (Legacy API)
 
 > A webhook endpoint that receives event notifications for a company via HTTP POST.
 
 > [!NOTE]
 >
-> This resource has a successor in the [Whop
-> API](https://docs.whop.com/api-reference/legacy/webhooks/list-webhooks.md), the versioned API that new
-> integrations should build on. This page stays fully supported.
+> This page documents the Legacy API. For new integrations, use [Webhooks
+> API](https://docs.whop.com/api-reference/webhooks/webhook).
 
 ```json Example theme={null}
 {
@@ -105,6 +104,6 @@ Example: `whsec_abc123def456`
 
 ## Related topics
 
-- [Webhooks](https://docs.whop.com/developer/guides/webhooks.md)
-- [Webhooks API](https://docs.whop.com/api-reference/webhooks/webhook.md)
-- [Delete Webhook](https://docs.whop.com/api-reference/webhooks/delete-webhook.md)
+- [Delete Webhook (Legacy API)](https://docs.whop.com/api-reference/legacy/webhooks/delete-webhook.md)
+- [Update Webhook (Legacy API)](https://docs.whop.com/api-reference/legacy/webhooks/update-webhook.md)
+- [Create Webhook (Legacy API)](https://docs.whop.com/api-reference/legacy/webhooks/create-webhook.md)

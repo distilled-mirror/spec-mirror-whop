@@ -29,5 +29,5 @@ Required permissions:
 ## Related topics
 
 - [Update an Ad Campaign](https://docs.whop.com/api-reference/ad-campaigns/update-an-ad-campaign.md)
-- [Update webhook](https://docs.whop.com/api-reference/legacy/webhooks/update-webhook.md)
-- [Create webhook](https://docs.whop.com/api-reference/legacy/webhooks/create-webhook.md)
+- [Update Webhook (Legacy API)](https://docs.whop.com/api-reference/legacy/webhooks/update-webhook.md)
+- [Create Webhook (Legacy API)](https://docs.whop.com/api-reference/legacy/webhooks/create-webhook.md)

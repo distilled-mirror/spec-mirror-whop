@@ -25,6 +25,6 @@
 
 ## Related topics
 
-- [Update app](https://docs.whop.com/api-reference/legacy/apps/update-app.md)
 - [Update App Permissions](https://docs.whop.com/api-reference/apps/update-app-permissions.md)
 - [Update App Installation](https://docs.whop.com/api-reference/app-installations/update-app-installation.md)
+- [Update App (Legacy API)](https://docs.whop.com/api-reference/legacy/apps/update-app.md)

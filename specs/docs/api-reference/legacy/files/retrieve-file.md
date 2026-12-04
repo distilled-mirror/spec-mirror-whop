@@ -13,13 +13,13 @@
 > API: send `Authorization: Bearer <API_KEY>` from your server only, and pin a dated version with the `Api-Version-Date` header. OpenAPI spec: https://api.whop.com/api/v1/openapi.json
 > Which API: build on the Current API, whose pages live under https://docs.whop.com/api-reference/ (start at https://docs.whop.com/api-reference/overview.md). Pages under /api-reference/legacy/ are the Legacy API. Use one only when https://docs.whop.com/api-reference/stability.md lists the resource as Legacy-only.
 
-# Retrieve file
+# Retrieve File (Legacy API)
 
 > Retrieves the details of an existing file.
 
 > [!NOTE]
 >
-> This page documents the Legacy API. For new integrations, use [Retrieve File](https://docs.whop.com/api-reference/files/retrieve-file.md) in the Current API.
+> This page documents the Legacy API. For new integrations, use [Retrieve File](https://docs.whop.com/api-reference/files/retrieve-file.md).
 
 
 ## OpenAPI
@@ -28,6 +28,6 @@
 
 ## Related topics
 
-- [Retrieve File](https://docs.whop.com/api-reference/files/retrieve-file.md)
-- [Files API](https://docs.whop.com/api-reference/files/file.md)
-- [Upload Files Directly](https://docs.whop.com/developer/guides/direct-file-uploads.md)
+- [Retrieve Dispute (Legacy API)](https://docs.whop.com/api-reference/legacy/disputes/retrieve-dispute.md)
+- [Retrieve Forum (Legacy API)](https://docs.whop.com/api-reference/legacy/forums/retrieve-forum.md)
+- [Retrieve Review (Legacy API)](https://docs.whop.com/api-reference/legacy/reviews/retrieve-review.md)

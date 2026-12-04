@@ -13,13 +13,13 @@
 > API: send `Authorization: Bearer <API_KEY>` from your server only, and pin a dated version with the `Api-Version-Date` header. OpenAPI spec: https://api.whop.com/api/v1/openapi.json
 > Which API: build on the Current API, whose pages live under https://docs.whop.com/api-reference/ (start at https://docs.whop.com/api-reference/overview.md). Pages under /api-reference/legacy/ are the Legacy API. Use one only when https://docs.whop.com/api-reference/stability.md lists the resource as Legacy-only.
 
-# List resolution center cases
+# List Resolution Center Cases (Legacy API)
 
 > Returns a paginated list of resolution center cases, with optional filtering by company, status, and creation date.
 
 > [!NOTE]
 >
-> This page documents the Legacy API. For new integrations, use [List Resolution Center Cases](https://docs.whop.com/api-reference/resolution-center-cases/list-resolution-center-cases.md) in the Current API.
+> This page documents the Legacy API. For new integrations, use [List Resolution Center Cases](https://docs.whop.com/api-reference/resolution-center-cases/list-resolution-center-cases.md).
 
 Required permissions:
 
@@ -32,6 +32,6 @@ Required permissions:
 
 ## Related topics
 
-- [List Resolution Center Cases](https://docs.whop.com/api-reference/resolution-center-cases/list-resolution-center-cases.md)
-- [List Resolution Center Case Events](https://docs.whop.com/api-reference/resolution-center-cases/list-resolution-center-case-events.md)
-- [Resolution Center Cases API](https://docs.whop.com/api-reference/resolution-center-cases/resolution-center-case.md)
+- [Resolution Center Case Updated (Legacy API)](https://docs.whop.com/api-reference/legacy/resolution-center-cases/resolution-center-case-updated.md)
+- [Resolution Center Case Created (Legacy API)](https://docs.whop.com/api-reference/legacy/resolution-center-cases/resolution-center-case-created.md)
+- [Resolution Center Case Decided (Legacy API)](https://docs.whop.com/api-reference/legacy/resolution-center-cases/resolution-center-case-decided.md)

@@ -25,6 +25,6 @@
 
 ## Related topics
 
-- [List disputes](https://docs.whop.com/api-reference/legacy/disputes/list-disputes.md)
-- [List dispute alerts](https://docs.whop.com/api-reference/legacy/dispute-alerts/list-dispute-alerts.md)
 - [List Dispute Alerts](https://docs.whop.com/api-reference/dispute-alerts/list-dispute-alerts.md)
+- [List Disputes (Legacy API)](https://docs.whop.com/api-reference/legacy/disputes/list-disputes.md)
+- [Refunds and Disputes](https://docs.whop.com/developer/guides/refunds-and-disputes.md)

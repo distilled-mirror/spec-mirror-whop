@@ -25,3 +25,9 @@ Required permissions:
 ## OpenAPI
 
 <!-- OpenAPI source: `webhook transfer.completed`, docs.whop.com/openapi/api-v1-native.json (inlined by docs.whop.com; stripped on download; see specs/openapi.json) -->
+
+## Related topics
+
+- [Transfers API](https://docs.whop.com/api-reference/transfers/transfer.md)
+- [Transfer created](https://docs.whop.com/api-reference/transfers/transfer-created.md)
+- [Retrieve Transfer](https://docs.whop.com/api-reference/transfers/retrieve-transfer.md)

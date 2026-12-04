@@ -25,6 +25,6 @@
 
 ## Related topics
 
-- [Update invoice](https://docs.whop.com/api-reference/legacy/invoices/update-invoice.md)
 - [Invoices](https://docs.whop.com/developer/guides/invoices.md)
+- [Update Invoice (Legacy API)](https://docs.whop.com/api-reference/legacy/invoices/update-invoice.md)
 - [Invoices API](https://docs.whop.com/api-reference/invoices/invoice.md)

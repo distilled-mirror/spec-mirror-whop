@@ -13,18 +13,18 @@
 > API: send `Authorization: Bearer <API_KEY>` from your server only, and pin a dated version with the `Api-Version-Date` header. OpenAPI spec: https://api.whop.com/api/v1/openapi.json
 > Which API: build on the Current API, whose pages live under https://docs.whop.com/api-reference/ (start at https://docs.whop.com/api-reference/overview.md). Pages under /api-reference/legacy/ are the Legacy API. Use one only when https://docs.whop.com/api-reference/stability.md lists the resource as Legacy-only.
 
-# Generate Verification Document URL
+# Build Time Series
 
-> Generates a short-lived link to download one image that a person sent for an individual verification. Ask for `front`, `back`, or `selfie`. The link always downloads the document that passed the check, whatever its type.
+> Builds a time series of the metrics you name. Each period has one row for each interval. With `breakdown_by`, each period has one row for each interval and value of the property. To get one value for each metric over the period, use `GET /stats/reports`.
 
 
 
 ## OpenAPI
 
-<!-- OpenAPI source: `post /verifications/{id}/generate_document_url`, docs.whop.com/openapi/api-v1-native.json (inlined by docs.whop.com; stripped on download; see specs/openapi.json) -->
+<!-- OpenAPI source: `get /stats/time_series`, docs.whop.com/openapi/api-v1-native.json (inlined by docs.whop.com; stripped on download; see specs/openapi.json) -->
 
 ## Related topics
 
-- [Verifications API](https://docs.whop.com/api-reference/verifications/verification.md)
-- [Retrieve Verification](https://docs.whop.com/api-reference/verifications/retrieve-verification.md)
-- [Verify User Identities with KYC](https://docs.whop.com/developer/verification/overview.md)
+- [API Versions](https://docs.whop.com/developer/api/versioning.md)
+- [Stats API Reference](https://docs.whop.com/api-reference/stats/stats.md)
+- [Stats API](https://docs.whop.com/developer/guides/stats.md)

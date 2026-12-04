@@ -13,9 +13,13 @@
 > API: send `Authorization: Bearer <API_KEY>` from your server only, and pin a dated version with the `Api-Version-Date` header. OpenAPI spec: https://api.whop.com/api/v1/openapi.json
 > Which API: build on the Current API, whose pages live under https://docs.whop.com/api-reference/ (start at https://docs.whop.com/api-reference/overview.md). Pages under /api-reference/legacy/ are the Legacy API. Use one only when https://docs.whop.com/api-reference/stability.md lists the resource as Legacy-only.
 
-# Update promo code
+# Update Promo Code (Legacy API)
 
 > Update whether a promo code can be used at checkout.
+
+> [!NOTE]
+>
+> This page documents the Legacy API, which is still supported. Before you start a new integration, check [API Stability](https://docs.whop.com/api-reference/stability.md) to see whether a newer version of this resource exists.
 
 Required permissions:
 
@@ -29,6 +33,6 @@ Required permissions:
 
 ## Related topics
 
-- [Promo Code](https://docs.whop.com/api-reference/legacy/promo-codes/promo-code.md)
-- [PaymentRequest](https://docs.whop.com/elements/latest/payments/paymentRequest.md)
-- [Promo Codes API](https://docs.whop.com/api-reference/promo-codes/promo-code.md)
+- [Promo Code (Legacy API)](https://docs.whop.com/api-reference/legacy/promo-codes/promo-code.md)
+- [Update Membership (Legacy API)](https://docs.whop.com/api-reference/legacy/memberships/update-membership.md)
+- [Retrieve Promo Code (Legacy API)](https://docs.whop.com/api-reference/legacy/promo-codes/retrieve-promo-code.md)

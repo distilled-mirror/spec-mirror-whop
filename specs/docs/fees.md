@@ -337,10 +337,3 @@ Compare the fees that other platforms charge below. This pricing applies to new 
 | Shopify | [Shopify pricing](https://www.shopify.com/pricing) |
 | Braintree | [braintreepayments.com/pricing](https://www.braintreepayments.com/pricing) |
 | Adyen | [Adyen pricing](https://www.adyen.com/pricing) |
-
-
-## Related topics
-
-- [In-app iOS Purchases](https://docs.whop.com/payments-and-billing/fees/in-app-ios-purchases.md)
-- [Regional Fees](https://docs.whop.com/payments-and-billing/fees/regional-fees.md)
-- [Troubleshoot Payouts](https://docs.whop.com/manage-your-business/manage-payouts/troubleshoot-payouts.md)

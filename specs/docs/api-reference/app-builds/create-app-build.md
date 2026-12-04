@@ -25,6 +25,6 @@
 
 ## Related topics
 
-- [Create app build](https://docs.whop.com/api-reference/legacy/app-builds/create-app-build.md)
+- [Create App Build (Legacy API)](https://docs.whop.com/api-reference/legacy/app-builds/create-app-build.md)
 - [App Builds API](https://docs.whop.com/api-reference/app-builds/app-build.md)
 - [Create App](https://docs.whop.com/api-reference/apps/create-app.md)

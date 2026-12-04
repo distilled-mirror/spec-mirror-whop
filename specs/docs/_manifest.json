@@ -3,7 +3,7 @@
     "https://docs.whop.com/llms.txt",
     "https://docs.whop.com/sitemap.xml"
   ],
-  "count": 1138,
+  "count": 1153,
   "pages": [
     {
       "page": "https://docs.whop.com/account-settings/account-security/delete-your-account",
@@ -4878,6 +4878,14 @@
       ]
     },
     {
+      "page": "https://docs.whop.com/api-reference/messages/search-messages",
+      "markdown": "https://docs.whop.com/api-reference/messages/search-messages.md",
+      "file": "api-reference/messages/search-messages.md",
+      "indexes": [
+        "sitemap"
+      ]
+    },
+    {
       "page": "https://docs.whop.com/api-reference/messages/send-message",
       "markdown": "https://docs.whop.com/api-reference/messages/send-message.md",
       "file": "api-reference/messages/send-message.md",
@@ -5138,6 +5146,14 @@
       "page": "https://docs.whop.com/api-reference/payment-method-types/payment-method-type",
       "markdown": "https://docs.whop.com/api-reference/payment-method-types/payment-method-type.md",
       "file": "api-reference/payment-method-types/payment-method-type.md",
+      "indexes": [
+        "sitemap"
+      ]
+    },
+    {
+      "page": "https://docs.whop.com/api-reference/payment-method-types/request-card-present-onboarding",
+      "markdown": "https://docs.whop.com/api-reference/payment-method-types/request-card-present-onboarding.md",
+      "file": "api-reference/payment-method-types/request-card-present-onboarding.md",
       "indexes": [
         "sitemap"
       ]
@@ -6248,17 +6264,25 @@
       ]
     },
     {
-      "page": "https://docs.whop.com/api-reference/stats/list-reports",
-      "markdown": "https://docs.whop.com/api-reference/stats/list-reports.md",
-      "file": "api-reference/stats/list-reports.md",
+      "page": "https://docs.whop.com/api-reference/stats/build-report",
+      "markdown": "https://docs.whop.com/api-reference/stats/build-report.md",
+      "file": "api-reference/stats/build-report.md",
       "indexes": [
         "sitemap"
       ]
     },
     {
-      "page": "https://docs.whop.com/api-reference/stats/list-time-series-metrics",
-      "markdown": "https://docs.whop.com/api-reference/stats/list-time-series-metrics.md",
-      "file": "api-reference/stats/list-time-series-metrics.md",
+      "page": "https://docs.whop.com/api-reference/stats/build-time-series",
+      "markdown": "https://docs.whop.com/api-reference/stats/build-time-series.md",
+      "file": "api-reference/stats/build-time-series.md",
+      "indexes": [
+        "sitemap"
+      ]
+    },
+    {
+      "page": "https://docs.whop.com/api-reference/stats/list-metrics",
+      "markdown": "https://docs.whop.com/api-reference/stats/list-metrics.md",
+      "file": "api-reference/stats/list-metrics.md",
       "indexes": [
         "sitemap"
       ]
@@ -6747,14 +6771,6 @@
       "page": "https://docs.whop.com/api-reference/verifications/create-verification",
       "markdown": "https://docs.whop.com/api-reference/verifications/create-verification.md",
       "file": "api-reference/verifications/create-verification.md",
-      "indexes": [
-        "sitemap"
-      ]
-    },
-    {
-      "page": "https://docs.whop.com/api-reference/verifications/generate-verification-document-url",
-      "markdown": "https://docs.whop.com/api-reference/verifications/generate-verification-document-url.md",
-      "file": "api-reference/verifications/generate-verification-document-url.md",
       "indexes": [
         "sitemap"
       ]
@@ -8940,6 +8956,110 @@
       "page": "https://docs.whop.com/supported-business-models/saas",
       "markdown": "https://docs.whop.com/supported-business-models/saas.md",
       "file": "supported-business-models/saas.md",
+      "indexes": [
+        "sitemap"
+      ]
+    },
+    {
+      "page": "https://docs.whop.com/tap-to-pay/accept-payments",
+      "markdown": "https://docs.whop.com/tap-to-pay/accept-payments.md",
+      "file": "tap-to-pay/accept-payments.md",
+      "indexes": [
+        "sitemap"
+      ]
+    },
+    {
+      "page": "https://docs.whop.com/tap-to-pay/authentication",
+      "markdown": "https://docs.whop.com/tap-to-pay/authentication.md",
+      "file": "tap-to-pay/authentication.md",
+      "indexes": [
+        "sitemap"
+      ]
+    },
+    {
+      "page": "https://docs.whop.com/tap-to-pay/entitlement",
+      "markdown": "https://docs.whop.com/tap-to-pay/entitlement.md",
+      "file": "tap-to-pay/entitlement.md",
+      "indexes": [
+        "sitemap"
+      ]
+    },
+    {
+      "page": "https://docs.whop.com/tap-to-pay/errors",
+      "markdown": "https://docs.whop.com/tap-to-pay/errors.md",
+      "file": "tap-to-pay/errors.md",
+      "indexes": [
+        "sitemap"
+      ]
+    },
+    {
+      "page": "https://docs.whop.com/tap-to-pay/example-app",
+      "markdown": "https://docs.whop.com/tap-to-pay/example-app.md",
+      "file": "tap-to-pay/example-app.md",
+      "indexes": [
+        "sitemap"
+      ]
+    },
+    {
+      "page": "https://docs.whop.com/tap-to-pay/getting-started",
+      "markdown": "https://docs.whop.com/tap-to-pay/getting-started.md",
+      "file": "tap-to-pay/getting-started.md",
+      "indexes": [
+        "sitemap"
+      ]
+    },
+    {
+      "page": "https://docs.whop.com/tap-to-pay/go-live",
+      "markdown": "https://docs.whop.com/tap-to-pay/go-live.md",
+      "file": "tap-to-pay/go-live.md",
+      "indexes": [
+        "sitemap"
+      ]
+    },
+    {
+      "page": "https://docs.whop.com/tap-to-pay/onboarding",
+      "markdown": "https://docs.whop.com/tap-to-pay/onboarding.md",
+      "file": "tap-to-pay/onboarding.md",
+      "indexes": [
+        "sitemap"
+      ]
+    },
+    {
+      "page": "https://docs.whop.com/tap-to-pay/payment-screen",
+      "markdown": "https://docs.whop.com/tap-to-pay/payment-screen.md",
+      "file": "tap-to-pay/payment-screen.md",
+      "indexes": [
+        "sitemap"
+      ]
+    },
+    {
+      "page": "https://docs.whop.com/tap-to-pay/reference",
+      "markdown": "https://docs.whop.com/tap-to-pay/reference.md",
+      "file": "tap-to-pay/reference.md",
+      "indexes": [
+        "sitemap"
+      ]
+    },
+    {
+      "page": "https://docs.whop.com/tap-to-pay/supported-countries",
+      "markdown": "https://docs.whop.com/tap-to-pay/supported-countries.md",
+      "file": "tap-to-pay/supported-countries.md",
+      "indexes": [
+        "sitemap"
+      ]
+    },
+    {
+      "page": "https://docs.whop.com/tap-to-pay/testing",
+      "markdown": "https://docs.whop.com/tap-to-pay/testing.md",
+      "file": "tap-to-pay/testing.md",
+      "indexes": [
+        "sitemap"
+      ]
+    },
+    {
+      "page": "https://docs.whop.com/tap-to-pay/troubleshooting",
+      "markdown": "https://docs.whop.com/tap-to-pay/troubleshooting.md",
+      "file": "tap-to-pay/troubleshooting.md",
       "indexes": [
         "sitemap"
       ]

@@ -22,3 +22,9 @@
 ## OpenAPI
 
 <!-- OpenAPI source: `post /users/me/passkeys/challenge`, docs.whop.com/openapi/api-v1-native.json (inlined by docs.whop.com; stripped on download; see specs/openapi.json) -->
+
+## Related topics
+
+- [Create Setup Intent](https://docs.whop.com/api-reference/setup-intents/create-setup-intent.md)
+- [Create Variant](https://docs.whop.com/api-reference/variants/create-variant.md)
+- [Create a Checkout Configuration](https://docs.whop.com/api-reference/checkout-configurations/create-a-checkout-configuration.md)

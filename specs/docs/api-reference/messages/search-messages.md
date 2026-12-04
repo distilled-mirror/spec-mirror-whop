@@ -13,12 +13,18 @@
 > API: send `Authorization: Bearer <API_KEY>` from your server only, and pin a dated version with the `Api-Version-Date` header. OpenAPI spec: https://api.whop.com/api/v1/openapi.json
 > Which API: build on the Current API, whose pages live under https://docs.whop.com/api-reference/ (start at https://docs.whop.com/api-reference/overview.md). Pages under /api-reference/legacy/ are the Legacy API. Use one only when https://docs.whop.com/api-reference/stability.md lists the resource as Legacy-only.
 
-# List Time Series Metrics
+# Search Messages
 
-> Lists the metrics you can chart over time, with the unit each reports and the properties you can filter or break it down by. Aggregates that are not bucketed over time are reports, listed at `GET /stats/reports`.
+> Search messages in chats and direct messages accessible to the authenticated user. Select the channel kinds to search with the kind filter. Results use the same message fields as channel history. An account filter includes only chat messages and direct messages belonging to that account. Use a channel filter to search within one chat. Support chats are not included. Search indexes can take time to reflect changes. Changes to chat membership can take up to 60 seconds to affect search access. Pages can contain fewer than `first` messages, or no messages, even when `has_next_page` is `true`. Continue with `end_cursor` and the same filters while `has_next_page` is `true`.
 
 
 
 ## OpenAPI
 
-<!-- OpenAPI source: `get /stats/time_series`, docs.whop.com/openapi/api-v1-native.json (inlined by docs.whop.com; stripped on download; see specs/openapi.json) -->
+<!-- OpenAPI source: `get /messages/search`, docs.whop.com/openapi/api-v1-native.json (inlined by docs.whop.com; stripped on download; see specs/openapi.json) -->
+
+## Related topics
+
+- [Messages API](https://docs.whop.com/api-reference/messages/message.md)
+- [SearchElement](https://docs.whop.com/elements/latest/chat/search.md)
+- [List Message Reactions](https://docs.whop.com/api-reference/messages/list-message-reactions.md)

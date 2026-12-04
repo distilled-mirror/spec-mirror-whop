@@ -114,10 +114,3 @@ The elements this group mounts. Each has its own page:
 > [card] [RfiElement](https://docs.whop.com/elements/latest/verifications/rfi.md)
 >
 > Everything the account still owes compliance, and the forms to answer it. Each row is one group of requirements — grouped by the system that asked, because each relays to its provider once its own items are answered — and pressing it opens that group’s form in place. Rows already with a reviewer are shown but not answerable. Renders an all-clear once nothing is outstanding, so it can sit permanently in a settings page.
-
-
-## Related topics
-
-- [Verification](https://docs.whop.com/api-reference/legacy/verifications/verification.md)
-- [Verifications API](https://docs.whop.com/api-reference/verifications/verification.md)
-- [Create Verification](https://docs.whop.com/api-reference/verifications/create-verification.md)

@@ -13,10 +13,13 @@
 > API: send `Authorization: Bearer <API_KEY>` from your server only, and pin a dated version with the `Api-Version-Date` header. OpenAPI spec: https://api.whop.com/api/v1/openapi.json
 > Which API: build on the Current API, whose pages live under https://docs.whop.com/api-reference/ (start at https://docs.whop.com/api-reference/overview.md). Pages under /api-reference/legacy/ are the Legacy API. Use one only when https://docs.whop.com/api-reference/stability.md lists the resource as Legacy-only.
 
-# Submit assessment course lesson
+# Submit Assessment Course Lesson (Legacy API)
 
 > Submit answers for a quiz or knowledge check lesson and receive a graded result.
 
+> [!NOTE]
+>
+> This page documents the Legacy API, which is still supported. Before you start a new integration, check [API Stability](https://docs.whop.com/api-reference/stability.md) to see whether a newer version of this resource exists.
 
 
 ## OpenAPI
@@ -25,6 +28,6 @@
 
 ## Related topics
 
-- [Course Lesson](https://docs.whop.com/api-reference/legacy/course-lessons/course-lesson.md)
-- [Update course lesson](https://docs.whop.com/api-reference/legacy/course-lessons/update-course-lesson.md)
-- [Create course lesson](https://docs.whop.com/api-reference/legacy/course-lessons/create-course-lesson.md)
+- [Course Lesson (Legacy API)](https://docs.whop.com/api-reference/legacy/course-lessons/course-lesson.md)
+- [Update Course Lesson (Legacy API)](https://docs.whop.com/api-reference/legacy/course-lessons/update-course-lesson.md)
+- [Create Course Lesson (Legacy API)](https://docs.whop.com/api-reference/legacy/course-lessons/create-course-lesson.md)

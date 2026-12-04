@@ -13,9 +13,13 @@
 > API: send `Authorization: Bearer <API_KEY>` from your server only, and pin a dated version with the `Api-Version-Date` header. OpenAPI spec: https://api.whop.com/api/v1/openapi.json
 > Which API: build on the Current API, whose pages live under https://docs.whop.com/api-reference/ (start at https://docs.whop.com/api-reference/overview.md). Pages under /api-reference/legacy/ are the Legacy API. Use one only when https://docs.whop.com/api-reference/stability.md lists the resource as Legacy-only.
 
-# Dispute updated
+# Dispute Updated (Legacy API)
 
 > Sent when a dispute is updated
+
+> [!NOTE]
+>
+> This page documents the Legacy API. For new integrations, use [Dispute Updated](https://docs.whop.com/api-reference/disputes/dispute-updated.md).
 
 Required permissions:
 
@@ -36,6 +40,6 @@ Required permissions:
 
 ## Related topics
 
-- [Dispute updated](https://docs.whop.com/api-reference/disputes/dispute-updated.md)
-- [Update Dispute](https://docs.whop.com/api-reference/disputes/update-dispute.md)
-- [Refunds and Disputes](https://docs.whop.com/developer/guides/refunds-and-disputes.md)
+- [Dispute (Legacy API)](https://docs.whop.com/api-reference/legacy/disputes/dispute.md)
+- [Resolution Center Case Updated (Legacy API)](https://docs.whop.com/api-reference/legacy/resolution-center-cases/resolution-center-case-updated.md)
+- [Refund Updated (Legacy API)](https://docs.whop.com/api-reference/legacy/refunds/refund-updated.md)

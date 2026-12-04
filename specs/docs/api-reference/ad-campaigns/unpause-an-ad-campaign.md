@@ -15,7 +15,7 @@
 
 # Unpause an Ad Campaign
 
-> Resumes a paused ad campaign. Requires an ads payment method on the account.
+> Resumes a paused ad campaign. At least one ad group in the campaign must be active. Requires an ads payment method on the account.
 
 
 

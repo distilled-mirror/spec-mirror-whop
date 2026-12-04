@@ -29,6 +29,6 @@ Required permissions:
 
 ## Related topics
 
-- [Card transaction declined](https://docs.whop.com/api-reference/legacy/card-transactions/card-transaction-declined.md)
+- [Card Transaction Declined (Legacy API)](https://docs.whop.com/api-reference/legacy/card-transactions/card-transaction-declined.md)
 - [Webhooks](https://docs.whop.com/developer/guides/webhooks.md)
-- [Update webhook](https://docs.whop.com/api-reference/legacy/webhooks/update-webhook.md)
+- [Update Webhook (Legacy API)](https://docs.whop.com/api-reference/legacy/webhooks/update-webhook.md)

@@ -27,4 +27,4 @@
 
 - [Checkout Configurations API](https://docs.whop.com/api-reference/checkout-configurations/checkout-configuration.md)
 - [Migrate from Previous Versions](https://docs.whop.com/developer/api/migrate-from-previous-versions.md)
-- [Checkout Configuration](https://docs.whop.com/api-reference/legacy/checkout-configurations/checkout-configuration.md)
+- [Retrieve a Checkout Configuration](https://docs.whop.com/api-reference/checkout-configurations/retrieve-a-checkout-configuration.md)

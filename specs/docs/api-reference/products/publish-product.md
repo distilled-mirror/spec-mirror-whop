@@ -26,5 +26,5 @@
 ## Related topics
 
 - [Products API](https://docs.whop.com/api-reference/products/product.md)
-- [Product published](https://docs.whop.com/api-reference/legacy/products/product-published.md)
-- [Product](https://docs.whop.com/api-reference/legacy/products/product.md)
+- [Product published](https://docs.whop.com/api-reference/products/product-published.md)
+- [Product Published (Legacy API)](https://docs.whop.com/api-reference/legacy/products/product-published.md)

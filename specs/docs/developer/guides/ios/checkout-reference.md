@@ -744,4 +744,4 @@ If your app qualifies, use `Checkout.ApplePayButton`. If you're unsure whether y
 
 - [iOS Checkout SDK](https://docs.whop.com/developer/guides/ios/overview.md)
 - [Install the Whop iOS SDKs](https://docs.whop.com/developer/guides/ios/installation.md)
-- [Build an iOS Paywall](https://docs.whop.com/developer/guides/ios/build-a-paywall.md)
+- [Tap to Pay SDK Reference](https://docs.whop.com/tap-to-pay/reference.md)

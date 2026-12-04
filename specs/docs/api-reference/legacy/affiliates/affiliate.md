@@ -13,9 +13,15 @@
 > API: send `Authorization: Bearer <API_KEY>` from your server only, and pin a dated version with the `Api-Version-Date` header. OpenAPI spec: https://api.whop.com/api/v1/openapi.json
 > Which API: build on the Current API, whose pages live under https://docs.whop.com/api-reference/ (start at https://docs.whop.com/api-reference/overview.md). Pages under /api-reference/legacy/ are the Legacy API. Use one only when https://docs.whop.com/api-reference/stability.md lists the resource as Legacy-only.
 
-# Affiliate
+# Affiliate (Legacy API)
 
 > An affiliate tracks a user's referral performance and commission earnings for a company, including retention rates, revenue metrics, and payout configurations.
+
+> [!NOTE]
+>
+> This page documents the Legacy API, which is still supported. Before you start
+> a new integration, check [API Stability](https://docs.whop.com/api-reference/stability.md) to see
+> whether a newer version of this resource exists.
 
 ```json Example theme={null}
 {
@@ -151,6 +157,6 @@ Example: `danawhitfield`
 
 ## Related topics
 
-- [Affiliates](https://docs.whop.com/developer/guides/affiliates.md)
-- [Create affiliate](https://docs.whop.com/api-reference/legacy/affiliates/create-affiliate.md)
-- [Archive affiliate](https://docs.whop.com/api-reference/legacy/affiliates/archive-affiliate.md)
+- [Create Affiliate (Legacy API)](https://docs.whop.com/api-reference/legacy/affiliates/create-affiliate.md)
+- [Archive Affiliate (Legacy API)](https://docs.whop.com/api-reference/legacy/affiliates/archive-affiliate.md)
+- [Retrieve Affiliate (Legacy API)](https://docs.whop.com/api-reference/legacy/affiliates/retrieve-affiliate.md)

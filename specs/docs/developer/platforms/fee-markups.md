@@ -165,5 +165,5 @@ Review a [payout quote](https://docs.whop.com/api-reference/payouts/create-payou
 ## Related topics
 
 - [Accounts API](https://docs.whop.com/api-reference/accounts/account.md)
-- [Fee Markup](https://docs.whop.com/api-reference/legacy/fee-markups/fee-markup.md)
-- [Create fee markup](https://docs.whop.com/api-reference/legacy/fee-markups/create-fee-markup.md)
+- [Fee Markup (Legacy API)](https://docs.whop.com/api-reference/legacy/fee-markups/fee-markup.md)
+- [Create Fee Markup (Legacy API)](https://docs.whop.com/api-reference/legacy/fee-markups/create-fee-markup.md)

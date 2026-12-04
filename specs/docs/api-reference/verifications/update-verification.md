@@ -22,3 +22,9 @@
 ## OpenAPI
 
 <!-- OpenAPI source: `patch /verifications/{id}`, docs.whop.com/openapi/api-v1-native.json (inlined by docs.whop.com; stripped on download; see specs/openapi.json) -->
+
+## Related topics
+
+- [Verifications API](https://docs.whop.com/api-reference/verifications/verification.md)
+- [Create Verification](https://docs.whop.com/api-reference/verifications/create-verification.md)
+- [List Verifications](https://docs.whop.com/api-reference/verifications/list-verifications.md)

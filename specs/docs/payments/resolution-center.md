@@ -141,10 +141,3 @@ If you're not getting emails from the Resolution Center, go to **Dashboard** > *
 > Whop Balance at no cost to you. Whop processes refunds automatically and
 > clearly communicates the result to you and the customer through the case's
 > Resolution Center timeline.
-
-
-## Related topics
-
-- [Respond to Refund Requests in the Resolution Center](https://docs.whop.com/manage-your-business/manage-payments/resolution-center.md)
-- [Status of a Resolution Center Case](https://docs.whop.com/memberships-and-access/cancellations-and-refunds/status-of-resolution-center-case.md)
-- [Issue Refunds](https://docs.whop.com/manage-your-business/manage-payments/issuing-refunds.md)

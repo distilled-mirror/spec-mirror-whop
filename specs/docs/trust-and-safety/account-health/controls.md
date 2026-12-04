@@ -63,10 +63,3 @@ You can also retrieve the controls on your account programmatically via API: `GE
 > [card] [Reserves](https://docs.whop.com/trust-and-safety/account-health/reserves.md)
 >
 > Why a reserve can hold part of your balance and when it releases the funds.
-
-
-## Related topics
-
-- [Payment Health](https://docs.whop.com/trust-and-safety/account-health/payment-health.md)
-- [Account Suspensions](https://docs.whop.com/trust-and-safety/suspensions/account-suspensions.md)
-- [Reserves](https://docs.whop.com/trust-and-safety/account-health/reserves.md)

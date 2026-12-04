@@ -25,6 +25,6 @@
 
 ## Related topics
 
-- [Retrieve dispute alert](https://docs.whop.com/api-reference/legacy/dispute-alerts/retrieve-dispute-alert.md)
+- [Retrieve Dispute Alert (Legacy API)](https://docs.whop.com/api-reference/legacy/dispute-alerts/retrieve-dispute-alert.md)
 - [Dispute Alerts API](https://docs.whop.com/api-reference/dispute-alerts/dispute-alert.md)
-- [Retrieve dispute](https://docs.whop.com/api-reference/legacy/disputes/retrieve-dispute.md)
+- [Retrieve Dispute](https://docs.whop.com/api-reference/disputes/retrieve-dispute.md)

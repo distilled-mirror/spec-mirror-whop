@@ -13,13 +13,13 @@
 > API: send `Authorization: Bearer <API_KEY>` from your server only, and pin a dated version with the `Api-Version-Date` header. OpenAPI spec: https://api.whop.com/api/v1/openapi.json
 > Which API: build on the Current API, whose pages live under https://docs.whop.com/api-reference/ (start at https://docs.whop.com/api-reference/overview.md). Pages under /api-reference/legacy/ are the Legacy API. Use one only when https://docs.whop.com/api-reference/stability.md lists the resource as Legacy-only.
 
-# List promo codes
+# List Promo Codes (Legacy API)
 
 > Returns a paginated list of promo codes belonging to a company, with optional filtering by product, plan, and status.
 
 > [!NOTE]
 >
-> This page documents the Legacy API. For new integrations, use [List Promo Codes](https://docs.whop.com/api-reference/promo-codes/list-promo-codes.md) in the Current API.
+> This page documents the Legacy API. For new integrations, use [List Promo Codes](https://docs.whop.com/api-reference/promo-codes/list-promo-codes.md).
 
 Required permissions:
 
@@ -33,6 +33,6 @@ Required permissions:
 
 ## Related topics
 
+- [List Payments (Legacy API)](https://docs.whop.com/api-reference/legacy/payments/list-payments.md)
+- [Promo Code (Legacy API)](https://docs.whop.com/api-reference/legacy/promo-codes/promo-code.md)
 - [List Promo Codes](https://docs.whop.com/api-reference/promo-codes/list-promo-codes.md)
-- [Promo Codes API](https://docs.whop.com/api-reference/promo-codes/promo-code.md)
-- [API Versions](https://docs.whop.com/developer/api/versioning.md)

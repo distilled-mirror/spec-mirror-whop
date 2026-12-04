@@ -22,3 +22,9 @@
 ## OpenAPI
 
 <!-- OpenAPI source: `post /setup_intents`, docs.whop.com/openapi/api-v1-native.json (inlined by docs.whop.com; stripped on download; see specs/openapi.json) -->
+
+## Related topics
+
+- [Create Setup Intent (Legacy API)](https://docs.whop.com/api-reference/legacy/setup-intents/create-setup-intent.md)
+- [Setup Intents API](https://docs.whop.com/api-reference/setup-intents/setup-intent.md)
+- [Setup Intent (Legacy API)](https://docs.whop.com/api-reference/legacy/setup-intents/setup-intent.md)

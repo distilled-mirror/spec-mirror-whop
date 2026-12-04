@@ -22,3 +22,9 @@
 ## OpenAPI
 
 <!-- OpenAPI source: `get /people`, docs.whop.com/openapi/api-v1-native.json (inlined by docs.whop.com; stripped on download; see specs/openapi.json) -->
+
+## Related topics
+
+- [People API](https://docs.whop.com/api-reference/people/person.md)
+- [List Audiences](https://docs.whop.com/api-reference/audiences/list-audiences.md)
+- [List Transfer Recipients](https://docs.whop.com/api-reference/transfers/list-transfer-recipients.md)

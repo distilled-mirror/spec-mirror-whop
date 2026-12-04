@@ -25,6 +25,6 @@
 
 ## Related topics
 
-- [Retrieve file](https://docs.whop.com/api-reference/legacy/files/retrieve-file.md)
+- [Retrieve File (Legacy API)](https://docs.whop.com/api-reference/legacy/files/retrieve-file.md)
 - [Files API](https://docs.whop.com/api-reference/files/file.md)
 - [Upload Files Directly](https://docs.whop.com/developer/guides/direct-file-uploads.md)

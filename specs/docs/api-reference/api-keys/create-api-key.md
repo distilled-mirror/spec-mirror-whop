@@ -27,4 +27,4 @@
 
 - [API Keys Reference](https://docs.whop.com/api-reference/api-keys/api-key.md)
 - [Auth & API Keys](https://docs.whop.com/developer/guides/auth-scoping.md)
-- [Whop API Quickstart](https://docs.whop.com/developer/quickstart.md)
+- [Create App (Legacy API)](https://docs.whop.com/api-reference/legacy/apps/create-app.md)

@@ -13,10 +13,13 @@
 > API: send `Authorization: Bearer <API_KEY>` from your server only, and pin a dated version with the `Api-Version-Date` header. OpenAPI spec: https://api.whop.com/api/v1/openapi.json
 > Which API: build on the Current API, whose pages live under https://docs.whop.com/api-reference/ (start at https://docs.whop.com/api-reference/overview.md). Pages under /api-reference/legacy/ are the Legacy API. Use one only when https://docs.whop.com/api-reference/stability.md lists the resource as Legacy-only.
 
-# Update forum post
+# Update Forum Post (Legacy API)
 
 > Edit the content, attachments, pinned status, or visibility of an existing forum post or comment.
 
+> [!NOTE]
+>
+> This page documents the Legacy API, which is still supported. Before you start a new integration, check [API Stability](https://docs.whop.com/api-reference/stability.md) to see whether a newer version of this resource exists.
 
 
 ## OpenAPI
@@ -25,6 +28,6 @@
 
 ## Related topics
 
-- [Update forum](https://docs.whop.com/api-reference/legacy/forums/update-forum.md)
-- [Forum Post](https://docs.whop.com/api-reference/legacy/forum-posts/forum-post.md)
-- [Create forum post](https://docs.whop.com/api-reference/legacy/forum-posts/create-forum-post.md)
+- [Update Forum (Legacy API)](https://docs.whop.com/api-reference/legacy/forums/update-forum.md)
+- [Forum Post (Legacy API)](https://docs.whop.com/api-reference/legacy/forum-posts/forum-post.md)
+- [Create Forum Post (Legacy API)](https://docs.whop.com/api-reference/legacy/forum-posts/create-forum-post.md)

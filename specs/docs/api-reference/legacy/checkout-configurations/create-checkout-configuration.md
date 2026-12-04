@@ -13,13 +13,13 @@
 > API: send `Authorization: Bearer <API_KEY>` from your server only, and pin a dated version with the `Api-Version-Date` header. OpenAPI spec: https://api.whop.com/api/v1/openapi.json
 > Which API: build on the Current API, whose pages live under https://docs.whop.com/api-reference/ (start at https://docs.whop.com/api-reference/overview.md). Pages under /api-reference/legacy/ are the Legacy API. Use one only when https://docs.whop.com/api-reference/stability.md lists the resource as Legacy-only.
 
-# Create checkout configuration
+# Create Checkout Configuration (Legacy API)
 
 > Creates a new checkout configuration
 
 > [!NOTE]
 >
-> This page documents the Legacy API. For new integrations, use [Create a checkout configuration](https://docs.whop.com/api-reference/checkout-configurations/create-a-checkout-configuration.md) in the Current API.
+> This page documents the Legacy API. For new integrations, use [Create a checkout configuration](https://docs.whop.com/api-reference/checkout-configurations/create-a-checkout-configuration.md).
 
 Required permissions:
 
@@ -36,6 +36,6 @@ Required permissions:
 
 ## Related topics
 
-- [Collect Payments for Subaccounts](https://docs.whop.com/developer/platforms/collect-payments-for-subaccounts.md)
-- [Whop API Quickstart](https://docs.whop.com/developer/quickstart.md)
-- [API Versions](https://docs.whop.com/developer/api/versioning.md)
+- [Checkout Configurations API](https://docs.whop.com/api-reference/checkout-configurations/checkout-configuration.md)
+- [Checkout Configuration (Legacy API)](https://docs.whop.com/api-reference/legacy/checkout-configurations/checkout-configuration.md)
+- [Create a Checkout Configuration](https://docs.whop.com/api-reference/checkout-configurations/create-a-checkout-configuration.md)

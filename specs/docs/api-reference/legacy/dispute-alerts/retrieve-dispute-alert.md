@@ -13,13 +13,13 @@
 > API: send `Authorization: Bearer <API_KEY>` from your server only, and pin a dated version with the `Api-Version-Date` header. OpenAPI spec: https://api.whop.com/api/v1/openapi.json
 > Which API: build on the Current API, whose pages live under https://docs.whop.com/api-reference/ (start at https://docs.whop.com/api-reference/overview.md). Pages under /api-reference/legacy/ are the Legacy API. Use one only when https://docs.whop.com/api-reference/stability.md lists the resource as Legacy-only.
 
-# Retrieve dispute alert
+# Retrieve Dispute Alert (Legacy API)
 
 > Retrieves the details of an existing dispute alert.
 
 > [!NOTE]
 >
-> This page documents the Legacy API. For new integrations, use [Retrieve Dispute Alert](https://docs.whop.com/api-reference/dispute-alerts/retrieve-dispute-alert.md) in the Current API.
+> This page documents the Legacy API. For new integrations, use [Retrieve Dispute Alert](https://docs.whop.com/api-reference/dispute-alerts/retrieve-dispute-alert.md).
 
 Required permissions:
 
@@ -37,6 +37,6 @@ Required permissions:
 
 ## Related topics
 
+- [Dispute Alert (Legacy API)](https://docs.whop.com/api-reference/legacy/dispute-alerts/dispute-alert.md)
+- [Retrieve Dispute (Legacy API)](https://docs.whop.com/api-reference/legacy/disputes/retrieve-dispute.md)
 - [Retrieve Dispute Alert](https://docs.whop.com/api-reference/dispute-alerts/retrieve-dispute-alert.md)
-- [Dispute Alerts API](https://docs.whop.com/api-reference/dispute-alerts/dispute-alert.md)
-- [Retrieve dispute](https://docs.whop.com/api-reference/legacy/disputes/retrieve-dispute.md)

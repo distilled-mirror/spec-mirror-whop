@@ -13,9 +13,13 @@
 > API: send `Authorization: Bearer <API_KEY>` from your server only, and pin a dated version with the `Api-Version-Date` header. OpenAPI spec: https://api.whop.com/api/v1/openapi.json
 > Which API: build on the Current API, whose pages live under https://docs.whop.com/api-reference/ (start at https://docs.whop.com/api-reference/overview.md). Pages under /api-reference/legacy/ are the Legacy API. Use one only when https://docs.whop.com/api-reference/stability.md lists the resource as Legacy-only.
 
-# Invoice marked uncollectible
+# Invoice Marked Uncollectible (Legacy API)
 
 > Sent when a invoice is marked uncollectible
+
+> [!NOTE]
+>
+> This page documents the Legacy API, which is still supported. Before you start a new integration, check [API Stability](https://docs.whop.com/api-reference/stability.md) to see whether a newer version of this resource exists.
 
 Required permissions:
 
@@ -32,6 +36,6 @@ Required permissions:
 
 ## Related topics
 
-- [Migrate from Legacy Invoices](https://docs.whop.com/developer/guides/migrate-from-legacy-invoices.md)
-- [Webhooks](https://docs.whop.com/developer/guides/webhooks.md)
-- [Update webhook](https://docs.whop.com/api-reference/legacy/webhooks/update-webhook.md)
+- [Mark Uncollectible Invoice (Legacy API)](https://docs.whop.com/api-reference/legacy/invoices/mark-uncollectible-invoice.md)
+- [Invoice Created (Legacy API)](https://docs.whop.com/api-reference/legacy/invoices/invoice-created.md)
+- [Invoice Paid (Legacy API)](https://docs.whop.com/api-reference/legacy/invoices/invoice-paid.md)

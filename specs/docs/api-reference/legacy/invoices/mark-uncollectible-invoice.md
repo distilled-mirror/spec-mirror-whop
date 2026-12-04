@@ -13,13 +13,13 @@
 > API: send `Authorization: Bearer <API_KEY>` from your server only, and pin a dated version with the `Api-Version-Date` header. OpenAPI spec: https://api.whop.com/api/v1/openapi.json
 > Which API: build on the Current API, whose pages live under https://docs.whop.com/api-reference/ (start at https://docs.whop.com/api-reference/overview.md). Pages under /api-reference/legacy/ are the Legacy API. Use one only when https://docs.whop.com/api-reference/stability.md lists the resource as Legacy-only.
 
-# Mark uncollectible invoice
+# Mark Uncollectible Invoice (Legacy API)
 
 > Mark an open invoice as uncollectible when payment is not expected.
 
 > [!NOTE]
 >
-> This page documents the Legacy API. For new integrations, use [Mark Invoice Uncollectible](https://docs.whop.com/api-reference/invoices/mark-invoice-uncollectible.md) in the Current API.
+> This page documents the Legacy API. For new integrations, use [Mark Invoice Uncollectible](https://docs.whop.com/api-reference/invoices/mark-invoice-uncollectible.md).
 
 Required permissions:
 
@@ -32,6 +32,6 @@ Required permissions:
 
 ## Related topics
 
+- [Invoice Marked Uncollectible (Legacy API)](https://docs.whop.com/api-reference/legacy/invoices/invoice-marked-uncollectible.md)
 - [Mark Invoice Uncollectible](https://docs.whop.com/api-reference/invoices/mark-invoice-uncollectible.md)
-- [Invoices](https://docs.whop.com/developer/guides/invoices.md)
-- [Invoice marked uncollectible](https://docs.whop.com/api-reference/legacy/invoices/invoice-marked-uncollectible.md)
+- [Mark Paid Invoice (Legacy API)](https://docs.whop.com/api-reference/legacy/invoices/mark-paid-invoice.md)

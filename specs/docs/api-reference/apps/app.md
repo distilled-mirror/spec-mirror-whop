@@ -48,6 +48,6 @@ Apps are also reusable blueprints. List official blueprints with `app_type=websi
 
 ## Related topics
 
+- [App (Legacy API)](https://docs.whop.com/api-reference/legacy/apps/app.md)
 - [API Versions](https://docs.whop.com/developer/api/versioning.md)
 - [Retrieve App](https://docs.whop.com/api-reference/apps/retrieve-app.md)
-- [Update App](https://docs.whop.com/api-reference/apps/update-app.md)

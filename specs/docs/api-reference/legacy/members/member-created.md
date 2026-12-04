@@ -13,9 +13,13 @@
 > API: send `Authorization: Bearer <API_KEY>` from your server only, and pin a dated version with the `Api-Version-Date` header. OpenAPI spec: https://api.whop.com/api/v1/openapi.json
 > Which API: build on the Current API, whose pages live under https://docs.whop.com/api-reference/ (start at https://docs.whop.com/api-reference/overview.md). Pages under /api-reference/legacy/ are the Legacy API. Use one only when https://docs.whop.com/api-reference/stability.md lists the resource as Legacy-only.
 
-# Member created
+# Member Created (Legacy API)
 
 > Sent when a member is created
+
+> [!NOTE]
+>
+> This page documents the Legacy API. For new integrations, use [Member Created](https://docs.whop.com/api-reference/members/member-created.md).
 
 Required permissions:
 
@@ -31,6 +35,6 @@ Required permissions:
 
 ## Related topics
 
-- [Member created](https://docs.whop.com/api-reference/members/member-created.md)
-- [Create Member](https://docs.whop.com/api-reference/members/create-member.md)
-- [Trigger Automation](https://docs.whop.com/api-reference/automations/trigger-automation.md)
+- [Dispute Created (Legacy API)](https://docs.whop.com/api-reference/legacy/disputes/dispute-created.md)
+- [Payment Created (Legacy API)](https://docs.whop.com/api-reference/legacy/payments/payment-created.md)
+- [Refund Created (Legacy API)](https://docs.whop.com/api-reference/legacy/refunds/refund-created.md)

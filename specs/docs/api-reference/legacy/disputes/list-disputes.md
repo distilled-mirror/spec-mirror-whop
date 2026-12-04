@@ -13,13 +13,13 @@
 > API: send `Authorization: Bearer <API_KEY>` from your server only, and pin a dated version with the `Api-Version-Date` header. OpenAPI spec: https://api.whop.com/api/v1/openapi.json
 > Which API: build on the Current API, whose pages live under https://docs.whop.com/api-reference/ (start at https://docs.whop.com/api-reference/overview.md). Pages under /api-reference/legacy/ are the Legacy API. Use one only when https://docs.whop.com/api-reference/stability.md lists the resource as Legacy-only.
 
-# List disputes
+# List Disputes (Legacy API)
 
 > Returns a paginated list of disputes for a company, with optional filtering by creation date. A dispute represents a chargeback or inquiry filed by a customer against a payment.
 
 > [!NOTE]
 >
-> This page documents the Legacy API. For new integrations, use [List Disputes](https://docs.whop.com/api-reference/disputes/list-disputes.md) in the Current API.
+> This page documents the Legacy API. For new integrations, use [List Disputes](https://docs.whop.com/api-reference/disputes/list-disputes.md).
 
 Required permissions:
 
@@ -36,6 +36,6 @@ Required permissions:
 
 ## Related topics
 
-- [List Disputes](https://docs.whop.com/api-reference/disputes/list-disputes.md)
-- [List dispute alerts](https://docs.whop.com/api-reference/legacy/dispute-alerts/list-dispute-alerts.md)
-- [List Dispute Alerts](https://docs.whop.com/api-reference/dispute-alerts/list-dispute-alerts.md)
+- [List Dispute Alerts (Legacy API)](https://docs.whop.com/api-reference/legacy/dispute-alerts/list-dispute-alerts.md)
+- [List Fees (Legacy API)](https://docs.whop.com/api-reference/legacy/payments/list-fees.md)
+- [List Webhooks (Legacy API)](https://docs.whop.com/api-reference/legacy/webhooks/list-webhooks.md)

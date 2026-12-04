@@ -95,10 +95,3 @@ To see the exact rate for your account in each region, call [Retrieve Account Fe
 > [card] [Local payment methods](https://docs.whop.com/payments-and-billing/local-payment-methods.md)
 >
 > See every regional payment option you can offer at checkout.
-
-
-## Related topics
-
-- [Whop Pricing and Fees](https://docs.whop.com/payments-and-billing/fees/fees.md)
-- [Local Payment Methods](https://docs.whop.com/payments-and-billing/local-payment-methods.md)
-- [Payment Processing and Payout Fees](https://docs.whop.com/fees.md)

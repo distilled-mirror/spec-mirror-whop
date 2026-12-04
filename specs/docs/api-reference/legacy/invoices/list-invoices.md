@@ -13,13 +13,13 @@
 > API: send `Authorization: Bearer <API_KEY>` from your server only, and pin a dated version with the `Api-Version-Date` header. OpenAPI spec: https://api.whop.com/api/v1/openapi.json
 > Which API: build on the Current API, whose pages live under https://docs.whop.com/api-reference/ (start at https://docs.whop.com/api-reference/overview.md). Pages under /api-reference/legacy/ are the Legacy API. Use one only when https://docs.whop.com/api-reference/stability.md lists the resource as Legacy-only.
 
-# List invoices
+# List Invoices (Legacy API)
 
 > Returns a paginated list of invoices for an account, with optional filtering by product, status, collection method, and creation date.
 
 > [!NOTE]
 >
-> This page documents the Legacy API. For new integrations, use [List Invoices](https://docs.whop.com/api-reference/invoices/list-invoices.md) in the Current API.
+> This page documents the Legacy API. For new integrations, use [List Invoices](https://docs.whop.com/api-reference/invoices/list-invoices.md).
 
 Required permissions:
 
@@ -32,6 +32,6 @@ Required permissions:
 
 ## Related topics
 
-- [List Invoices](https://docs.whop.com/api-reference/invoices/list-invoices.md)
-- [Invoices](https://docs.whop.com/developer/guides/invoices.md)
-- [List Invoice Sends](https://docs.whop.com/api-reference/invoices/list-invoice-sends.md)
+- [List Webhooks (Legacy API)](https://docs.whop.com/api-reference/legacy/webhooks/list-webhooks.md)
+- [Update Invoice (Legacy API)](https://docs.whop.com/api-reference/legacy/invoices/update-invoice.md)
+- [Create Invoice (Legacy API)](https://docs.whop.com/api-reference/legacy/invoices/create-invoice.md)

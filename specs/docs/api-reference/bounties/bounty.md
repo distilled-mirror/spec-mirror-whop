@@ -569,6 +569,6 @@ remaining allowance. `0` when the request has no authenticated user.
 
 ## Related topics
 
+- [Workforce Bounty (Legacy API)](https://docs.whop.com/api-reference/legacy/bounties/workforce-bounty.md)
 - [Bounty Submissions API](https://docs.whop.com/api-reference/bounty-submissions/bounty-submission.md)
-- [Create bounty](https://docs.whop.com/api-reference/legacy/bounties/create-bounty.md)
-- [List bounties](https://docs.whop.com/api-reference/legacy/bounties/list-bounties.md)
+- [List Bounties (Legacy API)](https://docs.whop.com/api-reference/legacy/bounties/list-bounties.md)

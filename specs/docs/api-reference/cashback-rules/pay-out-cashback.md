@@ -27,4 +27,4 @@
 
 - [Cashback Rules API](https://docs.whop.com/api-reference/cashback-rules/cashback-rule.md)
 - [Create Cashback Rule](https://docs.whop.com/api-reference/cashback-rules/create-cashback-rule.md)
-- [Connect a PayPal Payout Method](https://docs.whop.com/developer/guides/connect-paypal-payout-method.md)
+- [Handle Tap to Pay Errors](https://docs.whop.com/tap-to-pay/errors.md)

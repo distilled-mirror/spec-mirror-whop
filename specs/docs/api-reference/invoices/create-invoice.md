@@ -25,6 +25,6 @@
 
 ## Related topics
 
-- [Create invoice](https://docs.whop.com/api-reference/legacy/invoices/create-invoice.md)
 - [Invoices](https://docs.whop.com/developer/guides/invoices.md)
+- [Create Invoice (Legacy API)](https://docs.whop.com/api-reference/legacy/invoices/create-invoice.md)
 - [Invoices API](https://docs.whop.com/api-reference/invoices/invoice.md)

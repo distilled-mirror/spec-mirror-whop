@@ -13,9 +13,13 @@
 > API: send `Authorization: Bearer <API_KEY>` from your server only, and pin a dated version with the `Api-Version-Date` header. OpenAPI spec: https://api.whop.com/api/v1/openapi.json
 > Which API: build on the Current API, whose pages live under https://docs.whop.com/api-reference/ (start at https://docs.whop.com/api-reference/overview.md). Pages under /api-reference/legacy/ are the Legacy API. Use one only when https://docs.whop.com/api-reference/stability.md lists the resource as Legacy-only.
 
-# Product published
+# Product Published (Legacy API)
 
 > Sent when a product is published
+
+> [!NOTE]
+>
+> This page documents the Legacy API. For new integrations, use [Product Published](https://docs.whop.com/api-reference/products/product-published.md).
 
 Required permissions:
 
@@ -29,6 +33,6 @@ Required permissions:
 
 ## Related topics
 
-- [Product published](https://docs.whop.com/api-reference/products/product-published.md)
-- [Product](https://docs.whop.com/api-reference/legacy/products/product.md)
-- [List Products](https://docs.whop.com/api-reference/products/list-products.md)
+- [Product Created (Legacy API)](https://docs.whop.com/api-reference/legacy/products/product-created.md)
+- [Product Unpublished (Legacy API)](https://docs.whop.com/api-reference/legacy/products/product-unpublished.md)
+- [Product Updated (Legacy API)](https://docs.whop.com/api-reference/legacy/products/product-updated.md)

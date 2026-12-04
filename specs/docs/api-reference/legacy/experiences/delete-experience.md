@@ -13,9 +13,13 @@
 > API: send `Authorization: Bearer <API_KEY>` from your server only, and pin a dated version with the `Api-Version-Date` header. OpenAPI spec: https://api.whop.com/api/v1/openapi.json
 > Which API: build on the Current API, whose pages live under https://docs.whop.com/api-reference/ (start at https://docs.whop.com/api-reference/overview.md). Pages under /api-reference/legacy/ are the Legacy API. Use one only when https://docs.whop.com/api-reference/stability.md lists the resource as Legacy-only.
 
-# Delete experience
+# Delete Experience (Legacy API)
 
 > Deletes an experience and detaches it from every product, removing customer access to it. Returns `true` on success.
+
+> [!NOTE]
+>
+> This page documents the Legacy API, which is still supported. Before you start a new integration, check [API Stability](https://docs.whop.com/api-reference/stability.md) to see whether a newer version of this resource exists.
 
 Required permissions:
 
@@ -28,6 +32,6 @@ Required permissions:
 
 ## Related topics
 
-- [Migrate from Previous Versions](https://docs.whop.com/developer/api/migrate-from-previous-versions.md)
-- [Delete Channel](https://docs.whop.com/api-reference/channels/delete-channel.md)
-- [Delete message](https://docs.whop.com/api-reference/legacy/messages/delete-message.md)
+- [Delete Message (Legacy API)](https://docs.whop.com/api-reference/legacy/messages/delete-message.md)
+- [Experience (Legacy API)](https://docs.whop.com/api-reference/legacy/experiences/experience.md)
+- [Retrieve Experience (Legacy API)](https://docs.whop.com/api-reference/legacy/experiences/retrieve-experience.md)

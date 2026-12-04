@@ -13,9 +13,15 @@
 > API: send `Authorization: Bearer <API_KEY>` from your server only, and pin a dated version with the `Api-Version-Date` header. OpenAPI spec: https://api.whop.com/api/v1/openapi.json
 > Which API: build on the Current API, whose pages live under https://docs.whop.com/api-reference/ (start at https://docs.whop.com/api-reference/overview.md). Pages under /api-reference/legacy/ are the Legacy API. Use one only when https://docs.whop.com/api-reference/stability.md lists the resource as Legacy-only.
 
-# Entry
+# Entry (Legacy API)
 
 > An entry represents a user's signup for a waitlisted plan.
+
+> [!NOTE]
+>
+> This page documents the Legacy API, which is still supported. Before you start
+> a new integration, check [API Stability](https://docs.whop.com/api-reference/stability.md) to see
+> whether a newer version of this resource exists.
 
 ```json Example theme={null}
 {
@@ -146,6 +152,6 @@ Example: `marcuswebb`
 
 ## Related topics
 
-- [Entry approved](https://docs.whop.com/api-reference/legacy/entries/entry-approved.md)
-- [Entry created](https://docs.whop.com/api-reference/legacy/entries/entry-created.md)
-- [Entry deleted](https://docs.whop.com/api-reference/legacy/entries/entry-deleted.md)
+- [Entry Approved (Legacy API)](https://docs.whop.com/api-reference/legacy/entries/entry-approved.md)
+- [Entry Created (Legacy API)](https://docs.whop.com/api-reference/legacy/entries/entry-created.md)
+- [Entry Deleted (Legacy API)](https://docs.whop.com/api-reference/legacy/entries/entry-deleted.md)

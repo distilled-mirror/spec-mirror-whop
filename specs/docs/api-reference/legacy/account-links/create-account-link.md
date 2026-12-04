@@ -13,10 +13,13 @@
 > API: send `Authorization: Bearer <API_KEY>` from your server only, and pin a dated version with the `Api-Version-Date` header. OpenAPI spec: https://api.whop.com/api/v1/openapi.json
 > Which API: build on the Current API, whose pages live under https://docs.whop.com/api-reference/ (start at https://docs.whop.com/api-reference/overview.md). Pages under /api-reference/legacy/ are the Legacy API. Use one only when https://docs.whop.com/api-reference/stability.md lists the resource as Legacy-only.
 
-# Create account link
+# Create Account Link (Legacy API)
 
 > Generates a URL that sends a sub-merchant to a hosted Whop page, such as the payouts dashboard or the KYC onboarding flow. Requires an API key.
 
+> [!NOTE]
+>
+> This page documents the Legacy API, which is still supported. Before you start a new integration, check [API Stability](https://docs.whop.com/api-reference/stability.md) to see whether a newer version of this resource exists.
 
 
 ## OpenAPI
@@ -25,6 +28,6 @@
 
 ## Related topics
 
-- [Create PayPal Link Session](https://docs.whop.com/api-reference/payouts/create-paypal-link-session.md)
-- [Create Account](https://docs.whop.com/api-reference/accounts/create-account.md)
-- [Account Link](https://docs.whop.com/api-reference/legacy/account-links/account-link.md)
+- [Account Link (Legacy API)](https://docs.whop.com/api-reference/legacy/account-links/account-link.md)
+- [Create Affiliate (Legacy API)](https://docs.whop.com/api-reference/legacy/affiliates/create-affiliate.md)
+- [Create Experience (Legacy API)](https://docs.whop.com/api-reference/legacy/experiences/create-experience.md)

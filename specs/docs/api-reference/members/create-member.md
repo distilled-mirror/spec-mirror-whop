@@ -27,4 +27,4 @@
 
 - [Create Member Note](https://docs.whop.com/api-reference/members/create-member-note.md)
 - [Members API](https://docs.whop.com/api-reference/members/member.md)
-- [Create invoice](https://docs.whop.com/api-reference/legacy/invoices/create-invoice.md)
+- [Create Invoice (Legacy API)](https://docs.whop.com/api-reference/legacy/invoices/create-invoice.md)

@@ -13,13 +13,13 @@
 > API: send `Authorization: Bearer <API_KEY>` from your server only, and pin a dated version with the `Api-Version-Date` header. OpenAPI spec: https://api.whop.com/api/v1/openapi.json
 > Which API: build on the Current API, whose pages live under https://docs.whop.com/api-reference/ (start at https://docs.whop.com/api-reference/overview.md). Pages under /api-reference/legacy/ are the Legacy API. Use one only when https://docs.whop.com/api-reference/stability.md lists the resource as Legacy-only.
 
-# Retrieve dispute
+# Retrieve Dispute (Legacy API)
 
 > Retrieves the details of an existing dispute.
 
 > [!NOTE]
 >
-> This page documents the Legacy API. For new integrations, use [Retrieve Dispute](https://docs.whop.com/api-reference/disputes/retrieve-dispute.md) in the Current API.
+> This page documents the Legacy API. For new integrations, use [Retrieve Dispute](https://docs.whop.com/api-reference/disputes/retrieve-dispute.md).
 
 Required permissions:
 
@@ -39,6 +39,6 @@ Required permissions:
 
 ## Related topics
 
-- [Retrieve Dispute](https://docs.whop.com/api-reference/disputes/retrieve-dispute.md)
-- [Retrieve dispute alert](https://docs.whop.com/api-reference/legacy/dispute-alerts/retrieve-dispute-alert.md)
-- [Retrieve Dispute Alert](https://docs.whop.com/api-reference/dispute-alerts/retrieve-dispute-alert.md)
+- [Retrieve Dispute Alert (Legacy API)](https://docs.whop.com/api-reference/legacy/dispute-alerts/retrieve-dispute-alert.md)
+- [Retrieve Payment (Legacy API)](https://docs.whop.com/api-reference/legacy/payments/retrieve-payment.md)
+- [Retrieve Webhook (Legacy API)](https://docs.whop.com/api-reference/legacy/webhooks/retrieve-webhook.md)

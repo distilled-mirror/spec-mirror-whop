@@ -13,13 +13,13 @@
 > API: send `Authorization: Bearer <API_KEY>` from your server only, and pin a dated version with the `Api-Version-Date` header. OpenAPI spec: https://api.whop.com/api/v1/openapi.json
 > Which API: build on the Current API, whose pages live under https://docs.whop.com/api-reference/ (start at https://docs.whop.com/api-reference/overview.md). Pages under /api-reference/legacy/ are the Legacy API. Use one only when https://docs.whop.com/api-reference/stability.md lists the resource as Legacy-only.
 
-# Promote app build
+# Promote App Build (Legacy API)
 
 > Promote an approved or draft app build to production so it becomes the active version served to users.
 
 > [!NOTE]
 >
-> This page documents the Legacy API. For new integrations, use [Promote App Build](https://docs.whop.com/api-reference/app-builds/promote-app-build.md) in the Current API.
+> This page documents the Legacy API. For new integrations, use [Promote App Build](https://docs.whop.com/api-reference/app-builds/promote-app-build.md).
 
 Required permissions:
 
@@ -32,6 +32,6 @@ Required permissions:
 
 ## Related topics
 
-- [Promote App Build](https://docs.whop.com/api-reference/app-builds/promote-app-build.md)
 - [App Builds API](https://docs.whop.com/api-reference/app-builds/app-build.md)
-- [Build Whop Apps with React Native](https://docs.whop.com/developer/guides/react-native.md)
+- [App Build (Legacy API)](https://docs.whop.com/api-reference/legacy/app-builds/app-build.md)
+- [Promote App Build](https://docs.whop.com/api-reference/app-builds/promote-app-build.md)

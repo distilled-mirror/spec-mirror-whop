@@ -13,9 +13,13 @@
 > API: send `Authorization: Bearer <API_KEY>` from your server only, and pin a dated version with the `Api-Version-Date` header. OpenAPI spec: https://api.whop.com/api/v1/openapi.json
 > Which API: build on the Current API, whose pages live under https://docs.whop.com/api-reference/ (start at https://docs.whop.com/api-reference/overview.md). Pages under /api-reference/legacy/ are the Legacy API. Use one only when https://docs.whop.com/api-reference/stability.md lists the resource as Legacy-only.
 
-# Payment requires action
+# Payment Requires Action (Legacy API)
 
 > Sent when the bank asks the buyer to verify an off-session charge, such as a subscription renewal or a saved-card payment your server made. `data.recovery_url` is the Whop link where the buyer signs in and completes 3D Secure. Whop sends the event only while that link exists. `data.recovery_url` is null only when you lack `member:basic:read`. Then handle `payment.succeeded` or `payment.failed` for the outcome.
+
+> [!NOTE]
+>
+> This page documents the Legacy API. For new integrations, use [Payment Requires Action](https://docs.whop.com/api-reference/payments/payment-requires-action.md).
 
 Required permissions:
 
@@ -38,6 +42,6 @@ Required permissions:
 
 ## Related topics
 
+- [Setup Intent Requires Action (Legacy API)](https://docs.whop.com/api-reference/legacy/setup-intents/setup-intent-requires-action.md)
 - [Payment requires action](https://docs.whop.com/api-reference/payments/payment-requires-action.md)
-- [Webhooks](https://docs.whop.com/developer/guides/webhooks.md)
-- [Setup intent requires action](https://docs.whop.com/api-reference/setup-intents/setup-intent-requires-action.md)
+- [Payment (Legacy API)](https://docs.whop.com/api-reference/legacy/payments/payment.md)

@@ -141,3 +141,10 @@ The datetime the shipment was last updated (ISO 8601).
 	"updated_at": "2026-09-15T16:45:10.000Z"
 }
 ```
+
+
+## Related topics
+
+- [Shipment (Legacy API)](https://docs.whop.com/api-reference/legacy/shipments/shipment.md)
+- [Shipment Created (Legacy API)](https://docs.whop.com/api-reference/legacy/shipments/shipment-created.md)
+- [Shipment Updated (Legacy API)](https://docs.whop.com/api-reference/legacy/shipments/shipment-updated.md)

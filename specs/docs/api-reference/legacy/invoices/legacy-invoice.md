@@ -19,11 +19,8 @@
 
 > [!NOTE]
 >
-> This resource has a successor in the [Whop
-> API](https://docs.whop.com/api-reference/legacy/invoices/list-invoices.md): requests to `/invoices`
-> with `Api-Version-Date: 2026-10-24` or later reach native invoices, which the
-> [Invoices guide](https://docs.whop.com/developer/guides/invoices.md) covers. This page stays fully
-> supported.
+> This page documents the Legacy API. For new integrations, use [Invoices
+> API](https://docs.whop.com/api-reference/invoices/invoice).
 
 ```json Example theme={null}
 {

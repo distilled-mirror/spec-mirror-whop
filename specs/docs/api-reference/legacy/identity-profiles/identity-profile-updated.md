@@ -13,9 +13,13 @@
 > API: send `Authorization: Bearer <API_KEY>` from your server only, and pin a dated version with the `Api-Version-Date` header. OpenAPI spec: https://api.whop.com/api/v1/openapi.json
 > Which API: build on the Current API, whose pages live under https://docs.whop.com/api-reference/ (start at https://docs.whop.com/api-reference/overview.md). Pages under /api-reference/legacy/ are the Legacy API. Use one only when https://docs.whop.com/api-reference/stability.md lists the resource as Legacy-only.
 
-# Identity profile updated
+# Identity Profile Updated (Legacy API)
 
-> Sent whenever an identity profile changes state — a verification is approved, needs action, or is rejected, or a Whop review opens or clears. Every other identity_profile event is also delivered as an identity_profile.updated, so you can subscribe to this single event and re-fetch the verification to read its current status.
+> Sent whenever an identity profile changes state. That happens when a verification is approved, needs action, or is rejected, or when a Whop review opens or clears. Every other identity_profile event is also delivered as an identity_profile.updated. Subscribe to this single event and re-fetch the verification to read its current status.
+
+> [!NOTE]
+>
+> This page documents the Legacy API. For new integrations, use [Identity Profile Updated](https://docs.whop.com/api-reference/verifications/identity-profile-updated.md).
 
 Required permissions:
 
@@ -29,6 +33,6 @@ Required permissions:
 
 ## Related topics
 
+- [Identity Profile (Legacy API)](https://docs.whop.com/api-reference/legacy/identity-profiles/identity-profile.md)
 - [Identity profile updated](https://docs.whop.com/api-reference/verifications/identity-profile-updated.md)
-- [Verify User Identities with KYC](https://docs.whop.com/developer/verification/overview.md)
-- [Handle Verification RFIs](https://docs.whop.com/developer/verification/rfis.md)
+- [Retrieve Identity Profile (Legacy API)](https://docs.whop.com/api-reference/legacy/identity-profiles/retrieve-identity-profile.md)

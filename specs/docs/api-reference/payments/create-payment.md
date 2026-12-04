@@ -25,6 +25,6 @@
 
 ## Related topics
 
-- [Create payment](https://docs.whop.com/api-reference/legacy/payments/create-payment.md)
 - [Create Payment Quote](https://docs.whop.com/api-reference/payment-quotes/create-payment-quote.md)
+- [Create Payment (Legacy API)](https://docs.whop.com/api-reference/legacy/payments/create-payment.md)
 - [Payments API](https://docs.whop.com/api-reference/payments/payment.md)

@@ -29,6 +29,6 @@ Required permissions:
 
 ## Related topics
 
-- [Card transaction completed](https://docs.whop.com/api-reference/legacy/card-transactions/card-transaction-completed.md)
+- [Card Transaction Completed (Legacy API)](https://docs.whop.com/api-reference/legacy/card-transactions/card-transaction-completed.md)
 - [Webhooks](https://docs.whop.com/developer/guides/webhooks.md)
-- [Update webhook](https://docs.whop.com/api-reference/legacy/webhooks/update-webhook.md)
+- [Update Webhook (Legacy API)](https://docs.whop.com/api-reference/legacy/webhooks/update-webhook.md)

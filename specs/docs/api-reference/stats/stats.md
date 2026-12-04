@@ -19,21 +19,24 @@
 
 They help you understand revenue, transactions, disputes, members, referrals, and advertising performance across reporting periods like days, weeks, or months.
 
-Use the Stats API to list the metrics you can chart and retrieve one as a time series over a date range, or list reports and retrieve aggregates that are not bucketed over time, such as platform-wide payment trends.
+Use the Stats API to list metrics. Then build a time series or a report from the metrics you name. Read any other metric as a time series by its key, or read a named report, such as platform-wide payment trends.
 
 ## Endpoints
 
 | Endpoint | Request |
 | - | - |
-| [List Reports](https://docs.whop.com/api-reference/stats/list-reports.md) | GET `/stats/reports` |
+| [List Metrics](https://docs.whop.com/api-reference/stats/list-metrics.md) | GET `/stats` |
+| [Build Report](https://docs.whop.com/api-reference/stats/build-report.md) | GET `/stats/reports` |
 | [Retrieve Partner Revenue Lines](https://docs.whop.com/api-reference/stats/retrieve-partner-revenue-lines.md) | GET `/stats/reports/partner_revenue_lines` |
 | [Retrieve Platform Trends](https://docs.whop.com/api-reference/stats/retrieve-platform-trends.md) | GET `/stats/reports/platform_trends` |
-| [List Time Series Metrics](https://docs.whop.com/api-reference/stats/list-time-series-metrics.md) | GET `/stats/time_series` |
+| [Build Time Series](https://docs.whop.com/api-reference/stats/build-time-series.md) | GET `/stats/time_series` |
 | [Retrieve Metric Time Series](https://docs.whop.com/api-reference/stats/retrieve-metric-time-series.md) | GET `/stats/time_series/{metric}` |
 
 ## Metrics glossary
 
-Every metric has a `key` that you pass as the `{metric}` path segment to [Retrieve Metric Time Series](https://docs.whop.com/api-reference/stats/retrieve-metric-time-series.md). [List Time Series Metrics](https://docs.whop.com/api-reference/stats/list-time-series-metrics.md) returns the same catalog at runtime, with each metric's `unit` and the `properties` you can filter or break down by. An unknown key returns a `404`.
+Every metric has a `key` that you pass as the `{metric}` path segment to [Retrieve Metric Time Series](https://docs.whop.com/api-reference/stats/retrieve-metric-time-series.md). The tables below list each key with its unit and the properties you can filter or break down by. An unknown key returns a `404`.
+
+[List Metrics](https://docs.whop.com/api-reference/stats/list-metrics.md) returns only the metrics of the new stats system. Read those metrics with [Build Time Series](https://docs.whop.com/api-reference/stats/build-time-series.md) and [Build Report](https://docs.whop.com/api-reference/stats/build-report.md).
 
 ### Units
 
@@ -90,7 +93,7 @@ These apply to every metric on [Retrieve Metric Time Series](https://docs.whop.c
 | `convert_to` | Display currency for money metrics. The API converts every amount into this ISO currency at each period's rate. Defaults to `usd`. Filtering or breaking down by `currency` reports the original currency and ignores this parameter. `market_prices` currently supports only `usd`. |
 | `time_zone` | An Internet Assigned Numbers Authority (IANA) time zone to group the series, for example `America/New_York`. Defaults to Coordinated Universal Time (`UTC`). |
 | `breakdown_by` | Split each point out by one of the metric's properties. |
-| `snapshot_window` | Snapshot metrics only. Ordinary snapshots accept `30d` as their trailing activity window. Cohorted dispute metrics accept `7d` or `28d` as the sales-transaction pooling window. The metric name fixes the attribution window. Card network program metrics accept `7d`, `14d`, `28d`, or `56d` and default to `28d`. Check the metric catalog's `windows` array for accepted values. |
+| `snapshot_window` | Snapshot metrics only. Ordinary snapshots accept `30d` as their trailing activity window. Cohorted dispute metrics accept `7d` or `28d` as the sales-transaction pooling window. The metric name fixes the attribution window. Card network program metrics accept `7d`, `14d`, `28d`, or `56d` and default to `28d`. |
 
 ### Revenue
 
@@ -212,8 +215,7 @@ Traffic metrics cover pixel events on the merchant's own websites plus whop.com 
 > Snapshot metrics are captured once per day and preserve what was known at that
 > time. They are day-only and UTC-only: `interval` must be `day` and `time_zone`
 > is not accepted. You still pass `from` and `to` to choose the range of daily
-> points. Use each metric's `windows` catalog field to determine which
-> `snapshot_window` values it accepts.
+> points. The table lists the `snapshot_window` values each metric accepts.
 
 | Metric | Unit | `snapshot_window` | Filters & breakdowns | Description |
 | - | - | - | - | - |
@@ -254,3 +256,10 @@ These metrics track a business against the card networks' monitoring programs: V
 Cohorted metrics attribute each dispute to the date of its original paid receipt. The attribution window in the metric name controls how long after purchase a dispute can count. The `snapshot_window` controls how many consecutive sales days contribute to a point. Use `7d` for a more reactive series or `28d` for a smoother denominator.
 
 Each captured point uses the latest sales cohort whose complete attribution window has elapsed. For a snapshot captured on date `D`, its cohort ends on `D - attribution days - 1 day`. The extra day ensures the final attribution day is complete. To reproduce a cohort-end-date chart, plot each point on that inferred cohort end date. Comparing 7d, 14d, and 28d attribution values at the same raw API timestamp compares different mature cohorts. Align them by cohort end date before expecting `7d ≤ 14d ≤ 28d`.
+
+
+## Related topics
+
+- [Stats API](https://docs.whop.com/developer/guides/stats.md)
+- [API Logs Reference](https://docs.whop.com/api-reference/api-logs/api-log.md)
+- [API Keys Reference](https://docs.whop.com/api-reference/api-keys/api-key.md)

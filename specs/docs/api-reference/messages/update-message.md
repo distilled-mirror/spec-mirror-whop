@@ -25,6 +25,6 @@
 
 ## Related topics
 
-- [Update message](https://docs.whop.com/api-reference/legacy/messages/update-message.md)
+- [Update Message (Legacy API)](https://docs.whop.com/api-reference/legacy/messages/update-message.md)
 - [Messages API](https://docs.whop.com/api-reference/messages/message.md)
 - [Update Shipment](https://docs.whop.com/api-reference/shipments/update-shipment.md)

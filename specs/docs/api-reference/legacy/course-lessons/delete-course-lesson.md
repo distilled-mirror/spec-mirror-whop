@@ -13,9 +13,13 @@
 > API: send `Authorization: Bearer <API_KEY>` from your server only, and pin a dated version with the `Api-Version-Date` header. OpenAPI spec: https://api.whop.com/api/v1/openapi.json
 > Which API: build on the Current API, whose pages live under https://docs.whop.com/api-reference/ (start at https://docs.whop.com/api-reference/overview.md). Pages under /api-reference/legacy/ are the Legacy API. Use one only when https://docs.whop.com/api-reference/stability.md lists the resource as Legacy-only.
 
-# Delete course lesson
+# Delete Course Lesson (Legacy API)
 
 > Permanently delete a lesson and remove it from its chapter.
+
+> [!NOTE]
+>
+> This page documents the Legacy API, which is still supported. Before you start a new integration, check [API Stability](https://docs.whop.com/api-reference/stability.md) to see whether a newer version of this resource exists.
 
 Required permissions:
 
@@ -28,6 +32,6 @@ Required permissions:
 
 ## Related topics
 
-- [Delete course](https://docs.whop.com/api-reference/legacy/courses/delete-course.md)
-- [Delete course chapter](https://docs.whop.com/api-reference/legacy/course-chapters/delete-course-chapter.md)
-- [Course Lesson](https://docs.whop.com/api-reference/legacy/course-lessons/course-lesson.md)
+- [Delete Course (Legacy API)](https://docs.whop.com/api-reference/legacy/courses/delete-course.md)
+- [Delete Course Chapter (Legacy API)](https://docs.whop.com/api-reference/legacy/course-chapters/delete-course-chapter.md)
+- [Course Lesson (Legacy API)](https://docs.whop.com/api-reference/legacy/course-lessons/course-lesson.md)

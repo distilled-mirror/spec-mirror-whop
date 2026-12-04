@@ -136,5 +136,5 @@ Use [List Channel Members](https://docs.whop.com/api-reference/channel-members/l
 ## Related topics
 
 - [Embedded Chat Channels](https://docs.whop.com/developer/guides/chat/channels.md)
-- [Message](https://docs.whop.com/api-reference/legacy/messages/message.md)
 - [Chat Quickstart](https://docs.whop.com/developer/guides/chat/quickstart.md)
+- [Theme and Style Embedded Chat](https://docs.whop.com/developer/guides/chat/theming-and-styles.md)

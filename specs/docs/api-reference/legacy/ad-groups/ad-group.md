@@ -27,5 +27,5 @@ The Ad groups API is served by the versioned `/api/v1` API, so it is not part of
 ## Related topics
 
 - [Ad Groups API](https://docs.whop.com/api-reference/ad-groups/ad-group.md)
+- [Pause an Ad Group](https://docs.whop.com/api-reference/ad-groups/pause-an-ad-group.md)
 - [Duplicate an Ad Group](https://docs.whop.com/api-reference/ad-groups/duplicate-an-ad-group.md)
-- [Delete an Ad Group](https://docs.whop.com/api-reference/ad-groups/delete-an-ad-group.md)

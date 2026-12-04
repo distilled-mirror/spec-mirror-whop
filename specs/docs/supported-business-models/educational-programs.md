@@ -170,10 +170,3 @@ In the **Settings** panel for each module, you can customize how students experi
 > [card] [Grow your course business on Whop](https://docs.whop.com/manage-your-business.md)
 >
 > Learn how to use Whop's tools and features to get more students.
-
-
-## Related topics
-
-- [Get Started with Whop](https://docs.whop.com/get-started.md)
-- [Affiliate Program](https://docs.whop.com/manage-your-business/growth-marketing/affiliate-program.md)
-- [Dispute Monitoring Programs](https://docs.whop.com/trust-and-safety/account-health/dispute-monitoring-programs.md)

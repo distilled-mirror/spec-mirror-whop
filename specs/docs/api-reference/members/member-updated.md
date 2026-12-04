@@ -31,6 +31,6 @@ Required permissions:
 
 ## Related topics
 
-- [Member updated](https://docs.whop.com/api-reference/legacy/members/member-updated.md)
+- [Member Updated (Legacy API)](https://docs.whop.com/api-reference/legacy/members/member-updated.md)
 - [Update Team Member](https://docs.whop.com/api-reference/team-members/update-team-member.md)
 - [Webhooks](https://docs.whop.com/developer/guides/webhooks.md)

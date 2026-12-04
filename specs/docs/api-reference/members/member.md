@@ -383,4 +383,4 @@ The user behind this member. `null` when the buyer is another business rather th
 
 - [Channel Members API](https://docs.whop.com/api-reference/channel-members/channel-member.md)
 - [Team Members API](https://docs.whop.com/api-reference/team-members/team-member.md)
-- [Member](https://docs.whop.com/api-reference/legacy/members/member.md)
+- [Member (Legacy API)](https://docs.whop.com/api-reference/legacy/members/member.md)

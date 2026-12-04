@@ -25,6 +25,6 @@
 
 ## Related topics
 
-- [Retrieve invoice](https://docs.whop.com/api-reference/legacy/invoices/retrieve-invoice.md)
 - [Invoices](https://docs.whop.com/developer/guides/invoices.md)
+- [Retrieve Invoice (Legacy API)](https://docs.whop.com/api-reference/legacy/invoices/retrieve-invoice.md)
 - [Invoices API](https://docs.whop.com/api-reference/invoices/invoice.md)

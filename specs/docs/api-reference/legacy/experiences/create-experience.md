@@ -13,9 +13,13 @@
 > API: send `Authorization: Bearer <API_KEY>` from your server only, and pin a dated version with the `Api-Version-Date` header. OpenAPI spec: https://api.whop.com/api/v1/openapi.json
 > Which API: build on the Current API, whose pages live under https://docs.whop.com/api-reference/ (start at https://docs.whop.com/api-reference/overview.md). Pages under /api-reference/legacy/ are the Legacy API. Use one only when https://docs.whop.com/api-reference/stability.md lists the resource as Legacy-only.
 
-# Create experience
+# Create Experience (Legacy API)
 
 > Creates an experience for an account, powered by an app such as courses, forums, or chat. Attach it to a product with `POST /experiences/:id/attach` to give that product's customers access.
+
+> [!NOTE]
+>
+> This page documents the Legacy API, which is still supported. Before you start a new integration, check [API Stability](https://docs.whop.com/api-reference/stability.md) to see whether a newer version of this resource exists.
 
 Required permissions:
 
@@ -28,6 +32,6 @@ Required permissions:
 
 ## Related topics
 
-- [Embedded Chat Channels](https://docs.whop.com/developer/guides/chat/channels.md)
-- [Check Permissions](https://docs.whop.com/api-reference/permissions/check-permissions.md)
-- [Duplicate experience](https://docs.whop.com/api-reference/legacy/experiences/duplicate-experience.md)
+- [Create Course (Legacy API)](https://docs.whop.com/api-reference/legacy/courses/create-course.md)
+- [Create Product (Legacy API)](https://docs.whop.com/api-reference/legacy/products/create-product.md)
+- [Duplicate Experience (Legacy API)](https://docs.whop.com/api-reference/legacy/experiences/duplicate-experience.md)

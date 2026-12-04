@@ -31,6 +31,6 @@ Required permissions:
 
 ## Related topics
 
-- [Member created](https://docs.whop.com/api-reference/legacy/members/member-created.md)
+- [Member Created (Legacy API)](https://docs.whop.com/api-reference/legacy/members/member-created.md)
 - [Create Member](https://docs.whop.com/api-reference/members/create-member.md)
-- [Trigger Automation](https://docs.whop.com/api-reference/automations/trigger-automation.md)
+- [Retrieve Automation Enrollment](https://docs.whop.com/api-reference/automation-enrollments/retrieve-automation-enrollment.md)

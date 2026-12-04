@@ -395,10 +395,3 @@ The elements this sub-controller mounts. Each has its own page:
 > [card] [CardCvcElement](https://docs.whop.com/elements/latest/payments/cardFields-cardCvc.md)
 >
 > PCI-isolated hosted card security code field.
-
-
-## Related topics
-
-- [CardExpiryElement](https://docs.whop.com/elements/latest/payments/cardFields-cardExpiry.md)
-- [CardNumberElement](https://docs.whop.com/elements/latest/payments/cardFields-cardNumber.md)
-- [CardCvcElement](https://docs.whop.com/elements/latest/payments/cardFields-cardCvc.md)

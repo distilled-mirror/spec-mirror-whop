@@ -13,13 +13,13 @@
 > API: send `Authorization: Bearer <API_KEY>` from your server only, and pin a dated version with the `Api-Version-Date` header. OpenAPI spec: https://api.whop.com/api/v1/openapi.json
 > Which API: build on the Current API, whose pages live under https://docs.whop.com/api-reference/ (start at https://docs.whop.com/api-reference/overview.md). Pages under /api-reference/legacy/ are the Legacy API. Use one only when https://docs.whop.com/api-reference/stability.md lists the resource as Legacy-only.
 
-# Create setup intent
+# Create Setup Intent (Legacy API)
 
 > Save a buyer's payment method for later without charging it. Provide a confirmation token for a method the buyer just supplied, or an existing payment method to re-verify. The buyer may still have a step to complete — 3D Secure, a hosted enrollment, linking a bank account — so poll the setup intent's status endpoint for what to do next.
 
 > [!NOTE]
 >
-> This page documents the Legacy API. For new integrations, use [Create Setup Intent](https://docs.whop.com/api-reference/setup-intents/create-setup-intent.md) in the Current API.
+> This page documents the Legacy API. For new integrations, use [Create Setup Intent](https://docs.whop.com/api-reference/setup-intents/create-setup-intent.md).
 
 Required permissions:
 
@@ -34,6 +34,6 @@ Required permissions:
 
 ## Related topics
 
+- [Setup Intent (Legacy API)](https://docs.whop.com/api-reference/legacy/setup-intents/setup-intent.md)
 - [Create Setup Intent](https://docs.whop.com/api-reference/setup-intents/create-setup-intent.md)
-- [Setup Intent](https://docs.whop.com/api-reference/legacy/setup-intents/setup-intent.md)
 - [Setup Intents API](https://docs.whop.com/api-reference/setup-intents/setup-intent.md)

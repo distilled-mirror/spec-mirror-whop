@@ -30,4 +30,4 @@ Required permissions:
 
 - [Update Domain](https://docs.whop.com/api-reference/domains/update-domain.md)
 - [Webhooks](https://docs.whop.com/developer/guides/webhooks.md)
-- [Update webhook](https://docs.whop.com/api-reference/legacy/webhooks/update-webhook.md)
+- [Update Webhook (Legacy API)](https://docs.whop.com/api-reference/legacy/webhooks/update-webhook.md)

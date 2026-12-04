@@ -56,6 +56,11 @@ Account that sells this product.
 Average star rating across published reviews for this product, from `1.0` to
 `5.0`. Returns `0.0` when no published-review rating is available.
 
+**collect\_shipping\_address** `boolean` *required*
+
+Whether checkout collects a shipping address, so the product ships physically.
+Fulfillment apps use it to skip digital items in mixed carts.
+
 **created\_at** `string` *required*
 
 When the product was created, as an ISO 8601 timestamp.
@@ -170,6 +175,30 @@ Buyable variant to show and check out with. The configured default when that var
 **description** `string | null` *required*
 
 Written description displayed on the product page. `null` if none is set.
+
+**dimensions** `object | null` *required*
+
+Dimensions of one item, excluding packaging, in the supplied unit. `null` if no dimensions are set.
+
+> [accordion] Properties
+>
+> **height** `number` *required*
+>
+> Height in the specified unit.
+>
+> **length** `number` *required*
+>
+> Length in the specified unit.
+>
+> **unit** `string` *required*
+>
+> Unit of length, width, and height.
+>
+> Available options: `mm`, `cm`, `m`, `in`, `ft`
+>
+> **width** `number` *required*
+>
+> Width in the specified unit.
 
 **experiences** `object[]` *required*
 
@@ -593,6 +622,22 @@ Whether the product has been verified by Whop.
 
 Whether the product is publicly visible, hidden, or archived.
 
+**weight** `object | null` *required*
+
+Weight of one item, excluding packaging, in the supplied unit. `null` if no weight is set.
+
+> [accordion] Properties
+>
+> **unit** `string` *required*
+>
+> Unit of weight.
+>
+> Available options: `g`, `kg`, `oz`, `lb`
+>
+> **value** `number` *required*
+>
+> Weight in the specified unit.
+
 ```json Product theme={null}
 {
 	"id": "prod_xxxxxxxxxxxxx",
@@ -602,6 +647,7 @@ Whether the product is publicly visible, hidden, or archived.
 		"title": "Shine Time Auto Detailing"
 	},
 	"average_review_rating": 4.75,
+	"collect_shipping_address": true,
 	"created_at": "2023-12-01T05:00:00.401Z",
 	"custom_cta": "get_access",
 	"custom_cta_url": "https://shinetime.example/book",
@@ -629,6 +675,7 @@ Whether the product is publicly visible, hidden, or archived.
 		"visibility": "visible"
 	},
 	"description": "Two-stage paint correction, a three-year ceramic coating, and sealed wheel faces.",
+	"dimensions": null,
 	"experiences": [
 		{
 			"id": "exp_xxxxxxxxxxxxxx",
@@ -974,6 +1021,14 @@ Whether the product is publicly visible, hidden, or archived.
 		}
 	],
 	"verified": true,
-	"visibility": "visible"
+	"visibility": "visible",
+	"weight": null
 }
 ```
+
+
+## Related topics
+
+- [Product (Legacy API)](https://docs.whop.com/api-reference/legacy/products/product.md)
+- [Product Affiliates API](https://docs.whop.com/api-reference/product-affiliates/product-affiliate.md)
+- [Create Product (Legacy API)](https://docs.whop.com/api-reference/legacy/products/create-product.md)

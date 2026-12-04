@@ -13,9 +13,13 @@
 > API: send `Authorization: Bearer <API_KEY>` from your server only, and pin a dated version with the `Api-Version-Date` header. OpenAPI spec: https://api.whop.com/api/v1/openapi.json
 > Which API: build on the Current API, whose pages live under https://docs.whop.com/api-reference/ (start at https://docs.whop.com/api-reference/overview.md). Pages under /api-reference/legacy/ are the Legacy API. Use one only when https://docs.whop.com/api-reference/stability.md lists the resource as Legacy-only.
 
-# List identity profile verifications
+# List Identity Profile Verifications (Legacy API)
 
 > Returns a list of verifications attached to an identity profile, ordered by most recent first.
+
+> [!NOTE]
+>
+> This page documents the Legacy API, which is still supported. Before you start a new integration, check [API Stability](https://docs.whop.com/api-reference/stability.md) to see whether a newer version of this resource exists.
 
 Required permissions:
 
@@ -28,6 +32,6 @@ Required permissions:
 
 ## Related topics
 
-- [List identity profiles](https://docs.whop.com/api-reference/legacy/identity-profiles/list-identity-profiles.md)
-- [List Verifications](https://docs.whop.com/api-reference/verifications/list-verifications.md)
-- [Identity Profile](https://docs.whop.com/api-reference/legacy/identity-profiles/identity-profile.md)
+- [List Identity Profiles (Legacy API)](https://docs.whop.com/api-reference/legacy/identity-profiles/list-identity-profiles.md)
+- [Identity Profile (Legacy API)](https://docs.whop.com/api-reference/legacy/identity-profiles/identity-profile.md)
+- [List Verifications (Legacy API)](https://docs.whop.com/api-reference/legacy/verifications/list-verifications.md)

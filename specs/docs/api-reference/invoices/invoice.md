@@ -756,4 +756,4 @@ Available options: `estimated`, `final`
 
 - [Invoices](https://docs.whop.com/developer/guides/invoices.md)
 - [API Versions](https://docs.whop.com/developer/api/versioning.md)
-- [Migrate from Legacy Invoices](https://docs.whop.com/developer/guides/migrate-from-legacy-invoices.md)
+- [Legacy Invoice](https://docs.whop.com/api-reference/legacy/invoices/legacy-invoice.md)

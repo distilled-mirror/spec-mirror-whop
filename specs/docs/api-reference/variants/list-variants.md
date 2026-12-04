@@ -22,3 +22,9 @@
 ## OpenAPI
 
 <!-- OpenAPI source: `get /variants`, docs.whop.com/openapi/api-v1-native.json (inlined by docs.whop.com; stripped on download; see specs/openapi.json) -->
+
+## Related topics
+
+- [Variants API](https://docs.whop.com/api-reference/variants/variant.md)
+- [API Versions](https://docs.whop.com/developer/api/versioning.md)
+- [Accept Tap to Pay Payments](https://docs.whop.com/tap-to-pay/accept-payments.md)

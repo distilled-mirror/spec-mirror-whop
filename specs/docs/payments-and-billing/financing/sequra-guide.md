@@ -158,10 +158,3 @@ Sellers don't need to complete additional setup.
 > | :- | :- | :- | :- |
 > | **SeQura** | Lower (\~3%) | \~14 days | Seller |
 > | **Other BNPL providers** | Higher (\~15%) | \~2 days | Provider |
-
-
-## Related topics
-
-- [Financing Options](https://docs.whop.com/payments-and-billing/financing/all-bnpl-options.md)
-- [Reserves](https://docs.whop.com/trust-and-safety/account-health/reserves.md)
-- [Local Payment Methods](https://docs.whop.com/payments-and-billing/local-payment-methods.md)

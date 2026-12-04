@@ -25,6 +25,6 @@
 
 ## Related topics
 
-- [List deliveries](https://docs.whop.com/api-reference/legacy/webhooks/list-deliveries.md)
+- [List Deliveries (Legacy API)](https://docs.whop.com/api-reference/legacy/webhooks/list-deliveries.md)
 - [Webhooks API](https://docs.whop.com/api-reference/webhooks/webhook.md)
 - [Replay Delivery](https://docs.whop.com/api-reference/webhooks/replay-delivery.md)

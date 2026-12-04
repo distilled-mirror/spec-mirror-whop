@@ -25,6 +25,6 @@
 
 ## Related topics
 
-- [Delete webhook](https://docs.whop.com/api-reference/legacy/webhooks/delete-webhook.md)
+- [Delete Webhook (Legacy API)](https://docs.whop.com/api-reference/legacy/webhooks/delete-webhook.md)
 - [Webhooks API](https://docs.whop.com/api-reference/webhooks/webhook.md)
 - [Migrate from Previous Versions](https://docs.whop.com/developer/api/migrate-from-previous-versions.md)

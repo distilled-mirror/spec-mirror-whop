@@ -25,6 +25,6 @@
 
 ## Related topics
 
-- [Create product](https://docs.whop.com/api-reference/legacy/products/create-product.md)
+- [Create Product (Legacy API)](https://docs.whop.com/api-reference/legacy/products/create-product.md)
 - [Products API](https://docs.whop.com/api-reference/products/product.md)
-- [Product created](https://docs.whop.com/api-reference/legacy/products/product-created.md)
+- [Product created](https://docs.whop.com/api-reference/products/product-created.md)

@@ -26,5 +26,5 @@
 ## Related topics
 
 - [Members API](https://docs.whop.com/api-reference/members/member.md)
-- [Member](https://docs.whop.com/api-reference/legacy/members/member.md)
 - [Update Member](https://docs.whop.com/api-reference/members/update-member.md)
+- [Retrieve Member](https://docs.whop.com/api-reference/members/retrieve-member.md)

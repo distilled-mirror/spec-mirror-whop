@@ -25,6 +25,6 @@
 
 ## Related topics
 
-- [List checkout configurations](https://docs.whop.com/api-reference/legacy/checkout-configurations/list-checkout-configurations.md)
+- [List Checkout Configurations (Legacy API)](https://docs.whop.com/api-reference/legacy/checkout-configurations/list-checkout-configurations.md)
 - [Checkout Configurations API](https://docs.whop.com/api-reference/checkout-configurations/checkout-configuration.md)
 - [API Versions](https://docs.whop.com/developer/api/versioning.md)

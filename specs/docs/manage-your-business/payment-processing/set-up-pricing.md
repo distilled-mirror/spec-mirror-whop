@@ -85,10 +85,3 @@ Your whop can contain multiple products, each acting like a different membership
 > [!TIP]
 >
 > Start simple with one product and add more later as your business grows.
-
-
-## Related topics
-
-- [Add Apps](https://docs.whop.com/add-apps.md)
-- [Launch Your Business](https://docs.whop.com/launch-your-business.md)
-- [Educational Programs](https://docs.whop.com/supported-business-models/educational-programs.md)

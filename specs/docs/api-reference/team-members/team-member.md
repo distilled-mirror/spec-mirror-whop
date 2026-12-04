@@ -88,10 +88,6 @@ When the member joined the team or the invite was sent, as an ISO 8601
 timestamp. A member who was a customer first keeps the date they were given
 their role.
 
-**direct\_reports\_count** `integer | null` *required*
-
-How many team members report directly to this member. `null` for invites.
-
 **email** `string | null` *required*
 
 The member's email address. For an invite to an email with no Whop account
@@ -116,6 +112,20 @@ only when the member has no profile name. Returned to the account's own API
 key when listing or retrieving a partner account's team members. `null` when
 the member has a profile name or no approved verification, for invites, on
 write responses, and for other callers.
+
+**reports** `object | null` *required*
+
+How many team members report to this member, directly and at every level. `null` for invites.
+
+> [accordion] Properties
+>
+> **direct\_count** `integer` *required*
+>
+> How many team members report directly, with no manager in between.
+>
+> **total\_count** `integer` *required*
+>
+> How many team members report at every level, directly or through a manager in between.
 
 **reports\_to\_chain** `object[] | null` *required*
 
@@ -265,7 +275,10 @@ The user behind this team membership. `null` for an invite sent to an email with
 	"created_at": "2026-07-01T00:00:00.000Z",
 	"updated_at": "2026-07-01T00:00:00.000Z",
 	"reports_to_id": "ausr_xxxxxxxxxxxxy",
-	"direct_reports_count": 0,
+	"reports": {
+		"direct_count": 0,
+		"total_count": 0
+	},
 	"team_name": null,
 	"legal_name": null,
 	"reports_to_chain": [
@@ -303,3 +316,10 @@ The user behind this team membership. `null` for an invite sent to an email with
 	}
 }
 ```
+
+
+## Related topics
+
+- [Permissions API](https://docs.whop.com/api-reference/permissions/permission.md)
+- [Authorized User (Legacy API)](https://docs.whop.com/api-reference/legacy/authorized-users/authorized-user.md)
+- [Update Team Member](https://docs.whop.com/api-reference/team-members/update-team-member.md)

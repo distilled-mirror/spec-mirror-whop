@@ -22,3 +22,9 @@
 ## OpenAPI
 
 <!-- OpenAPI source: `get /users/{id}`, docs.whop.com/openapi/api-v1-native.json (inlined by docs.whop.com; stripped on download; see specs/openapi.json) -->
+
+## Related topics
+
+- [Retrieve User Fees](https://docs.whop.com/api-reference/users/retrieve-user-fees.md)
+- [Retrieve User Preferences](https://docs.whop.com/api-reference/users/retrieve.md)
+- [Users API](https://docs.whop.com/api-reference/users/user.md)

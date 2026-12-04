@@ -27,4 +27,4 @@
 
 - [Feedback API](https://docs.whop.com/api-reference/feedback/feedback.md)
 - [Submit Financing Application](https://docs.whop.com/api-reference/financing-applications/submit-financing-application.md)
-- [Submit evidence](https://docs.whop.com/api-reference/legacy/disputes/submit-evidence.md)
+- [Whop CLI Commands](https://docs.whop.com/cli/commands.md)

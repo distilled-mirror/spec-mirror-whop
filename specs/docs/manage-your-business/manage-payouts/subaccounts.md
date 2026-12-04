@@ -88,9 +88,3 @@ Each subaccount has their own account on your platform and can:
 > [card] [Render payout portal](https://docs.whop.com/developer/platforms/render-payout-portal.md)
 >
 > Configure and manage payouts to your subaccounts
-
-
-## Related topics
-
-- [Team Management](https://docs.whop.com/manage-your-business/team-management/manage-team-roles.md)
-- [Checkout Branding](https://docs.whop.com/manage-your-business/payment-processing/checkout-branding.md)

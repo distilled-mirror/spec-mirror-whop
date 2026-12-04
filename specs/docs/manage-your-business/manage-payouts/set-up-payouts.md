@@ -591,10 +591,3 @@ For payout statuses, failed payouts, and affiliate withdrawals, see [Troubleshoo
 ## Crypto payout restrictions
 
 Whop supports Egypt, Kenya, and Ghana. In light of the local regulatory landscape, Whop currently does not offer crypto capabilities in these markets, including crypto payouts and off-ramps.
-
-
-## Related topics
-
-- [Sanctioned Countries](https://docs.whop.com/trust-and-safety/trust-safety-overview/sanctioned-countries.md)
-- [Whop Cards](https://docs.whop.com/whop-finance/cards.md)
-- [Set Up Custom Affiliates](https://docs.whop.com/affiliates/setup-custom.md)

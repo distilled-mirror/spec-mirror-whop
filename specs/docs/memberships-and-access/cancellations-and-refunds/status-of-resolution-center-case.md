@@ -58,10 +58,3 @@ If Whop or the creator denied your Resolution Center case and you believe the de
 Whop or the creator reviews each appeal again. Not all cases qualify for appeal, and approval isn't guaranteed. Response times can vary.
 
 If you don't see an appeal option, contact [Whop support](https://whop.com/support) and reference your case.
-
-
-## Related topics
-
-- [Respond to Refund Requests in the Resolution Center](https://docs.whop.com/manage-your-business/manage-payments/resolution-center.md)
-- [Review Refund Claims in the Resolution Center](https://docs.whop.com/payments/resolution-center.md)
-- [Managing Dispute Rates](https://docs.whop.com/trust-and-safety/account-health/managing-dispute-rates.md)

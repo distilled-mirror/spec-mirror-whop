@@ -27,4 +27,4 @@
 
 - [Members API](https://docs.whop.com/api-reference/members/member.md)
 - [List Members](https://docs.whop.com/api-reference/members/list-members.md)
-- [List members](https://docs.whop.com/api-reference/legacy/members/list-members.md)
+- [List Team Members](https://docs.whop.com/api-reference/team-members/list-team-members.md)

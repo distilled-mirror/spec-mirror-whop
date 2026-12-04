@@ -25,6 +25,6 @@
 
 ## Related topics
 
-- [Update membership](https://docs.whop.com/api-reference/legacy/memberships/update-membership.md)
+- [Update Membership (Legacy API)](https://docs.whop.com/api-reference/legacy/memberships/update-membership.md)
 - [Memberships API](https://docs.whop.com/api-reference/memberships/membership.md)
 - [Zapier](https://docs.whop.com/third-party-integrations/zapier.md)

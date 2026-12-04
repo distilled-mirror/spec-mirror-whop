@@ -22,3 +22,9 @@
 ## OpenAPI
 
 <!-- OpenAPI source: `get /notifications/{id}`, docs.whop.com/openapi/api-v1-native.json (inlined by docs.whop.com; stripped on download; see specs/openapi.json) -->
+
+## Related topics
+
+- [Notifications API](https://docs.whop.com/api-reference/notifications/notification.md)
+- [Retrieve Channel](https://docs.whop.com/api-reference/channels/retrieve-channel.md)
+- [Users API](https://docs.whop.com/api-reference/users/user.md)

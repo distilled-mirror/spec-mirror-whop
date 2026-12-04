@@ -13,9 +13,14 @@
 > API: send `Authorization: Bearer <API_KEY>` from your server only, and pin a dated version with the `Api-Version-Date` header. OpenAPI spec: https://api.whop.com/api/v1/openapi.json
 > Which API: build on the Current API, whose pages live under https://docs.whop.com/api-reference/ (start at https://docs.whop.com/api-reference/overview.md). Pages under /api-reference/legacy/ are the Legacy API. Use one only when https://docs.whop.com/api-reference/stability.md lists the resource as Legacy-only.
 
-# Fee Markup
+# Fee Markup (Legacy API)
 
 > A fee markup configuration that defines additional charges applied to transactions for a platform's connected accounts.
+
+> [!NOTE]
+>
+> This page documents the Legacy API. For new integrations, use [Accounts
+> API](https://docs.whop.com/api-reference/accounts/account#fee-markups).
 
 ```json Example theme={null}
 {
@@ -72,6 +77,6 @@ Example: `2023-12-01T05:00:00.401Z`
 
 ## Related topics
 
-- [Accounts API](https://docs.whop.com/api-reference/accounts/account.md)
-- [Create fee markup](https://docs.whop.com/api-reference/legacy/fee-markups/create-fee-markup.md)
-- [Delete fee markup](https://docs.whop.com/api-reference/legacy/fee-markups/delete-fee-markup.md)
+- [Delete Fee Markup (Legacy API)](https://docs.whop.com/api-reference/legacy/fee-markups/delete-fee-markup.md)
+- [Create Fee Markup (Legacy API)](https://docs.whop.com/api-reference/legacy/fee-markups/create-fee-markup.md)
+- [List Fee Markups (Legacy API)](https://docs.whop.com/api-reference/legacy/fee-markups/list-fee-markups.md)

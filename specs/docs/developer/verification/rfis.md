@@ -398,5 +398,5 @@ A document requested to verify a payout destination names the document itself. U
 ## Related topics
 
 - [Verifications](https://docs.whop.com/elements/latest/verifications/overview.md)
-- [Verification](https://docs.whop.com/api-reference/legacy/verifications/verification.md)
 - [Check Verification Status](https://docs.whop.com/developer/verification/retrieve.md)
+- [Verify User Identities with KYC](https://docs.whop.com/developer/verification/overview.md)

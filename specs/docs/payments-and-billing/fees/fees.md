@@ -355,10 +355,3 @@ Compare what other platforms charge. The listed pricing applies to new merchants
 > [card] [Adaptive pricing](https://docs.whop.com/payments-and-billing/fees/adaptive-pricing.md)
 >
 > Show buyers prices in their own currency.
-
-
-## Related topics
-
-- [Sales Tax and VAT](https://docs.whop.com/payments-and-billing/fees/taxes.md)
-- [Set Up Pricing](https://docs.whop.com/manage-your-business/payment-processing/set-up-pricing.md)
-- [Adaptive Pricing](https://docs.whop.com/payments-and-billing/fees/adaptive-pricing.md)

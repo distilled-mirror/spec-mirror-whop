@@ -106,5 +106,5 @@ All write endpoints require an Account API key with the `identity:write` scope.
 ## Related topics
 
 - [Update Verification](https://docs.whop.com/api-reference/verifications/update-verification.md)
-- [Verification](https://docs.whop.com/api-reference/legacy/verifications/verification.md)
+- [Verification (Legacy API)](https://docs.whop.com/api-reference/legacy/verifications/verification.md)
 - [Verifications](https://docs.whop.com/elements/latest/verifications/overview.md)

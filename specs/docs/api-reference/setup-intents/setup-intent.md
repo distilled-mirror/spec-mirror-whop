@@ -83,13 +83,13 @@ Your own key-value data attached when the setup intent was created.
 
 **payment\_instrument** `object | null` *required*
 
-The method behind this setup shaped for display: a buyer-facing name, the standard icon set, and the card's brand, last four, issuer identification number, expiry, and network transaction id when it was a card. Null until a method was collected.
+The method behind this setup, shaped for display with a buyer-facing name and the standard icon set. A card also carries its brand, last four, issuer identification number, issuing country, expiry, and network transaction id. Null until a method was collected.
 
 > [accordion] Properties
 >
 > **card** `object | null` *required*
 >
-> Card, Apple Pay, and Google Pay payments only: the card's network, last four, issuer identification number, expiry, and network transaction id.
+> Card, Apple Pay, and Google Pay payments only: the card's network, last four, issuer identification number, issuing country, expiry, and network transaction id.
 >
 > > [accordion] Properties
 > >
@@ -112,6 +112,12 @@ The method behind this setup shaped for display: a buyer-facing name, the standa
 > > The issuer identification number, also called the BIN: the card's leading six
 > > or eight digits, which identify the issuing bank. Null when the processor did
 > > not report it.
+> >
+> > **issuing\_country** `string | null` *required*
+> >
+> > The country of the bank that issued the card, as an ISO 3166-1 alpha-2 code,
+> > such as `US`. Null for Apple Pay and Google Pay, for a removed payment method,
+> > and when the issuing country is not known.
 > >
 > > **last4** `string | null` *required*
 > >
@@ -388,6 +394,7 @@ The user saving the payment method. Null when the buyer is an account rather tha
 		"card": {
 			"brand": "visa",
 			"issuer_identification_number": "41111111",
+			"issuing_country": "US",
 			"last4": "4242",
 			"exp_month": 11,
 			"exp_year": 2030,
@@ -430,3 +437,10 @@ The user saving the payment method. Null when the buyer is an account rather tha
 	}
 }
 ```
+
+
+## Related topics
+
+- [Setup Intent (Legacy API)](https://docs.whop.com/api-reference/legacy/setup-intents/setup-intent.md)
+- [Build a Checkout with Payment Elements](https://docs.whop.com/developer/guides/payment-elements.md)
+- [List Setup Intents](https://docs.whop.com/api-reference/setup-intents/list-setup-intents.md)

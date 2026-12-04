@@ -13,9 +13,13 @@
 > API: send `Authorization: Bearer <API_KEY>` from your server only, and pin a dated version with the `Api-Version-Date` header. OpenAPI spec: https://api.whop.com/api/v1/openapi.json
 > Which API: build on the Current API, whose pages live under https://docs.whop.com/api-reference/ (start at https://docs.whop.com/api-reference/overview.md). Pages under /api-reference/legacy/ are the Legacy API. Use one only when https://docs.whop.com/api-reference/stability.md lists the resource as Legacy-only.
 
-# Duplicate experience
+# Duplicate Experience (Legacy API)
 
 > Duplicates an experience and attaches the copy to the same products as the original. Forum and chat copies keep the original's settings, such as who can post or comment. No content, such as posts, messages, or lessons, is copied.
+
+> [!NOTE]
+>
+> This page documents the Legacy API, which is still supported. Before you start a new integration, check [API Stability](https://docs.whop.com/api-reference/stability.md) to see whether a newer version of this resource exists.
 
 Required permissions:
 
@@ -28,6 +32,6 @@ Required permissions:
 
 ## Related topics
 
-- [Experience](https://docs.whop.com/api-reference/legacy/experiences/experience.md)
-- [Create experience](https://docs.whop.com/api-reference/legacy/experiences/create-experience.md)
-- [Retrieve experience](https://docs.whop.com/api-reference/legacy/experiences/retrieve-experience.md)
+- [Experience (Legacy API)](https://docs.whop.com/api-reference/legacy/experiences/experience.md)
+- [Retrieve Experience (Legacy API)](https://docs.whop.com/api-reference/legacy/experiences/retrieve-experience.md)
+- [Create Experience (Legacy API)](https://docs.whop.com/api-reference/legacy/experiences/create-experience.md)

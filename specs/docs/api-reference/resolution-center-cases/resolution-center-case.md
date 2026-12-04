@@ -394,3 +394,10 @@ The variant the payment was made on, prefixed `plan_`.
 	"updated_at": "2026-09-15T14:30:00.000Z"
 }
 ```
+
+
+## Related topics
+
+- [Resolution Center Case (Legacy API)](https://docs.whop.com/api-reference/legacy/resolution-center-cases/resolution-center-case.md)
+- [Retrieve Resolution Center Case (Legacy API)](https://docs.whop.com/api-reference/legacy/resolution-center-cases/retrieve-resolution-center-case.md)
+- [Resolution Center Case Updated (Legacy API)](https://docs.whop.com/api-reference/legacy/resolution-center-cases/resolution-center-case-updated.md)

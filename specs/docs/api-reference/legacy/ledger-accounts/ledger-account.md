@@ -13,9 +13,14 @@
 > API: send `Authorization: Bearer <API_KEY>` from your server only, and pin a dated version with the `Api-Version-Date` header. OpenAPI spec: https://api.whop.com/api/v1/openapi.json
 > Which API: build on the Current API, whose pages live under https://docs.whop.com/api-reference/ (start at https://docs.whop.com/api-reference/overview.md). Pages under /api-reference/legacy/ are the Legacy API. Use one only when https://docs.whop.com/api-reference/stability.md lists the resource as Legacy-only.
 
-# Ledger Account
+# Ledger Account (Legacy API)
 
 > A ledger account represents a financial account on Whop that can hold many balances.
+
+> [!NOTE]
+>
+> This page documents the Legacy API. For new integrations, use [Accounts
+> API](https://docs.whop.com/api-reference/accounts/account#attributes).
 
 ```json Example theme={null}
 {
@@ -353,6 +358,6 @@ Example: `6.9`
 
 ## Related topics
 
-- [Retrieve ledger account](https://docs.whop.com/api-reference/legacy/ledger-accounts/retrieve-ledger-account.md)
-- [Ledger account funds available](https://docs.whop.com/api-reference/legacy/ledger-accounts/ledger-account-funds-available.md)
-- [Whop API Core Concepts](https://docs.whop.com/developer/concepts.md)
+- [Retrieve Ledger Account (Legacy API)](https://docs.whop.com/api-reference/legacy/ledger-accounts/retrieve-ledger-account.md)
+- [Ledger Account Funds Available (Legacy API)](https://docs.whop.com/api-reference/legacy/ledger-accounts/ledger-account-funds-available.md)
+- [Payout Account (Legacy API)](https://docs.whop.com/api-reference/legacy/payout-accounts/payout-account.md)

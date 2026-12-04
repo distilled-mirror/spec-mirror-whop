@@ -13,9 +13,13 @@
 > API: send `Authorization: Bearer <API_KEY>` from your server only, and pin a dated version with the `Api-Version-Date` header. OpenAPI spec: https://api.whop.com/api/v1/openapi.json
 > Which API: build on the Current API, whose pages live under https://docs.whop.com/api-reference/ (start at https://docs.whop.com/api-reference/overview.md). Pages under /api-reference/legacy/ are the Legacy API. Use one only when https://docs.whop.com/api-reference/stability.md lists the resource as Legacy-only.
 
-# Create forum post
+# Create Forum Post (Legacy API)
 
 > Create a new forum post or comment within an experience. Supports text content, attachments, polls, paywalling, and pinning.
+
+> [!NOTE]
+>
+> This page documents the Legacy API, which is still supported. Before you start a new integration, check [API Stability](https://docs.whop.com/api-reference/stability.md) to see whether a newer version of this resource exists.
 
 Required permissions:
 
@@ -28,6 +32,6 @@ Required permissions:
 
 ## Related topics
 
-- [Forums](https://docs.whop.com/developer/guides/forums.md)
-- [Migrate from Previous Versions](https://docs.whop.com/developer/api/migrate-from-previous-versions.md)
-- [Forum Post](https://docs.whop.com/api-reference/legacy/forum-posts/forum-post.md)
+- [Forum (Legacy API)](https://docs.whop.com/api-reference/legacy/forums/forum.md)
+- [Create Reaction (Legacy API)](https://docs.whop.com/api-reference/legacy/reactions/create-reaction.md)
+- [Create Experience (Legacy API)](https://docs.whop.com/api-reference/legacy/experiences/create-experience.md)

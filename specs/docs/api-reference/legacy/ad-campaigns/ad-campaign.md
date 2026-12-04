@@ -29,4 +29,4 @@ The Ad campaigns API is served by the versioned `/api/v1` API, so it is not part
 
 - [Ad Campaigns API](https://docs.whop.com/api-reference/ad-campaigns/ad-campaign.md)
 - [Delete an Ad Campaign](https://docs.whop.com/api-reference/ad-campaigns/delete-an-ad-campaign.md)
-- [Create an Ad Campaign](https://docs.whop.com/api-reference/ad-campaigns/create-an-ad-campaign.md)
+- [Unpause an Ad Campaign](https://docs.whop.com/api-reference/ad-campaigns/unpause-an-ad-campaign.md)

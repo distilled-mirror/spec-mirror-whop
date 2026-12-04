@@ -15,7 +15,7 @@
 
 # Events created
 
-> Sent with events recorded by the Whop pixel or `POST /events`: page views, standard events such as `view_content` and `add_to_cart`, and custom events. Each event carries the visitor's `wuid`, UTM parameters and ad click ids as the page reported them. Events are batched: each delivery carries up to 50 of the account's new events in `data.events`, a few minutes after they happen. An event can be delivered twice, so deduplicate on its `id` and `event_name` together. `child_resource_events` does not apply to this event
+> Sent with events recorded by the Whop pixel or `POST /events`: page views, standard events such as `view_content` and `add_to_cart`, and custom events. Each event carries the visitor's `wuid`, UTM parameters and ad click ids as the page reported them. Events are batched: each delivery carries up to 50 of the account's new events in `data.events`, a few minutes after they happen. An event can be delivered twice, so deduplicate on its `id` and `event_name` together. A `checkout_started` event is recorded once per checkout, when the buyer first signs in or enters an email in the checkout form. Its `id` ends with the checkout session ID, its `value` is the cart total before tax and fees, and `related.line_items` lists the cart. Its `url` reopens the cart on any device. It is null for checkouts opened from a payment link or transfer. A later `payment.succeeded` for the same buyer means they completed it. Its `user` email and phone need the `member:email:read` and `member:phone:read` permissions. `child_resource_events` does not apply to this event
 
 Required permissions:
 
@@ -28,6 +28,6 @@ Required permissions:
 
 ## Related topics
 
-- [Send test event](https://docs.whop.com/api-reference/legacy/webhooks/send-test-event.md)
-- [Resolution center case created](https://docs.whop.com/api-reference/legacy/resolution-center-cases/resolution-center-case-created.md)
+- [Send Test Event (Legacy API)](https://docs.whop.com/api-reference/legacy/webhooks/send-test-event.md)
+- [Resolution Center Case Created (Legacy API)](https://docs.whop.com/api-reference/legacy/resolution-center-cases/resolution-center-case-created.md)
 - [Webhooks](https://docs.whop.com/developer/guides/webhooks.md)

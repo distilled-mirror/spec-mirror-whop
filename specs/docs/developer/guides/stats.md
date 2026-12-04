@@ -15,25 +15,20 @@
 
 # Stats API
 
-> List the metrics the Stats API offers and query an account's metrics over time, with filters and breakdowns.
+> Find a metric key and query an account's metrics over time, with filters and breakdowns.
 
-Use the Stats API to discover available metrics, then retrieve a time series for an account. The [Stats reference](https://docs.whop.com/api-reference/stats/stats) explains each metric, its units, and supported filters. To read market-wide figures instead, see [Whop Trends](https://docs.whop.com/developer/guides/trends.md).
+Use the Stats API to find a metric key, then retrieve a time series for an account. The [Stats reference](https://docs.whop.com/api-reference/stats/stats) explains each metric, its units, and supported filters. To read market-wide figures instead, see [Whop Trends](https://docs.whop.com/developer/guides/trends.md).
 
 > [!NOTE]
 >
 > Account revenue queries require the `stats:read` permission. See
 > [Permissions](https://docs.whop.com/developer/guides/permissions.md) to request permissions for your app.
 
-## Discover metrics
+## Find a metric key
 
-[List time series metrics](https://docs.whop.com/api-reference/stats/list-time-series-metrics.md) to get their keys, names, units, descriptions, and filterable properties:
+Every metric has a `key`, such as `gross_revenue`. The [metrics glossary](https://docs.whop.com/api-reference/stats/stats#metrics-glossary) lists each key with its unit and the properties you can filter or break down by.
 
-```bash theme={null}
-curl "https://api.whop.com/api/v1/stats/time_series" \
-  -H "Authorization: Bearer $WHOP_API_KEY"
-```
-
-Use a metric's `key`, such as `gross_revenue`, in the next request. Its `properties` array lists the properties you can filter or break down by.
+[List metrics](https://docs.whop.com/api-reference/stats/list-metrics.md) returns only the metrics of the new stats system. Read those metrics with [Build time series](https://docs.whop.com/api-reference/stats/build-time-series.md) and [Build report](https://docs.whop.com/api-reference/stats/build-report.md). Other metrics move to the new system one at a time.
 
 ## Retrieve a time series
 
@@ -49,7 +44,7 @@ curl --get "https://api.whop.com/api/v1/stats/time_series/gross_revenue" \
   --data-urlencode "convert_to=usd"
 ```
 
-The response's `data.points` array contains a Unix `timestamp` in seconds and a `value` for each period. Read the value in the catalog's unit: `count` is a count, `currency` is a decimal amount, and `percent` is already in percentage points (`1.6` means 1.6%).
+The response's `data.points` array contains a Unix `timestamp` in seconds and a `value` for each period. Read the value in the metric's unit: `count` is a count, `currency` is a decimal amount, and `percent` is already in percentage points (`1.6` means 1.6%).
 
 Some metrics also return `data.totals` for the whole range. Use those totals when provided: averaging daily rates or summing daily unique counts doesn't give the whole-range result.
 

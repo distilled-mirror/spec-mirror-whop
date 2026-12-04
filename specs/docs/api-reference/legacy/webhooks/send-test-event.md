@@ -13,13 +13,13 @@
 > API: send `Authorization: Bearer <API_KEY>` from your server only, and pin a dated version with the `Api-Version-Date` header. OpenAPI spec: https://api.whop.com/api/v1/openapi.json
 > Which API: build on the Current API, whose pages live under https://docs.whop.com/api-reference/ (start at https://docs.whop.com/api-reference/overview.md). Pages under /api-reference/legacy/ are the Legacy API. Use one only when https://docs.whop.com/api-reference/stability.md lists the resource as Legacy-only.
 
-# Send test event
+# Send Test Event (Legacy API)
 
 > Tests a webhook
 
 > [!NOTE]
 >
-> This page documents the Legacy API. For new integrations, use [Send Test Event](https://docs.whop.com/api-reference/webhooks/send-test-event.md) in the Current API.
+> This page documents the Legacy API. For new integrations, use [Send Test Event](https://docs.whop.com/api-reference/webhooks/send-test-event.md).
 
 Required permissions:
 
@@ -34,4 +34,4 @@ Required permissions:
 
 - [Send Test Event](https://docs.whop.com/api-reference/webhooks/send-test-event.md)
 - [Webhooks API](https://docs.whop.com/api-reference/webhooks/webhook.md)
-- [Send Server-Side Events](https://docs.whop.com/developer/ads/events-api.md)
+- [Payment Requires Action (Legacy API)](https://docs.whop.com/api-reference/legacy/payments/payment-requires-action.md)

@@ -68,10 +68,3 @@ A waitlist works well when you want to:
 * **Qualify potential customers**: Add custom questions to qualify leads before giving them access.
 * **Create exclusivity for your community**: When people have to apply and wait for approval, it makes your whop feel more valuable and desirable.
 * **Launch a limited early release** — Control who gets early access by reviewing applicants before letting them in. This is useful for testing with a smaller, high-quality group.
-
-
-## Related topics
-
-- [Create a Product and Choose a Pricing Strategy](https://docs.whop.com/manage-your-business/products/create-product.md)
-- [Set Up Pricing](https://docs.whop.com/manage-your-business/payment-processing/set-up-pricing.md)
-- [Manage Products](https://docs.whop.com/manage-your-business/products/manage-products.md)

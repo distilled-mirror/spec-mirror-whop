@@ -13,13 +13,13 @@
 > API: send `Authorization: Bearer <API_KEY>` from your server only, and pin a dated version with the `Api-Version-Date` header. OpenAPI spec: https://api.whop.com/api/v1/openapi.json
 > Which API: build on the Current API, whose pages live under https://docs.whop.com/api-reference/ (start at https://docs.whop.com/api-reference/overview.md). Pages under /api-reference/legacy/ are the Legacy API. Use one only when https://docs.whop.com/api-reference/stability.md lists the resource as Legacy-only.
 
-# Delete promo code
+# Delete Promo Code (Legacy API)
 
 > Archive a promo code, preventing it from being used in future checkouts. Existing memberships are not affected.
 
 > [!NOTE]
 >
-> This page documents the Legacy API. For new integrations, use [Delete Promo Code](https://docs.whop.com/api-reference/promo-codes/delete-promo-code.md) in the Current API.
+> This page documents the Legacy API. For new integrations, use [Delete Promo Code](https://docs.whop.com/api-reference/promo-codes/delete-promo-code.md).
 
 Required permissions:
 
@@ -32,6 +32,6 @@ Required permissions:
 
 ## Related topics
 
+- [Promo Code (Legacy API)](https://docs.whop.com/api-reference/legacy/promo-codes/promo-code.md)
 - [Delete Promo Code](https://docs.whop.com/api-reference/promo-codes/delete-promo-code.md)
 - [Promo Codes API](https://docs.whop.com/api-reference/promo-codes/promo-code.md)
-- [Migrate from Previous Versions](https://docs.whop.com/developer/api/migrate-from-previous-versions.md)

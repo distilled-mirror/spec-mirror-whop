@@ -60,5 +60,5 @@ One worker's attempt, carrying the submitted work, and a review status. See [Bou
 ## Related topics
 
 - [Bounties API](https://docs.whop.com/api-reference/bounties/bounty.md)
-- [List bounties](https://docs.whop.com/api-reference/legacy/bounties/list-bounties.md)
-- [Create bounty](https://docs.whop.com/api-reference/legacy/bounties/create-bounty.md)
+- [Retrieve Bounty](https://docs.whop.com/api-reference/bounties/retrieve-bounty.md)
+- [List Bounties](https://docs.whop.com/api-reference/bounties/list-bounties.md)

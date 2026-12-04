@@ -13,13 +13,13 @@
 > API: send `Authorization: Bearer <API_KEY>` from your server only, and pin a dated version with the `Api-Version-Date` header. OpenAPI spec: https://api.whop.com/api/v1/openapi.json
 > Which API: build on the Current API, whose pages live under https://docs.whop.com/api-reference/ (start at https://docs.whop.com/api-reference/overview.md). Pages under /api-reference/legacy/ are the Legacy API. Use one only when https://docs.whop.com/api-reference/stability.md lists the resource as Legacy-only.
 
-# Retrieve shipment
+# Retrieve Shipment (Legacy API)
 
 > Retrieves the details of an existing shipment.
 
 > [!NOTE]
 >
-> This page documents the Legacy API. For new integrations, use [Retrieve Shipment](https://docs.whop.com/api-reference/shipments/retrieve-shipment.md) in the Current API.
+> This page documents the Legacy API. For new integrations, use [Retrieve Shipment](https://docs.whop.com/api-reference/shipments/retrieve-shipment.md).
 
 Required permissions:
 
@@ -33,6 +33,6 @@ Required permissions:
 
 ## Related topics
 
-- [Retrieve Shipment](https://docs.whop.com/api-reference/shipments/retrieve-shipment.md)
-- [Shipments API](https://docs.whop.com/api-reference/shipments/shipment.md)
-- [Retrieve Payment](https://docs.whop.com/api-reference/payments/retrieve-payment.md)
+- [Retrieve Payment (Legacy API)](https://docs.whop.com/api-reference/legacy/payments/retrieve-payment.md)
+- [Retrieve Webhook (Legacy API)](https://docs.whop.com/api-reference/legacy/webhooks/retrieve-webhook.md)
+- [Shipment (Legacy API)](https://docs.whop.com/api-reference/legacy/shipments/shipment.md)

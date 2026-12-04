@@ -13,13 +13,13 @@
 > API: send `Authorization: Bearer <API_KEY>` from your server only, and pin a dated version with the `Api-Version-Date` header. OpenAPI spec: https://api.whop.com/api/v1/openapi.json
 > Which API: build on the Current API, whose pages live under https://docs.whop.com/api-reference/ (start at https://docs.whop.com/api-reference/overview.md). Pages under /api-reference/legacy/ are the Legacy API. Use one only when https://docs.whop.com/api-reference/stability.md lists the resource as Legacy-only.
 
-# Retry payment
+# Retry Payment (Legacy API)
 
 > Retry a failed or pending payment. This re-attempts the charge using the original payment method and plan details.
 
 > [!NOTE]
 >
-> This page documents the Legacy API. For new integrations, use [Retry Payment](https://docs.whop.com/api-reference/payments/retry-payment.md) in the Current API.
+> This page documents the Legacy API. For new integrations, use [Retry Payment](https://docs.whop.com/api-reference/payments/retry-payment.md).
 
 Required permissions:
 
@@ -41,6 +41,6 @@ Required permissions:
 
 ## Related topics
 
-- [Retry Payment](https://docs.whop.com/api-reference/payments/retry-payment.md)
-- [Payments API](https://docs.whop.com/api-reference/payments/payment.md)
-- [API Versions](https://docs.whop.com/developer/api/versioning.md)
+- [Payment (Legacy API)](https://docs.whop.com/api-reference/legacy/payments/payment.md)
+- [Refund Payment (Legacy API)](https://docs.whop.com/api-reference/legacy/payments/refund-payment.md)
+- [List Payments (Legacy API)](https://docs.whop.com/api-reference/legacy/payments/list-payments.md)

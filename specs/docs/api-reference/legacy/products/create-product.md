@@ -13,13 +13,13 @@
 > API: send `Authorization: Bearer <API_KEY>` from your server only, and pin a dated version with the `Api-Version-Date` header. OpenAPI spec: https://api.whop.com/api/v1/openapi.json
 > Which API: build on the Current API, whose pages live under https://docs.whop.com/api-reference/ (start at https://docs.whop.com/api-reference/overview.md). Pages under /api-reference/legacy/ are the Legacy API. Use one only when https://docs.whop.com/api-reference/stability.md lists the resource as Legacy-only.
 
-# Create product
+# Create Product (Legacy API)
 
 > Create a new product for a company. The product serves as the top-level container for plans and experiences.
 
 > [!NOTE]
 >
-> This page documents the Legacy API. For new integrations, use [Create Product](https://docs.whop.com/api-reference/products/create-product.md) in the Current API.
+> This page documents the Legacy API. For new integrations, use [Create Product](https://docs.whop.com/api-reference/products/create-product.md).
 
 Required permissions:
 
@@ -33,6 +33,6 @@ Required permissions:
 
 ## Related topics
 
-- [Create Product](https://docs.whop.com/api-reference/products/create-product.md)
-- [Products API](https://docs.whop.com/api-reference/products/product.md)
-- [Product created](https://docs.whop.com/api-reference/legacy/products/product-created.md)
+- [Product Created (Legacy API)](https://docs.whop.com/api-reference/legacy/products/product-created.md)
+- [Create Payment (Legacy API)](https://docs.whop.com/api-reference/legacy/payments/create-payment.md)
+- [Create Experience (Legacy API)](https://docs.whop.com/api-reference/legacy/experiences/create-experience.md)

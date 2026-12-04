@@ -13,15 +13,9 @@
 > API: send `Authorization: Bearer <API_KEY>` from your server only, and pin a dated version with the `Api-Version-Date` header. OpenAPI spec: https://api.whop.com/api/v1/openapi.json
 > Which API: build on the Current API, whose pages live under https://docs.whop.com/api-reference/ (start at https://docs.whop.com/api-reference/overview.md). Pages under /api-reference/legacy/ are the Legacy API. Use one only when https://docs.whop.com/api-reference/stability.md lists the resource as Legacy-only.
 
-# Setup Intent
+# Setup Intent (Legacy API)
 
 > A setup intent allows a user to save a payment method for future use without making an immediate purchase.
-
-> [!NOTE]
->
-> This resource has a successor in the [Whop
-> API](https://docs.whop.com/api-reference/legacy/setup-intents/setup-intent.md). This page stays fully
-> supported.
 
 > [!NOTE]
 >
@@ -41,6 +35,11 @@ const setupIntent = await client.setupIntents.create({
 // Hand setupIntent.client_secret to the elements' handleNextAction for any pending step,
 // then listen for setup_intent.succeeded on your webhook handler.
 ```
+
+> [!NOTE]
+>
+> This page documents the Legacy API. For new integrations, use [Setup Intents
+> API](https://docs.whop.com/api-reference/setup-intents/setup-intent).
 
 ```json Example theme={null}
 {
@@ -269,6 +268,6 @@ set up.
 
 ## Related topics
 
-- [Whop CLI Commands](https://docs.whop.com/cli/commands.md)
-- [Setup Intents API](https://docs.whop.com/api-reference/setup-intents/setup-intent.md)
-- [Create Setup Intent](https://docs.whop.com/api-reference/setup-intents/create-setup-intent.md)
+- [Retrieve Setup Intent (Legacy API)](https://docs.whop.com/api-reference/legacy/setup-intents/retrieve-setup-intent.md)
+- [Create Setup Intent (Legacy API)](https://docs.whop.com/api-reference/legacy/setup-intents/create-setup-intent.md)
+- [List Setup Intents (Legacy API)](https://docs.whop.com/api-reference/legacy/setup-intents/list-setup-intents.md)

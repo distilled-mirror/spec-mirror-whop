@@ -35,3 +35,9 @@ Required permissions:
 ## OpenAPI
 
 <!-- OpenAPI source: `webhook payment.pending`, docs.whop.com/openapi/api-v1-native.json (inlined by docs.whop.com; stripped on download; see specs/openapi.json) -->
+
+## Related topics
+
+- [Payment Pending (Legacy API)](https://docs.whop.com/api-reference/legacy/payments/payment-pending.md)
+- [Zapier](https://docs.whop.com/third-party-integrations/zapier.md)
+- [Payments](https://docs.whop.com/elements/latest/payments/overview.md)

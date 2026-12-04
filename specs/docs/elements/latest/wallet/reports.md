@@ -90,10 +90,3 @@ The elements this sub-controller mounts. Each has its own page:
 > [card] [ReportActivityElement](https://docs.whop.com/elements/latest/wallet/reports-reportActivity.md)
 >
 > Financial activity with date, currency, direction, and movement filters, pagination, and CSV export. Mount independently or open it from the balance report.
-
-
-## Related topics
-
-- [List Reports](https://docs.whop.com/api-reference/stats/list-reports.md)
-- [Review Reports API](https://docs.whop.com/api-reference/review-reports/review-report.md)
-- [List Review Reports](https://docs.whop.com/api-reference/review-reports/list-review-reports.md)

@@ -94,17 +94,13 @@ ACH, SEPA Debit, iDEAL, Cash App, and PayPal support one-time payments and recur
 | **Cash App** | US | USD | $0.50–$1M | 2.7% + \$0.30 |
 | **Klarna Pay Now** ¹ | AT, BE, CH, DE, FI, NL, SE | EUR, SEK, CHF | €1–€10k / kr 10–150k / CHF 1–10k | 2.7% + \$0.30 |
 | **MobilePay** | DK, FI | DKK, EUR | kr 0.50–40k / €0.50–€5k | 2.7% + \$0.30 |
-| **Swish** ¹ | SE | SEK | kr 0.50–kr 50k | 2.7% + \$0.30 |
 | **Vipps** ¹ | NO | NOK | kr 0.50–kr 50k | 2.7% + \$0.30 |
 | **Satispay** | BE, DE, FR, IT, LU | EUR | From €0.01 | 4.5% + \$0.30 |
 | **MB WAY** | PT | EUR | No set limits | 2.9% + \$0.30 + 2.5% FX |
 | **UPI** | IN | INR | ₹1–₹100k | 2.9% + \$0.30 |
 | **AlipayHK** | HK | HKD, USD, EUR, AUD | From 0.10 | 3.9% + \$0.30 |
 | **WeChat Pay** | CN, HK | CNY, GBP, AUD | From 0.01 (CNY up to ¥300k) | 3.9% + \$0.30 |
-| **Kakao Pay** | KR | KRW, HKD, SGD | ₩1–₩1M / HK$0.01–HK$1k / S$0.01–S$500 | 2.9% + \$0.30 + 2.5% FX |
-| **PayPay** | JP | JPY | ¥1–¥999,999 | 2.7% + \$0.30 |
 | **GCash** | PH | PHP | ₱1–₱100M | 3.9% + \$0.30 |
-| **GoPay** | ID | IDR | No set limits | 2.7% + \$0.30 |
 | **GrabPay** | SG, MY | SGD, MYR | S$0.01–S$5k / From RM5 | 3.9% + \$0.30 |
 | **ShopeePay** | MY | MYR | From RM5 | 3.9% + \$0.30 |
 | **Touch 'n Go** | MY | MYR | RM0.01–RM1k | 2.9% + \$0.30 + 2.5% FX |
@@ -122,7 +118,6 @@ ACH, SEPA Debit, iDEAL, Cash App, and PayPal support one-time payments and recur
 | - | - | - | - | - |
 | **OXXO** | MX | MXN | MX$1–MX$10k | 4.9% + \$0.30 |
 | **Boleto** | BR | BRL | R$1–R$100M | 3.9% + \$0.30 |
-| **Multibanco** | PT | EUR | €0.01–€100k | 2.9% + \$0.30 + 2.5% FX |
 | **Efecty** | CO | COP | COP 1,000–100M | 2.9% + \$0.30 |
 | **PagoEfectivo** ¹ | PE | PEN | S/1–S/100M | 3.9% + \$0.30 |
 | **Rapipago** | AR | ARS | ARS 10–100M | 2.9% + \$0.30 + 2% FX |
@@ -230,21 +225,7 @@ SEPA Direct Debit lets EU customers pay from their bank account over European ba
 * **Refunds:** Yes. Standard full and partial SEPA refunds often reach the customer in 3–4 business days.
 * **Disputes:** Yes. Strong consumer protection lets the customer get a refund "no questions asked" within 8 weeks. From 8 weeks to 13 months, they can get a refund only if they didn't authorize the transaction. You can reverse a debit within 5 business days.
 
-#### 6. Swish
-
-Swish is Sweden's main bank-linked mobile payment method. Customers pay in real time using their mobile number.
-
-* **Country:** Sweden (SE)
-* **Availability:** Needs Whop to enable it for your account
-* **Currency:** SEK
-* **Minimum–maximum amount:** kr 0.50 – kr 50k
-* **Fees:** 2.7% + \$0.30 (the \$0.30 is charged in SEK at the current exchange rate)
-* **Payment support:** One-time payments only
-* **Settlement:** Standard payout for Sweden (e.g. 3 business days).
-* **Refunds:** Yes. Full and partial refunds supported.
-* **Disputes:** Yes. Disputes and complaints follow the bank or PSP process.
-
-#### 7. MobilePay
+#### 6. MobilePay
 
 MobilePay is a leading mobile wallet in Denmark and Finland. Payments go through app-based banking links.
 
@@ -257,7 +238,7 @@ MobilePay is a leading mobile wallet in Denmark and Finland. Payments go through
 * **Refunds:** Yes. Full and partial refunds supported.
 * **Disputes:** Yes. Consumers can raise complaints about unauthorized or problematic payments. Consumer protection and complaint handling apply.
 
-#### 8. Vipps
+#### 7. Vipps
 
 Vipps is Norway's most popular mobile payment app. Customers pay from their bank account or mobile number.
 
@@ -318,10 +299,3 @@ PayPal is a globally recognized digital wallet that lets customers pay using the
 > [card] [Regional fees](https://docs.whop.com/payments-and-billing/fees/regional-fees.md)
 >
 > See card and local payment method rates by country.
-
-
-## Related topics
-
-- [Regional Fees](https://docs.whop.com/payments-and-billing/fees/regional-fees.md)
-- [Adaptive Pricing](https://docs.whop.com/payments-and-billing/fees/adaptive-pricing.md)
-- [Whop Pricing and Fees](https://docs.whop.com/payments-and-billing/fees/fees.md)

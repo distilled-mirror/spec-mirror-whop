@@ -27,4 +27,4 @@
 
 - [Messages API](https://docs.whop.com/api-reference/messages/message.md)
 - [List Message Reactions](https://docs.whop.com/api-reference/messages/list-message-reactions.md)
-- [Delete reaction](https://docs.whop.com/api-reference/legacy/reactions/delete-reaction.md)
+- [Delete Reaction (Legacy API)](https://docs.whop.com/api-reference/legacy/reactions/delete-reaction.md)

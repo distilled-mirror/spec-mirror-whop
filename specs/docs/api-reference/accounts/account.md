@@ -604,11 +604,6 @@ account is not deleted.
 
 Account promotional description.
 
-**direct\_reports\_count** `integer`
-
-How many team members report to the business directly, with no manager above
-them. Present on single-account reads.
-
 **dispute\_fighter\_enabled** `boolean` *required*
 
 Whether Whop assembles and files dispute evidence for this account. Enabling
@@ -1370,6 +1365,20 @@ DEPRECATED: Use the `GET /economic_intelligence?account_id=\{account_id}` endpoi
 > **title** `string` *required*
 >
 > Headline for the recommendation
+
+**reports** `object`
+
+How many team members report to the business, directly and at every level. Present on single-account reads.
+
+> [accordion] Properties
+>
+> **direct\_count** `integer` *required*
+>
+> How many team members report directly, with no manager in between.
+>
+> **total\_count** `integer` *required*
+>
+> How many team members report at every level, directly or through a manager in between.
 
 **require\_2fa** `boolean` *required*
 
@@ -3098,4 +3107,4 @@ Three fields classify accounts: `business_type`, `industry_group`, and `industry
 
 - [External Accounts API](https://docs.whop.com/api-reference/external-accounts/external-account.md)
 - [Social Accounts API (Deprecated)](https://docs.whop.com/api-reference/social-accounts/social-account.md)
-- [List Accounts](https://docs.whop.com/api-reference/accounts/list-accounts.md)
+- [Ledger Account (Legacy API)](https://docs.whop.com/api-reference/legacy/ledger-accounts/ledger-account.md)

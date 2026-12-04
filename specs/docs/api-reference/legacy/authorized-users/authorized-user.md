@@ -13,9 +13,14 @@
 > API: send `Authorization: Bearer <API_KEY>` from your server only, and pin a dated version with the `Api-Version-Date` header. OpenAPI spec: https://api.whop.com/api/v1/openapi.json
 > Which API: build on the Current API, whose pages live under https://docs.whop.com/api-reference/ (start at https://docs.whop.com/api-reference/overview.md). Pages under /api-reference/legacy/ are the Legacy API. Use one only when https://docs.whop.com/api-reference/stability.md lists the resource as Legacy-only.
 
-# Authorized User
+# Authorized User (Legacy API)
 
 > A user who belongs to a company's team with access determined by their assigned role.
+
+> [!NOTE]
+>
+> This page documents the Legacy API. For new integrations, use [Team Members
+> API](https://docs.whop.com/api-reference/team-members/team-member).
 
 ```json Example theme={null}
 {
@@ -97,6 +102,6 @@ Example: `marcuswebb`
 
 ## Related topics
 
-- [Create authorized user](https://docs.whop.com/api-reference/legacy/authorized-users/create-authorized-user.md)
-- [Delete authorized user](https://docs.whop.com/api-reference/legacy/authorized-users/delete-authorized-user.md)
-- [List authorized users](https://docs.whop.com/api-reference/legacy/authorized-users/list-authorized-users.md)
+- [Create Authorized User (Legacy API)](https://docs.whop.com/api-reference/legacy/authorized-users/create-authorized-user.md)
+- [Delete Authorized User (Legacy API)](https://docs.whop.com/api-reference/legacy/authorized-users/delete-authorized-user.md)
+- [Retrieve Authorized User (Legacy API)](https://docs.whop.com/api-reference/legacy/authorized-users/retrieve-authorized-user.md)

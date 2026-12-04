@@ -76,10 +76,3 @@ Whop doesn't support payouts, payments, or accounts in certain countries due to 
 > [card] [Prohibited businesses](https://docs.whop.com/trust-and-safety/trust-safety-overview/what-is-not-allowed-on-whop.md)
 >
 > Review the categories of products and services prohibited on Whop.
-
-
-## Related topics
-
-- [Set Up Payouts](https://docs.whop.com/manage-your-business/manage-payouts/set-up-payouts.md)
-- [Card Declines & Risk Rules](https://docs.whop.com/whop-finance/card-declines-and-risk-rules.md)
-- [Tap to Pay on iPhone](https://docs.whop.com/payments-and-billing/tap-to-pay.md)

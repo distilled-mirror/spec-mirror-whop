@@ -27,4 +27,4 @@
 
 - [Exports API](https://docs.whop.com/api-reference/exports/export.md)
 - [Create Export](https://docs.whop.com/api-reference/exports/create-export.md)
-- [List webhooks](https://docs.whop.com/api-reference/legacy/webhooks/list-webhooks.md)
+- [Embed the Channel List Element](https://docs.whop.com/developer/guides/chat/dms-list-element.md)

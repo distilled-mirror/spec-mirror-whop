@@ -13,9 +13,15 @@
 > API: send `Authorization: Bearer <API_KEY>` from your server only, and pin a dated version with the `Api-Version-Date` header. OpenAPI spec: https://api.whop.com/api/v1/openapi.json
 > Which API: build on the Current API, whose pages live under https://docs.whop.com/api-reference/ (start at https://docs.whop.com/api-reference/overview.md). Pages under /api-reference/legacy/ are the Legacy API. Use one only when https://docs.whop.com/api-reference/stability.md lists the resource as Legacy-only.
 
-# Course
+# Course (Legacy API)
 
 > A structured learning module containing chapters and lessons, belonging to an experience.
+
+> [!NOTE]
+>
+> This page documents the Legacy API, which is still supported. Before you start
+> a new integration, check [API Stability](https://docs.whop.com/api-reference/stability.md) to see
+> whether a newer version of this resource exists.
 
 ```json Example theme={null}
 {
@@ -335,6 +341,6 @@ Available options: `visible`, `hidden`
 
 ## Related topics
 
-- [List courses](https://docs.whop.com/api-reference/legacy/courses/list-courses.md)
-- [Retrieve course](https://docs.whop.com/api-reference/legacy/courses/retrieve-course.md)
-- [Delete course](https://docs.whop.com/api-reference/legacy/courses/delete-course.md)
+- [Retrieve Course (Legacy API)](https://docs.whop.com/api-reference/legacy/courses/retrieve-course.md)
+- [Delete Course (Legacy API)](https://docs.whop.com/api-reference/legacy/courses/delete-course.md)
+- [Update Course (Legacy API)](https://docs.whop.com/api-reference/legacy/courses/update-course.md)

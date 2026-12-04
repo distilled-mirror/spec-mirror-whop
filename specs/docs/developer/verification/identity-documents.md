@@ -131,5 +131,5 @@ Whop doesn't offer identity verification to people in these countries and declin
 ## Related topics
 
 - [Handle Verification RFIs](https://docs.whop.com/developer/verification/rfis.md)
-- [Generate Verification Document URL](https://docs.whop.com/api-reference/verifications/generate-verification-document-url.md)
 - [API Versions](https://docs.whop.com/developer/api/versioning.md)
+- [Create Verification](https://docs.whop.com/api-reference/verifications/create-verification.md)

@@ -163,10 +163,3 @@ Add internal apps that only your team members can access to keep your operations
 > [card] [Grow your agency on Whop](https://docs.whop.com/manage-your-business.md)
 >
 > Learn how to use Whop's tools and features to get more clients.
-
-
-## Related topics
-
-- [Get Started with Whop](https://docs.whop.com/get-started.md)
-- [Team Management](https://docs.whop.com/manage-your-business/team-management/manage-team-roles.md)
-- [Create a Product and Choose a Pricing Strategy](https://docs.whop.com/manage-your-business/products/create-product.md)

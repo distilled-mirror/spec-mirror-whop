@@ -22,3 +22,9 @@
 ## OpenAPI
 
 <!-- OpenAPI source: `get /users/me/oauth_grants`, docs.whop.com/openapi/api-v1-native.json (inlined by docs.whop.com; stripped on download; see specs/openapi.json) -->
+
+## Related topics
+
+- [Users API](https://docs.whop.com/api-reference/users/user.md)
+- [OAuth](https://docs.whop.com/developer/guides/oauth.md)
+- [List Passkeys](https://docs.whop.com/api-reference/users/list.md)

@@ -35,3 +35,9 @@ Required permissions:
 ## OpenAPI
 
 <!-- OpenAPI source: `webhook payment.requires_action`, docs.whop.com/openapi/api-v1-native.json (inlined by docs.whop.com; stripped on download; see specs/openapi.json) -->
+
+## Related topics
+
+- [Payment Requires Action (Legacy API)](https://docs.whop.com/api-reference/legacy/payments/payment-requires-action.md)
+- [Webhooks](https://docs.whop.com/developer/guides/webhooks.md)
+- [Setup intent requires action](https://docs.whop.com/api-reference/setup-intents/setup-intent-requires-action.md)

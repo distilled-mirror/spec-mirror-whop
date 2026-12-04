@@ -13,15 +13,14 @@
 > API: send `Authorization: Bearer <API_KEY>` from your server only, and pin a dated version with the `Api-Version-Date` header. OpenAPI spec: https://api.whop.com/api/v1/openapi.json
 > Which API: build on the Current API, whose pages live under https://docs.whop.com/api-reference/ (start at https://docs.whop.com/api-reference/overview.md). Pages under /api-reference/legacy/ are the Legacy API. Use one only when https://docs.whop.com/api-reference/stability.md lists the resource as Legacy-only.
 
-# Membership
+# Membership (Legacy API)
 
 > A membership represents an active relationship between a user and a product. It tracks the user's access, billing status, and renewal schedule.
 
 > [!NOTE]
 >
-> This resource has a successor in the [Whop
-> API](https://docs.whop.com/api-reference/legacy/memberships/membership.md), the versioned API that new
-> integrations should build on. This page stays fully supported.
+> This page documents the Legacy API. For new integrations, use [Memberships
+> API](https://docs.whop.com/api-reference/memberships/membership).
 
 ```json Example theme={null}
 {
@@ -377,6 +376,6 @@ Example: `marcuswebb`
 
 ## Related topics
 
-- [Memberships](https://docs.whop.com/developer/guides/memberships.md)
-- [Memberships API](https://docs.whop.com/api-reference/memberships/membership.md)
-- [Transfer Membership](https://docs.whop.com/api-reference/memberships/transfer-membership.md)
+- [Pause Membership (Legacy API)](https://docs.whop.com/api-reference/legacy/memberships/pause-membership.md)
+- [Retrieve Membership (Legacy API)](https://docs.whop.com/api-reference/legacy/memberships/retrieve-membership.md)
+- [Update Membership (Legacy API)](https://docs.whop.com/api-reference/legacy/memberships/update-membership.md)

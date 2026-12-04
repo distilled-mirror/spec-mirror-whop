@@ -96,7 +96,7 @@ whop --help                  # all commands
 whop products list           # what you're selling
 whop variants create --help  # options for any command
 whop checkout-configurations create --variant_id plan_xxx   # shareable checkout link
-whop stats time-series list  # the metric catalog
+whop stats list              # metrics of the new stats system
 whop stats time-series get net_revenue --from 2026-01-01 --to 2026-01-31
 whop accounts get jordan     # retrieve a business by route
 ```

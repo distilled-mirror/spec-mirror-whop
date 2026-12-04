@@ -25,6 +25,6 @@
 
 ## Related topics
 
-- [Retrieve payment](https://docs.whop.com/api-reference/legacy/payments/retrieve-payment.md)
 - [Retrieve Payment Quote](https://docs.whop.com/api-reference/payment-quotes/retrieve-payment-quote.md)
 - [Retrieve Payment Status](https://docs.whop.com/api-reference/payments/retrieve-payment-status.md)
+- [Retrieve Payment Summary](https://docs.whop.com/api-reference/payments/retrieve-payment-summary.md)

@@ -25,6 +25,6 @@
 
 ## Related topics
 
-- [Create webhook](https://docs.whop.com/api-reference/legacy/webhooks/create-webhook.md)
 - [Webhooks](https://docs.whop.com/developer/guides/webhooks.md)
+- [Create Webhook (Legacy API)](https://docs.whop.com/api-reference/legacy/webhooks/create-webhook.md)
 - [Webhooks API](https://docs.whop.com/api-reference/webhooks/webhook.md)

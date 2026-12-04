@@ -22,3 +22,9 @@
 ## OpenAPI
 
 <!-- OpenAPI source: `post /shipments/lookup`, docs.whop.com/openapi/api-v1-native.json (inlined by docs.whop.com; stripped on download; see specs/openapi.json) -->
+
+## Related topics
+
+- [Shipments API](https://docs.whop.com/api-reference/shipments/shipment.md)
+- [Shipment created](https://docs.whop.com/api-reference/shipments/shipment-created.md)
+- [Shipment updated](https://docs.whop.com/api-reference/shipments/shipment-updated.md)

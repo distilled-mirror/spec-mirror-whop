@@ -25,6 +25,6 @@
 
 ## Related topics
 
-- [Retrieve card transaction](https://docs.whop.com/api-reference/legacy/card-transactions/retrieve-card-transaction.md)
+- [Retrieve Card Transaction (Legacy API)](https://docs.whop.com/api-reference/legacy/card-transactions/retrieve-card-transaction.md)
 - [Cards API](https://docs.whop.com/api-reference/cards/card.md)
 - [Retrieve Card](https://docs.whop.com/api-reference/cards/retrieve-card.md)

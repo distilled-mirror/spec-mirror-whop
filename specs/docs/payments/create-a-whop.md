@@ -50,10 +50,3 @@ To start accepting payments through Whop, make sure you've completed the rest of
 > [card] [Copy checkout link](https://docs.whop.com/payments/create-checkout-link.md)
 >
 > Checkout links let you send customers straight to a payment page.
-
-
-## Related topics
-
-- [Create a Waitlist](https://docs.whop.com/manage-your-business/products/create-waitlist.md)
-- [Educational Programs](https://docs.whop.com/supported-business-models/educational-programs.md)
-- [Paid Groups](https://docs.whop.com/supported-business-models/paid-groups.md)

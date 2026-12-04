@@ -25,6 +25,6 @@
 
 ## Related topics
 
-- [Create bounty](https://docs.whop.com/api-reference/legacy/bounties/create-bounty.md)
 - [Create Bounty Submission](https://docs.whop.com/api-reference/bounty-submissions/create-bounty-submission.md)
+- [Create Bounty (Legacy API)](https://docs.whop.com/api-reference/legacy/bounties/create-bounty.md)
 - [Bounties API](https://docs.whop.com/api-reference/bounties/bounty.md)

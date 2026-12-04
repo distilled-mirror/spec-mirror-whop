@@ -13,9 +13,13 @@
 > API: send `Authorization: Bearer <API_KEY>` from your server only, and pin a dated version with the `Api-Version-Date` header. OpenAPI spec: https://api.whop.com/api/v1/openapi.json
 > Which API: build on the Current API, whose pages live under https://docs.whop.com/api-reference/ (start at https://docs.whop.com/api-reference/overview.md). Pages under /api-reference/legacy/ are the Legacy API. Use one only when https://docs.whop.com/api-reference/stability.md lists the resource as Legacy-only.
 
-# Submit evidence
+# Submit Evidence (Legacy API)
 
 > Submit a payment dispute to the payment processor for review. Once submitted, no further edits can be made.
+
+> [!NOTE]
+>
+> This page documents the Legacy API, which is still supported. Before you start a new integration, check [API Stability](https://docs.whop.com/api-reference/stability.md) to see whether a newer version of this resource exists.
 
 Required permissions:
 
@@ -35,6 +39,6 @@ Required permissions:
 
 ## Related topics
 
-- [Submit Dispute](https://docs.whop.com/api-reference/disputes/submit-dispute.md)
-- [Refunds and Disputes](https://docs.whop.com/developer/guides/refunds-and-disputes.md)
-- [Upload Dispute Evidence](https://docs.whop.com/api-reference/disputes/upload-dispute-evidence.md)
+- [Update Evidence (Legacy API)](https://docs.whop.com/api-reference/legacy/disputes/update-evidence.md)
+- [Submit Assessment Course Lesson (Legacy API)](https://docs.whop.com/api-reference/legacy/course-lessons/submit-assessment-course-lesson.md)
+- [API Versions](https://docs.whop.com/developer/api/versioning.md)

@@ -13,13 +13,13 @@
 > API: send `Authorization: Bearer <API_KEY>` from your server only, and pin a dated version with the `Api-Version-Date` header. OpenAPI spec: https://api.whop.com/api/v1/openapi.json
 > Which API: build on the Current API, whose pages live under https://docs.whop.com/api-reference/ (start at https://docs.whop.com/api-reference/overview.md). Pages under /api-reference/legacy/ are the Legacy API. Use one only when https://docs.whop.com/api-reference/stability.md lists the resource as Legacy-only.
 
-# List reviews
+# List Reviews (Legacy API)
 
 > Lists the customer reviews for a product.
 
 > [!NOTE]
 >
-> This page documents the Legacy API. For new integrations, use [List reviews](https://docs.whop.com/api-reference/reviews/list-reviews.md) in the Current API.
+> This page documents the Legacy API. For new integrations, use [List reviews](https://docs.whop.com/api-reference/reviews/list-reviews.md).
 
 
 ## OpenAPI
@@ -28,6 +28,6 @@
 
 ## Related topics
 
-- [List Reviews](https://docs.whop.com/api-reference/reviews/list-reviews.md)
-- [List Review Reports](https://docs.whop.com/api-reference/review-reports/list-review-reports.md)
-- [Reviews API](https://docs.whop.com/api-reference/reviews/review.md)
+- [List Verifications (Legacy API)](https://docs.whop.com/api-reference/legacy/verifications/list-verifications.md)
+- [Review (Legacy API)](https://docs.whop.com/api-reference/legacy/reviews/review.md)
+- [List Products (Legacy API)](https://docs.whop.com/api-reference/legacy/products/list-products.md)

@@ -13,13 +13,13 @@
 > API: send `Authorization: Bearer <API_KEY>` from your server only, and pin a dated version with the `Api-Version-Date` header. OpenAPI spec: https://api.whop.com/api/v1/openapi.json
 > Which API: build on the Current API, whose pages live under https://docs.whop.com/api-reference/ (start at https://docs.whop.com/api-reference/overview.md). Pages under /api-reference/legacy/ are the Legacy API. Use one only when https://docs.whop.com/api-reference/stability.md lists the resource as Legacy-only.
 
-# Retrieve webhook
+# Retrieve Webhook (Legacy API)
 
 > Retrieves the details of an existing webhook.
 
 > [!NOTE]
 >
-> This page documents the Legacy API. For new integrations, use [Retrieve Webhook](https://docs.whop.com/api-reference/webhooks/retrieve-webhook.md) in the Current API.
+> This page documents the Legacy API. For new integrations, use [Retrieve Webhook](https://docs.whop.com/api-reference/webhooks/retrieve-webhook.md).
 
 Required permissions:
 
@@ -32,6 +32,6 @@ Required permissions:
 
 ## Related topics
 
-- [Retrieve Webhook](https://docs.whop.com/api-reference/webhooks/retrieve-webhook.md)
-- [Webhooks API](https://docs.whop.com/api-reference/webhooks/webhook.md)
-- [Webhooks](https://docs.whop.com/developer/guides/webhooks.md)
+- [Retrieve Refund (Legacy API)](https://docs.whop.com/api-reference/legacy/refunds/retrieve-refund.md)
+- [Webhook (Legacy API)](https://docs.whop.com/api-reference/legacy/webhooks/webhook.md)
+- [Retrieve Membership (Legacy API)](https://docs.whop.com/api-reference/legacy/memberships/retrieve-membership.md)

@@ -25,6 +25,6 @@
 
 ## Related topics
 
-- [Delete message](https://docs.whop.com/api-reference/legacy/messages/delete-message.md)
+- [Delete Message (Legacy API)](https://docs.whop.com/api-reference/legacy/messages/delete-message.md)
 - [Messages API](https://docs.whop.com/api-reference/messages/message.md)
 - [Delete Review](https://docs.whop.com/api-reference/reviews/delete-review.md)

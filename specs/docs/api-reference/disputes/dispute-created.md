@@ -36,6 +36,6 @@ Required permissions:
 
 ## Related topics
 
-- [Dispute created](https://docs.whop.com/api-reference/legacy/disputes/dispute-created.md)
-- [Dispute alert created](https://docs.whop.com/api-reference/legacy/dispute-alerts/dispute-alert-created.md)
+- [Dispute Created (Legacy API)](https://docs.whop.com/api-reference/legacy/disputes/dispute-created.md)
 - [Refunds and Disputes](https://docs.whop.com/developer/guides/refunds-and-disputes.md)
+- [Dispute Alert Created (Legacy API)](https://docs.whop.com/api-reference/legacy/dispute-alerts/dispute-alert-created.md)

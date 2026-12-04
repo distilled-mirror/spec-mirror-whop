@@ -134,10 +134,3 @@ Create a product to define what you sell, how much it costs, and which apps or c
 * Double-check pricing and settings
 * Test your product page before publishing
 * Verify link accessibility
-
-
-## Related topics
-
-- [Set Up Pricing](https://docs.whop.com/manage-your-business/payment-processing/set-up-pricing.md)
-- [Manage Products](https://docs.whop.com/manage-your-business/products/manage-products.md)
-- [Create Checkout Links for Your Products](https://docs.whop.com/payments/create-checkout-link.md)

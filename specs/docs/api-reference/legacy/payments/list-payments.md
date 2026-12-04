@@ -13,13 +13,13 @@
 > API: send `Authorization: Bearer <API_KEY>` from your server only, and pin a dated version with the `Api-Version-Date` header. OpenAPI spec: https://api.whop.com/api/v1/openapi.json
 > Which API: build on the Current API, whose pages live under https://docs.whop.com/api-reference/ (start at https://docs.whop.com/api-reference/overview.md). Pages under /api-reference/legacy/ are the Legacy API. Use one only when https://docs.whop.com/api-reference/stability.md lists the resource as Legacy-only.
 
-# List payments
+# List Payments (Legacy API)
 
 > Returns a paginated list of payments for the actor in context, with optional filtering by product, plan, status, billing reason, currency, and creation date.
 
 > [!NOTE]
 >
-> This page documents the Legacy API. For new integrations, use [List Payments](https://docs.whop.com/api-reference/payments/list-payments.md) in the Current API.
+> This page documents the Legacy API. For new integrations, use [List Payments](https://docs.whop.com/api-reference/payments/list-payments.md).
 
 Required permissions:
 
@@ -39,6 +39,6 @@ Required permissions:
 
 ## Related topics
 
-- [List Payments](https://docs.whop.com/api-reference/payments/list-payments.md)
-- [List Payment Rules](https://docs.whop.com/api-reference/payment-rules/list-payment-rules.md)
-- [List Payment Fees](https://docs.whop.com/api-reference/payments/list-payment-fees.md)
+- [List Payment Methods (Legacy API)](https://docs.whop.com/api-reference/legacy/payment-methods/list-payment-methods.md)
+- [List Fees (Legacy API)](https://docs.whop.com/api-reference/legacy/payments/list-fees.md)
+- [List Disputes (Legacy API)](https://docs.whop.com/api-reference/legacy/disputes/list-disputes.md)

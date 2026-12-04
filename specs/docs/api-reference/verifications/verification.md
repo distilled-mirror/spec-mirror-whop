@@ -34,7 +34,6 @@ Use the Verifications API to start or resume a hosted verification session, chec
 | [List Verifications](https://docs.whop.com/api-reference/verifications/list-verifications.md) | GET `/verifications` |
 | [Retrieve Verification](https://docs.whop.com/api-reference/verifications/retrieve-verification.md) | GET `/verifications/{id}` |
 | [Create Verification](https://docs.whop.com/api-reference/verifications/create-verification.md) | POST `/verifications` |
-| [Generate Verification Document URL](https://docs.whop.com/api-reference/verifications/generate-verification-document-url.md) | POST `/verifications/{id}/generate_document_url` |
 | [Update Verification](https://docs.whop.com/api-reference/verifications/update-verification.md) | PATCH `/verifications/{id}` |
 
 ## Attributes
@@ -588,3 +587,10 @@ When the verification profile was last updated, as an ISO 8601 timestamp.
 	"updated_at": "2026-06-02T12:00:00Z"
 }
 ```
+
+
+## Related topics
+
+- [Verifications](https://docs.whop.com/elements/latest/verifications/overview.md)
+- [Verification (Legacy API)](https://docs.whop.com/api-reference/legacy/verifications/verification.md)
+- [Identity Profile (Legacy API)](https://docs.whop.com/api-reference/legacy/identity-profiles/identity-profile.md)

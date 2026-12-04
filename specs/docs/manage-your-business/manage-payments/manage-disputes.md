@@ -276,10 +276,3 @@ High dispute rates or unresolved [Resolution Center](https://docs.whop.com/manag
 > [accordion] Do I need to submit evidence if the customer cancels their dispute?
 >
 > Yes, you still need to submit evidence.
-
-
-## Related topics
-
-- [Team Management](https://docs.whop.com/manage-your-business/team-management/manage-team-roles.md)
-- [Manage Users](https://docs.whop.com/manage-your-business/manage-payments/manage-users.md)
-- [Business Analytics Dashboard](https://docs.whop.com/manage-your-business/manage-business/analytics.md)

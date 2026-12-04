@@ -51,7 +51,7 @@ info:
   termsOfService: https://whop.com/tos-developer-api/
   title: Whop API
   version: 1.0.0
-  x-api-version-date: '2026-12-01'
+  x-api-version-date: 2026-12-03-2
 servers:
   - description: Production Whop API
     url: https://api.whop.com/api/v1
@@ -206,7 +206,9 @@ tags:
       Use the Payment Method Types API to [check whether an account can take
       in-person
       payments](/api-reference/payment-method-types/retrieve-card-present-onboarding)
-      with Tap to Pay. Then [create the short-lived
+      with Tap to Pay. When the answer is `needs_onboarding`, [request
+      onboarding](/api-reference/payment-method-types/request-card-present-onboarding)
+      for the account. Then [create the short-lived
       credentials](/api-reference/payment-method-types/create-card-present-session)
       that a reader connects with. After the reader connects, [create a
       payment](/api-reference/payments/create-payment) with a `card_present`
@@ -732,14 +734,14 @@ tags:
     x-whop-summary: Reusable targeting lists for ad groups.
   - description: >
       An Ad Pixel connects a pixel you own on an ad platform to a business whose
-      campaigns you claimed through the advertiser supplier program. Whop sends
-      that pixel the conversions credited to your claimed campaigns for that
-      business, using the access token you provide.
+      campaigns you claimed through the open advertising supply protocol. Whop
+      sends that pixel the conversions credited to your claimed campaigns for
+      that business, using the access token you provide.
 
 
-      Use the Ad Pixels API to add one pixel per business on each ad platform,
-      list or retrieve your pixels, replace an access token the ad platform
-      rejected, and remove a pixel to stop deliveries.
+      Use the Ad Pixels API to add one pixel per business on each ad platform.
+      You can list and retrieve your pixels. When the ad platform rejects an
+      access token, replace it. Remove a pixel to stop deliveries.
     name: Ad Pixels
     x-whop-summary: Your own pixels that receive conversions from campaigns you claimed.
   - description: >
@@ -749,9 +751,9 @@ tags:
       months.
 
 
-      Use the Stats API to list the metrics you can chart and retrieve one as a
-      time series over a date range, or list reports and retrieve aggregates
-      that are not bucketed over time, such as platform-wide payment trends.
+      Use the Stats API to list metrics. Then build a time series or a report
+      from the metrics you name. Read any other metric as a time series by its
+      key, or read a named report, such as platform-wide payment trends.
     name: Stats
     x-whop-summary: Aggregated financial, audience, and traffic reporting.
   - description: >
@@ -869,6 +871,12 @@ tags:
       [vote](/api-reference/messages/vote-on-message) once on a poll. Each
       message shows its reaction and vote counts and whether you reacted or
       voted, but not who else voted.
+
+
+      [Search messages](/api-reference/messages/search-messages) across your
+      chats and direct messages with optional account, experience, or channel
+      filters. An account filter includes only chat messages and direct messages
+      belonging to that account.
     name: Messages
     x-whop-summary: Chat messages, attachments, reactions and polls.
   - description: >
@@ -1290,7 +1298,7 @@ components:
       name: Api-Version-Date
       required: false
       schema:
-        example: '2026-12-01'
+        example: 2026-12-03-2
         type: string
     IdempotencyKey:
       description: >-

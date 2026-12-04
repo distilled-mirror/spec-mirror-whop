@@ -291,9 +291,3 @@ Your store page is where people learn about your software before they buy. Selec
 > [card] [Sign in with Whop](https://docs.whop.com/developer/guides/oauth.md)
 >
 > Let customers sign in with their Whop account instead of a password.
-
-
-## Related topics
-
-- [Get Started with Whop](https://docs.whop.com/get-started.md)
-- [What Are Whop Apps](https://docs.whop.com/whop-apps/what-are-whop-apps.md)

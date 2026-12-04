@@ -27,4 +27,4 @@
 
 - [Retrieve Livestream Viewership](https://docs.whop.com/api-reference/livestreams/retrieve-livestream-viewership.md)
 - [Livestreams API](https://docs.whop.com/api-reference/livestreams/livestream.md)
-- [Retrieve message](https://docs.whop.com/api-reference/legacy/messages/retrieve-message.md)
+- [Retrieve Public Submission](https://docs.whop.com/api-reference/bounties/retrieve-public-submission.md)

@@ -13,9 +13,13 @@
 > API: send `Authorization: Bearer <API_KEY>` from your server only, and pin a dated version with the `Api-Version-Date` header. OpenAPI spec: https://api.whop.com/api/v1/openapi.json
 > Which API: build on the Current API, whose pages live under https://docs.whop.com/api-reference/ (start at https://docs.whop.com/api-reference/overview.md). Pages under /api-reference/legacy/ are the Legacy API. Use one only when https://docs.whop.com/api-reference/stability.md lists the resource as Legacy-only.
 
-# Payment pending
+# Payment Pending (Legacy API)
 
 > Sent when a payment is pending
+
+> [!NOTE]
+>
+> This page documents the Legacy API. For new integrations, use [Payment Pending](https://docs.whop.com/api-reference/payments/payment-pending.md).
 
 Required permissions:
 
@@ -38,6 +42,6 @@ Required permissions:
 
 ## Related topics
 
-- [Payment pending](https://docs.whop.com/api-reference/payments/payment-pending.md)
-- [Zapier](https://docs.whop.com/third-party-integrations/zapier.md)
-- [Payments](https://docs.whop.com/elements/latest/payments/overview.md)
+- [Retry Payment (Legacy API)](https://docs.whop.com/api-reference/legacy/payments/retry-payment.md)
+- [Payment (Legacy API)](https://docs.whop.com/api-reference/legacy/payments/payment.md)
+- [Refund Payment (Legacy API)](https://docs.whop.com/api-reference/legacy/payments/refund-payment.md)

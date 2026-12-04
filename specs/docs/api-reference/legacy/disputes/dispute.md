@@ -13,15 +13,14 @@
 > API: send `Authorization: Bearer <API_KEY>` from your server only, and pin a dated version with the `Api-Version-Date` header. OpenAPI spec: https://api.whop.com/api/v1/openapi.json
 > Which API: build on the Current API, whose pages live under https://docs.whop.com/api-reference/ (start at https://docs.whop.com/api-reference/overview.md). Pages under /api-reference/legacy/ are the Legacy API. Use one only when https://docs.whop.com/api-reference/stability.md lists the resource as Legacy-only.
 
-# Dispute
+# Dispute (Legacy API)
 
 > A dispute is a chargeback or payment challenge filed against a company, including evidence and response status.
 
 > [!NOTE]
 >
-> This resource has a successor in the [Whop
-> API](https://docs.whop.com/api-reference/legacy/disputes/list-disputes.md), the versioned API that new
-> integrations should build on. This page stays fully supported.
+> This page documents the Legacy API. For new integrations, use [Disputes
+> API](https://docs.whop.com/api-reference/disputes/dispute).
 
 ```json Example theme={null}
 {
@@ -589,6 +588,6 @@ Resolution (RDR).
 
 ## Related topics
 
-- [Disputes API](https://docs.whop.com/api-reference/disputes/dispute.md)
-- [Refunds and Disputes](https://docs.whop.com/developer/guides/refunds-and-disputes.md)
-- [Accept Dispute](https://docs.whop.com/api-reference/disputes/accept-dispute.md)
+- [Retrieve Dispute (Legacy API)](https://docs.whop.com/api-reference/legacy/disputes/retrieve-dispute.md)
+- [Dispute Alert (Legacy API)](https://docs.whop.com/api-reference/legacy/dispute-alerts/dispute-alert.md)
+- [List Disputes (Legacy API)](https://docs.whop.com/api-reference/legacy/disputes/list-disputes.md)

@@ -42,10 +42,3 @@ Pick the single Whop account you want to use for all your memberships.
 See [Transfer a membership](https://docs.whop.com/memberships-and-access/accessing-your-purchase/transfer-a-membership.md) for the full steps.
 
 Avoid creating new accounts for future purchases. Always log in to the account you use for your memberships. If that account uses an email you no longer check, [update its email](https://docs.whop.com/account-settings/personal-details/update-email.md).
-
-
-## Related topics
-
-- [Update Email](https://docs.whop.com/account-settings/personal-details/update-email.md)
-- [Transfer a Membership](https://docs.whop.com/memberships-and-access/accessing-your-purchase/transfer-a-membership.md)
-- [How to Find Your Purchase](https://docs.whop.com/memberships-and-access/accessing-your-purchase/how-to-find-your-purchase.md)

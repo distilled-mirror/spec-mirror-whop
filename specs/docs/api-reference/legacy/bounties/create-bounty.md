@@ -13,13 +13,13 @@
 > API: send `Authorization: Bearer <API_KEY>` from your server only, and pin a dated version with the `Api-Version-Date` header. OpenAPI spec: https://api.whop.com/api/v1/openapi.json
 > Which API: build on the Current API, whose pages live under https://docs.whop.com/api-reference/ (start at https://docs.whop.com/api-reference/overview.md). Pages under /api-reference/legacy/ are the Legacy API. Use one only when https://docs.whop.com/api-reference/stability.md lists the resource as Legacy-only.
 
-# Create bounty
+# Create Bounty (Legacy API)
 
 > Create a new workforce bounty by funding a dedicated bounty pool.
 
 > [!NOTE]
 >
-> This page documents the Legacy API. For new integrations, use [Create Bounty](https://docs.whop.com/api-reference/bounties/create-bounty.md) in the Current API.
+> This page documents the Legacy API. For new integrations, use [Create Bounty](https://docs.whop.com/api-reference/bounties/create-bounty.md).
 
 Required permissions:
 
@@ -32,6 +32,6 @@ Required permissions:
 
 ## Related topics
 
-- [Create Bounty](https://docs.whop.com/api-reference/bounties/create-bounty.md)
-- [Create Bounty Submission](https://docs.whop.com/api-reference/bounty-submissions/create-bounty-submission.md)
-- [Bounties API](https://docs.whop.com/api-reference/bounties/bounty.md)
+- [List Bounties (Legacy API)](https://docs.whop.com/api-reference/legacy/bounties/list-bounties.md)
+- [Workforce Bounty (Legacy API)](https://docs.whop.com/api-reference/legacy/bounties/workforce-bounty.md)
+- [Retrieve Bounty (Legacy API)](https://docs.whop.com/api-reference/legacy/bounties/retrieve-bounty.md)

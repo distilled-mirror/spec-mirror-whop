@@ -172,4 +172,4 @@ An account can have one of each — an individual KYC and a business KYB.
 
 - [Enable Subaccount Payouts](https://docs.whop.com/developer/platforms/render-payout-portal.md)
 - [Users](https://docs.whop.com/api-reference/legacy/users/user.md)
-- [Verification](https://docs.whop.com/api-reference/legacy/verifications/verification.md)
+- [Verification (Legacy API)](https://docs.whop.com/api-reference/legacy/verifications/verification.md)

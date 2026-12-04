@@ -13,9 +13,14 @@
 > API: send `Authorization: Bearer <API_KEY>` from your server only, and pin a dated version with the `Api-Version-Date` header. OpenAPI spec: https://api.whop.com/api/v1/openapi.json
 > Which API: build on the Current API, whose pages live under https://docs.whop.com/api-reference/ (start at https://docs.whop.com/api-reference/overview.md). Pages under /api-reference/legacy/ are the Legacy API. Use one only when https://docs.whop.com/api-reference/stability.md lists the resource as Legacy-only.
 
-# File
+# File (Legacy API)
 
 > A file that has been uploaded or is pending upload.
+
+> [!NOTE]
+>
+> This page documents the Legacy API. For new integrations, use [Files
+> API](https://docs.whop.com/api-reference/files/file).
 
 ```json Example theme={null}
 {
@@ -74,6 +79,6 @@ Available options: `public`, `private`
 
 ## Related topics
 
-- [Files API](https://docs.whop.com/api-reference/files/file.md)
-- [Create File](https://docs.whop.com/api-reference/files/create-file.md)
-- [List Files](https://docs.whop.com/api-reference/files/list-files.md)
+- [Retrieve File (Legacy API)](https://docs.whop.com/api-reference/legacy/files/retrieve-file.md)
+- [Create File (Legacy API)](https://docs.whop.com/api-reference/legacy/files/create-file.md)
+- [Update Evidence (Legacy API)](https://docs.whop.com/api-reference/legacy/disputes/update-evidence.md)

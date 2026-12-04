@@ -13,9 +13,13 @@
 > API: send `Authorization: Bearer <API_KEY>` from your server only, and pin a dated version with the `Api-Version-Date` header. OpenAPI spec: https://api.whop.com/api/v1/openapi.json
 > Which API: build on the Current API, whose pages live under https://docs.whop.com/api-reference/ (start at https://docs.whop.com/api-reference/overview.md). Pages under /api-reference/legacy/ are the Legacy API. Use one only when https://docs.whop.com/api-reference/stability.md lists the resource as Legacy-only.
 
-# List deliveries
+# List Deliveries (Legacy API)
 
 > Returns a paginated list of delivery attempts for a webhook, ordered by most recent first. Includes the request payload, response body, response code, and timing for each attempt.
+
+> [!NOTE]
+>
+> This page documents the Legacy API, which is still supported. Before you start a new integration, check [API Stability](https://docs.whop.com/api-reference/stability.md) to see whether a newer version of this resource exists.
 
 Required permissions:
 
@@ -28,6 +32,6 @@ Required permissions:
 
 ## Related topics
 
-- [List Deliveries](https://docs.whop.com/api-reference/webhooks/list-deliveries.md)
-- [Webhooks API](https://docs.whop.com/api-reference/webhooks/webhook.md)
-- [Replay Delivery](https://docs.whop.com/api-reference/webhooks/replay-delivery.md)
+- [List Shipments (Legacy API)](https://docs.whop.com/api-reference/legacy/shipments/list-shipments.md)
+- [List Products (Legacy API)](https://docs.whop.com/api-reference/legacy/products/list-products.md)
+- [List Affiliates (Legacy API)](https://docs.whop.com/api-reference/legacy/affiliates/list-affiliates.md)

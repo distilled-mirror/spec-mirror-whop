@@ -13,9 +13,13 @@
 > API: send `Authorization: Bearer <API_KEY>` from your server only, and pin a dated version with the `Api-Version-Date` header. OpenAPI spec: https://api.whop.com/api/v1/openapi.json
 > Which API: build on the Current API, whose pages live under https://docs.whop.com/api-reference/ (start at https://docs.whop.com/api-reference/overview.md). Pages under /api-reference/legacy/ are the Legacy API. Use one only when https://docs.whop.com/api-reference/stability.md lists the resource as Legacy-only.
 
-# Add free days membership
+# Add Free Days Membership (Legacy API)
 
 > Add free days to extend a membership's current billing period, expiration date, or Stripe trial.
+
+> [!NOTE]
+>
+> This page documents the Legacy API, which is still supported. Before you start a new integration, check [API Stability](https://docs.whop.com/api-reference/stability.md) to see whether a newer version of this resource exists.
 
 Required permissions:
 
@@ -30,6 +34,6 @@ Required permissions:
 
 ## Related topics
 
-- [Memberships](https://docs.whop.com/developer/guides/memberships.md)
 - [Extend Membership](https://docs.whop.com/api-reference/memberships/extend-membership.md)
-- [Zapier](https://docs.whop.com/third-party-integrations/zapier.md)
+- [Memberships API](https://docs.whop.com/api-reference/memberships/membership.md)
+- [Memberships](https://docs.whop.com/developer/guides/memberships.md)

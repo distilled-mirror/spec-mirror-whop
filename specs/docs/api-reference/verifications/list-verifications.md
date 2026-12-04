@@ -22,3 +22,9 @@
 ## OpenAPI
 
 <!-- OpenAPI source: `get /verifications`, docs.whop.com/openapi/api-v1-native.json (inlined by docs.whop.com; stripped on download; see specs/openapi.json) -->
+
+## Related topics
+
+- [List Verifications (Legacy API)](https://docs.whop.com/api-reference/legacy/verifications/list-verifications.md)
+- [Verifications API](https://docs.whop.com/api-reference/verifications/verification.md)
+- [Check Verification Status](https://docs.whop.com/developer/verification/retrieve.md)

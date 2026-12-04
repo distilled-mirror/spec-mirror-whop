@@ -13,13 +13,13 @@
 > API: send `Authorization: Bearer <API_KEY>` from your server only, and pin a dated version with the `Api-Version-Date` header. OpenAPI spec: https://api.whop.com/api/v1/openapi.json
 > Which API: build on the Current API, whose pages live under https://docs.whop.com/api-reference/ (start at https://docs.whop.com/api-reference/overview.md). Pages under /api-reference/legacy/ are the Legacy API. Use one only when https://docs.whop.com/api-reference/stability.md lists the resource as Legacy-only.
 
-# List messages
+# List Messages (Legacy API)
 
 > Lists messages in an experience chat, DM, or group chat channel, sorted by creation time.
 
 > [!NOTE]
 >
-> This page documents the Legacy API. For new integrations, use [List Messages](https://docs.whop.com/api-reference/messages/list-messages.md) in the Current API.
+> This page documents the Legacy API. For new integrations, use [List Messages](https://docs.whop.com/api-reference/messages/list-messages.md).
 
 Required permissions (one of):
 
@@ -34,6 +34,6 @@ Required permissions (one of):
 
 ## Related topics
 
-- [List Messages](https://docs.whop.com/api-reference/messages/list-messages.md)
-- [List Message Reactions](https://docs.whop.com/api-reference/messages/list-message-reactions.md)
-- [Messages API](https://docs.whop.com/api-reference/messages/message.md)
+- [List Reactions (Legacy API)](https://docs.whop.com/api-reference/legacy/reactions/list-reactions.md)
+- [List Deliveries (Legacy API)](https://docs.whop.com/api-reference/legacy/webhooks/list-deliveries.md)
+- [List Forums (Legacy API)](https://docs.whop.com/api-reference/legacy/forums/list-forums.md)

@@ -173,6 +173,6 @@ When the alert was last changed, as an ISO 8601 timestamp.
 
 ## Related topics
 
-- [Dispute Alert](https://docs.whop.com/api-reference/legacy/dispute-alerts/dispute-alert.md)
-- [List dispute alerts](https://docs.whop.com/api-reference/legacy/dispute-alerts/list-dispute-alerts.md)
-- [Retrieve dispute alert](https://docs.whop.com/api-reference/legacy/dispute-alerts/retrieve-dispute-alert.md)
+- [Dispute Alert (Legacy API)](https://docs.whop.com/api-reference/legacy/dispute-alerts/dispute-alert.md)
+- [List Dispute Alerts (Legacy API)](https://docs.whop.com/api-reference/legacy/dispute-alerts/list-dispute-alerts.md)
+- [Dispute Alert Created (Legacy API)](https://docs.whop.com/api-reference/legacy/dispute-alerts/dispute-alert-created.md)

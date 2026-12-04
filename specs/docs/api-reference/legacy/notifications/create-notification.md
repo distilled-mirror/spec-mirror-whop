@@ -13,13 +13,13 @@
 > API: send `Authorization: Bearer <API_KEY>` from your server only, and pin a dated version with the `Api-Version-Date` header. OpenAPI spec: https://api.whop.com/api/v1/openapi.json
 > Which API: build on the Current API, whose pages live under https://docs.whop.com/api-reference/ (start at https://docs.whop.com/api-reference/overview.md). Pages under /api-reference/legacy/ are the Legacy API. Use one only when https://docs.whop.com/api-reference/stability.md lists the resource as Legacy-only.
 
-# Create notification
+# Create Notification (Legacy API)
 
 > Send a push notification to users in an experience or company team. The notification is processed asynchronously and supports targeting specific users.
 
 > [!NOTE]
 >
-> This page documents the Legacy API. For new integrations, use [Send Notification](https://docs.whop.com/api-reference/notifications/send-notification.md) in the Current API.
+> This page documents the Legacy API. For new integrations, use [Send Notification](https://docs.whop.com/api-reference/notifications/send-notification.md).
 
 Required permissions:
 
@@ -32,6 +32,6 @@ Required permissions:
 
 ## Related topics
 
-- [Create Webhook](https://docs.whop.com/api-reference/webhooks/create-webhook.md)
-- [Push Notifications](https://docs.whop.com/developer/guides/notifications.md)
-- [Create Channel](https://docs.whop.com/api-reference/channels/create-channel.md)
+- [Create Experience (Legacy API)](https://docs.whop.com/api-reference/legacy/experiences/create-experience.md)
+- [Create AI Chat (Legacy API)](https://docs.whop.com/api-reference/legacy/ai-chats/create-ai-chat.md)
+- [Create Override (Legacy API)](https://docs.whop.com/api-reference/legacy/affiliates/create-override.md)

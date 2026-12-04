@@ -13,13 +13,13 @@
 > API: send `Authorization: Bearer <API_KEY>` from your server only, and pin a dated version with the `Api-Version-Date` header. OpenAPI spec: https://api.whop.com/api/v1/openapi.json
 > Which API: build on the Current API, whose pages live under https://docs.whop.com/api-reference/ (start at https://docs.whop.com/api-reference/overview.md). Pages under /api-reference/legacy/ are the Legacy API. Use one only when https://docs.whop.com/api-reference/stability.md lists the resource as Legacy-only.
 
-# Cancel membership
+# Cancel Membership (Legacy API)
 
 > Cancel a membership either immediately or at the end of the current billing period. Immediate cancellation revokes access right away.
 
 > [!NOTE]
 >
-> This page documents the Legacy API. For new integrations, use [Cancel Membership](https://docs.whop.com/api-reference/memberships/cancel-membership.md) in the Current API.
+> This page documents the Legacy API. For new integrations, use [Cancel Membership](https://docs.whop.com/api-reference/memberships/cancel-membership.md).
 
 Required permissions:
 
@@ -34,6 +34,6 @@ Required permissions:
 
 ## Related topics
 
-- [Cancel Membership](https://docs.whop.com/api-reference/memberships/cancel-membership.md)
-- [Memberships](https://docs.whop.com/developer/guides/memberships.md)
-- [Memberships API](https://docs.whop.com/api-reference/memberships/membership.md)
+- [Uncancel Membership (Legacy API)](https://docs.whop.com/api-reference/legacy/memberships/uncancel-membership.md)
+- [Membership Updated (Legacy API)](https://docs.whop.com/api-reference/legacy/memberships/membership-updated.md)
+- [Membership Activated (Legacy API)](https://docs.whop.com/api-reference/legacy/memberships/membership-activated.md)

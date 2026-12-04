@@ -13,15 +13,14 @@
 > API: send `Authorization: Bearer <API_KEY>` from your server only, and pin a dated version with the `Api-Version-Date` header. OpenAPI spec: https://api.whop.com/api/v1/openapi.json
 > Which API: build on the Current API, whose pages live under https://docs.whop.com/api-reference/ (start at https://docs.whop.com/api-reference/overview.md). Pages under /api-reference/legacy/ are the Legacy API. Use one only when https://docs.whop.com/api-reference/stability.md lists the resource as Legacy-only.
 
-# App
+# App (Legacy API)
 
 > An app is an integration built on Whop. Apps can serve consumers as experiences within products, or serve companies as business tools.
 
 > [!NOTE]
 >
-> This resource has a successor in the [Current
-> API](https://docs.whop.com/api-reference/legacy/apps/app.md), the versioned API that new integrations
-> should build on. This page stays fully supported.
+> This page documents the Legacy API. For new integrations, use [Apps
+> API](https://docs.whop.com/api-reference/apps/app).
 
 ```json Example theme={null}
 {
@@ -409,6 +408,6 @@ and displayed in the featured apps section of the app store.
 
 ## Related topics
 
-- [Apps API](https://docs.whop.com/api-reference/apps/app.md)
-- [App Installations](https://docs.whop.com/developer/guides/app-installations.md)
-- [App Views](https://docs.whop.com/developer/guides/app-views.md)
+- [Create App (Legacy API)](https://docs.whop.com/api-reference/legacy/apps/create-app.md)
+- [Retrieve App (Legacy API)](https://docs.whop.com/api-reference/legacy/apps/retrieve-app.md)
+- [Update App (Legacy API)](https://docs.whop.com/api-reference/legacy/apps/update-app.md)

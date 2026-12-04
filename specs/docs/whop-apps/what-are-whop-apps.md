@@ -37,10 +37,3 @@ If you can’t find the exact experience you need or want to build an app for te
 > [card] [Start building your Whop app](https://docs.whop.com/developer/quickstart.md)
 >
 > Complete guide to authentication, payments, and UI components.
-
-
-## Related topics
-
-- [Add Apps](https://docs.whop.com/add-apps.md)
-- [The Whop App Store](https://docs.whop.com/whop-apps/whop-app-store.md)
-- [Content Rewards](https://docs.whop.com/memberships-and-access/third-party-apps/content-rewards.md)

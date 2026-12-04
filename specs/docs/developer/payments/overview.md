@@ -64,6 +64,6 @@ Checkout configuration, variant, product, membership, payment. Each is defined i
 
 ## Related topics
 
+- [Whop API Core Concepts](https://docs.whop.com/developer/concepts.md)
 - [Whop API Overview](https://docs.whop.com/api-reference/overview.md)
 - [Ads API Overview](https://docs.whop.com/api-reference/ads/overview.md)
-- [Payment](https://docs.whop.com/api-reference/legacy/payments/payment.md)

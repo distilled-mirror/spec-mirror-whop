@@ -25,6 +25,6 @@
 
 ## Related topics
 
-- [Retrieve member](https://docs.whop.com/api-reference/legacy/members/retrieve-member.md)
+- [Retrieve Member (Legacy API)](https://docs.whop.com/api-reference/legacy/members/retrieve-member.md)
 - [Members API](https://docs.whop.com/api-reference/members/member.md)
 - [Retrieve Channel Member](https://docs.whop.com/api-reference/channel-members/retrieve-channel-member.md)

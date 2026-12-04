@@ -25,6 +25,6 @@
 
 ## Related topics
 
-- [List bounties](https://docs.whop.com/api-reference/legacy/bounties/list-bounties.md)
 - [List Bounty Submissions](https://docs.whop.com/api-reference/bounty-submissions/list-bounty-submissions.md)
+- [List Bounties (Legacy API)](https://docs.whop.com/api-reference/legacy/bounties/list-bounties.md)
 - [Bounties API](https://docs.whop.com/api-reference/bounties/bounty.md)

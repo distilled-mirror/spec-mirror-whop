@@ -162,10 +162,3 @@ If you're not getting emails from the Resolution Center, go to **Dashboard** > *
 > Whop either refunds the customer on your behalf or credits the customer's
 > Whop Balance. A balance credit doesn't cost you. The Resolution Center
 > timeline shows the result to you and the customer.
-
-
-## Related topics
-
-- [Review Refund Claims in the Resolution Center](https://docs.whop.com/payments/resolution-center.md)
-- [Status of a Resolution Center Case](https://docs.whop.com/memberships-and-access/cancellations-and-refunds/status-of-resolution-center-case.md)
-- [Request a Refund](https://docs.whop.com/memberships-and-access/cancellations-and-refunds/request-a-refund.md)

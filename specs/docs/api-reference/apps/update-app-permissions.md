@@ -25,6 +25,6 @@
 
 ## Related topics
 
-- [Update app](https://docs.whop.com/api-reference/legacy/apps/update-app.md)
+- [Update App (Legacy API)](https://docs.whop.com/api-reference/legacy/apps/update-app.md)
 - [Apps API](https://docs.whop.com/api-reference/apps/app.md)
-- [Retrieve app](https://docs.whop.com/api-reference/legacy/apps/retrieve-app.md)
+- [Retrieve App (Legacy API)](https://docs.whop.com/api-reference/legacy/apps/retrieve-app.md)

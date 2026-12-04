@@ -13,13 +13,13 @@
 > API: send `Authorization: Bearer <API_KEY>` from your server only, and pin a dated version with the `Api-Version-Date` header. OpenAPI spec: https://api.whop.com/api/v1/openapi.json
 > Which API: build on the Current API, whose pages live under https://docs.whop.com/api-reference/ (start at https://docs.whop.com/api-reference/overview.md). Pages under /api-reference/legacy/ are the Legacy API. Use one only when https://docs.whop.com/api-reference/stability.md lists the resource as Legacy-only.
 
-# Retrieve review
+# Retrieve Review (Legacy API)
 
 > Retrieves the details of an existing review.
 
 > [!NOTE]
 >
-> This page documents the Legacy API. For new integrations, use [Retrieve review](https://docs.whop.com/api-reference/reviews/retrieve-review.md) in the Current API.
+> This page documents the Legacy API. For new integrations, use [Retrieve review](https://docs.whop.com/api-reference/reviews/retrieve-review.md).
 
 
 ## OpenAPI
@@ -28,6 +28,6 @@
 
 ## Related topics
 
-- [Retrieve Review](https://docs.whop.com/api-reference/reviews/retrieve-review.md)
-- [Reviews API](https://docs.whop.com/api-reference/reviews/review.md)
-- [Retrieve Trade](https://docs.whop.com/api-reference/trades/retrieve-trade.md)
+- [Retrieve Verification (Legacy API)](https://docs.whop.com/api-reference/legacy/verifications/retrieve-verification.md)
+- [Review (Legacy API)](https://docs.whop.com/api-reference/legacy/reviews/review.md)
+- [Retrieve Payout Account (Legacy API)](https://docs.whop.com/api-reference/legacy/payout-accounts/retrieve-payout-account.md)

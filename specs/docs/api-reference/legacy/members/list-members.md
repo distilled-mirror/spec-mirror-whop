@@ -13,13 +13,13 @@
 > API: send `Authorization: Bearer <API_KEY>` from your server only, and pin a dated version with the `Api-Version-Date` header. OpenAPI spec: https://api.whop.com/api/v1/openapi.json
 > Which API: build on the Current API, whose pages live under https://docs.whop.com/api-reference/ (start at https://docs.whop.com/api-reference/overview.md). Pages under /api-reference/legacy/ are the Legacy API. Use one only when https://docs.whop.com/api-reference/stability.md lists the resource as Legacy-only.
 
-# List members
+# List Members (Legacy API)
 
 > Returns a paginated list of members for a company, with extensive filtering by product, plan, status, access level, and more.
 
 > [!NOTE]
 >
-> This page documents the Legacy API. For new integrations, use [List Members](https://docs.whop.com/api-reference/members/list-members.md) in the Current API.
+> This page documents the Legacy API. For new integrations, use [List Members](https://docs.whop.com/api-reference/members/list-members.md).
 
 Required permissions:
 
@@ -34,6 +34,6 @@ Required permissions:
 
 ## Related topics
 
-- [List Members](https://docs.whop.com/api-reference/members/list-members.md)
-- [List Member Notes](https://docs.whop.com/api-reference/members/list-member-notes.md)
-- [List Member Logs](https://docs.whop.com/api-reference/members/list-member-logs.md)
+- [List Memberships (Legacy API)](https://docs.whop.com/api-reference/legacy/memberships/list-memberships.md)
+- [List Payments (Legacy API)](https://docs.whop.com/api-reference/legacy/payments/list-payments.md)
+- [List Setup Intents (Legacy API)](https://docs.whop.com/api-reference/legacy/setup-intents/list-setup-intents.md)

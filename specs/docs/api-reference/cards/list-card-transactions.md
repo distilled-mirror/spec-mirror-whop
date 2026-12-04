@@ -25,6 +25,6 @@
 
 ## Related topics
 
-- [List card transactions](https://docs.whop.com/api-reference/legacy/card-transactions/list-card-transactions.md)
+- [List Card Transactions (Legacy API)](https://docs.whop.com/api-reference/legacy/card-transactions/list-card-transactions.md)
 - [Cards API](https://docs.whop.com/api-reference/cards/card.md)
 - [List Cards](https://docs.whop.com/api-reference/cards/list-cards.md)

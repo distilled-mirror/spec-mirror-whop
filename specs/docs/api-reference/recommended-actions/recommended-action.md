@@ -50,9 +50,10 @@ there is none.
 
 **preview** `object | null` *required*
 
-The website change the action makes when it runs. `type` picks the shape. New
-types can be added, so skip a preview whose `type` you do not know. `null`
-while the action is `preparing`, or when the action does not change a website.
+The change the action makes when it runs, to show before running it. `type`
+picks the shape. New types can be added, so skip a preview whose `type` you do
+not know. `null` while the action is `preparing`, or when the action has
+nothing to show.
 
 **reasoning** `string` *required*
 
@@ -109,7 +110,7 @@ What the action does, written for the account owner.
 
 What kind of change the action makes. New values can be added, so skip an action whose type you do not know.
 
-Available options: `add_cancel_offer`, `create_message_automation`, `improve_landing_page`, `fix_broken_website`, `clone_and_ab_test_site`
+Available options: `add_cancel_offer`, `create_message_automation`, `improve_landing_page`, `fix_broken_website`, `clone_and_ab_test_site`, `optimize_checkout`
 
 **updated\_at** `string` *required*
 
@@ -227,3 +228,10 @@ The API calls the action makes when it runs. `null` while the action is `prepari
 	]
 }
 ```
+
+
+## Related topics
+
+- [Retrieve Recommended Action](https://docs.whop.com/api-reference/recommended-actions/retrieve-recommended-action.md)
+- [List Recommended Actions](https://docs.whop.com/api-reference/users/list-recommended-actions.md)
+- [Execute Recommended Action](https://docs.whop.com/api-reference/recommended-actions/execute-recommended-action.md)

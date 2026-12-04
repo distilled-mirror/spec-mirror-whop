@@ -13,9 +13,14 @@
 > API: send `Authorization: Bearer <API_KEY>` from your server only, and pin a dated version with the `Api-Version-Date` header. OpenAPI spec: https://api.whop.com/api/v1/openapi.json
 > Which API: build on the Current API, whose pages live under https://docs.whop.com/api-reference/ (start at https://docs.whop.com/api-reference/overview.md). Pages under /api-reference/legacy/ are the Legacy API. Use one only when https://docs.whop.com/api-reference/stability.md lists the resource as Legacy-only.
 
-# Review
+# Review (Legacy API)
 
 > A user-submitted review of a company, including a star rating and optional text feedback.
+
+> [!NOTE]
+>
+> This page documents the Legacy API. For new integrations, use [Reviews
+> API](https://docs.whop.com/api-reference/reviews/review).
 
 ```json Example theme={null}
 {
@@ -208,6 +213,6 @@ Example: `marcuswebb`
 
 ## Related topics
 
-- [Reviews API](https://docs.whop.com/api-reference/reviews/review.md)
-- [Delete Review](https://docs.whop.com/api-reference/reviews/delete-review.md)
-- [List Reviews](https://docs.whop.com/api-reference/reviews/list-reviews.md)
+- [Retrieve Review (Legacy API)](https://docs.whop.com/api-reference/legacy/reviews/retrieve-review.md)
+- [List Reviews (Legacy API)](https://docs.whop.com/api-reference/legacy/reviews/list-reviews.md)
+- [App Build (Legacy API)](https://docs.whop.com/api-reference/legacy/app-builds/app-build.md)

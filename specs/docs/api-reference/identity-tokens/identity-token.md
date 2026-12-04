@@ -32,4 +32,4 @@ Use the Identity Tokens API to [create an identity token](https://docs.whop.com/
 
 - [Create Identity Token](https://docs.whop.com/api-reference/identity-tokens/create-identity-token.md)
 - [Confirmation Tokens API](https://docs.whop.com/api-reference/confirmation-tokens/confirmation-token.md)
-- [API Stability](https://docs.whop.com/api-reference/stability.md)
+- [Access Token (Legacy API)](https://docs.whop.com/api-reference/legacy/access-tokens/access-token.md)

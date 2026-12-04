@@ -13,13 +13,13 @@
 > API: send `Authorization: Bearer <API_KEY>` from your server only, and pin a dated version with the `Api-Version-Date` header. OpenAPI spec: https://api.whop.com/api/v1/openapi.json
 > Which API: build on the Current API, whose pages live under https://docs.whop.com/api-reference/ (start at https://docs.whop.com/api-reference/overview.md). Pages under /api-reference/legacy/ are the Legacy API. Use one only when https://docs.whop.com/api-reference/stability.md lists the resource as Legacy-only.
 
-# List refunds
+# List Refunds (Legacy API)
 
 > Returns a paginated list of refunds, with optional filtering by payment, company, user, and creation date.
 
 > [!NOTE]
 >
-> This page documents the Legacy API. For new integrations, use [List Refunds](https://docs.whop.com/api-reference/refunds/list-refunds.md) in the Current API.
+> This page documents the Legacy API. For new integrations, use [List Refunds](https://docs.whop.com/api-reference/refunds/list-refunds.md).
 
 Required permissions:
 
@@ -32,6 +32,6 @@ Required permissions:
 
 ## Related topics
 
-- [List Refunds](https://docs.whop.com/api-reference/refunds/list-refunds.md)
-- [Refunds and Disputes](https://docs.whop.com/developer/guides/refunds-and-disputes.md)
-- [Refunds API](https://docs.whop.com/api-reference/refunds/refund.md)
+- [Refund (Legacy API)](https://docs.whop.com/api-reference/legacy/refunds/refund.md)
+- [List Webhooks (Legacy API)](https://docs.whop.com/api-reference/legacy/webhooks/list-webhooks.md)
+- [Refund Created (Legacy API)](https://docs.whop.com/api-reference/legacy/refunds/refund-created.md)

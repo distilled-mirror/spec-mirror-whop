@@ -117,10 +117,3 @@ Your dashboard shows every invoice and its status across all your customers, so 
 3. Select a date range (today, last 7 days, last month, or custom).
 4. Pick which columns to include, or export all.
 5. Select **Export** to download a CSV file you can use for accounting or record-keeping.
-
-
-## Related topics
-
-- [Create and Send Invoices on Whop](https://docs.whop.com/manage-your-business/manage-payments/send-invoice.md)
-- [Checkout Branding](https://docs.whop.com/manage-your-business/payment-processing/checkout-branding.md)
-- [Business Analytics Dashboard](https://docs.whop.com/manage-your-business/manage-business/analytics.md)

@@ -13,13 +13,13 @@
 > API: send `Authorization: Bearer <API_KEY>` from your server only, and pin a dated version with the `Api-Version-Date` header. OpenAPI spec: https://api.whop.com/api/v1/openapi.json
 > Which API: build on the Current API, whose pages live under https://docs.whop.com/api-reference/ (start at https://docs.whop.com/api-reference/overview.md). Pages under /api-reference/legacy/ are the Legacy API. Use one only when https://docs.whop.com/api-reference/stability.md lists the resource as Legacy-only.
 
-# Create invoice
+# Create Invoice (Legacy API)
 
 > Create an invoice for a customer. The invoice can be charged automatically using a stored payment method, or sent to the customer for manual payment.
 
 > [!NOTE]
 >
-> This page documents the Legacy API. For new integrations, use [Create Invoice](https://docs.whop.com/api-reference/invoices/create-invoice.md) in the Current API.
+> This page documents the Legacy API. For new integrations, use [Create Invoice](https://docs.whop.com/api-reference/invoices/create-invoice.md).
 
 Required permissions:
 
@@ -35,6 +35,6 @@ Required permissions:
 
 ## Related topics
 
-- [Create Invoice](https://docs.whop.com/api-reference/invoices/create-invoice.md)
-- [Invoices](https://docs.whop.com/developer/guides/invoices.md)
-- [Invoices API](https://docs.whop.com/api-reference/invoices/invoice.md)
+- [Invoice Created (Legacy API)](https://docs.whop.com/api-reference/legacy/invoices/invoice-created.md)
+- [Create Webhook (Legacy API)](https://docs.whop.com/api-reference/legacy/webhooks/create-webhook.md)
+- [Delete Invoice (Legacy API)](https://docs.whop.com/api-reference/legacy/invoices/delete-invoice.md)

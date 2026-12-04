@@ -118,4 +118,4 @@ Requires an Account API key with the `identity:read` scope.
 
 - [Verify User Identities with KYC](https://docs.whop.com/developer/verification/overview.md)
 - [Check Entitlements](https://docs.whop.com/developer/guides/ios/check-entitlements.md)
-- [Verification](https://docs.whop.com/api-reference/legacy/verifications/verification.md)
+- [Verifications API](https://docs.whop.com/api-reference/verifications/verification.md)

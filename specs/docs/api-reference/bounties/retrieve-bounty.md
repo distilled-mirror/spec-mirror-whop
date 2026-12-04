@@ -25,6 +25,6 @@
 
 ## Related topics
 
-- [Retrieve bounty](https://docs.whop.com/api-reference/legacy/bounties/retrieve-bounty.md)
 - [Retrieve Bounty Submission](https://docs.whop.com/api-reference/bounty-submissions/retrieve-bounty-submission.md)
+- [Retrieve Bounty (Legacy API)](https://docs.whop.com/api-reference/legacy/bounties/retrieve-bounty.md)
 - [Bounties API](https://docs.whop.com/api-reference/bounties/bounty.md)

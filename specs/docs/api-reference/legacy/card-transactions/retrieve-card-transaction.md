@@ -13,13 +13,13 @@
 > API: send `Authorization: Bearer <API_KEY>` from your server only, and pin a dated version with the `Api-Version-Date` header. OpenAPI spec: https://api.whop.com/api/v1/openapi.json
 > Which API: build on the Current API, whose pages live under https://docs.whop.com/api-reference/ (start at https://docs.whop.com/api-reference/overview.md). Pages under /api-reference/legacy/ are the Legacy API. Use one only when https://docs.whop.com/api-reference/stability.md lists the resource as Legacy-only.
 
-# Retrieve card transaction
+# Retrieve Card Transaction (Legacy API)
 
 > Retrieves a single card transaction by ID.
 
 > [!NOTE]
 >
-> This page documents the Legacy API. For new integrations, use [Retrieve Card Transaction](https://docs.whop.com/api-reference/cards/retrieve-card-transaction.md) in the Current API.
+> This page documents the Legacy API. For new integrations, use [Retrieve Card Transaction](https://docs.whop.com/api-reference/cards/retrieve-card-transaction.md).
 
 Required permissions:
 
@@ -32,6 +32,6 @@ Required permissions:
 
 ## Related topics
 
-- [Retrieve Card Transaction](https://docs.whop.com/api-reference/cards/retrieve-card-transaction.md)
-- [Cards API](https://docs.whop.com/api-reference/cards/card.md)
-- [Retrieve Card](https://docs.whop.com/api-reference/cards/retrieve-card.md)
+- [Retrieve Payment (Legacy API)](https://docs.whop.com/api-reference/legacy/payments/retrieve-payment.md)
+- [Retrieve Webhook (Legacy API)](https://docs.whop.com/api-reference/legacy/webhooks/retrieve-webhook.md)
+- [Card Transaction (Legacy API)](https://docs.whop.com/api-reference/legacy/card-transactions/card-transaction.md)

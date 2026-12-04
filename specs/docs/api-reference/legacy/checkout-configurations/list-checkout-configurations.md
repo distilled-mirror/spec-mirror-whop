@@ -13,13 +13,13 @@
 > API: send `Authorization: Bearer <API_KEY>` from your server only, and pin a dated version with the `Api-Version-Date` header. OpenAPI spec: https://api.whop.com/api/v1/openapi.json
 > Which API: build on the Current API, whose pages live under https://docs.whop.com/api-reference/ (start at https://docs.whop.com/api-reference/overview.md). Pages under /api-reference/legacy/ are the Legacy API. Use one only when https://docs.whop.com/api-reference/stability.md lists the resource as Legacy-only.
 
-# List checkout configurations
+# List Checkout Configurations (Legacy API)
 
 > Returns a paginated list of checkout configurations for a company, with optional filtering by plan and creation date.
 
 > [!NOTE]
 >
-> This page documents the Legacy API. For new integrations, use [List checkout configurations](https://docs.whop.com/api-reference/checkout-configurations/list-checkout-configurations.md) in the Current API.
+> This page documents the Legacy API. For new integrations, use [List checkout configurations](https://docs.whop.com/api-reference/checkout-configurations/list-checkout-configurations.md).
 
 Required permissions:
 
@@ -32,6 +32,6 @@ Required permissions:
 
 ## Related topics
 
-- [List Checkout Configurations](https://docs.whop.com/api-reference/checkout-configurations/list-checkout-configurations.md)
 - [Checkout Configurations API](https://docs.whop.com/api-reference/checkout-configurations/checkout-configuration.md)
-- [API Versions](https://docs.whop.com/developer/api/versioning.md)
+- [Checkout Configuration (Legacy API)](https://docs.whop.com/api-reference/legacy/checkout-configurations/checkout-configuration.md)
+- [List Checkout Configurations](https://docs.whop.com/api-reference/checkout-configurations/list-checkout-configurations.md)

@@ -184,6 +184,6 @@ These methods aren't supported in the sandbox yet:
 
 ## Related topics
 
+- [Test Tap to Pay in Sandbox](https://docs.whop.com/tap-to-pay/testing.md)
 - [Auth & API Keys](https://docs.whop.com/developer/guides/auth-scoping.md)
 - [Whop API Core Concepts](https://docs.whop.com/developer/concepts.md)
-- [Embed a Checkout](https://docs.whop.com/developer/guides/embed-checkout.md)

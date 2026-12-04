@@ -13,10 +13,13 @@
 > API: send `Authorization: Bearer <API_KEY>` from your server only, and pin a dated version with the `Api-Version-Date` header. OpenAPI spec: https://api.whop.com/api/v1/openapi.json
 > Which API: build on the Current API, whose pages live under https://docs.whop.com/api-reference/ (start at https://docs.whop.com/api-reference/overview.md). Pages under /api-reference/legacy/ are the Legacy API. Use one only when https://docs.whop.com/api-reference/stability.md lists the resource as Legacy-only.
 
-# Start course lesson
+# Start Course Lesson (Legacy API)
 
 > Record that the current user has started viewing a lesson, creating progress tracking records.
 
+> [!NOTE]
+>
+> This page documents the Legacy API, which is still supported. Before you start a new integration, check [API Stability](https://docs.whop.com/api-reference/stability.md) to see whether a newer version of this resource exists.
 
 
 ## OpenAPI
@@ -25,6 +28,6 @@
 
 ## Related topics
 
-- [List course lessons](https://docs.whop.com/api-reference/legacy/course-lessons/list-course-lessons.md)
-- [Course Lesson](https://docs.whop.com/api-reference/legacy/course-lessons/course-lesson.md)
-- [Create course lesson](https://docs.whop.com/api-reference/legacy/course-lessons/create-course-lesson.md)
+- [Course Lesson (Legacy API)](https://docs.whop.com/api-reference/legacy/course-lessons/course-lesson.md)
+- [Create Course Lesson (Legacy API)](https://docs.whop.com/api-reference/legacy/course-lessons/create-course-lesson.md)
+- [Delete Course Lesson (Legacy API)](https://docs.whop.com/api-reference/legacy/course-lessons/delete-course-lesson.md)

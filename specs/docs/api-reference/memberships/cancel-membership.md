@@ -25,6 +25,6 @@
 
 ## Related topics
 
-- [Cancel membership](https://docs.whop.com/api-reference/legacy/memberships/cancel-membership.md)
 - [Memberships](https://docs.whop.com/developer/guides/memberships.md)
+- [Cancel Membership (Legacy API)](https://docs.whop.com/api-reference/legacy/memberships/cancel-membership.md)
 - [Memberships API](https://docs.whop.com/api-reference/memberships/membership.md)

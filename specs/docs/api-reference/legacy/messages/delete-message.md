@@ -13,13 +13,13 @@
 > API: send `Authorization: Bearer <API_KEY>` from your server only, and pin a dated version with the `Api-Version-Date` header. OpenAPI spec: https://api.whop.com/api/v1/openapi.json
 > Which API: build on the Current API, whose pages live under https://docs.whop.com/api-reference/ (start at https://docs.whop.com/api-reference/overview.md). Pages under /api-reference/legacy/ are the Legacy API. Use one only when https://docs.whop.com/api-reference/stability.md lists the resource as Legacy-only.
 
-# Delete message
+# Delete Message (Legacy API)
 
 > Permanently deletes a message from an experience chat, DM, or group chat channel. Only the message author or a channel admin can delete a message.
 
 > [!NOTE]
 >
-> This page documents the Legacy API. For new integrations, use [Delete Message](https://docs.whop.com/api-reference/messages/delete-message.md) in the Current API.
+> This page documents the Legacy API. For new integrations, use [Delete Message](https://docs.whop.com/api-reference/messages/delete-message.md).
 
 Required permissions (one of):
 
@@ -35,6 +35,6 @@ Required permissions (one of):
 
 ## Related topics
 
-- [Delete Message](https://docs.whop.com/api-reference/messages/delete-message.md)
-- [Messages API](https://docs.whop.com/api-reference/messages/message.md)
-- [Delete Review](https://docs.whop.com/api-reference/reviews/delete-review.md)
+- [Delete Reaction (Legacy API)](https://docs.whop.com/api-reference/legacy/reactions/delete-reaction.md)
+- [Delete Product (Legacy API)](https://docs.whop.com/api-reference/legacy/products/delete-product.md)
+- [Delete Experience (Legacy API)](https://docs.whop.com/api-reference/legacy/experiences/delete-experience.md)

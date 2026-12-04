@@ -26,5 +26,5 @@
 ## Related topics
 
 - [API Keys Reference](https://docs.whop.com/api-reference/api-keys/api-key.md)
+- [Retrieve App (Legacy API)](https://docs.whop.com/api-reference/legacy/apps/retrieve-app.md)
 - [API Versions](https://docs.whop.com/developer/api/versioning.md)
-- [Rotate API Key](https://docs.whop.com/api-reference/api-keys/rotate-api-key.md)

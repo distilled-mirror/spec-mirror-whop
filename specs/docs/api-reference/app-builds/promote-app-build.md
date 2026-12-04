@@ -25,6 +25,6 @@
 
 ## Related topics
 
-- [Promote app build](https://docs.whop.com/api-reference/legacy/app-builds/promote-app-build.md)
 - [App Builds API](https://docs.whop.com/api-reference/app-builds/app-build.md)
+- [Promote App Build (Legacy API)](https://docs.whop.com/api-reference/legacy/app-builds/promote-app-build.md)
 - [Build Whop Apps with React Native](https://docs.whop.com/developer/guides/react-native.md)

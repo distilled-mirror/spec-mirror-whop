@@ -13,13 +13,13 @@
 > API: send `Authorization: Bearer <API_KEY>` from your server only, and pin a dated version with the `Api-Version-Date` header. OpenAPI spec: https://api.whop.com/api/v1/openapi.json
 > Which API: build on the Current API, whose pages live under https://docs.whop.com/api-reference/ (start at https://docs.whop.com/api-reference/overview.md). Pages under /api-reference/legacy/ are the Legacy API. Use one only when https://docs.whop.com/api-reference/stability.md lists the resource as Legacy-only.
 
-# Update message
+# Update Message (Legacy API)
 
 > Edits the content, attachments, or pinned status of a message in an experience chat, DM, or group chat channel.
 
 > [!NOTE]
 >
-> This page documents the Legacy API. For new integrations, use [Update Message](https://docs.whop.com/api-reference/messages/update-message.md) in the Current API.
+> This page documents the Legacy API. For new integrations, use [Update Message](https://docs.whop.com/api-reference/messages/update-message.md).
 
 Required permissions (one of):
 
@@ -35,6 +35,6 @@ Required permissions (one of):
 
 ## Related topics
 
-- [Update Message](https://docs.whop.com/api-reference/messages/update-message.md)
-- [Messages API](https://docs.whop.com/api-reference/messages/message.md)
-- [Update Shipment](https://docs.whop.com/api-reference/shipments/update-shipment.md)
+- [Update Override (Legacy API)](https://docs.whop.com/api-reference/legacy/affiliates/update-override.md)
+- [Update AI Chat (Legacy API)](https://docs.whop.com/api-reference/legacy/ai-chats/update-ai-chat.md)
+- [Update Experience (Legacy API)](https://docs.whop.com/api-reference/legacy/experiences/update-experience.md)

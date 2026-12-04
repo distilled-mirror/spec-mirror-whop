@@ -166,5 +166,5 @@ The user enrolled as an affiliate.
 ## Related topics
 
 - [List Product Affiliates](https://docs.whop.com/api-reference/product-affiliates/list-product-affiliates.md)
-- [Products API](https://docs.whop.com/api-reference/products/product.md)
-- [Update product](https://docs.whop.com/api-reference/legacy/products/update-product.md)
+- [Update Product (Legacy API)](https://docs.whop.com/api-reference/legacy/products/update-product.md)
+- [Product Created (Legacy API)](https://docs.whop.com/api-reference/legacy/products/product-created.md)

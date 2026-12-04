@@ -13,13 +13,13 @@
 > API: send `Authorization: Bearer <API_KEY>` from your server only, and pin a dated version with the `Api-Version-Date` header. OpenAPI spec: https://api.whop.com/api/v1/openapi.json
 > Which API: build on the Current API, whose pages live under https://docs.whop.com/api-reference/ (start at https://docs.whop.com/api-reference/overview.md). Pages under /api-reference/legacy/ are the Legacy API. Use one only when https://docs.whop.com/api-reference/stability.md lists the resource as Legacy-only.
 
-# Update membership
+# Update Membership (Legacy API)
 
 > Update a membership's metadata or other mutable properties.
 
 > [!NOTE]
 >
-> This page documents the Legacy API. For new integrations, use [Update Membership](https://docs.whop.com/api-reference/memberships/update-membership.md) in the Current API.
+> This page documents the Legacy API. For new integrations, use [Update Membership](https://docs.whop.com/api-reference/memberships/update-membership.md).
 
 Required permissions:
 
@@ -34,6 +34,6 @@ Required permissions:
 
 ## Related topics
 
-- [Update Membership](https://docs.whop.com/api-reference/memberships/update-membership.md)
-- [Memberships API](https://docs.whop.com/api-reference/memberships/membership.md)
-- [Zapier](https://docs.whop.com/third-party-integrations/zapier.md)
+- [Membership Updated (Legacy API)](https://docs.whop.com/api-reference/legacy/memberships/membership-updated.md)
+- [Update Webhook (Legacy API)](https://docs.whop.com/api-reference/legacy/webhooks/update-webhook.md)
+- [Update Evidence (Legacy API)](https://docs.whop.com/api-reference/legacy/disputes/update-evidence.md)

@@ -13,9 +13,13 @@
 > API: send `Authorization: Bearer <API_KEY>` from your server only, and pin a dated version with the `Api-Version-Date` header. OpenAPI spec: https://api.whop.com/api/v1/openapi.json
 > Which API: build on the Current API, whose pages live under https://docs.whop.com/api-reference/ (start at https://docs.whop.com/api-reference/overview.md). Pages under /api-reference/legacy/ are the Legacy API. Use one only when https://docs.whop.com/api-reference/stability.md lists the resource as Legacy-only.
 
-# List overrides
+# List Overrides (Legacy API)
 
 > Returns a paginated list of overrides for an affiliate.
+
+> [!NOTE]
+>
+> This page documents the Legacy API, which is still supported. Before you start a new integration, check [API Stability](https://docs.whop.com/api-reference/stability.md) to see whether a newer version of this resource exists.
 
 Required permissions:
 
@@ -28,6 +32,6 @@ Required permissions:
 
 ## Related topics
 
-- [Affiliates](https://docs.whop.com/developer/guides/affiliates.md)
-- [List affiliates](https://docs.whop.com/api-reference/legacy/affiliates/list-affiliates.md)
-- [List Checkout Configurations](https://docs.whop.com/api-reference/checkout-configurations/list-checkout-configurations.md)
+- [List Affiliates (Legacy API)](https://docs.whop.com/api-reference/legacy/affiliates/list-affiliates.md)
+- [List Memberships (Legacy API)](https://docs.whop.com/api-reference/legacy/memberships/list-memberships.md)
+- [Create Override (Legacy API)](https://docs.whop.com/api-reference/legacy/affiliates/create-override.md)

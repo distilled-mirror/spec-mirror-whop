@@ -26,5 +26,5 @@
 ## Related topics
 
 - [Payment Rules API](https://docs.whop.com/api-reference/payment-rules/payment-rule.md)
-- [Create payment](https://docs.whop.com/api-reference/legacy/payments/create-payment.md)
 - [Create Payment](https://docs.whop.com/api-reference/payments/create-payment.md)
+- [Update a Payment Rule](https://docs.whop.com/api-reference/payment-rules/update-a-payment-rule.md)

@@ -27,4 +27,4 @@
 
 - [Email Addresses API](https://docs.whop.com/api-reference/email-addresses/email-address.md)
 - [Delete Email Address](https://docs.whop.com/api-reference/email-addresses/delete-email-address.md)
-- [Retrieve identity profile](https://docs.whop.com/api-reference/legacy/identity-profiles/retrieve-identity-profile.md)
+- [Retrieve Email Address](https://docs.whop.com/api-reference/email-addresses/retrieve-email-address.md)

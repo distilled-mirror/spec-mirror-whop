@@ -15,7 +15,7 @@
 
 # Pause an Ad Group
 
-> Pauses delivery of an ad group.
+> Pauses delivery of an ad group. Also pauses its ad campaign when every other ad group in the campaign is paused.
 
 
 

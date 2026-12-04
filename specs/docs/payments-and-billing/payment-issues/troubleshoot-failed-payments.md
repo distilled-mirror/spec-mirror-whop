@@ -66,10 +66,3 @@ If one of your subscription payments has failed:
 3. Select the inactive membership
 4. Select **Update Payment Method** and enter your new billing information.
 5. Retry the payment. When it succeeds, you'll see a confirmation on the page.
-
-
-## Related topics
-
-- [Handle Payment Declines and Failed Renewals](https://docs.whop.com/payments/payment-declines.md)
-- [Business Analytics Dashboard](https://docs.whop.com/manage-your-business/manage-business/analytics.md)
-- [Checkout Branding](https://docs.whop.com/manage-your-business/payment-processing/checkout-branding.md)

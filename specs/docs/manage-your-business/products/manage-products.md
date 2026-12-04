@@ -152,10 +152,3 @@ You can create categories to group your apps and drag both categories and apps t
 >
 > 1. Organize by product tier: Create categories like "Free Members" and "Premium Members" and group relevant apps under each category
 > 2. Organize by content theme: Create categories such as Community, Learning, and Events. Use names such as Free Chat or Premium Chat to show each app's access level.
-
-
-## Related topics
-
-- [Team Management](https://docs.whop.com/manage-your-business/team-management/manage-team-roles.md)
-- [Delete Your Account](https://docs.whop.com/account-settings/account-security/delete-your-account.md)
-- [Manage Users](https://docs.whop.com/manage-your-business/manage-payments/manage-users.md)

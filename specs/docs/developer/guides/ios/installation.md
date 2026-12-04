@@ -175,5 +175,5 @@ struct YourApp: App {
 ## Related topics
 
 - [iOS Checkout SDK](https://docs.whop.com/developer/guides/ios/overview.md)
+- [Tap to Pay SDK Reference](https://docs.whop.com/tap-to-pay/reference.md)
 - [Whop CLI](https://docs.whop.com/cli/overview.md)
-- [Getting Started with Elements](https://docs.whop.com/elements/latest/getting-started.md)

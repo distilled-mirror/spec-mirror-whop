@@ -146,10 +146,3 @@ The elements this group mounts. Each has its own page:
 > [card] [PersonElement](https://docs.whop.com/elements/latest/tracking/person.md)
 >
 > Everything the account knows about one person: who they are, where they came from, what they have spent, and every event they have performed, in order. The view a person click leads to: mount it on the page `links.person` points at, or present it over your own page when `people` or `events` raise `personOpened`. `identifier` takes any identifier a person has been seen under, so a `personOpened` payload resolves here unchanged.
-
-
-## Related topics
-
-- [TrackingElement](https://docs.whop.com/elements/latest/delivery/tracking.md)
-- [Retrieve Account Customer Tracking](https://docs.whop.com/api-reference/accounts/retrieve-account-customer-tracking.md)
-- [Affiliates](https://docs.whop.com/developer/guides/affiliates.md)

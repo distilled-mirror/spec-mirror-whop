@@ -959,4 +959,4 @@ Whop pixel-attributed view-content events, last-click.
 
 - [Ad Groups](https://docs.whop.com/api-reference/legacy/ad-groups/ad-group.md)
 - [Delete an Ad Group](https://docs.whop.com/api-reference/ad-groups/delete-an-ad-group.md)
-- [Duplicate an Ad Group](https://docs.whop.com/api-reference/ad-groups/duplicate-an-ad-group.md)
+- [Pause an Ad Group](https://docs.whop.com/api-reference/ad-groups/pause-an-ad-group.md)

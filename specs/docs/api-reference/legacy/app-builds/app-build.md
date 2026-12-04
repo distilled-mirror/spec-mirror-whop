@@ -13,15 +13,14 @@
 > API: send `Authorization: Bearer <API_KEY>` from your server only, and pin a dated version with the `Api-Version-Date` header. OpenAPI spec: https://api.whop.com/api/v1/openapi.json
 > Which API: build on the Current API, whose pages live under https://docs.whop.com/api-reference/ (start at https://docs.whop.com/api-reference/overview.md). Pages under /api-reference/legacy/ are the Legacy API. Use one only when https://docs.whop.com/api-reference/stability.md lists the resource as Legacy-only.
 
-# App Build
+# App Build (Legacy API)
 
 > A versioned build artifact for a Whop React Native App, submitted for review and deployment to a specific platform.
 
 > [!NOTE]
 >
-> This resource has a successor in the [Whop
-> API](https://docs.whop.com/api-reference/legacy/app-builds/app-build.md), the versioned API that new
-> integrations should build on. This page stays fully supported.
+> This page documents the Legacy API. For new integrations, use [App Builds
+> API](https://docs.whop.com/api-reference/app-builds/app-build).
 
 ```json Example theme={null}
 {
@@ -99,6 +98,6 @@ Available options: `hub`, `discover`, `dash`, `dashboard`, `analytics`, `skills`
 
 ## Related topics
 
-- [App Builds API](https://docs.whop.com/api-reference/app-builds/app-build.md)
-- [Create app build](https://docs.whop.com/api-reference/legacy/app-builds/create-app-build.md)
-- [Promote App Build](https://docs.whop.com/api-reference/app-builds/promote-app-build.md)
+- [Create App Build (Legacy API)](https://docs.whop.com/api-reference/legacy/app-builds/create-app-build.md)
+- [Retrieve App Build (Legacy API)](https://docs.whop.com/api-reference/legacy/app-builds/retrieve-app-build.md)
+- [Promote App Build (Legacy API)](https://docs.whop.com/api-reference/legacy/app-builds/promote-app-build.md)

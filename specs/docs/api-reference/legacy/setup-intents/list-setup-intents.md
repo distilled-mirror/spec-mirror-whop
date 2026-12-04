@@ -13,13 +13,13 @@
 > API: send `Authorization: Bearer <API_KEY>` from your server only, and pin a dated version with the `Api-Version-Date` header. OpenAPI spec: https://api.whop.com/api/v1/openapi.json
 > Which API: build on the Current API, whose pages live under https://docs.whop.com/api-reference/ (start at https://docs.whop.com/api-reference/overview.md). Pages under /api-reference/legacy/ are the Legacy API. Use one only when https://docs.whop.com/api-reference/stability.md lists the resource as Legacy-only.
 
-# List setup intents
+# List Setup Intents (Legacy API)
 
 > Returns a paginated list of setup intents for a company, with optional filtering by creation date. A setup intent securely collects and stores a member's payment method for future use without charging them immediately.
 
 > [!NOTE]
 >
-> This page documents the Legacy API. For new integrations, use [List Setup Intents](https://docs.whop.com/api-reference/setup-intents/list-setup-intents.md) in the Current API.
+> This page documents the Legacy API. For new integrations, use [List Setup Intents](https://docs.whop.com/api-reference/setup-intents/list-setup-intents.md).
 
 Required permissions:
 
@@ -34,6 +34,6 @@ Required permissions:
 
 ## Related topics
 
+- [Setup Intent (Legacy API)](https://docs.whop.com/api-reference/legacy/setup-intents/setup-intent.md)
 - [List Setup Intents](https://docs.whop.com/api-reference/setup-intents/list-setup-intents.md)
-- [Setup Intents API](https://docs.whop.com/api-reference/setup-intents/setup-intent.md)
-- [Setup Intent](https://docs.whop.com/api-reference/legacy/setup-intents/setup-intent.md)
+- [Setup Intent Canceled (Legacy API)](https://docs.whop.com/api-reference/legacy/setup-intents/setup-intent-canceled.md)

@@ -26,5 +26,5 @@
 ## Related topics
 
 - [Identity Tokens API](https://docs.whop.com/api-reference/identity-tokens/identity-token.md)
-- [Create access token](https://docs.whop.com/api-reference/legacy/access-tokens/create-access-token.md)
-- [Create company token transaction](https://docs.whop.com/api-reference/legacy/company-token-transactions/create-company-token-transaction.md)
+- [Create Access Token (Legacy API)](https://docs.whop.com/api-reference/legacy/access-tokens/create-access-token.md)
+- [Create Company Token Transaction (Legacy API)](https://docs.whop.com/api-reference/legacy/company-token-transactions/create-company-token-transaction.md)

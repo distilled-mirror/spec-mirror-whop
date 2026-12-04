@@ -605,6 +605,6 @@ Add these to your app's permission list from the [Permissions guide](https://doc
 
 ## Related topics
 
-- [Forum](https://docs.whop.com/api-reference/legacy/forums/forum.md)
-- [Retrieve forum](https://docs.whop.com/api-reference/legacy/forums/retrieve-forum.md)
-- [List forums](https://docs.whop.com/api-reference/legacy/forums/list-forums.md)
+- [Forum (Legacy API)](https://docs.whop.com/api-reference/legacy/forums/forum.md)
+- [Retrieve Forum (Legacy API)](https://docs.whop.com/api-reference/legacy/forums/retrieve-forum.md)
+- [List Forums (Legacy API)](https://docs.whop.com/api-reference/legacy/forums/list-forums.md)

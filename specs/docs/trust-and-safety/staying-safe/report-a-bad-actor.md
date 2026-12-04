@@ -50,10 +50,3 @@ You can block other users inside any whop you're part of.
 4. Select the **three dots** icon (⋮).
 
 5. Select **Block**.
-
-
-## Related topics
-
-- [Prohibited Businesses](https://docs.whop.com/trust-and-safety/trust-safety-overview/what-is-not-allowed-on-whop.md)
-- [Community Guidelines](https://docs.whop.com/trust-and-safety/trust-safety-overview/community-guidelines.md)
-- [Contact a Merchant](https://docs.whop.com/memberships-and-access/cancellations-and-refunds/contact-a-merchant.md)

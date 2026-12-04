@@ -13,9 +13,13 @@
 > API: send `Authorization: Bearer <API_KEY>` from your server only, and pin a dated version with the `Api-Version-Date` header. OpenAPI spec: https://api.whop.com/api/v1/openapi.json
 > Which API: build on the Current API, whose pages live under https://docs.whop.com/api-reference/ (start at https://docs.whop.com/api-reference/overview.md). Pages under /api-reference/legacy/ are the Legacy API. Use one only when https://docs.whop.com/api-reference/stability.md lists the resource as Legacy-only.
 
-# Create override
+# Create Override (Legacy API)
 
 > Creates a commission override for an affiliate.
+
+> [!NOTE]
+>
+> This page documents the Legacy API, which is still supported. Before you start a new integration, check [API Stability](https://docs.whop.com/api-reference/stability.md) to see whether a newer version of this resource exists.
 
 Required permissions:
 
@@ -28,6 +32,6 @@ Required permissions:
 
 ## Related topics
 
-- [Create affiliate](https://docs.whop.com/api-reference/legacy/affiliates/create-affiliate.md)
-- [Create Variant](https://docs.whop.com/api-reference/variants/create-variant.md)
-- [Create payment](https://docs.whop.com/api-reference/legacy/payments/create-payment.md)
+- [Create Affiliate (Legacy API)](https://docs.whop.com/api-reference/legacy/affiliates/create-affiliate.md)
+- [Create Payment (Legacy API)](https://docs.whop.com/api-reference/legacy/payments/create-payment.md)
+- [Delete Override (Legacy API)](https://docs.whop.com/api-reference/legacy/affiliates/delete-override.md)

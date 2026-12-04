@@ -148,10 +148,3 @@ wallet.update({
 ```
 
 In React, pass `appearance` to `<Wallet>`. Set it globally with `WhopElements({ appearance })`.
-
-
-## Related topics
-
-- [Balances](https://docs.whop.com/elements/latest/wallet/balances.md)
-- [ActivityDetailElement](https://docs.whop.com/elements/latest/wallet/activityDetail.md)
-- [DepositElement](https://docs.whop.com/elements/latest/wallet/deposit.md)

@@ -22,3 +22,9 @@
 ## OpenAPI
 
 <!-- OpenAPI source: `get /product_affiliates`, docs.whop.com/openapi/api-v1-native.json (inlined by docs.whop.com; stripped on download; see specs/openapi.json) -->
+
+## Related topics
+
+- [Product Affiliates API](https://docs.whop.com/api-reference/product-affiliates/product-affiliate.md)
+- [List Products](https://docs.whop.com/api-reference/products/list-products.md)
+- [Whop CLI Commands](https://docs.whop.com/cli/commands.md)

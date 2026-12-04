@@ -13,9 +13,13 @@
 > API: send `Authorization: Bearer <API_KEY>` from your server only, and pin a dated version with the `Api-Version-Date` header. OpenAPI spec: https://api.whop.com/api/v1/openapi.json
 > Which API: build on the Current API, whose pages live under https://docs.whop.com/api-reference/ (start at https://docs.whop.com/api-reference/overview.md). Pages under /api-reference/legacy/ are the Legacy API. Use one only when https://docs.whop.com/api-reference/stability.md lists the resource as Legacy-only.
 
-# Membership updated
+# Membership Updated (Legacy API)
 
 > Sent when a membership activates or deactivates, `cancel_at_period_end` changes, or the seller edits its billing period, price, or renewal date. It also fires when `metadata` changes, for example when a member resets a license key. `previous_attributes` carries the values before the change. `membership.activated` is also delivered as `membership.updated`, so you can subscribe to this single event and read the current status from the payload.
+
+> [!NOTE]
+>
+> This page documents the Legacy API. For new integrations, use [Membership Updated](https://docs.whop.com/api-reference/memberships/membership-updated.md).
 
 Required permissions:
 
@@ -30,6 +34,6 @@ Required permissions:
 
 ## Related topics
 
-- [Membership updated](https://docs.whop.com/api-reference/memberships/membership-updated.md)
-- [Memberships](https://docs.whop.com/developer/guides/memberships.md)
-- [Retrieve Webhook](https://docs.whop.com/api-reference/webhooks/retrieve-webhook.md)
+- [Refund Updated (Legacy API)](https://docs.whop.com/api-reference/legacy/refunds/refund-updated.md)
+- [Dispute Updated (Legacy API)](https://docs.whop.com/api-reference/legacy/disputes/dispute-updated.md)
+- [Membership Activated (Legacy API)](https://docs.whop.com/api-reference/legacy/memberships/membership-activated.md)

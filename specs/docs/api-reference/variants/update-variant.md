@@ -22,3 +22,9 @@
 ## OpenAPI
 
 <!-- OpenAPI source: `patch /variants/{id}`, docs.whop.com/openapi/api-v1-native.json (inlined by docs.whop.com; stripped on download; see specs/openapi.json) -->
+
+## Related topics
+
+- [Variants API](https://docs.whop.com/api-reference/variants/variant.md)
+- [Variant updated](https://docs.whop.com/api-reference/variants/variant-updated.md)
+- [Update Invoice](https://docs.whop.com/api-reference/invoices/update-invoice.md)

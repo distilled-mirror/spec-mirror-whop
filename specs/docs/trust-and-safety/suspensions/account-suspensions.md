@@ -96,10 +96,3 @@ Whop adds a permanently banned individual to its platform blocklist. They can't 
 ## Need more help
 
 If you have questions or a situation that isn't covered here, contact [Whop Support](https://whop.com/support) with all relevant details. Understanding and following the platform's policies helps keep the experience fair and smooth for everyone.
-
-
-## Related topics
-
-- [Community Guidelines](https://docs.whop.com/trust-and-safety/trust-safety-overview/community-guidelines.md)
-- [Prohibited Businesses](https://docs.whop.com/trust-and-safety/trust-safety-overview/what-is-not-allowed-on-whop.md)
-- [Manage Disputes](https://docs.whop.com/manage-your-business/manage-payments/manage-disputes.md)

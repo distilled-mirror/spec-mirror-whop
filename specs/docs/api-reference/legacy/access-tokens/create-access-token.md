@@ -13,10 +13,13 @@
 > API: send `Authorization: Bearer <API_KEY>` from your server only, and pin a dated version with the `Api-Version-Date` header. OpenAPI spec: https://api.whop.com/api/v1/openapi.json
 > Which API: build on the Current API, whose pages live under https://docs.whop.com/api-reference/ (start at https://docs.whop.com/api-reference/overview.md). Pages under /api-reference/legacy/ are the Legacy API. Use one only when https://docs.whop.com/api-reference/stability.md lists the resource as Legacy-only.
 
-# Create access token
+# Create Access Token (Legacy API)
 
 > Creates a short-lived access token for Whop's web and mobile embedded components. With API key authentication, pass `account_id` or `user_id`; with OAuth, the token is issued for the OAuth user.
 
+> [!NOTE]
+>
+> This page documents the Legacy API, which is still supported. Before you start a new integration, check [API Stability](https://docs.whop.com/api-reference/stability.md) to see whether a newer version of this resource exists.
 
 
 ## OpenAPI
@@ -25,6 +28,6 @@
 
 ## Related topics
 
-- [Getting Started with Elements](https://docs.whop.com/elements/latest/getting-started.md)
-- [Enable Subaccount Payouts](https://docs.whop.com/developer/platforms/render-payout-portal.md)
-- [Auth & API Keys](https://docs.whop.com/developer/guides/auth-scoping.md)
+- [Access Token (Legacy API)](https://docs.whop.com/api-reference/legacy/access-tokens/access-token.md)
+- [Create Payment (Legacy API)](https://docs.whop.com/api-reference/legacy/payments/create-payment.md)
+- [Create Company Token Transaction (Legacy API)](https://docs.whop.com/api-reference/legacy/company-token-transactions/create-company-token-transaction.md)

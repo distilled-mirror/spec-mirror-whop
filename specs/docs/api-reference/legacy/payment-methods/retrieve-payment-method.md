@@ -13,9 +13,13 @@
 > API: send `Authorization: Bearer <API_KEY>` from your server only, and pin a dated version with the `Api-Version-Date` header. OpenAPI spec: https://api.whop.com/api/v1/openapi.json
 > Which API: build on the Current API, whose pages live under https://docs.whop.com/api-reference/ (start at https://docs.whop.com/api-reference/overview.md). Pages under /api-reference/legacy/ are the Legacy API. Use one only when https://docs.whop.com/api-reference/stability.md lists the resource as Legacy-only.
 
-# Retrieve payment method
+# Retrieve Payment Method (Legacy API)
 
 > Retrieves a saved payment method from a member's wallet when you pass `member_id` or `account_id`, or from your own otherwise.
+
+> [!NOTE]
+>
+> This page documents the Legacy API, which is still supported. Before you start a new integration, check [API Stability](https://docs.whop.com/api-reference/stability.md) to see whether a newer version of this resource exists.
 
 Required permissions:
 
@@ -28,6 +32,6 @@ Required permissions:
 
 ## Related topics
 
-- [Retrieve payment](https://docs.whop.com/api-reference/legacy/payments/retrieve-payment.md)
-- [Payment Method Types API](https://docs.whop.com/api-reference/payment-method-types/payment-method-type.md)
-- [Save Payment Methods](https://docs.whop.com/developer/guides/save-payment-methods.md)
+- [Retrieve Payment (Legacy API)](https://docs.whop.com/api-reference/legacy/payments/retrieve-payment.md)
+- [Retrieve Setup Intent (Legacy API)](https://docs.whop.com/api-reference/legacy/setup-intents/retrieve-setup-intent.md)
+- [Retrieve Dispute (Legacy API)](https://docs.whop.com/api-reference/legacy/disputes/retrieve-dispute.md)

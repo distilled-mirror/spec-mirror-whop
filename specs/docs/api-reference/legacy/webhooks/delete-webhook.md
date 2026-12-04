@@ -13,13 +13,13 @@
 > API: send `Authorization: Bearer <API_KEY>` from your server only, and pin a dated version with the `Api-Version-Date` header. OpenAPI spec: https://api.whop.com/api/v1/openapi.json
 > Which API: build on the Current API, whose pages live under https://docs.whop.com/api-reference/ (start at https://docs.whop.com/api-reference/overview.md). Pages under /api-reference/legacy/ are the Legacy API. Use one only when https://docs.whop.com/api-reference/stability.md lists the resource as Legacy-only.
 
-# Delete webhook
+# Delete Webhook (Legacy API)
 
 > Deletes a webhook
 
 > [!NOTE]
 >
-> This page documents the Legacy API. For new integrations, use [Delete Webhook](https://docs.whop.com/api-reference/webhooks/delete-webhook.md) in the Current API.
+> This page documents the Legacy API. For new integrations, use [Delete Webhook](https://docs.whop.com/api-reference/webhooks/delete-webhook.md).
 
 Required permissions:
 
@@ -32,6 +32,6 @@ Required permissions:
 
 ## Related topics
 
-- [Delete Webhook](https://docs.whop.com/api-reference/webhooks/delete-webhook.md)
-- [Webhooks API](https://docs.whop.com/api-reference/webhooks/webhook.md)
-- [Migrate from Previous Versions](https://docs.whop.com/developer/api/migrate-from-previous-versions.md)
+- [Webhook (Legacy API)](https://docs.whop.com/api-reference/legacy/webhooks/webhook.md)
+- [Update Webhook (Legacy API)](https://docs.whop.com/api-reference/legacy/webhooks/update-webhook.md)
+- [Create Webhook (Legacy API)](https://docs.whop.com/api-reference/legacy/webhooks/create-webhook.md)

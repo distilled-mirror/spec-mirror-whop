@@ -13,13 +13,13 @@
 > API: send `Authorization: Bearer <API_KEY>` from your server only, and pin a dated version with the `Api-Version-Date` header. OpenAPI spec: https://api.whop.com/api/v1/openapi.json
 > Which API: build on the Current API, whose pages live under https://docs.whop.com/api-reference/ (start at https://docs.whop.com/api-reference/overview.md). Pages under /api-reference/legacy/ are the Legacy API. Use one only when https://docs.whop.com/api-reference/stability.md lists the resource as Legacy-only.
 
-# Resync access membership
+# Resync Access Membership (Legacy API)
 
 > Re-run access fulfillment for a membership. Recomputes the member's content access on Whop, re-validates their Discord link (re-adding them to the server and re-assigning roles if needed), and re-fulfills TradingView indicator access. Telegram access is invite-based and cannot be resynced here. The outcome is written to the membership's logs.
 
 > [!NOTE]
 >
-> This page documents the Legacy API. For new integrations, use [Resync Membership Access](https://docs.whop.com/api-reference/memberships/resync-membership-access.md) in the Current API.
+> This page documents the Legacy API. For new integrations, use [Resync Membership Access](https://docs.whop.com/api-reference/memberships/resync-membership-access.md).
 
 Required permissions:
 
@@ -35,5 +35,5 @@ Required permissions:
 ## Related topics
 
 - [Resync Membership Access](https://docs.whop.com/api-reference/memberships/resync-membership-access.md)
-- [Memberships API](https://docs.whop.com/api-reference/memberships/membership.md)
-- [Memberships](https://docs.whop.com/developer/guides/memberships.md)
+- [Membership (Legacy API)](https://docs.whop.com/api-reference/legacy/memberships/membership.md)
+- [Pause Membership (Legacy API)](https://docs.whop.com/api-reference/legacy/memberships/pause-membership.md)

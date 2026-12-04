@@ -13,13 +13,13 @@
 > API: send `Authorization: Bearer <API_KEY>` from your server only, and pin a dated version with the `Api-Version-Date` header. OpenAPI spec: https://api.whop.com/api/v1/openapi.json
 > Which API: build on the Current API, whose pages live under https://docs.whop.com/api-reference/ (start at https://docs.whop.com/api-reference/overview.md). Pages under /api-reference/legacy/ are the Legacy API. Use one only when https://docs.whop.com/api-reference/stability.md lists the resource as Legacy-only.
 
-# List products
+# List Products (Legacy API)
 
 > Returns a paginated list of products belonging to a company, with optional filtering by type, visibility, and creation date.
 
 > [!NOTE]
 >
-> This page documents the Legacy API. For new integrations, use [List Products](https://docs.whop.com/api-reference/products/list-products.md) in the Current API.
+> This page documents the Legacy API. For new integrations, use [List Products](https://docs.whop.com/api-reference/products/list-products.md).
 
 Required permissions:
 
@@ -32,6 +32,6 @@ Required permissions:
 
 ## Related topics
 
-- [List Products](https://docs.whop.com/api-reference/products/list-products.md)
-- [List Product Affiliates](https://docs.whop.com/api-reference/product-affiliates/list-product-affiliates.md)
-- [Products API](https://docs.whop.com/api-reference/products/product.md)
+- [List Reviews (Legacy API)](https://docs.whop.com/api-reference/legacy/reviews/list-reviews.md)
+- [List Forums (Legacy API)](https://docs.whop.com/api-reference/legacy/forums/list-forums.md)
+- [List Memberships (Legacy API)](https://docs.whop.com/api-reference/legacy/memberships/list-memberships.md)

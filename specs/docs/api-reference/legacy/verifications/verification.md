@@ -13,15 +13,9 @@
 > API: send `Authorization: Bearer <API_KEY>` from your server only, and pin a dated version with the `Api-Version-Date` header. OpenAPI spec: https://api.whop.com/api/v1/openapi.json
 > Which API: build on the Current API, whose pages live under https://docs.whop.com/api-reference/ (start at https://docs.whop.com/api-reference/overview.md). Pages under /api-reference/legacy/ are the Legacy API. Use one only when https://docs.whop.com/api-reference/stability.md lists the resource as Legacy-only.
 
-# Verification
+# Verification (Legacy API)
 
 > An identity verification session used to confirm a person or entity's identity for payout account eligibility.
-
-> [!NOTE]
->
-> This resource has a successor in the [Whop
-> API](https://docs.whop.com/api-reference/legacy/verifications/verification.md), the versioned API that
-> new integrations should build on. This page stays fully supported.
 
 A Verification guides a person or business through the identity checks required for an account to receive payouts. Individuals complete Know Your Customer (KYC) checks, and businesses complete Know Your Business (KYB) checks. For example, create a Verification before a user's first payout. You can prefill their name and address so they can complete the hosted form without a custom verification UI. Later, use the same Verification to retrieve their verified identity data and respond to [RFIs](https://docs.whop.com/developer/verification/rfis.md) from downstream payout providers.
 
@@ -48,6 +42,11 @@ Successful Verifications result in a fully verified identity with confirmed name
 | `approved` | KYC passed — the account can transact | No action needed |
 | `rejected` | KYC was declined by the provider | Call `POST /verifications` with `restart: true` |
 | `action_required` | A payout provider needs additional information | Check `rfis` array and [respond](https://docs.whop.com/developer/verification/rfis.md) |
+
+> [!NOTE]
+>
+> This page documents the Legacy API. For new integrations, use [Verifications
+> API](https://docs.whop.com/api-reference/verifications/verification).
 
 ```json Example theme={null}
 {
@@ -85,6 +84,6 @@ Available options: `requires_input`, `processing`, `verified`, `canceled`, `crea
 
 ## Related topics
 
-- [Verifications](https://docs.whop.com/elements/latest/verifications/overview.md)
+- [Retrieve Verification (Legacy API)](https://docs.whop.com/api-reference/legacy/verifications/retrieve-verification.md)
 - [Verifications API](https://docs.whop.com/api-reference/verifications/verification.md)
-- [Create Verification](https://docs.whop.com/api-reference/verifications/create-verification.md)
+- [Verification Succeeded (Legacy API)](https://docs.whop.com/api-reference/legacy/verifications/verification-succeeded.md)

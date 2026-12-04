@@ -234,6 +234,6 @@ Variant used for payment checkout. `null` in setup mode.
 
 ## Related topics
 
-- [Checkout Configuration](https://docs.whop.com/api-reference/legacy/checkout-configurations/checkout-configuration.md)
-- [Create checkout configuration](https://docs.whop.com/api-reference/legacy/checkout-configurations/create-checkout-configuration.md)
-- [Retrieve checkout configuration](https://docs.whop.com/api-reference/legacy/checkout-configurations/retrieve-checkout-configuration.md)
+- [Checkout Configuration (Legacy API)](https://docs.whop.com/api-reference/legacy/checkout-configurations/checkout-configuration.md)
+- [Delete a Checkout Configuration](https://docs.whop.com/api-reference/checkout-configurations/delete-a-checkout-configuration.md)
+- [Create Checkout Configuration (Legacy API)](https://docs.whop.com/api-reference/legacy/checkout-configurations/create-checkout-configuration.md)

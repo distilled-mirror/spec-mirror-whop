@@ -30,10 +30,3 @@ You can also reach Whop support by email at **[support@whop.com](mailto:support@
 ## More than support
 
 Whop AI isn't just for fixing problems. If you have questions about Whop, want help building your business, or want to pull data or insights about your customers, ask it anything at [whop.com/chats/new](https://whop.com/chats/new).
-
-
-## Related topics
-
-- [Whop Partner Program Guide](https://docs.whop.com/partners.md)
-- [Prohibited Businesses](https://docs.whop.com/trust-and-safety/trust-safety-overview/what-is-not-allowed-on-whop.md)
-- [Sales Tax and VAT](https://docs.whop.com/payments-and-billing/fees/taxes.md)

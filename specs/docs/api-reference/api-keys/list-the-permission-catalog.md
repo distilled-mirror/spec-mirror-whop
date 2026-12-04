@@ -27,4 +27,4 @@
 
 - [API Keys Reference](https://docs.whop.com/api-reference/api-keys/api-key.md)
 - [Whop CLI Commands](https://docs.whop.com/cli/commands.md)
-- [List invoices](https://docs.whop.com/api-reference/legacy/invoices/list-invoices.md)
+- [List Products](https://docs.whop.com/api-reference/products/list-products.md)

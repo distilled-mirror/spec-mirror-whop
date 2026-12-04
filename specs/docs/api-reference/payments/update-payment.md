@@ -22,3 +22,9 @@
 ## OpenAPI
 
 <!-- OpenAPI source: `patch /payments/{id}`, docs.whop.com/openapi/api-v1-native.json (inlined by docs.whop.com; stripped on download; see specs/openapi.json) -->
+
+## Related topics
+
+- [Update Payment Return URL](https://docs.whop.com/api-reference/payments/update-payment-return-url.md)
+- [Payments API](https://docs.whop.com/api-reference/payments/payment.md)
+- [Update a Payment Rule](https://docs.whop.com/api-reference/payment-rules/update-a-payment-rule.md)

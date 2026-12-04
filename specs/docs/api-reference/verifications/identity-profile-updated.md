@@ -15,7 +15,7 @@
 
 # Identity profile updated
 
-> Sent whenever an identity profile changes state — a verification is approved, needs action, or is rejected, or a Whop review opens or clears. Every other identity_profile event is also delivered as an identity_profile.updated, so you can subscribe to this single event and re-fetch the verification to read its current status.
+> Sent whenever an identity profile changes state. That happens when a verification is approved, needs action, or is rejected, or when a Whop review opens or clears. Every other identity_profile event is also delivered as an identity_profile.updated. Subscribe to this single event and re-fetch the verification to read its current status.
 
 Required permissions:
 
@@ -26,3 +26,9 @@ Required permissions:
 ## OpenAPI
 
 <!-- OpenAPI source: `webhook identity_profile.updated`, docs.whop.com/openapi/api-v1-native.json (inlined by docs.whop.com; stripped on download; see specs/openapi.json) -->
+
+## Related topics
+
+- [Identity Profile Updated (Legacy API)](https://docs.whop.com/api-reference/legacy/identity-profiles/identity-profile-updated.md)
+- [Verify User Identities with KYC](https://docs.whop.com/developer/verification/overview.md)
+- [Handle Verification RFIs](https://docs.whop.com/developer/verification/rfis.md)

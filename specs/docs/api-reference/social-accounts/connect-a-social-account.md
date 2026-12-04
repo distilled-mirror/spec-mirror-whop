@@ -22,3 +22,9 @@
 ## OpenAPI
 
 <!-- OpenAPI source: `post /social_accounts/connect`, docs.whop.com/openapi/api-v1-native.json (inlined by docs.whop.com; stripped on download; see specs/openapi.json) -->
+
+## Related topics
+
+- [Social Accounts API (Deprecated)](https://docs.whop.com/api-reference/social-accounts/social-account.md)
+- [Connect an External Account](https://docs.whop.com/api-reference/external-accounts/connect-an-external-account.md)
+- [Refresh Social Account](https://docs.whop.com/api-reference/social-accounts/refresh.md)

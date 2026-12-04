@@ -13,9 +13,13 @@
 > API: send `Authorization: Bearer <API_KEY>` from your server only, and pin a dated version with the `Api-Version-Date` header. OpenAPI spec: https://api.whop.com/api/v1/openapi.json
 > Which API: build on the Current API, whose pages live under https://docs.whop.com/api-reference/ (start at https://docs.whop.com/api-reference/overview.md). Pages under /api-reference/legacy/ are the Legacy API. Use one only when https://docs.whop.com/api-reference/stability.md lists the resource as Legacy-only.
 
-# Retrieve payout method
+# Retrieve Payout Method (Legacy API)
 
 > Retrieves the details of an existing payout method.
+
+> [!NOTE]
+>
+> This page documents the Legacy API, which is still supported. Before you start a new integration, check [API Stability](https://docs.whop.com/api-reference/stability.md) to see whether a newer version of this resource exists.
 
 Required permissions:
 
@@ -28,6 +32,6 @@ Required permissions:
 
 ## Related topics
 
-- [Retrieve Payout](https://docs.whop.com/api-reference/payouts/retrieve-payout.md)
-- [Payout Method](https://docs.whop.com/api-reference/legacy/payout-methods/payout-method.md)
-- [Update Saved Payout Method](https://docs.whop.com/api-reference/payouts/update-saved-payout-method.md)
+- [Payout Method (Legacy API)](https://docs.whop.com/api-reference/legacy/payout-methods/payout-method.md)
+- [Payout Method Created (Legacy API)](https://docs.whop.com/api-reference/legacy/payout-methods/payout-method-created.md)
+- [List Payout Methods (Legacy API)](https://docs.whop.com/api-reference/legacy/payout-methods/list-payout-methods.md)

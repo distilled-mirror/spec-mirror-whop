@@ -25,6 +25,6 @@
 
 ## Related topics
 
-- [Delete invoice](https://docs.whop.com/api-reference/legacy/invoices/delete-invoice.md)
 - [Invoices](https://docs.whop.com/developer/guides/invoices.md)
+- [Delete Invoice (Legacy API)](https://docs.whop.com/api-reference/legacy/invoices/delete-invoice.md)
 - [Invoices API](https://docs.whop.com/api-reference/invoices/invoice.md)

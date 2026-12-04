@@ -26,5 +26,5 @@
 ## Related topics
 
 - [Push Notifications](https://docs.whop.com/developer/guides/notifications.md)
-- [Create notification](https://docs.whop.com/api-reference/legacy/notifications/create-notification.md)
 - [Notifications API](https://docs.whop.com/api-reference/notifications/notification.md)
+- [Create Notification (Legacy API)](https://docs.whop.com/api-reference/legacy/notifications/create-notification.md)

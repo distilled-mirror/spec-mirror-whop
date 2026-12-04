@@ -13,9 +13,13 @@
 > API: send `Authorization: Bearer <API_KEY>` from your server only, and pin a dated version with the `Api-Version-Date` header. OpenAPI spec: https://api.whop.com/api/v1/openapi.json
 > Which API: build on the Current API, whose pages live under https://docs.whop.com/api-reference/ (start at https://docs.whop.com/api-reference/overview.md). Pages under /api-reference/legacy/ are the Legacy API. Use one only when https://docs.whop.com/api-reference/stability.md lists the resource as Legacy-only.
 
-# List fee markups
+# List Fee Markups (Legacy API)
 
 > Lists the fee markups configured for an account. For a platform account, returns the platform's default markups.
+
+> [!NOTE]
+>
+> This page documents the Legacy API, which is still supported. Before you start a new integration, check [API Stability](https://docs.whop.com/api-reference/stability.md) to see whether a newer version of this resource exists.
 
 Required permissions:
 
@@ -28,6 +32,6 @@ Required permissions:
 
 ## Related topics
 
-- [Fee Markups & Subsidies](https://docs.whop.com/developer/platforms/fee-markups.md)
-- [Fee Markup](https://docs.whop.com/api-reference/legacy/fee-markups/fee-markup.md)
-- [List fees](https://docs.whop.com/api-reference/legacy/payments/list-fees.md)
+- [List Fees (Legacy API)](https://docs.whop.com/api-reference/legacy/payments/list-fees.md)
+- [Fee Markup (Legacy API)](https://docs.whop.com/api-reference/legacy/fee-markups/fee-markup.md)
+- [Delete Fee Markup (Legacy API)](https://docs.whop.com/api-reference/legacy/fee-markups/delete-fee-markup.md)

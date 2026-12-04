@@ -54,10 +54,3 @@ Here's what you can track:
 >
 > Whop integrates with major analytics platforms to help you get the full
 > picture of your marketing and monitor your traffic
-
-
-## Related topics
-
-- [Create Checkout Links for Your Products](https://docs.whop.com/payments/create-checkout-link.md)
-- [Create a Checkout Link to Accept Payments](https://docs.whop.com/manage-your-business/payment-processing/create-checkout-link.md)
-- [Whop Ads](https://docs.whop.com/manage-your-business/growth-marketing/ads.md)

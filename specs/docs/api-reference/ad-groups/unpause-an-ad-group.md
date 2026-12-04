@@ -15,7 +15,7 @@
 
 # Unpause an Ad Group
 
-> Resumes delivery of a paused ad group.
+> Resumes delivery of a paused ad group and every paused ad in it. If its ad campaign is paused, resumes the campaign too.
 
 
 

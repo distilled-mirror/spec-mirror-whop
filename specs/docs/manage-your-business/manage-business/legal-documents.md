@@ -61,10 +61,3 @@ To have customers agree to your terms before purchasing:
 >
 > When you turn this on, customers have to check a box saying they agree to your
 > terms before they can buy anything.
-
-
-## Related topics
-
-- [Review Refund Claims in the Resolution Center](https://docs.whop.com/payments/resolution-center.md)
-- [Respond to Refund Requests in the Resolution Center](https://docs.whop.com/manage-your-business/manage-payments/resolution-center.md)
-- [Managing Dispute Rates](https://docs.whop.com/trust-and-safety/account-health/managing-dispute-rates.md)

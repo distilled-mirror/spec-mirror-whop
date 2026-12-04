@@ -40,7 +40,7 @@ See [Paying for ads](https://docs.whop.com/developer/ads/overview.md#paying-for-
 
 * **Scopes**: `media:generate`, `media:read`, `ad_campaign:create`, `ad_campaign:update`, `ad_campaign:basic:read`.
 * **Ads payment method**: connected in the dashboard (balance or card). Only launching needs it — drafts work without.
-* **Logo and banner image**: the account needs both to launch. Set `logo` and `banner_image` with [`PATCH /accounts/{id}`](https://docs.whop.com/api-reference/accounts/update-account), or in the dashboard.
+* **Logo and banner image**: when your key has `company:update`, the account needs both to launch. Set `logo` and `banner_image` with [`PATCH /accounts/{id}`](https://docs.whop.com/api-reference/accounts/update-account), or in the dashboard.
 
 **1. Generate a creative**
 

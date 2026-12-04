@@ -104,10 +104,3 @@ After a payment decline, you can help the customer update their payment method a
 4. Select **Retry payment**
 
 When the payment processes successfully, Whop restores the customer’s access automatically.
-
-
-## Related topics
-
-- [Failed Subscription Payments](https://docs.whop.com/payments-and-billing/payment-issues/troubleshoot-failed-payments.md)
-- [Payment Decline Codes Explained](https://docs.whop.com/payments-and-billing/payment-issues/payment-decline-reasons.md)
-- [Checkout Branding](https://docs.whop.com/manage-your-business/payment-processing/checkout-branding.md)

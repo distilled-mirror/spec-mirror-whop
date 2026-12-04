@@ -65,10 +65,3 @@ When the payment processor declines a payment, you will receive one of these spe
 | `withdrawal_count_limit_exceeded` | You've exceeded your card's daily transaction limit or available balance. Please try again tomorrow or use a different card. |
 | `invalid_country` | The billing country doesn't match your card's records. Please verify your billing address country and try again. |
 | `issuer_error` | Your bank detected an issue but couldn't identify the problem. Please try again in a few minutes or contact your bank directly for assistance. |
-
-
-## Related topics
-
-- [Handle Payment Declines and Failed Renewals](https://docs.whop.com/payments/payment-declines.md)
-- [Card Declines & Risk Rules](https://docs.whop.com/whop-finance/card-declines-and-risk-rules.md)
-- [Tap to Pay on iPhone](https://docs.whop.com/payments-and-billing/tap-to-pay.md)

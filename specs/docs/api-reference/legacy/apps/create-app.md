@@ -13,13 +13,13 @@
 > API: send `Authorization: Bearer <API_KEY>` from your server only, and pin a dated version with the `Api-Version-Date` header. OpenAPI spec: https://api.whop.com/api/v1/openapi.json
 > Which API: build on the Current API, whose pages live under https://docs.whop.com/api-reference/ (start at https://docs.whop.com/api-reference/overview.md). Pages under /api-reference/legacy/ are the Legacy API. Use one only when https://docs.whop.com/api-reference/stability.md lists the resource as Legacy-only.
 
-# Create app
+# Create App (Legacy API)
 
 > Register a new app on the Whop developer platform. Apps provide custom experiences that can be added to products.
 
 > [!NOTE]
 >
-> This page documents the Legacy API. For new integrations, use [Create App](https://docs.whop.com/api-reference/apps/create-app.md) in the Current API.
+> This page documents the Legacy API. For new integrations, use [Create App](https://docs.whop.com/api-reference/apps/create-app.md).
 
 Required permissions:
 
@@ -35,6 +35,6 @@ Required permissions:
 
 ## Related topics
 
-- [Create App](https://docs.whop.com/api-reference/apps/create-app.md)
-- [Create app build](https://docs.whop.com/api-reference/legacy/app-builds/create-app-build.md)
-- [Create App Build](https://docs.whop.com/api-reference/app-builds/create-app-build.md)
+- [Create App Build (Legacy API)](https://docs.whop.com/api-reference/legacy/app-builds/create-app-build.md)
+- [Create Experience (Legacy API)](https://docs.whop.com/api-reference/legacy/experiences/create-experience.md)
+- [Create Notification (Legacy API)](https://docs.whop.com/api-reference/legacy/notifications/create-notification.md)

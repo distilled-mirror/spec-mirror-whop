@@ -13,9 +13,14 @@
 > API: send `Authorization: Bearer <API_KEY>` from your server only, and pin a dated version with the `Api-Version-Date` header. OpenAPI spec: https://api.whop.com/api/v1/openapi.json
 > Which API: build on the Current API, whose pages live under https://docs.whop.com/api-reference/ (start at https://docs.whop.com/api-reference/overview.md). Pages under /api-reference/legacy/ are the Legacy API. Use one only when https://docs.whop.com/api-reference/stability.md lists the resource as Legacy-only.
 
-# Payout Account
+# Payout Account (Legacy API)
 
 > An object representing an account used for payouts.
+
+> [!NOTE]
+>
+> This page documents the Legacy API. For new integrations, use [Payouts
+> API](https://docs.whop.com/api-reference/payouts/payout).
 
 ```json Example theme={null}
 {
@@ -157,6 +162,6 @@ Available options: `connected`, `disabled`, `action_required`, `pending_verifica
 
 ## Related topics
 
-- [Retrieve payout account](https://docs.whop.com/api-reference/legacy/payout-accounts/retrieve-payout-account.md)
-- [Payout account status updated](https://docs.whop.com/api-reference/legacy/payout-accounts/payout-account-status-updated.md)
-- [Retrieve ledger account](https://docs.whop.com/api-reference/legacy/ledger-accounts/retrieve-ledger-account.md)
+- [Retrieve Payout Account (Legacy API)](https://docs.whop.com/api-reference/legacy/payout-accounts/retrieve-payout-account.md)
+- [Payout Account Status Updated (Legacy API)](https://docs.whop.com/api-reference/legacy/payout-accounts/payout-account-status-updated.md)
+- [Payout Method (Legacy API)](https://docs.whop.com/api-reference/legacy/payout-methods/payout-method.md)

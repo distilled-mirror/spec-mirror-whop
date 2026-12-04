@@ -13,13 +13,13 @@
 > API: send `Authorization: Bearer <API_KEY>` from your server only, and pin a dated version with the `Api-Version-Date` header. OpenAPI spec: https://api.whop.com/api/v1/openapi.json
 > Which API: build on the Current API, whose pages live under https://docs.whop.com/api-reference/ (start at https://docs.whop.com/api-reference/overview.md). Pages under /api-reference/legacy/ are the Legacy API. Use one only when https://docs.whop.com/api-reference/stability.md lists the resource as Legacy-only.
 
-# Retrieve product
+# Retrieve Product (Legacy API)
 
 > Retrieves the details of an existing product.
 
 > [!NOTE]
 >
-> This page documents the Legacy API. For new integrations, use [Retrieve Product](https://docs.whop.com/api-reference/products/retrieve-product.md) in the Current API.
+> This page documents the Legacy API. For new integrations, use [Retrieve Product](https://docs.whop.com/api-reference/products/retrieve-product.md).
 
 Required permissions:
 
@@ -32,6 +32,6 @@ Required permissions:
 
 ## Related topics
 
-- [Retrieve Product](https://docs.whop.com/api-reference/products/retrieve-product.md)
-- [Products API](https://docs.whop.com/api-reference/products/product.md)
-- [Retrieve Review](https://docs.whop.com/api-reference/reviews/retrieve-review.md)
+- [Retrieve Override (Legacy API)](https://docs.whop.com/api-reference/legacy/affiliates/retrieve-override.md)
+- [Retrieve Experience (Legacy API)](https://docs.whop.com/api-reference/legacy/experiences/retrieve-experience.md)
+- [Retrieve Review (Legacy API)](https://docs.whop.com/api-reference/legacy/reviews/retrieve-review.md)

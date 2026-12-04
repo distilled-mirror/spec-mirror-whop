@@ -222,6 +222,6 @@ Memberships that used the promo code.
 
 ## Related topics
 
-- [Promo Code](https://docs.whop.com/api-reference/legacy/promo-codes/promo-code.md)
+- [Promo Code (Legacy API)](https://docs.whop.com/api-reference/legacy/promo-codes/promo-code.md)
 - [Delete Promo Code](https://docs.whop.com/api-reference/promo-codes/delete-promo-code.md)
-- [Delete promo code](https://docs.whop.com/api-reference/legacy/promo-codes/delete-promo-code.md)
+- [Deactivate Promo Code](https://docs.whop.com/api-reference/promo-codes/deactivate-promo-code.md)

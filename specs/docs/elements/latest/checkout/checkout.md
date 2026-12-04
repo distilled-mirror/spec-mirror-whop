@@ -418,10 +418,3 @@ checkout.update({
 ```
 
 In React, pass `appearance` to `<Checkout>`. Set it globally with `WhopElements({ appearance })`.
-
-
-## Related topics
-
-- [Checkout](https://docs.whop.com/elements/latest/checkout/overview.md)
-- [Embed a Checkout](https://docs.whop.com/developer/guides/embed-checkout.md)
-- [ExpressCheckoutElement](https://docs.whop.com/elements/latest/checkout/expressCheckout.md)

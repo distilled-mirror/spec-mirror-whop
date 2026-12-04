@@ -83,6 +83,7 @@ const WHOP_STANDARD_EVENTS = new Set([
   "complete_registration",
   "view_content",
   "add_to_cart",
+  "initiate_checkout",
 ]);
 
 // Map onto Whop's own standard event names wherever Shopify's event has a real
@@ -95,6 +96,7 @@ const EVENT_NAME_OVERRIDES = {
   page_viewed: "page",
   product_viewed: "view_content",
   product_added_to_cart: "add_to_cart",
+  checkout_started: "initiate_checkout",
   checkout_completed: "purchase",
   checkout_contact_info_submitted: "shopify_checkout_contact",
   checkout_address_info_submitted: "shopify_checkout_address",
@@ -301,6 +303,41 @@ function buildUser(event, checkout, wuid) {
   });
 }
 
+// Shopify IDs can arrive as "gid://shopify/ProductVariant/123"; Whop takes
+// the number on the end, since its product and variant fields hold 32 chars.
+function shopifyId(id) {
+  if (!id) return null;
+
+  return String(id).split("/").pop();
+}
+
+// Value and currency come from the checkout total, the cart line or the
+// product's price, whichever the event carries. Product events also name the
+// product and variant.
+function buildCommerceFields(event) {
+  const data = event.data || {};
+  const money =
+    data.checkout?.totalPrice ||
+    data.cartLine?.cost?.totalAmount ||
+    data.productVariant?.price ||
+    null;
+  const variant =
+    data.productVariant ||
+    data.cartLine?.merchandise ||
+    null;
+  const currency =
+    money?.currencyCode ||
+    data.checkout?.currencyCode;
+
+  return compact({
+    value:
+      money?.amount != null ? Number(money.amount) : null,
+    currency: currency ? currency.toLowerCase() : null,
+    product_id: shopifyId(variant?.product?.id),
+    variant_id: shopifyId(variant?.id),
+  });
+}
+
 function isCheckoutSurface(href) {
   if (!href) return false;
 
@@ -377,8 +414,6 @@ async function handleShopifyEvent(event) {
   }
 
   const cookies = await readCookies();
-  const isPurchase =
-    event.name === "checkout_completed";
 
   const payload = compact({
     account_id: WHOP_ACCOUNT_ID,
@@ -396,24 +431,8 @@ async function handleShopifyEvent(event) {
       null,
     user,
     context: buildContext(event, cookies),
+    ...buildCommerceFields(event),
   });
-
-  if (
-    isPurchase &&
-    checkout?.totalPrice?.amount != null
-  ) {
-    payload.value = Number(
-      checkout.totalPrice.amount,
-    );
-
-    const currency =
-      checkout.totalPrice.currencyCode ||
-      checkout.currencyCode;
-
-    if (currency) {
-      payload.currency = currency.toLowerCase();
-    }
-  }
 
   await sendWhopEvent(payload);
 }

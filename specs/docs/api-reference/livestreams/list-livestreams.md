@@ -26,5 +26,5 @@
 ## Related topics
 
 - [Livestreams API](https://docs.whop.com/api-reference/livestreams/livestream.md)
-- [List reactions](https://docs.whop.com/api-reference/legacy/reactions/list-reactions.md)
 - [List Public Submissions](https://docs.whop.com/api-reference/bounties/list-public-submissions.md)
+- [List Bounty Submissions](https://docs.whop.com/api-reference/bounty-submissions/list-bounty-submissions.md)

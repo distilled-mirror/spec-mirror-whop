@@ -27,4 +27,4 @@
 
 - [Memberships API](https://docs.whop.com/api-reference/memberships/membership.md)
 - [Memberships](https://docs.whop.com/developer/guides/memberships.md)
-- [Add free days membership](https://docs.whop.com/api-reference/legacy/memberships/add-free-days-membership.md)
+- [Add Free Days Membership (Legacy API)](https://docs.whop.com/api-reference/legacy/memberships/add-free-days-membership.md)

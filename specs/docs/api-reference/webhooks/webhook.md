@@ -155,5 +155,5 @@ API keys and OAuth apps.
 ## Related topics
 
 - [Webhooks](https://docs.whop.com/developer/guides/webhooks.md)
+- [Webhook (Legacy API)](https://docs.whop.com/api-reference/legacy/webhooks/webhook.md)
 - [API Versions](https://docs.whop.com/developer/api/versioning.md)
-- [Identity profile updated](https://docs.whop.com/api-reference/verifications/identity-profile-updated.md)

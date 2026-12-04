@@ -76,6 +76,11 @@ timestamp. Null for a live channel.
 
 **experience\_id** `string | null` *required*
 
+**external\_id** `string | null` *required*
+
+Your own identifier for the channel, set when it was created or updated. Null
+when no identifier is set.
+
 **icon** `object | null` *required*
 
 The channel icon. Community channels show the experience logo, falling back to the app icon. Support channels show the account logo. Group private channels show their own icon. Null for one-to-one private channels or when no image is set.
@@ -385,6 +390,7 @@ Last channel change as an ISO 8601 timestamp.
 		"logo_url": "https://img.whop.com/uploads/shine-time-logo.png"
 	},
 	"experience_id": "exp_xxxxxxxxxxxxxx",
+	"external_id": null,
 	"created_at": "2026-09-02T16:20:11.000Z",
 	"updated_at": "2026-10-14T09:12:40.000Z",
 	"deleted_at": null,
@@ -408,4 +414,4 @@ Last channel change as an ISO 8601 timestamp.
 
 - [Channel Members API](https://docs.whop.com/api-reference/channel-members/channel-member.md)
 - [Delete Channel](https://docs.whop.com/api-reference/channels/delete-channel.md)
-- [Update Channel](https://docs.whop.com/api-reference/channels/update-channel.md)
+- [API Stability](https://docs.whop.com/api-reference/stability.md)

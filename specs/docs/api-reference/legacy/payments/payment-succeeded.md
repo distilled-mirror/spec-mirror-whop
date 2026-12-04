@@ -13,9 +13,13 @@
 > API: send `Authorization: Bearer <API_KEY>` from your server only, and pin a dated version with the `Api-Version-Date` header. OpenAPI spec: https://api.whop.com/api/v1/openapi.json
 > Which API: build on the Current API, whose pages live under https://docs.whop.com/api-reference/ (start at https://docs.whop.com/api-reference/overview.md). Pages under /api-reference/legacy/ are the Legacy API. Use one only when https://docs.whop.com/api-reference/stability.md lists the resource as Legacy-only.
 
-# Payment succeeded
+# Payment Succeeded (Legacy API)
 
 > Sent when a payment is succeeded
+
+> [!NOTE]
+>
+> This page documents the Legacy API. For new integrations, use [Payment Succeeded](https://docs.whop.com/api-reference/payments/payment-succeeded.md).
 
 Required permissions:
 
@@ -38,6 +42,6 @@ Required permissions:
 
 ## Related topics
 
-- [Payment succeeded](https://docs.whop.com/api-reference/payments/payment-succeeded.md)
-- [Accept Payments](https://docs.whop.com/developer/guides/accept-payments.md)
-- [Save Payment Methods](https://docs.whop.com/developer/guides/save-payment-methods.md)
+- [Setup Intent Succeeded (Legacy API)](https://docs.whop.com/api-reference/legacy/setup-intents/setup-intent-succeeded.md)
+- [Payment Requires Action (Legacy API)](https://docs.whop.com/api-reference/legacy/payments/payment-requires-action.md)
+- [Payment (Legacy API)](https://docs.whop.com/api-reference/legacy/payments/payment.md)

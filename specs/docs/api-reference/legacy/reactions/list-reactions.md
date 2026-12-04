@@ -13,9 +13,13 @@
 > API: send `Authorization: Bearer <API_KEY>` from your server only, and pin a dated version with the `Api-Version-Date` header. OpenAPI spec: https://api.whop.com/api/v1/openapi.json
 > Which API: build on the Current API, whose pages live under https://docs.whop.com/api-reference/ (start at https://docs.whop.com/api-reference/overview.md). Pages under /api-reference/legacy/ are the Legacy API. Use one only when https://docs.whop.com/api-reference/stability.md lists the resource as Legacy-only.
 
-# List reactions
+# List Reactions (Legacy API)
 
 > Returns a paginated list of emoji reactions on a specific message or forum post, sorted by most recent.
+
+> [!NOTE]
+>
+> This page documents the Legacy API, which is still supported. Before you start a new integration, check [API Stability](https://docs.whop.com/api-reference/stability.md) to see whether a newer version of this resource exists.
 
 Required permissions (one of):
 
@@ -32,6 +36,6 @@ Required permissions (one of):
 
 ## Related topics
 
-- [List Message Reactions](https://docs.whop.com/api-reference/messages/list-message-reactions.md)
-- [List messages](https://docs.whop.com/api-reference/legacy/messages/list-messages.md)
-- [List Messages](https://docs.whop.com/api-reference/messages/list-messages.md)
+- [List Messages (Legacy API)](https://docs.whop.com/api-reference/legacy/messages/list-messages.md)
+- [Reaction (Legacy API)](https://docs.whop.com/api-reference/legacy/reactions/reaction.md)
+- [List Webhooks (Legacy API)](https://docs.whop.com/api-reference/legacy/webhooks/list-webhooks.md)

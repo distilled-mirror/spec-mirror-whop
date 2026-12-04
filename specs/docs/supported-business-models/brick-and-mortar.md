@@ -47,9 +47,3 @@ customers can buy your merchandise.
 >
 > This is just one good way to use Whop as a brick-and-mortar business. There
 > are many other setups depending on your goals.
-
-
-## Related topics
-
-- [Tap to Pay on iPhone](https://docs.whop.com/payments-and-billing/tap-to-pay.md)
-- [Get Started with Whop](https://docs.whop.com/get-started.md)

@@ -25,6 +25,6 @@
 
 ## Related topics
 
-- [Create account link](https://docs.whop.com/api-reference/legacy/account-links/create-account-link.md)
+- [Create Account Link (Legacy API)](https://docs.whop.com/api-reference/legacy/account-links/create-account-link.md)
 - [Accounts API](https://docs.whop.com/api-reference/accounts/account.md)
 - [Create an External Account](https://docs.whop.com/api-reference/external-accounts/create-an-external-account.md)

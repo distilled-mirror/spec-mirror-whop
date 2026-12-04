@@ -26,5 +26,5 @@
 ## Related topics
 
 - [Exports API](https://docs.whop.com/api-reference/exports/export.md)
-- [Create webhook](https://docs.whop.com/api-reference/legacy/webhooks/create-webhook.md)
 - [Create Webhook](https://docs.whop.com/api-reference/webhooks/create-webhook.md)
+- [Check Permissions](https://docs.whop.com/api-reference/permissions/check-permissions.md)

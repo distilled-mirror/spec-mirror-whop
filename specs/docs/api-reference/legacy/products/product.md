@@ -13,15 +13,14 @@
 > API: send `Authorization: Bearer <API_KEY>` from your server only, and pin a dated version with the `Api-Version-Date` header. OpenAPI spec: https://api.whop.com/api/v1/openapi.json
 > Which API: build on the Current API, whose pages live under https://docs.whop.com/api-reference/ (start at https://docs.whop.com/api-reference/overview.md). Pages under /api-reference/legacy/ are the Legacy API. Use one only when https://docs.whop.com/api-reference/stability.md lists the resource as Legacy-only.
 
-# Product
+# Product (Legacy API)
 
 > A product is a digital good or service sold on Whop. Products contain plans for pricing and experiences for content delivery.
 
 > [!NOTE]
 >
-> This resource has a successor in the [Whop
-> API](https://docs.whop.com/api-reference/legacy/products/product.md), the versioned API that new
-> integrations should build on. This page stays fully supported.
+> This page documents the Legacy API. For new integrations, use [Products
+> API](https://docs.whop.com/api-reference/products/product).
 
 ```json Example theme={null}
 {
@@ -283,6 +282,6 @@ Available options: `visible`, `hidden`, `archived`, `quick_link`
 
 ## Related topics
 
-- [Products API](https://docs.whop.com/api-reference/products/product.md)
-- [Product created](https://docs.whop.com/api-reference/legacy/products/product-created.md)
-- [Product published](https://docs.whop.com/api-reference/legacy/products/product-published.md)
+- [Create Product (Legacy API)](https://docs.whop.com/api-reference/legacy/products/create-product.md)
+- [Retrieve Product (Legacy API)](https://docs.whop.com/api-reference/legacy/products/retrieve-product.md)
+- [Delete Product (Legacy API)](https://docs.whop.com/api-reference/legacy/products/delete-product.md)

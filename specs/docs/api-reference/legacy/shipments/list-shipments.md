@@ -13,13 +13,13 @@
 > API: send `Authorization: Bearer <API_KEY>` from your server only, and pin a dated version with the `Api-Version-Date` header. OpenAPI spec: https://api.whop.com/api/v1/openapi.json
 > Which API: build on the Current API, whose pages live under https://docs.whop.com/api-reference/ (start at https://docs.whop.com/api-reference/overview.md). Pages under /api-reference/legacy/ are the Legacy API. Use one only when https://docs.whop.com/api-reference/stability.md lists the resource as Legacy-only.
 
-# List shipments
+# List Shipments (Legacy API)
 
 > Returns a paginated list of shipments, with optional filtering by payment, company, or user.
 
 > [!NOTE]
 >
-> This page documents the Legacy API. For new integrations, use [List Shipments](https://docs.whop.com/api-reference/shipments/list-shipments.md) in the Current API.
+> This page documents the Legacy API. For new integrations, use [List Shipments](https://docs.whop.com/api-reference/shipments/list-shipments.md).
 
 Required permissions:
 
@@ -33,6 +33,6 @@ Required permissions:
 
 ## Related topics
 
-- [List Shipments](https://docs.whop.com/api-reference/shipments/list-shipments.md)
-- [Shipments API](https://docs.whop.com/api-reference/shipments/shipment.md)
-- [List payments](https://docs.whop.com/api-reference/legacy/payments/list-payments.md)
+- [List Payments (Legacy API)](https://docs.whop.com/api-reference/legacy/payments/list-payments.md)
+- [Shipment (Legacy API)](https://docs.whop.com/api-reference/legacy/shipments/shipment.md)
+- [List Webhooks (Legacy API)](https://docs.whop.com/api-reference/legacy/webhooks/list-webhooks.md)

@@ -25,6 +25,6 @@
 
 ## Related topics
 
-- [Retrieve webhook](https://docs.whop.com/api-reference/legacy/webhooks/retrieve-webhook.md)
+- [Retrieve Webhook (Legacy API)](https://docs.whop.com/api-reference/legacy/webhooks/retrieve-webhook.md)
 - [Webhooks API](https://docs.whop.com/api-reference/webhooks/webhook.md)
 - [Webhooks](https://docs.whop.com/developer/guides/webhooks.md)

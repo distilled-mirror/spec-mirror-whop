@@ -47,8 +47,3 @@ email, or DMs.
 > For more engagement, add the
 > [**Chat**](https://whop.com/apps/app_xml5hbizmZPgUT/install/) app so
 > subscribers can discuss topics, ask questions, and connect with each other.
-
-
-## Related topics
-
-- [Get Started with Whop](https://docs.whop.com/get-started.md)

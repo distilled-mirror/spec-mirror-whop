@@ -22,3 +22,9 @@
 ## OpenAPI
 
 <!-- OpenAPI source: `post /payments/{id}/capture`, docs.whop.com/openapi/api-v1-native.json (inlined by docs.whop.com; stripped on download; see specs/openapi.json) -->
+
+## Related topics
+
+- [Payments API](https://docs.whop.com/api-reference/payments/payment.md)
+- [Replace a Payment Rule](https://docs.whop.com/api-reference/payment-rules/replace-a-payment-rule.md)
+- [Retrieve a Payment Rule](https://docs.whop.com/api-reference/payment-rules/retrieve-a-payment-rule.md)

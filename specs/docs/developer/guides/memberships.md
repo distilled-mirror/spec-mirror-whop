@@ -452,6 +452,6 @@ For `pause` / `resume` / `extend`, the membership status doesn't flip, so no act
 
 ## Related topics
 
-- [Membership](https://docs.whop.com/api-reference/legacy/memberships/membership.md)
 - [Memberships API](https://docs.whop.com/api-reference/memberships/membership.md)
 - [Transfer Membership](https://docs.whop.com/api-reference/memberships/transfer-membership.md)
+- [Reactivate Membership](https://docs.whop.com/api-reference/memberships/reactivate-membership.md)

@@ -25,6 +25,6 @@
 
 ## Related topics
 
-- [List webhooks](https://docs.whop.com/api-reference/legacy/webhooks/list-webhooks.md)
+- [List Webhooks (Legacy API)](https://docs.whop.com/api-reference/legacy/webhooks/list-webhooks.md)
 - [Webhooks API](https://docs.whop.com/api-reference/webhooks/webhook.md)
 - [Migrate from Previous Versions](https://docs.whop.com/developer/api/migrate-from-previous-versions.md)

@@ -500,5 +500,5 @@ Add these from the [Permissions guide](https://docs.whop.com/developer/guides/pe
 ## Related topics
 
 - [API Versions](https://docs.whop.com/developer/api/versioning.md)
-- [Chat Authentication](https://docs.whop.com/developer/guides/chat/authentication.md)
-- [Channels API](https://docs.whop.com/api-reference/channels/channel.md)
+- [AI Chat (Legacy API)](https://docs.whop.com/api-reference/legacy/ai-chats/ai-chat.md)
+- [Delete AI Chat (Legacy API)](https://docs.whop.com/api-reference/legacy/ai-chats/delete-ai-chat.md)

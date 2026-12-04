@@ -69,3 +69,10 @@ no longer exists.
 	"updated_at": "2026-09-22T11:30:00.000Z"
 }
 ```
+
+
+## Related topics
+
+- [List Review Reports](https://docs.whop.com/api-reference/review-reports/list-review-reports.md)
+- [Reviews API](https://docs.whop.com/api-reference/reviews/review.md)
+- [Review (Legacy API)](https://docs.whop.com/api-reference/legacy/reviews/review.md)

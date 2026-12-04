@@ -113,7 +113,7 @@ converted into.
 
 **discount** `object` *required*
 
-What the promo code takes off. Zero without a code.
+What the promo code takes off, plus the register discounts of an in-person quote. Zero without either.
 
 > [accordion] Properties
 >
@@ -260,9 +260,9 @@ One entry per variant, in the order given, each carrying its own tax.
 
 **located\_by** `string | null` *required*
 
-Which location tax was calculated for: `shipping_address` when it carries a country, else the billing `address` when it does, else the `presentment_country` sent, else the buyer's `ip_address`. A quote located by `presentment_country` or `ip_address` is a preview that estimates tax: a payment cannot use it, so quote again with the buyer's address to pay. Null when nothing in the request located the buyer, which only a seller that collects no tax on this purchase is quoted without; `tax_status` is then `not_applicable`.
+Which location tax was calculated for: `shipping_address` when it carries a country, else the billing `address` when it does, else the `presentment_country` sent, else the buyer's `ip_address`. A quote located by `presentment_country` or `ip_address` is a preview that estimates tax: a payment cannot use it, so quote again with the buyer's address to pay. `seller_address` for an in-person quote: tax is calculated at the account's business address, where an in-person payment is taxed. Null when nothing in the request located the buyer, which only a seller that collects no tax on this purchase is quoted without; `tax_status` is then `not_applicable`.
 
-Available options: `shipping_address`, `address`, `presentment_country`, `ip_address`
+Available options: `shipping_address`, `address`, `presentment_country`, `ip_address`, `seller_address`
 
 **payment\_id** `string | null` *required*
 
@@ -510,3 +510,10 @@ What the buyer pays: the subtotal less the discount, plus `tax_amount` when tax 
 	"created_at": "2026-10-11T19:02:20.389Z"
 }
 ```
+
+
+## Related topics
+
+- [Retrieve Payment Quote](https://docs.whop.com/api-reference/payment-quotes/retrieve-payment-quote.md)
+- [Create Payment Quote](https://docs.whop.com/api-reference/payment-quotes/create-payment-quote.md)
+- [Payments API](https://docs.whop.com/api-reference/payments/payment.md)

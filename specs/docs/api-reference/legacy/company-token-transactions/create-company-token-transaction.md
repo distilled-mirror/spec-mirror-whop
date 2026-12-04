@@ -13,9 +13,13 @@
 > API: send `Authorization: Bearer <API_KEY>` from your server only, and pin a dated version with the `Api-Version-Date` header. OpenAPI spec: https://api.whop.com/api/v1/openapi.json
 > Which API: build on the Current API, whose pages live under https://docs.whop.com/api-reference/ (start at https://docs.whop.com/api-reference/overview.md). Pages under /api-reference/legacy/ are the Legacy API. Use one only when https://docs.whop.com/api-reference/stability.md lists the resource as Legacy-only.
 
-# Create company token transaction
+# Create Company Token Transaction (Legacy API)
 
 > Creates a token transaction that adds, subtracts, or transfers tokens for a member of an account.
+
+> [!NOTE]
+>
+> This page documents the Legacy API, which is still supported. Before you start a new integration, check [API Stability](https://docs.whop.com/api-reference/stability.md) to see whether a newer version of this resource exists.
 
 Required permissions:
 
@@ -30,6 +34,6 @@ Required permissions:
 
 ## Related topics
 
-- [Check Permissions](https://docs.whop.com/api-reference/permissions/check-permissions.md)
-- [Company Token Transaction](https://docs.whop.com/api-reference/legacy/company-token-transactions/company-token-transaction.md)
-- [Retrieve company token transaction](https://docs.whop.com/api-reference/legacy/company-token-transactions/retrieve-company-token-transaction.md)
+- [Company Token Transaction (Legacy API)](https://docs.whop.com/api-reference/legacy/company-token-transactions/company-token-transaction.md)
+- [Retrieve Company Token Transaction (Legacy API)](https://docs.whop.com/api-reference/legacy/company-token-transactions/retrieve-company-token-transaction.md)
+- [List Company Token Transactions (Legacy API)](https://docs.whop.com/api-reference/legacy/company-token-transactions/list-company-token-transactions.md)

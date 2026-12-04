@@ -470,5 +470,5 @@ The variant the buyer purchased, prefixed `plan_`.
 ## Related topics
 
 - [Memberships](https://docs.whop.com/developer/guides/memberships.md)
-- [Membership](https://docs.whop.com/api-reference/legacy/memberships/membership.md)
-- [Cancel membership](https://docs.whop.com/api-reference/legacy/memberships/cancel-membership.md)
+- [Membership (Legacy API)](https://docs.whop.com/api-reference/legacy/memberships/membership.md)
+- [Pause Membership (Legacy API)](https://docs.whop.com/api-reference/legacy/memberships/pause-membership.md)

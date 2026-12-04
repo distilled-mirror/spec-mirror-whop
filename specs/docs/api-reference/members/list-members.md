@@ -25,6 +25,6 @@
 
 ## Related topics
 
-- [List members](https://docs.whop.com/api-reference/legacy/members/list-members.md)
 - [List Member Notes](https://docs.whop.com/api-reference/members/list-member-notes.md)
 - [List Member Logs](https://docs.whop.com/api-reference/members/list-member-logs.md)
+- [List Members (Legacy API)](https://docs.whop.com/api-reference/legacy/members/list-members.md)

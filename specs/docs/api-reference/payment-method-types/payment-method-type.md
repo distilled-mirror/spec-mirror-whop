@@ -17,15 +17,25 @@
 
 > A Payment Method Type is one way a buyer can pay an account. Examples are a card, a wallet, and a card tapped on the seller's phone (`card_present`).
 
-Use the Payment Method Types API to [check whether an account can take in-person payments](https://docs.whop.com/api-reference/payment-method-types/retrieve-card-present-onboarding.md) with Tap to Pay. Then [create the short-lived credentials](https://docs.whop.com/api-reference/payment-method-types/create-card-present-session.md) that a reader connects with. After the reader connects, [create a payment](https://docs.whop.com/api-reference/payments/create-payment.md) with a `card_present` payment method. To send the buyer a receipt, [attach their email](https://docs.whop.com/api-reference/payments/attach-a-buyer-to-an-in-person-payment.md).
+Use the Payment Method Types API to [check whether an account can take in-person payments](https://docs.whop.com/api-reference/payment-method-types/retrieve-card-present-onboarding.md) with Tap to Pay. When the answer is `needs_onboarding`, [request onboarding](https://docs.whop.com/api-reference/payment-method-types/request-card-present-onboarding.md) for the account. Then [create the short-lived credentials](https://docs.whop.com/api-reference/payment-method-types/create-card-present-session.md) that a reader connects with. After the reader connects, [create a payment](https://docs.whop.com/api-reference/payments/create-payment.md) with a `card_present` payment method. To send the buyer a receipt, [attach their email](https://docs.whop.com/api-reference/payments/attach-a-buyer-to-an-in-person-payment.md).
 
 ## Endpoints
 
 | Endpoint | Request |
 | - | - |
 | [Retrieve Card Present onboarding](https://docs.whop.com/api-reference/payment-method-types/retrieve-card-present-onboarding.md) | GET `/payment_method_types/card_present/onboarding` |
+| [Request Card Present onboarding](https://docs.whop.com/api-reference/payment-method-types/request-card-present-onboarding.md) | POST `/payment_method_types/card_present/onboarding` |
 | [Create Card Present Session](https://docs.whop.com/api-reference/payment-method-types/create-card-present-session.md) | POST `/payment_method_types/card_present/session` |
 
 ## Credentials for a seller's device
 
-Never ship a Whop API key in a mobile app. Keep the key on your server, and [create an access token](https://docs.whop.com/api-reference/legacy/access-tokens/create-access-token.md) for each device. Set its `account_id`, and set `scoped_actions` to `payment:charge` and `payment:basic:read`. The device sends that token to every endpoint above and to the payment endpoints it calls during a sale.
+Never ship a Whop API key in a mobile app. Keep the key on your server, and [create an access token](https://docs.whop.com/api-reference/legacy/access-tokens/create-access-token.md) for each device. Set its `account_id`, and set `scoped_actions` to `payment:charge` and `payment:basic:read`. The device sends that token to the payment endpoints it calls during a sale, and to every endpoint above except Request Card Present onboarding.
+
+Requesting onboarding changes how the account takes money, so it needs `payout:account:update`. Call it from your server with the API key. You can also create a separate token for that call, with `payout:account:update` in its `scoped_actions`.
+
+
+## Related topics
+
+- [Delete Payment Method (Legacy API)](https://docs.whop.com/api-reference/legacy/payment-methods/delete-payment-method.md)
+- [List Payment Methods (Legacy API)](https://docs.whop.com/api-reference/legacy/payment-methods/list-payment-methods.md)
+- [Retrieve Payment Method (Legacy API)](https://docs.whop.com/api-reference/legacy/payment-methods/retrieve-payment-method.md)

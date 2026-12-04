@@ -326,10 +326,3 @@ Renders immediately. The type preselects from `country` and the value input vali
 > [!NOTE]
 >
 > Wrap your app in `<WhopElements getToken={…}>` once, then mount `<Payments>` around the elements. See [Getting started](https://docs.whop.com/elements/latest/getting-started.md) and [Appearance](https://docs.whop.com/elements/latest/appearance.md).
-
-
-## Related topics
-
-- [Getting Started with Elements](https://docs.whop.com/elements/latest/getting-started.md)
-- [BrandingElement](https://docs.whop.com/elements/latest/payments/branding.md)
-- [Payments](https://docs.whop.com/elements/latest/payments/overview.md)

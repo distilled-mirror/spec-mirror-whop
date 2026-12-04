@@ -25,6 +25,6 @@
 
 ## Related topics
 
-- [List messages](https://docs.whop.com/api-reference/legacy/messages/list-messages.md)
 - [List Message Reactions](https://docs.whop.com/api-reference/messages/list-message-reactions.md)
+- [List Messages (Legacy API)](https://docs.whop.com/api-reference/legacy/messages/list-messages.md)
 - [Messages API](https://docs.whop.com/api-reference/messages/message.md)

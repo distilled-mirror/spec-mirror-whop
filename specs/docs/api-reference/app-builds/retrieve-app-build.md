@@ -25,6 +25,6 @@
 
 ## Related topics
 
-- [Retrieve app build](https://docs.whop.com/api-reference/legacy/app-builds/retrieve-app-build.md)
+- [Retrieve App Build (Legacy API)](https://docs.whop.com/api-reference/legacy/app-builds/retrieve-app-build.md)
 - [App Builds API](https://docs.whop.com/api-reference/app-builds/app-build.md)
 - [Retrieve App](https://docs.whop.com/api-reference/apps/retrieve-app.md)

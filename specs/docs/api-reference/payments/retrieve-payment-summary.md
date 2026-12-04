@@ -22,3 +22,9 @@
 ## OpenAPI
 
 <!-- OpenAPI source: `get /payments/summary`, docs.whop.com/openapi/api-v1-native.json (inlined by docs.whop.com; stripped on download; see specs/openapi.json) -->
+
+## Related topics
+
+- [Payments API](https://docs.whop.com/api-reference/payments/payment.md)
+- [Retrieve Dispute Summary](https://docs.whop.com/api-reference/disputes/retrieve-dispute-summary.md)
+- [Retrieve Resolution Center Case Summary](https://docs.whop.com/api-reference/resolution-center-cases/retrieve-resolution-center-case-summary.md)

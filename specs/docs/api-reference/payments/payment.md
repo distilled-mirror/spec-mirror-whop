@@ -452,7 +452,7 @@ The instrument shaped for display: a buyer-facing name, the standard icon set, a
 >
 > **card** `object | null` *required*
 >
-> Card, Apple Pay, and Google Pay payments only: the card's network, last four, issuer identification number, expiry, and network transaction id.
+> Card, Apple Pay, and Google Pay payments only: the card's network, last four, issuer identification number, issuing country, expiry, and network transaction id.
 >
 > > [accordion] Properties
 > >
@@ -475,6 +475,12 @@ The instrument shaped for display: a buyer-facing name, the standard icon set, a
 > > The issuer identification number, also called the BIN: the card's leading six
 > > or eight digits, which identify the issuing bank. Null when the processor did
 > > not report it.
+> >
+> > **issuing\_country** `string | null` *required*
+> >
+> > The country of the bank that issued the card, as an ISO 3166-1 alpha-2 code,
+> > such as `US`. Null for Apple Pay and Google Pay, for a removed payment method,
+> > and when the issuing country is not known.
 > >
 > > **last4** `string | null` *required*
 > >
@@ -1223,6 +1229,7 @@ present at checkout, or without the member:basic:read permission.
 		"card": {
 			"brand": "visa",
 			"issuer_identification_number": "41111111",
+			"issuing_country": "US",
 			"last4": "4242",
 			"exp_month": 11,
 			"exp_year": 2030,
@@ -1398,6 +1405,6 @@ present at checkout, or without the member:basic:read permission.
 
 ## Related topics
 
+- [Payment (Legacy API)](https://docs.whop.com/api-reference/legacy/payments/payment.md)
 - [API Versions](https://docs.whop.com/developer/api/versioning.md)
 - [Payment Rules API](https://docs.whop.com/api-reference/payment-rules/payment-rule.md)
-- [Payment Quotes API](https://docs.whop.com/api-reference/payment-quotes/payment-quote.md)

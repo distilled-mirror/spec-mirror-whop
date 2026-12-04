@@ -13,13 +13,13 @@
 > API: send `Authorization: Bearer <API_KEY>` from your server only, and pin a dated version with the `Api-Version-Date` header. OpenAPI spec: https://api.whop.com/api/v1/openapi.json
 > Which API: build on the Current API, whose pages live under https://docs.whop.com/api-reference/ (start at https://docs.whop.com/api-reference/overview.md). Pages under /api-reference/legacy/ are the Legacy API. Use one only when https://docs.whop.com/api-reference/stability.md lists the resource as Legacy-only.
 
-# Update app
+# Update App (Legacy API)
 
 > Update the settings, metadata, or status of an existing app on the Whop developer platform.
 
 > [!NOTE]
 >
-> This page documents the Legacy API. For new integrations, use [Update App](https://docs.whop.com/api-reference/apps/update-app.md) in the Current API.
+> This page documents the Legacy API. For new integrations, use [Update App](https://docs.whop.com/api-reference/apps/update-app.md).
 
 Required permissions:
 
@@ -34,6 +34,6 @@ Required permissions:
 
 ## Related topics
 
-- [Update App](https://docs.whop.com/api-reference/apps/update-app.md)
-- [Update App Permissions](https://docs.whop.com/api-reference/apps/update-app-permissions.md)
-- [Update App Installation](https://docs.whop.com/api-reference/app-installations/update-app-installation.md)
+- [Retrieve App (Legacy API)](https://docs.whop.com/api-reference/legacy/apps/retrieve-app.md)
+- [Create App (Legacy API)](https://docs.whop.com/api-reference/legacy/apps/create-app.md)
+- [Update Experience (Legacy API)](https://docs.whop.com/api-reference/legacy/experiences/update-experience.md)

@@ -13,9 +13,14 @@
 > API: send `Authorization: Bearer <API_KEY>` from your server only, and pin a dated version with the `Api-Version-Date` header. OpenAPI spec: https://api.whop.com/api/v1/openapi.json
 > Which API: build on the Current API, whose pages live under https://docs.whop.com/api-reference/ (start at https://docs.whop.com/api-reference/overview.md). Pages under /api-reference/legacy/ are the Legacy API. Use one only when https://docs.whop.com/api-reference/stability.md lists the resource as Legacy-only.
 
-# Message
+# Message (Legacy API)
 
 > A message sent within an experience chat, direct message, or group chat.
+
+> [!NOTE]
+>
+> This page documents the Legacy API. For new integrations, use [Messages
+> API](https://docs.whop.com/api-reference/messages/message).
 
 ```json Example theme={null}
 {
@@ -191,6 +196,6 @@ Example: `42`
 
 ## Related topics
 
-- [Messages API](https://docs.whop.com/api-reference/messages/message.md)
-- [Delete Message](https://docs.whop.com/api-reference/messages/delete-message.md)
-- [List Messages](https://docs.whop.com/api-reference/messages/list-messages.md)
+- [Delete Message (Legacy API)](https://docs.whop.com/api-reference/legacy/messages/delete-message.md)
+- [Create Message (Legacy API)](https://docs.whop.com/api-reference/legacy/messages/create-message.md)
+- [Update Message (Legacy API)](https://docs.whop.com/api-reference/legacy/messages/update-message.md)

@@ -113,10 +113,3 @@ If that happens, you can clarify:
 * The same product is available at the normal price on the Whop website or in any browser.
 
 This helps with transparency and gives customers a clear workaround. To show iOS buyers your regular price instead, select **You pay**.
-
-
-## Related topics
-
-- [Whop Pricing and Fees](https://docs.whop.com/payments-and-billing/fees/fees.md)
-- [Access Content on Mobile](https://docs.whop.com/memberships-and-access/access-discord-server/access-content-on-mobile.md)
-- [Brick and Mortar](https://docs.whop.com/supported-business-models/brick-and-mortar.md)

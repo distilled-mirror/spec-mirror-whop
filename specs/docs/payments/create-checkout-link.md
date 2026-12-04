@@ -224,10 +224,3 @@ If you need to update or change your pricing and settings, you can edit your che
 > Check that you enabled "Show on store page" in the Advanced Options when you
 > created the link. If this option is off, the link will only work when shared
 > directly.
-
-
-## Related topics
-
-- [Create a Checkout Link to Accept Payments](https://docs.whop.com/manage-your-business/payment-processing/create-checkout-link.md)
-- [Create a Waitlist](https://docs.whop.com/manage-your-business/products/create-waitlist.md)
-- [Create a Whop](https://docs.whop.com/payments/create-a-whop.md)

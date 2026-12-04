@@ -27,3 +27,10 @@ Use the People API to list and segment the people of an account by activity, pur
 | - | - |
 | [List People](https://docs.whop.com/api-reference/people/list-people.md) | GET `/people` |
 | [Retrieve Person](https://docs.whop.com/api-reference/people/retrieve-person.md) | GET `/people/{id}` |
+
+
+## Related topics
+
+- [Audiences API](https://docs.whop.com/api-reference/audiences/audience.md)
+- [Add People](https://docs.whop.com/api-reference/audiences/add-people.md)
+- [List People](https://docs.whop.com/api-reference/people/list-people.md)

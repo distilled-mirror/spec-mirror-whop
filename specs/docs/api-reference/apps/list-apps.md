@@ -25,6 +25,6 @@
 
 ## Related topics
 
-- [List apps](https://docs.whop.com/api-reference/legacy/apps/list-apps.md)
 - [List App Installations](https://docs.whop.com/api-reference/app-installations/list-app-installations.md)
 - [List App Categories](https://docs.whop.com/api-reference/apps/list-app-categories.md)
+- [List App Builds](https://docs.whop.com/api-reference/app-builds/list-app-builds.md)

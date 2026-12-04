@@ -64,6 +64,12 @@ When the bank asks the buyer to verify an off-session charge, Whop emits `paymen
 
 The same `recovery_url` field is available when you retrieve the [Payment resource](https://docs.whop.com/api-reference/payments/payment). Payment lists don't include recovery links. It's `null` when authentication recovery is unavailable or you lack `member:basic:read`. Opening the link doesn't start a charge: the buyer must confirm, and Whop checks whether the payment can still be recovered. After recovery, continue handling `payment.succeeded` or `payment.failed` for the outcome.
 
+## Recover an abandoned checkout
+
+When a buyer first signs in or enters an email at checkout, Whop records a `checkout_started` event and delivers it in [`events.created`](https://docs.whop.com/api-reference/events/events-created). Its `value` is the cart total, `related.line_items` lists the cart, and `url` reopens it. A `checkout_started` event with no later `payment.succeeded` for the same buyer is an abandoned checkout, so send the buyer its `url`.
+
+The link works on any device and after the checkout expires. It opens a fresh checkout with the same items and quantities, and never shows the buyer's details. It's `null` for checkouts opened from a payment link or transfer. The buyer's `user.email` and `user.phone` need the `member:email:read` and `member:phone:read` permissions.
+
 ## Create a webhook
 
 > [tab] API
@@ -294,6 +300,6 @@ Event names have the format `resource.action`. Each event in the table links to 
 
 ## Related topics
 
-- [Webhook](https://docs.whop.com/api-reference/legacy/webhooks/webhook.md)
 - [Webhooks API](https://docs.whop.com/api-reference/webhooks/webhook.md)
 - [Delete Webhook](https://docs.whop.com/api-reference/webhooks/delete-webhook.md)
+- [Retrieve Webhook](https://docs.whop.com/api-reference/webhooks/retrieve-webhook.md)

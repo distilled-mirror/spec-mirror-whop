@@ -255,10 +255,3 @@ To enable SeQura on your checkout, [contact Whop Support](https://whop.com/suppo
 > [card] [Apply for financing](https://docs.whop.com/payments-and-billing/financing/apply.md)
 >
 > See eligibility requirements and how to apply to access financing options.
-
-
-## Related topics
-
-- [Financing](https://docs.whop.com/payments/financing.md)
-- [Apply for Financing](https://docs.whop.com/payments-and-billing/financing/apply.md)
-- [Adaptive Pricing](https://docs.whop.com/payments-and-billing/fees/adaptive-pricing.md)

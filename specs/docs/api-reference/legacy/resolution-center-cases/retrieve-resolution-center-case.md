@@ -13,13 +13,13 @@
 > API: send `Authorization: Bearer <API_KEY>` from your server only, and pin a dated version with the `Api-Version-Date` header. OpenAPI spec: https://api.whop.com/api/v1/openapi.json
 > Which API: build on the Current API, whose pages live under https://docs.whop.com/api-reference/ (start at https://docs.whop.com/api-reference/overview.md). Pages under /api-reference/legacy/ are the Legacy API. Use one only when https://docs.whop.com/api-reference/stability.md lists the resource as Legacy-only.
 
-# Retrieve resolution center case
+# Retrieve Resolution Center Case (Legacy API)
 
 > Retrieves the details of an existing resolution center case.
 
 > [!NOTE]
 >
-> This page documents the Legacy API. For new integrations, use [Retrieve Resolution Center Case](https://docs.whop.com/api-reference/resolution-center-cases/retrieve-resolution-center-case.md) in the Current API.
+> This page documents the Legacy API. For new integrations, use [Retrieve Resolution Center Case](https://docs.whop.com/api-reference/resolution-center-cases/retrieve-resolution-center-case.md).
 
 Required permissions:
 
@@ -32,6 +32,6 @@ Required permissions:
 
 ## Related topics
 
+- [Resolution Center Case (Legacy API)](https://docs.whop.com/api-reference/legacy/resolution-center-cases/resolution-center-case.md)
 - [Retrieve Resolution Center Case](https://docs.whop.com/api-reference/resolution-center-cases/retrieve-resolution-center-case.md)
-- [Retrieve Resolution Center Case Summary](https://docs.whop.com/api-reference/resolution-center-cases/retrieve-resolution-center-case-summary.md)
 - [Resolution Center Cases API](https://docs.whop.com/api-reference/resolution-center-cases/resolution-center-case.md)

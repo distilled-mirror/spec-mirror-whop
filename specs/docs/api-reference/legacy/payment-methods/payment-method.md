@@ -13,7 +13,13 @@
 > API: send `Authorization: Bearer <API_KEY>` from your server only, and pin a dated version with the `Api-Version-Date` header. OpenAPI spec: https://api.whop.com/api/v1/openapi.json
 > Which API: build on the Current API, whose pages live under https://docs.whop.com/api-reference/ (start at https://docs.whop.com/api-reference/overview.md). Pages under /api-reference/legacy/ are the Legacy API. Use one only when https://docs.whop.com/api-reference/stability.md lists the resource as Legacy-only.
 
-# Payment Method
+# Payment Method (Legacy API)
+
+> [!NOTE]
+>
+> This page documents the Legacy API, which is still supported. Before you start
+> a new integration, check [API Stability](https://docs.whop.com/api-reference/stability.md) to see
+> whether a newer version of this resource exists.
 
 ```json Example theme={null}
 {
@@ -962,6 +968,6 @@ The typename of this object
 
 ## Related topics
 
-- [Payments](https://docs.whop.com/elements/latest/payments/overview.md)
-- [Payment](https://docs.whop.com/api-reference/legacy/payments/payment.md)
-- [Save Payment Methods](https://docs.whop.com/developer/guides/save-payment-methods.md)
+- [Delete Payment Method (Legacy API)](https://docs.whop.com/api-reference/legacy/payment-methods/delete-payment-method.md)
+- [Retrieve Payment Method (Legacy API)](https://docs.whop.com/api-reference/legacy/payment-methods/retrieve-payment-method.md)
+- [Payment (Legacy API)](https://docs.whop.com/api-reference/legacy/payments/payment.md)

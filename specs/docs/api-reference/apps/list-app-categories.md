@@ -27,4 +27,4 @@
 
 - [Apps API](https://docs.whop.com/api-reference/apps/app.md)
 - [List Apps](https://docs.whop.com/api-reference/apps/list-apps.md)
-- [List apps](https://docs.whop.com/api-reference/legacy/apps/list-apps.md)
+- [List App Installations](https://docs.whop.com/api-reference/app-installations/list-app-installations.md)

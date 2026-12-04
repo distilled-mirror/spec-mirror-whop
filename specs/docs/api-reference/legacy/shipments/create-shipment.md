@@ -13,13 +13,13 @@
 > API: send `Authorization: Bearer <API_KEY>` from your server only, and pin a dated version with the `Api-Version-Date` header. OpenAPI spec: https://api.whop.com/api/v1/openapi.json
 > Which API: build on the Current API, whose pages live under https://docs.whop.com/api-reference/ (start at https://docs.whop.com/api-reference/overview.md). Pages under /api-reference/legacy/ are the Legacy API. Use one only when https://docs.whop.com/api-reference/stability.md lists the resource as Legacy-only.
 
-# Create shipment
+# Create Shipment (Legacy API)
 
 > Create a new shipment with a tracking code for a specific payment within a company.
 
 > [!NOTE]
 >
-> This page documents the Legacy API. For new integrations, use [Create Shipment](https://docs.whop.com/api-reference/shipments/create-shipment.md) in the Current API.
+> This page documents the Legacy API. For new integrations, use [Create Shipment](https://docs.whop.com/api-reference/shipments/create-shipment.md).
 
 Required permissions:
 
@@ -33,6 +33,6 @@ Required permissions:
 
 ## Related topics
 
-- [Create Shipment](https://docs.whop.com/api-reference/shipments/create-shipment.md)
-- [Shipments API](https://docs.whop.com/api-reference/shipments/shipment.md)
-- [Products API](https://docs.whop.com/api-reference/products/product.md)
+- [Shipment Created (Legacy API)](https://docs.whop.com/api-reference/legacy/shipments/shipment-created.md)
+- [Create Payment (Legacy API)](https://docs.whop.com/api-reference/legacy/payments/create-payment.md)
+- [Create Webhook (Legacy API)](https://docs.whop.com/api-reference/legacy/webhooks/create-webhook.md)

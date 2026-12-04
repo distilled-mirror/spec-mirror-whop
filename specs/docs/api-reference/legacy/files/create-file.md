@@ -13,13 +13,13 @@
 > API: send `Authorization: Bearer <API_KEY>` from your server only, and pin a dated version with the `Api-Version-Date` header. OpenAPI spec: https://api.whop.com/api/v1/openapi.json
 > Which API: build on the Current API, whose pages live under https://docs.whop.com/api-reference/ (start at https://docs.whop.com/api-reference/overview.md). Pages under /api-reference/legacy/ are the Legacy API. Use one only when https://docs.whop.com/api-reference/stability.md lists the resource as Legacy-only.
 
-# Create file
+# Create File (Legacy API)
 
 > Create a new file record and receive a presigned URL for uploading content to S3.
 
 > [!NOTE]
 >
-> This page documents the Legacy API. For new integrations, use [Create File](https://docs.whop.com/api-reference/files/create-file.md) in the Current API.
+> This page documents the Legacy API. For new integrations, use [Create File](https://docs.whop.com/api-reference/files/create-file.md).
 
 
 ## OpenAPI
@@ -28,6 +28,6 @@
 
 ## Related topics
 
-- [Create File](https://docs.whop.com/api-reference/files/create-file.md)
-- [Create Audience](https://docs.whop.com/api-reference/audiences/create-audience.md)
-- [Files API](https://docs.whop.com/api-reference/files/file.md)
+- [Create App Build (Legacy API)](https://docs.whop.com/api-reference/legacy/app-builds/create-app-build.md)
+- [Create App (Legacy API)](https://docs.whop.com/api-reference/legacy/apps/create-app.md)
+- [Create Message (Legacy API)](https://docs.whop.com/api-reference/legacy/messages/create-message.md)

@@ -76,7 +76,7 @@ the assignment seed.
 > >
 > > **object** `string` *required*
 > >
-> > Available options: `app`, `app_build`, `product`, `plan`
+> > Available options: `app`, `app_build`, `product`, `plan`, `account`, `checkout_configuration`
 
 **created\_at** `string | null`
 
@@ -140,7 +140,7 @@ Resource owned by the account that this experiment is bound to, such as an app o
 >
 > **object** `string` *required*
 >
-> Available options: `app`, `app_build`, `product`, `plan`
+> Available options: `app`, `app_build`, `product`, `plan`, `account`, `checkout_configuration`
 
 **started\_at** `string | null`
 
@@ -206,7 +206,7 @@ Treatment arms. Users outside every arm's allocation form the implicit `control`
 > >
 > > **object** `string` *required*
 > >
-> > Available options: `app`, `app_build`, `product`, `plan`
+> > Available options: `app`, `app_build`, `product`, `plan`, `account`, `checkout_configuration`
 >
 > **weight** `integer` *required*
 >
@@ -258,4 +258,4 @@ Always `null` for feature flags, which simply evaluate to disabled once ended.
 
 - [Evaluate Experiments](https://docs.whop.com/api-reference/experiments/evaluate-experiments.md)
 - [Pause Experiment](https://docs.whop.com/api-reference/experiments/pause-experiment.md)
-- [Create Experiment](https://docs.whop.com/api-reference/experiments/create-experiment.md)
+- [Activate Experiment](https://docs.whop.com/api-reference/experiments/activate-experiment.md)

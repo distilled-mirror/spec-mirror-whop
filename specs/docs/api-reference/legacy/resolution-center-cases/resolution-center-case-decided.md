@@ -13,9 +13,13 @@
 > API: send `Authorization: Bearer <API_KEY>` from your server only, and pin a dated version with the `Api-Version-Date` header. OpenAPI spec: https://api.whop.com/api/v1/openapi.json
 > Which API: build on the Current API, whose pages live under https://docs.whop.com/api-reference/ (start at https://docs.whop.com/api-reference/overview.md). Pages under /api-reference/legacy/ are the Legacy API. Use one only when https://docs.whop.com/api-reference/stability.md lists the resource as Legacy-only.
 
-# Resolution center case decided
+# Resolution Center Case Decided (Legacy API)
 
 > Sent when a resolution center case is decided
+
+> [!NOTE]
+>
+> This page documents the Legacy API. For new integrations, use [Resolution Center Case Decided](https://docs.whop.com/api-reference/resolution-center-cases/resolution-center-case-decided.md).
 
 Required permissions:
 
@@ -29,6 +33,6 @@ Required permissions:
 
 ## Related topics
 
+- [Resolution Center Case (Legacy API)](https://docs.whop.com/api-reference/legacy/resolution-center-cases/resolution-center-case.md)
 - [Resolution center case decided](https://docs.whop.com/api-reference/resolution-center-cases/resolution-center-case-decided.md)
-- [Webhooks](https://docs.whop.com/developer/guides/webhooks.md)
-- [Resolution Center Case](https://docs.whop.com/api-reference/legacy/resolution-center-cases/resolution-center-case.md)
+- [Retrieve Resolution Center Case (Legacy API)](https://docs.whop.com/api-reference/legacy/resolution-center-cases/retrieve-resolution-center-case.md)

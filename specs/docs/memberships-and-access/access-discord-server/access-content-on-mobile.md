@@ -35,10 +35,3 @@ You can access your whops and content on your phone using the Whop app or a mobi
 Discord access, TradingView claims, and other linked services may require you to complete their own steps in their apps or on their sites after you’ve joined the whop.
 
 More content coming soon.
-
-
-## Related topics
-
-- [How to Find Your Purchase](https://docs.whop.com/memberships-and-access/accessing-your-purchase/how-to-find-your-purchase.md)
-- [Content Rewards](https://docs.whop.com/memberships-and-access/third-party-apps/content-rewards.md)
-- [Access a Discord Server](https://docs.whop.com/memberships-and-access/access-discord-server/access-a-discord-server.md)

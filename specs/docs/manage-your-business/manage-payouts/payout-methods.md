@@ -100,10 +100,3 @@ To receive PayPal payouts, customers must buy using PayPal (no post-purchase tra
 ## Crypto payout restrictions
 
 Whop supports Egypt, Kenya, and Ghana. In light of the local regulatory landscape, Whop currently does not offer crypto capabilities in these markets, including crypto payouts and off-ramps.
-
-
-## Related topics
-
-- [Set Up Payouts](https://docs.whop.com/manage-your-business/manage-payouts/set-up-payouts.md)
-- [Instant Withdrawals](https://docs.whop.com/manage-your-business/manage-payouts/instant-withdrawals.md)
-- [Payment Processing and Payout Fees](https://docs.whop.com/fees.md)

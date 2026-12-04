@@ -13,10 +13,13 @@
 > API: send `Authorization: Bearer <API_KEY>` from your server only, and pin a dated version with the `Api-Version-Date` header. OpenAPI spec: https://api.whop.com/api/v1/openapi.json
 > Which API: build on the Current API, whose pages live under https://docs.whop.com/api-reference/ (start at https://docs.whop.com/api-reference/overview.md). Pages under /api-reference/legacy/ are the Legacy API. Use one only when https://docs.whop.com/api-reference/stability.md lists the resource as Legacy-only.
 
-# Mark as completed course lesson
+# Mark as Completed Course Lesson (Legacy API)
 
 > Mark a lesson as completed for the current user after they finish the content.
 
+> [!NOTE]
+>
+> This page documents the Legacy API, which is still supported. Before you start a new integration, check [API Stability](https://docs.whop.com/api-reference/stability.md) to see whether a newer version of this resource exists.
 
 
 ## OpenAPI
@@ -25,6 +28,6 @@
 
 ## Related topics
 
-- [Course lesson interaction completed](https://docs.whop.com/api-reference/legacy/course-lesson-interactions/course-lesson-interaction-completed.md)
-- [Migrate from Previous Versions](https://docs.whop.com/developer/api/migrate-from-previous-versions.md)
-- [Course Lesson Interaction](https://docs.whop.com/api-reference/legacy/course-lesson-interactions/course-lesson-interaction.md)
+- [Course Lesson Interaction Completed (Legacy API)](https://docs.whop.com/api-reference/legacy/course-lesson-interactions/course-lesson-interaction-completed.md)
+- [Course Lesson Interaction (Legacy API)](https://docs.whop.com/api-reference/legacy/course-lesson-interactions/course-lesson-interaction.md)
+- [List Course Lesson Interactions (Legacy API)](https://docs.whop.com/api-reference/legacy/course-lesson-interactions/list-course-lesson-interactions.md)

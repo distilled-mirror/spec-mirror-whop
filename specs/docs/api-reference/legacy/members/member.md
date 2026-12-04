@@ -13,15 +13,14 @@
 > API: send `Authorization: Bearer <API_KEY>` from your server only, and pin a dated version with the `Api-Version-Date` header. OpenAPI spec: https://api.whop.com/api/v1/openapi.json
 > Which API: build on the Current API, whose pages live under https://docs.whop.com/api-reference/ (start at https://docs.whop.com/api-reference/overview.md). Pages under /api-reference/legacy/ are the Legacy API. Use one only when https://docs.whop.com/api-reference/stability.md lists the resource as Legacy-only.
 
-# Member
+# Member (Legacy API)
 
 > A member represents a user's relationship with a company on Whop, including their access level, status, and spending history.
 
 > [!NOTE]
 >
-> This resource has a successor in the [Whop
-> API](https://docs.whop.com/api-reference/legacy/members/member.md), the versioned API that new
-> integrations should build on. This page stays fully supported.
+> This page documents the Legacy API. For new integrations, use [Members
+> API](https://docs.whop.com/api-reference/members/member).
 
 ```json Example theme={null}
 {
@@ -157,6 +156,6 @@ The whop username.
 
 ## Related topics
 
+- [Retrieve Member (Legacy API)](https://docs.whop.com/api-reference/legacy/members/retrieve-member.md)
 - [Members API](https://docs.whop.com/api-reference/members/member.md)
-- [Member created](https://docs.whop.com/api-reference/legacy/members/member-created.md)
-- [Member updated](https://docs.whop.com/api-reference/legacy/members/member-updated.md)
+- [Member Created (Legacy API)](https://docs.whop.com/api-reference/legacy/members/member-created.md)

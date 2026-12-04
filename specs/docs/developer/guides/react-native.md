@@ -813,5 +813,5 @@ build/
 ## Related topics
 
 - [Build Whop Apps](https://docs.whop.com/developer/apps/overview.md)
-- [App Build](https://docs.whop.com/api-reference/legacy/app-builds/app-build.md)
+- [App Build (Legacy API)](https://docs.whop.com/api-reference/legacy/app-builds/app-build.md)
 - [App Views](https://docs.whop.com/developer/guides/app-views.md)
