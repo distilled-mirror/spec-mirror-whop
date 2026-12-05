@@ -142,10 +142,3 @@ Whop Ads supports legitimate ("white hat") businesses across most categories. Be
 > [card] [Whop Cards](https://docs.whop.com/whop-finance/cards.md)
 >
 > Fund ad spend straight from your Whop balance and reinvest into your business.
-
-
-## Related topics
-
-- [Whop Partner Program Guide](https://docs.whop.com/partners.md)
-- [Tracking Integrations](https://docs.whop.com/manage-your-business/growth-marketing/tracking-integrations.md)
-- [Create a Whop](https://docs.whop.com/payments/create-a-whop.md)

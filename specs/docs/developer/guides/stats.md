@@ -28,7 +28,7 @@ Use the Stats API to find a metric key, then retrieve a time series for an accou
 
 Every metric has a `key`, such as `gross_revenue`. The [metrics glossary](https://docs.whop.com/api-reference/stats/stats#metrics-glossary) lists each key with its unit and the properties you can filter or break down by.
 
-[List metrics](https://docs.whop.com/api-reference/stats/list-metrics.md) returns only the metrics of the new stats system. Read those metrics with [Build time series](https://docs.whop.com/api-reference/stats/build-time-series.md) and [Build report](https://docs.whop.com/api-reference/stats/build-report.md). Other metrics move to the new system one at a time.
+[List metrics](https://docs.whop.com/api-reference/stats/list-metrics.md) returns only the metrics of the new stats system. Read those metrics with [Build time series](https://docs.whop.com/api-reference/stats/build-time-series.md) and [Build report](https://docs.whop.com/api-reference/stats/build-report.md). [Build cohorts](https://docs.whop.com/api-reference/stats/build-cohorts.md) builds cohorts of a metric by an anchor that its `cohort_anchors` lists. Other metrics move to the new system one at a time.
 
 ## Retrieve a time series
 
@@ -71,4 +71,4 @@ Only use properties listed for the metric. An unsupported property returns `400`
 
 - [Stats API Reference](https://docs.whop.com/api-reference/stats/stats.md)
 - [Get Experiment Results](https://docs.whop.com/api-reference/experiments/get-experiment-results.md)
-- [Create Experiment](https://docs.whop.com/api-reference/experiments/create-experiment.md)
+- [Retrieve Experiment](https://docs.whop.com/api-reference/experiments/retrieve-experiment.md)

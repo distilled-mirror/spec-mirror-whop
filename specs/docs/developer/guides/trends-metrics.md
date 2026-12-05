@@ -113,4 +113,4 @@ Money values are decimal strings in `amount`. Pass `convert_to` to change the cu
 
 - [Whop Trends: Revenue & Growth Data on What Sells Online](https://docs.whop.com/developer/guides/trends.md)
 - [Whop CLI Commands](https://docs.whop.com/cli/commands.md)
-- [Retrieve Platform Trends](https://docs.whop.com/api-reference/stats/retrieve-platform-trends.md)
+- [Stats API](https://docs.whop.com/developer/guides/stats.md)

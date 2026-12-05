@@ -54,10 +54,3 @@ If your funnel has a form, application, or booking step, add a `whop.track` call
 > [!NOTE]
 >
 > **Don't track purchases, subscriptions, or trials.** Whop records every checkout view, purchase, subscription, and trial start server-side with zero configuration. Only send events Whop can't see: leads and bookings.
-
-
-## Related topics
-
-- [Install the Whop Pixel](https://docs.whop.com/developer/ads/pixel.md)
-- [Install the Whop Pixel on Shopify](https://docs.whop.com/developer/ads/platforms/shopify.md)
-- [Install the Whop Pixel with Calendly](https://docs.whop.com/developer/ads/platforms/calendly.md)

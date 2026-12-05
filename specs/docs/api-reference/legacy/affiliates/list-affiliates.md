@@ -33,5 +33,5 @@ Required permissions:
 ## Related topics
 
 - [List Overrides (Legacy API)](https://docs.whop.com/api-reference/legacy/affiliates/list-overrides.md)
-- [List Fees (Legacy API)](https://docs.whop.com/api-reference/legacy/payments/list-fees.md)
 - [Affiliate (Legacy API)](https://docs.whop.com/api-reference/legacy/affiliates/affiliate.md)
+- [List Fees (Legacy API)](https://docs.whop.com/api-reference/legacy/payments/list-fees.md)

@@ -154,10 +154,3 @@ The elements this sub-controller mounts. Each has its own page:
 > [card] [TableElement](https://docs.whop.com/elements/latest/ads/reporting-table.md)
 >
 > An advertising account's campaigns, ad groups, and ads in one table, with the tabs that move between them: pick rows to narrow the level below, search, sort, break the numbers down, choose your columns, and pause, resume, duplicate, or delete straight from a row. The window it reports on and the rows it is filtered to live on the handle, so a chart mounted beside it reports on exactly the same thing.
-
-
-## Related topics
-
-- [ChartElement](https://docs.whop.com/elements/latest/ads/reporting-chart.md)
-- [TableElement](https://docs.whop.com/elements/latest/ads/reporting-table.md)
-- [Payouts & Money Movement](https://docs.whop.com/developer/payouts/overview.md)

@@ -171,3 +171,10 @@ These product guides help when they fit a prospect:
 > [card] [Get support](https://docs.whop.com/get-help/whop-support.md)
 >
 > Bring the business, transaction, and specific question to the right team.
+
+
+## Related topics
+
+- [Refer Businesses to Whop](https://docs.whop.com/refer-businesses-to-whop.md)
+- [Affiliate Program](https://docs.whop.com/manage-your-business/growth-marketing/affiliate-program.md)
+- [Educational Programs](https://docs.whop.com/supported-business-models/educational-programs.md)

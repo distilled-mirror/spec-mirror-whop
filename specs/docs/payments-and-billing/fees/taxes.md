@@ -222,3 +222,10 @@ Whop stays out of tax entirely on your direct sales. You take full responsibilit
 > > [accordion] How often does Whop remit the VAT?
 > >
 > > Tax authorities set filing schedules (monthly, quarterly, etc.), which can vary. Whop remits taxes on the schedule required by the relevant tax authority.
+
+
+## Related topics
+
+- [VAT and GST Registration Details](https://docs.whop.com/payments-and-billing/fees/vat-gst-registration.md)
+- [Whop Pricing and Fees](https://docs.whop.com/payments-and-billing/fees/fees.md)
+- [Business Analytics Dashboard](https://docs.whop.com/manage-your-business/manage-business/analytics.md)

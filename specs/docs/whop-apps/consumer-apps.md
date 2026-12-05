@@ -56,3 +56,10 @@ Elevate engagement with interactive experiences that keep members coming back.
 3. Activate the apps that best fit your culture and goals.
 
 Experiment with different combinations—every community is unique, and you can always add or remove apps based on member feedback.
+
+
+## Related topics
+
+- [Direct-to-consumer E-commerce](https://docs.whop.com/supported-business-models/dtc-ecommerce.md)
+- [Add Apps](https://docs.whop.com/add-apps.md)
+- [Local Payment Methods](https://docs.whop.com/payments-and-billing/local-payment-methods.md)

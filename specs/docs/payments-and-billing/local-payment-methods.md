@@ -299,3 +299,10 @@ PayPal is a globally recognized digital wallet that lets customers pay using the
 > [card] [Regional fees](https://docs.whop.com/payments-and-billing/fees/regional-fees.md)
 >
 > See card and local payment method rates by country.
+
+
+## Related topics
+
+- [Regional Fees](https://docs.whop.com/payments-and-billing/fees/regional-fees.md)
+- [Adaptive Pricing](https://docs.whop.com/payments-and-billing/fees/adaptive-pricing.md)
+- [Whop Pricing and Fees](https://docs.whop.com/payments-and-billing/fees/fees.md)

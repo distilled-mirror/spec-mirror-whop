@@ -381,10 +381,3 @@ This uses the token endpoint you created to fetch a token and render the chat el
 > [card] [Channel list](https://docs.whop.com/developer/guides/chat/dms-list-element.md)
 >
 > Show a list of a user's direct message conversations.
-
-
-## Related topics
-
-- [Communities & Chat](https://docs.whop.com/developer/communities/overview.md)
-- [Chat API](https://docs.whop.com/developer/guides/chat.md)
-- [Chat OAuth](https://docs.whop.com/developer/guides/chat/oauth.md)

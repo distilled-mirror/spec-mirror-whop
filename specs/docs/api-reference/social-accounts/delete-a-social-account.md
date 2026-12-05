@@ -22,9 +22,3 @@
 ## OpenAPI
 
 <!-- OpenAPI source: `delete /social_accounts/{id}`, docs.whop.com/openapi/api-v1-native.json (inlined by docs.whop.com; stripped on download; see specs/openapi.json) -->
-
-## Related topics
-
-- [Social Accounts API (Deprecated)](https://docs.whop.com/api-reference/social-accounts/social-account.md)
-- [Check Permissions](https://docs.whop.com/api-reference/permissions/check-permissions.md)
-- [Refresh Social Account](https://docs.whop.com/api-reference/social-accounts/refresh.md)

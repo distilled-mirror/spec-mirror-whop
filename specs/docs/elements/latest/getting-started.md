@@ -586,3 +586,10 @@ The payments elements:
 The checkout elements:
 
 * [`ExpressCheckoutElement`](https://docs.whop.com/elements/latest/checkout/expressCheckout): one Apple Pay or Google Pay press that pays a whole checkout, under `<Checkout>`
+
+
+## Related topics
+
+- [Enable Subaccount Payouts](https://docs.whop.com/developer/platforms/render-payout-portal.md)
+- [Getting Started with Tap to Pay](https://docs.whop.com/tap-to-pay/getting-started.md)
+- [iOS Checkout SDK](https://docs.whop.com/developer/guides/ios/overview.md)

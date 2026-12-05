@@ -114,10 +114,3 @@ The elements this group mounts. Each has its own page:
 > [card] [PaymentDetailElement](https://docs.whop.com/elements/latest/dashboard/paymentDetail.md)
 >
 > A payment detail page with the dashboard breakdown, activity, customer, details, and customer journey. Each section can be hidden. Reads payment:basic:read; customer email needs member:email:read and journey needs member:basic:read. Action events let your application confirm and authorize changes; this element never refunds, retries, or voids a payment itself.
-
-
-## Related topics
-
-- [Enable Apple Pay and Google Pay](https://docs.whop.com/payments/apple-pay.md)
-- [Preferred Settlement Currency](https://docs.whop.com/developer/payouts/preferred-settlement-currency.md)
-- [Webhooks](https://docs.whop.com/developer/guides/webhooks.md)

@@ -76,3 +76,10 @@ If you need to deactivate a promo code before its set expiration date, you can m
 >
 > After a promo code expires, you can't reactivate it. If you want to offer
 > that same discount again, you'll need to create a brand new promo code.
+
+
+## Related topics
+
+- [Team Management](https://docs.whop.com/manage-your-business/team-management/manage-team-roles.md)
+- [Whop Ads](https://docs.whop.com/manage-your-business/growth-marketing/ads.md)
+- [Manage Users](https://docs.whop.com/manage-your-business/manage-payments/manage-users.md)

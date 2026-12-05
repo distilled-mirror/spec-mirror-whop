@@ -55,10 +55,3 @@ One worker's attempt, carrying the submitted work, and a review status. See [Bou
 > [card] [Bounties reference](https://docs.whop.com/api-reference/bounties/bounty)
 >
 > Every bounty endpoint, with a playground.
-
-
-## Related topics
-
-- [Bounties API](https://docs.whop.com/api-reference/bounties/bounty.md)
-- [Retrieve Bounty](https://docs.whop.com/api-reference/bounties/retrieve-bounty.md)
-- [List Bounties](https://docs.whop.com/api-reference/bounties/list-bounties.md)

@@ -22,9 +22,3 @@
 ## OpenAPI
 
 <!-- OpenAPI source: `post /swaps/quote`, docs.whop.com/openapi/api-v1-native.json (inlined by docs.whop.com; stripped on download; see specs/openapi.json) -->
-
-## Related topics
-
-- [Swaps API](https://docs.whop.com/api-reference/swaps/swap.md)
-- [Create Swap](https://docs.whop.com/api-reference/swaps/create-swap.md)
-- [Create Payout Quote](https://docs.whop.com/api-reference/payouts/create-payout-quote.md)

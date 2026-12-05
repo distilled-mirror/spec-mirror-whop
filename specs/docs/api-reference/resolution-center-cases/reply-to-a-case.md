@@ -22,9 +22,3 @@
 ## OpenAPI
 
 <!-- OpenAPI source: `post /resolution_center_cases/{id}/reply`, docs.whop.com/openapi/api-v1-native.json (inlined by docs.whop.com; stripped on download; see specs/openapi.json) -->
-
-## Related topics
-
-- [Resolution Center Cases API](https://docs.whop.com/api-reference/resolution-center-cases/resolution-center-case.md)
-- [Withdraw a Case](https://docs.whop.com/api-reference/resolution-center-cases/withdraw-a-case.md)
-- [Deny a Case](https://docs.whop.com/api-reference/resolution-center-cases/deny-a-case.md)

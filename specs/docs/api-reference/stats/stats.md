@@ -26,6 +26,7 @@ Use the Stats API to list metrics. Then build a time series or a report from the
 | Endpoint | Request |
 | - | - |
 | [List Metrics](https://docs.whop.com/api-reference/stats/list-metrics.md) | GET `/stats` |
+| [Build Cohorts](https://docs.whop.com/api-reference/stats/build-cohorts.md) | GET `/stats/cohorts` |
 | [Build Report](https://docs.whop.com/api-reference/stats/build-report.md) | GET `/stats/reports` |
 | [Retrieve Partner Revenue Lines](https://docs.whop.com/api-reference/stats/retrieve-partner-revenue-lines.md) | GET `/stats/reports/partner_revenue_lines` |
 | [Retrieve Platform Trends](https://docs.whop.com/api-reference/stats/retrieve-platform-trends.md) | GET `/stats/reports/platform_trends` |
@@ -36,7 +37,7 @@ Use the Stats API to list metrics. Then build a time series or a report from the
 
 Every metric has a `key` that you pass as the `{metric}` path segment to [Retrieve Metric Time Series](https://docs.whop.com/api-reference/stats/retrieve-metric-time-series.md). The tables below list each key with its unit and the properties you can filter or break down by. An unknown key returns a `404`.
 
-[List Metrics](https://docs.whop.com/api-reference/stats/list-metrics.md) returns only the metrics of the new stats system. Read those metrics with [Build Time Series](https://docs.whop.com/api-reference/stats/build-time-series.md) and [Build Report](https://docs.whop.com/api-reference/stats/build-report.md).
+[List Metrics](https://docs.whop.com/api-reference/stats/list-metrics.md) returns only the metrics of the new stats system. Read those metrics with [Build Time Series](https://docs.whop.com/api-reference/stats/build-time-series.md) and [Build Report](https://docs.whop.com/api-reference/stats/build-report.md). [Build Cohorts](https://docs.whop.com/api-reference/stats/build-cohorts.md) builds cohorts of a metric by an anchor that its `cohort_anchors` lists.
 
 ### Units
 

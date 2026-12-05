@@ -141,10 +141,3 @@ Whether the social account is verified on the platform.
 	"verified": true
 }
 ```
-
-
-## Related topics
-
-- [Delete a Social Account](https://docs.whop.com/api-reference/social-accounts/delete-a-social-account.md)
-- [Refresh Social Account](https://docs.whop.com/api-reference/social-accounts/refresh.md)
-- [Create a Social Account](https://docs.whop.com/api-reference/social-accounts/create-a-social-account.md)

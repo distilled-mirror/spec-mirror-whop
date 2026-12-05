@@ -22,9 +22,3 @@
 ## OpenAPI
 
 <!-- OpenAPI source: `patch /users/me/preferences/notifications`, docs.whop.com/openapi/api-v1-native.json (inlined by docs.whop.com; stripped on download; see specs/openapi.json) -->
-
-## Related topics
-
-- [List Notification Topics](https://docs.whop.com/api-reference/notifications/list-notification-topics.md)
-- [Notifications API](https://docs.whop.com/api-reference/notifications/notification.md)
-- [List Experiences](https://docs.whop.com/api-reference/users/list-experiences.md)

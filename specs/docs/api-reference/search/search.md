@@ -127,10 +127,3 @@ The matched record. Get the full record from its own endpoint by `id`.
 	}
 }
 ```
-
-
-## Related topics
-
-- [Search Account Records](https://docs.whop.com/api-reference/search/search-account-records.md)
-- [Search Messages](https://docs.whop.com/api-reference/messages/search-messages.md)
-- [Messages API](https://docs.whop.com/api-reference/messages/message.md)

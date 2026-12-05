@@ -279,10 +279,3 @@ The `event_id` identifies one action, not the type of action. Every lead needs i
 **`400` on a `purchase` event.** `value` is missing or not greater than zero. Ad networks can't optimize toward a sale with no amount, so Whop rejects it.
 
 **`401` or `403`.** The key is missing, lacks `event:create`, or belongs to a different account than `account_id`. Production keys use `https://api.whop.com/api/v1`.
-
-
-## Related topics
-
-- [Create Event](https://docs.whop.com/api-reference/events/create-event.md)
-- [Track Visitors](https://docs.whop.com/developer/websites/tracking.md)
-- [Install the Whop Pixel with Calendly](https://docs.whop.com/developer/ads/platforms/calendly.md)

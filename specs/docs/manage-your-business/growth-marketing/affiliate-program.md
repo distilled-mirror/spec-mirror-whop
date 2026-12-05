@@ -74,3 +74,10 @@ For special partnerships or top performers, you can create custom commission str
 ## Payment timing
 
 Whop automatically handles all affiliate payments for you. There is usually a 14-day waiting period between when a referred customer makes their purchase and when the affiliate receives their commission. Some commissions can wait up to 30 days.
+
+
+## Related topics
+
+- [Promote Your Business](https://docs.whop.com/affiliates/promote-your-business.md)
+- [Be an Affiliate](https://docs.whop.com/affiliates/be-an-affiliate.md)
+- [Set Up Custom Affiliates](https://docs.whop.com/affiliates/setup-custom.md)

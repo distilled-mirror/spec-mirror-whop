@@ -43,3 +43,10 @@ When you find an app that fits your community, select **Add**.
 > new apps your members will find useful.
 
 ![Whop App Store](https://mintcdn.com/whop/XkQkLHsY-Hk8KVyG/how-to-videos/whopappsfiltersandcategories720p30fps.gif?s=2017d85eddb9cbeb463d4f12d4810238)
+
+
+## Related topics
+
+- [Add Apps](https://docs.whop.com/add-apps.md)
+- [Content Rewards](https://docs.whop.com/memberships-and-access/third-party-apps/content-rewards.md)
+- [Agencies](https://docs.whop.com/supported-business-models/agency-services.md)

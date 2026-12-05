@@ -35,4 +35,4 @@ Required permissions:
 
 - [Product (Legacy API)](https://docs.whop.com/api-reference/legacy/products/product.md)
 - [Create Product (Legacy API)](https://docs.whop.com/api-reference/legacy/products/create-product.md)
-- [Product Deleted (Legacy API)](https://docs.whop.com/api-reference/legacy/products/product-deleted.md)
+- [Product Created (Legacy API)](https://docs.whop.com/api-reference/legacy/products/product-created.md)

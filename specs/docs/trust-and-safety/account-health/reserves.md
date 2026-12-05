@@ -127,3 +127,10 @@ You can also retrieve the same breakdown programmatically via API, using `GET /a
 > [card] [Payment health](https://docs.whop.com/trust-and-safety/account-health/payment-health.md)
 >
 > Read your Payment health dashboard and the controls on your account.
+
+
+## Related topics
+
+- [Splitit Guide](https://docs.whop.com/payments-and-billing/financing/splitit-guide.md)
+- [SeQura Guide](https://docs.whop.com/payments-and-billing/financing/sequra-guide.md)
+- [Manage Disputes](https://docs.whop.com/manage-your-business/manage-payments/manage-disputes.md)

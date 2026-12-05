@@ -41,6 +41,10 @@ Standard payouts take up to 5 business days. You can also withdraw your balance 
 
 You can have multiple payout methods and sometimes choose which one to use per payout.
 
+> [!WARNING]
+>
+> Every payout method (bank account, mobile wallet, or crypto wallet) must belong to you or your verified business and match the name on your payout account. Withdrawing to another person's account, such as a contractor or team member, can pause payouts until you upload proof of ownership for that account. To pay someone else from your Whop balance, use **Send** or **Pay bills** instead.
+
 ## International payouts
 
 You can pay out and settle in a currency other than your country's local currency. The bank account must accept the currency of the payout.
@@ -100,3 +104,10 @@ To receive PayPal payouts, customers must buy using PayPal (no post-purchase tra
 ## Crypto payout restrictions
 
 Whop supports Egypt, Kenya, and Ghana. In light of the local regulatory landscape, Whop currently does not offer crypto capabilities in these markets, including crypto payouts and off-ramps.
+
+
+## Related topics
+
+- [Set Up Payouts](https://docs.whop.com/manage-your-business/manage-payouts/set-up-payouts.md)
+- [Instant Withdrawals](https://docs.whop.com/manage-your-business/manage-payouts/instant-withdrawals.md)
+- [Payment Processing and Payout Fees](https://docs.whop.com/fees.md)

@@ -130,10 +130,3 @@ The elements this group mounts. Each has its own page:
 > [card] [SearchElement](https://docs.whop.com/elements/latest/chat/search.md)
 >
 > A modal for searching messages across the user's channels.
-
-
-## Related topics
-
-- [Support Chats](https://docs.whop.com/developer/guides/chat/support-chats.md)
-- [Chat Authentication](https://docs.whop.com/developer/guides/chat/authentication.md)
-- [Chat Element](https://docs.whop.com/developer/guides/chat/chat-element.md)

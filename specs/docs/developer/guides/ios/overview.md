@@ -130,10 +130,3 @@ Display variants and handle purchases. The SDK automatically uses Whop checkout 
 * iOS 17.0+
 * Xcode 15.0+
 * Swift 5.10+
-
-
-## Related topics
-
-- [iOS Checkout SDK Reference](https://docs.whop.com/developer/guides/ios/checkout-reference.md)
-- [Accept Payments](https://docs.whop.com/developer/guides/accept-payments.md)
-- [Install the Whop iOS SDKs](https://docs.whop.com/developer/guides/ios/installation.md)

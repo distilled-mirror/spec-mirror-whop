@@ -587,10 +587,3 @@ When the verification profile was last updated, as an ISO 8601 timestamp.
 	"updated_at": "2026-06-02T12:00:00Z"
 }
 ```
-
-
-## Related topics
-
-- [Verifications](https://docs.whop.com/elements/latest/verifications/overview.md)
-- [Verification (Legacy API)](https://docs.whop.com/api-reference/legacy/verifications/verification.md)
-- [Identity Profile (Legacy API)](https://docs.whop.com/api-reference/legacy/identity-profiles/identity-profile.md)

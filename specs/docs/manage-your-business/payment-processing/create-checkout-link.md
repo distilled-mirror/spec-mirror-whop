@@ -225,3 +225,10 @@ If you need to update or change your pricing and settings, you can edit your che
 > Check that you enabled "Show on store page" in the Advanced Options when you
 > created the link. If this option is off, the link will only work when shared
 > directly.
+
+
+## Related topics
+
+- [Create Checkout Links for Your Products](https://docs.whop.com/payments/create-checkout-link.md)
+- [Access Higher Checkout Links](https://docs.whop.com/manage-your-business/payment-processing/access-higher-checkout-links.md)
+- [Set Up a Product to Accept Payments](https://docs.whop.com/payments/create-a-product.md)

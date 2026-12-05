@@ -97,10 +97,3 @@ reversible — then it stops and waits.
 > [card] [Test in sandbox](https://docs.whop.com/developer/guides/sandbox.md)
 >
 > Test with sandbox API keys before going live. The MCP server only reaches production.
-
-
-## Related topics
-
-- [Whop Plugin for Grok Build](https://docs.whop.com/developer/guides/plugins/grok.md)
-- [AI Tools for Building on Whop](https://docs.whop.com/developer/ai/overview.md)
-- [AI and MCP](https://docs.whop.com/developer/guides/ai_and_mcp.md)

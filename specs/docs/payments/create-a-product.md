@@ -67,3 +67,10 @@ To start accepting payments on Whop, complete the final setup step:
 > [card] [Copy checkout link](https://docs.whop.com/payments/create-checkout-link.md)
 >
 > Checkout links let you send customers straight to a payment page.
+
+
+## Related topics
+
+- [Create a Checkout Link to Accept Payments](https://docs.whop.com/manage-your-business/payment-processing/create-checkout-link.md)
+- [Set Up Pricing](https://docs.whop.com/manage-your-business/payment-processing/set-up-pricing.md)
+- [Set Up Custom Affiliates](https://docs.whop.com/affiliates/setup-custom.md)

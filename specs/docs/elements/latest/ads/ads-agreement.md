@@ -123,10 +123,3 @@ Merges new props into the mounted element. In React, change the component props 
 ## Styling
 
 This element doesn't expose class names for styling. Use `appearance` (theme, accent color, variables) to restyle it.
-
-
-## Related topics
-
-- [Ads](https://docs.whop.com/elements/latest/ads/overview.md)
-- [CampaignCreatorElement](https://docs.whop.com/elements/latest/ads/campaign-creator.md)
-- [TableElement](https://docs.whop.com/elements/latest/ads/reporting-table.md)

@@ -22,9 +22,3 @@
 ## OpenAPI
 
 <!-- OpenAPI source: `delete /promo_codes/{id}`, docs.whop.com/openapi/api-v1-native.json (inlined by docs.whop.com; stripped on download; see specs/openapi.json) -->
-
-## Related topics
-
-- [Promo Codes API](https://docs.whop.com/api-reference/promo-codes/promo-code.md)
-- [Delete Promo Code (Legacy API)](https://docs.whop.com/api-reference/legacy/promo-codes/delete-promo-code.md)
-- [Migrate from Previous Versions](https://docs.whop.com/developer/api/migrate-from-previous-versions.md)

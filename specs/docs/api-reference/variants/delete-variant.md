@@ -22,9 +22,3 @@
 ## OpenAPI
 
 <!-- OpenAPI source: `delete /variants/{id}`, docs.whop.com/openapi/api-v1-native.json (inlined by docs.whop.com; stripped on download; see specs/openapi.json) -->
-
-## Related topics
-
-- [Variants API](https://docs.whop.com/api-reference/variants/variant.md)
-- [Variant deleted](https://docs.whop.com/api-reference/variants/variant-deleted.md)
-- [Variants](https://docs.whop.com/api-reference/legacy/variants/variant.md)

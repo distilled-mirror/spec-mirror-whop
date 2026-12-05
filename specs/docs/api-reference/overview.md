@@ -93,6 +93,7 @@ The accounts and people everything else hangs off.
 | [Search](https://docs.whop.com/api-reference/search/search) | Find an account's members, payments and other records in one call, by ID, email, card, phone, number, link or text. |
 | [External Accounts](https://docs.whop.com/api-reference/external-accounts/external-account) | Accounts on other platforms linked to an account or user. |
 | [Social Accounts](https://docs.whop.com/api-reference/social-accounts/social-account) | Deprecated compatibility endpoints for external accounts. |
+| [Imports](https://docs.whop.com/api-reference/imports/import) | Bring an account's customers, products, quotes and invoices over from another tool. |
 
 ### Payments
 

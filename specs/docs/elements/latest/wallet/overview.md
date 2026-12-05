@@ -160,3 +160,10 @@ The elements this group mounts. Each has its own page:
 > [card] [Cards](https://docs.whop.com/elements/latest/wallet/cards)
 >
 > An account's card surfaces, mounted from one place: the compact issued-card list, the full sortable roster, the spend chart, and a single revealable card. Mount the faces the page needs — they share the account and the credential this unit is minted with, so a page showing a chart above a roster wires them once. *(sub-controller, 5 elements)*
+
+
+## Related topics
+
+- [Open a Wallet Sheet from Your Own Button](https://docs.whop.com/developer/guides/payment-request.md)
+- [Add Express Checkout](https://docs.whop.com/developer/guides/express-checkout.md)
+- [ActivityElement](https://docs.whop.com/elements/latest/wallet/activity.md)

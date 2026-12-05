@@ -22,9 +22,3 @@
 ## OpenAPI
 
 <!-- OpenAPI source: `get /social_accounts`, docs.whop.com/openapi/api-v1-native.json (inlined by docs.whop.com; stripped on download; see specs/openapi.json) -->
-
-## Related topics
-
-- [Social Accounts API (Deprecated)](https://docs.whop.com/api-reference/social-accounts/social-account.md)
-- [List Accounts](https://docs.whop.com/api-reference/accounts/list-accounts.md)
-- [List External Accounts](https://docs.whop.com/api-reference/external-accounts/list-external-accounts.md)

@@ -131,10 +131,3 @@ Use [List Channel Members](https://docs.whop.com/api-reference/channel-members/l
 > [card] [Sync your users](https://docs.whop.com/developer/guides/chat/sync-users.md)
 >
 > Create or map Whop users before creating DM channels.
-
-
-## Related topics
-
-- [Embedded Chat Channels](https://docs.whop.com/developer/guides/chat/channels.md)
-- [Chat Quickstart](https://docs.whop.com/developer/guides/chat/quickstart.md)
-- [Theme and Style Embedded Chat](https://docs.whop.com/developer/guides/chat/theming-and-styles.md)

@@ -138,10 +138,3 @@ The elements this group mounts. Each has its own page:
 > [card] [AdsAgreementElement](https://docs.whop.com/elements/latest/ads/ads-agreement.md)
 >
 > Signs the Whop Ads Services and Payment Authorization Agreement for an account. Saving the account's ad-spend billing opens the agreement; until an authorized representative signs it, no campaign can launch. The signer types their full legal name and, optionally, their title, accepts the terms, and the typed signature is filed with the agreement. Once it is signed this shows who signed it and when; before billing is set up there is nothing to sign and it says so. `campaign-creator` opens this over the builder by itself when a launch needs a signature, so mount it yourself only to offer signing ahead of time — on a settings or onboarding page, say.
-
-
-## Related topics
-
-- [Ads](https://docs.whop.com/api-reference/legacy/ads/ad.md)
-- [Ads API](https://docs.whop.com/api-reference/ads/ad.md)
-- [List Ads](https://docs.whop.com/api-reference/ads/list-ads.md)

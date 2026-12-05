@@ -15,16 +15,10 @@
 
 # Update Shipment
 
-> Updates a shipment's tracking number and re-tracks it with the carrier.
+> Updates a shipment's tracking number and re-tracks it with the carrier, up to 50 orders per tracking number.
 
 
 
 ## OpenAPI
 
 <!-- OpenAPI source: `patch /shipments/{id}`, docs.whop.com/openapi/api-v1-native.json (inlined by docs.whop.com; stripped on download; see specs/openapi.json) -->
-
-## Related topics
-
-- [Shipments API](https://docs.whop.com/api-reference/shipments/shipment.md)
-- [Shipment updated](https://docs.whop.com/api-reference/shipments/shipment-updated.md)
-- [Shipment Updated (Legacy API)](https://docs.whop.com/api-reference/legacy/shipments/shipment-updated.md)

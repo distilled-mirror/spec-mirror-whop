@@ -170,10 +170,3 @@ struct YourApp: App {
 > [card] [API Reference](https://docs.whop.com/developer/guides/ios/checkout-reference.md)
 >
 > Full SDK documentation
-
-
-## Related topics
-
-- [iOS Checkout SDK](https://docs.whop.com/developer/guides/ios/overview.md)
-- [Tap to Pay SDK Reference](https://docs.whop.com/tap-to-pay/reference.md)
-- [Whop CLI](https://docs.whop.com/cli/overview.md)

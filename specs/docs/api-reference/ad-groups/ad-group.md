@@ -219,20 +219,20 @@ events fired without a value contribute 0.
 
 **delivery\_schedule** `object | null` *required*
 
-Hours the ad group delivers in each week, keyed by day. Days it doesn't deliver are omitted. `null` when it delivers at every hour. A schedule needs a lifetime budget on the ad group, or on its campaign when the campaign holds the budget. Only ad groups and campaigns that already have one can use it.
+Hours the ad group runs in each week, keyed by day, in the account's scheduling time zone. Whop turns the ad group off outside these hours and on again inside them. Days it doesn't run are omitted. `null` when it runs at every hour.
 
 > [accordion] Properties
 >
 > **friday** `object[]`
 >
-> Windows the ad group delivers in on Friday, in time order. Omitted when it doesn't deliver that day.
+> Windows it runs in on Friday, in time order. Omitted when it doesn't run that day.
 >
 > > [accordion] Properties
 > >
 > > **end** `string` *required*
 > >
 > > When delivery stops, as a 24-hour `HH:00` time up to `24:00` for midnight.
-> > Later than `start`; a window past midnight is split across two days.
+> > Later than `start`. A window past midnight is split across two days.
 > >
 > > **start** `string` *required*
 > >
@@ -240,14 +240,14 @@ Hours the ad group delivers in each week, keyed by day. Days it doesn't deliver 
 >
 > **monday** `object[]`
 >
-> Windows the ad group delivers in on Monday, in time order. Omitted when it doesn't deliver that day.
+> Windows it runs in on Monday, in time order. Omitted when it doesn't run that day.
 >
 > > [accordion] Properties
 > >
 > > **end** `string` *required*
 > >
 > > When delivery stops, as a 24-hour `HH:00` time up to `24:00` for midnight.
-> > Later than `start`; a window past midnight is split across two days.
+> > Later than `start`. A window past midnight is split across two days.
 > >
 > > **start** `string` *required*
 > >
@@ -255,14 +255,14 @@ Hours the ad group delivers in each week, keyed by day. Days it doesn't deliver 
 >
 > **saturday** `object[]`
 >
-> Windows the ad group delivers in on Saturday, in time order. Omitted when it doesn't deliver that day.
+> Windows it runs in on Saturday, in time order. Omitted when it doesn't run that day.
 >
 > > [accordion] Properties
 > >
 > > **end** `string` *required*
 > >
 > > When delivery stops, as a 24-hour `HH:00` time up to `24:00` for midnight.
-> > Later than `start`; a window past midnight is split across two days.
+> > Later than `start`. A window past midnight is split across two days.
 > >
 > > **start** `string` *required*
 > >
@@ -270,14 +270,14 @@ Hours the ad group delivers in each week, keyed by day. Days it doesn't deliver 
 >
 > **sunday** `object[]`
 >
-> Windows the ad group delivers in on Sunday, in time order. Omitted when it doesn't deliver that day.
+> Windows it runs in on Sunday, in time order. Omitted when it doesn't run that day.
 >
 > > [accordion] Properties
 > >
 > > **end** `string` *required*
 > >
 > > When delivery stops, as a 24-hour `HH:00` time up to `24:00` for midnight.
-> > Later than `start`; a window past midnight is split across two days.
+> > Later than `start`. A window past midnight is split across two days.
 > >
 > > **start** `string` *required*
 > >
@@ -285,14 +285,14 @@ Hours the ad group delivers in each week, keyed by day. Days it doesn't deliver 
 >
 > **thursday** `object[]`
 >
-> Windows the ad group delivers in on Thursday, in time order. Omitted when it doesn't deliver that day.
+> Windows it runs in on Thursday, in time order. Omitted when it doesn't run that day.
 >
 > > [accordion] Properties
 > >
 > > **end** `string` *required*
 > >
 > > When delivery stops, as a 24-hour `HH:00` time up to `24:00` for midnight.
-> > Later than `start`; a window past midnight is split across two days.
+> > Later than `start`. A window past midnight is split across two days.
 > >
 > > **start** `string` *required*
 > >
@@ -300,14 +300,14 @@ Hours the ad group delivers in each week, keyed by day. Days it doesn't deliver 
 >
 > **tuesday** `object[]`
 >
-> Windows the ad group delivers in on Tuesday, in time order. Omitted when it doesn't deliver that day.
+> Windows it runs in on Tuesday, in time order. Omitted when it doesn't run that day.
 >
 > > [accordion] Properties
 > >
 > > **end** `string` *required*
 > >
 > > When delivery stops, as a 24-hour `HH:00` time up to `24:00` for midnight.
-> > Later than `start`; a window past midnight is split across two days.
+> > Later than `start`. A window past midnight is split across two days.
 > >
 > > **start** `string` *required*
 > >
@@ -315,14 +315,14 @@ Hours the ad group delivers in each week, keyed by day. Days it doesn't deliver 
 >
 > **wednesday** `object[]`
 >
-> Windows the ad group delivers in on Wednesday, in time order. Omitted when it doesn't deliver that day.
+> Windows it runs in on Wednesday, in time order. Omitted when it doesn't run that day.
 >
 > > [accordion] Properties
 > >
 > > **end** `string` *required*
 > >
 > > When delivery stops, as a 24-hour `HH:00` time up to `24:00` for midnight.
-> > Later than `start`; a window past midnight is split across two days.
+> > Later than `start`. A window past midnight is split across two days.
 > >
 > > **start** `string` *required*
 > >
@@ -332,7 +332,7 @@ Hours the ad group delivers in each week, keyed by day. Days it doesn't deliver 
 
 Whether ads in this ad group are delivering right now, and if not, why. When several states apply at once, the highest-precedence one is returned.
 
-Available options: `rejected`, `draft`, `paused`, `in_review`, `processing`, `revise_content`, `issues`, `scheduled`, `completed`, `learning`, `active`
+Available options: `rejected`, `draft`, `paused`, `in_review`, `processing`, `revise_content`, `issues`, `scheduled`, `completed`, `off_schedule`, `learning`, `active`
 
 **demographics** `object` *required*
 
@@ -506,6 +506,12 @@ Whop pixel. Counted the same way on every ad platform.
 The object that shows the ad group's ads. `null` outside a `physical` campaign.
 
 Available options: `billboard`, `screen`, `poster`, `bus`, `truck`, `blimp`
+
+**next\_schedule\_change\_at** `string | null` *required*
+
+When the ad group next turns on or off for its `delivery_schedule`, as an ISO
+8601 timestamp. While it's off, `delivery_status` is `off_schedule` and Whop
+pauses the ad group. `null` when it has no schedule.
 
 **purchase\_value** `number` *required*
 
@@ -858,6 +864,7 @@ Whop pixel-attributed view-content events, last-click.
 			}
 		]
 	},
+	"next_schedule_change_at": "2026-06-02T21:00:00Z",
 	"desired_cost_per_result": 30,
 	"devices": {
 		"platforms": ["mobile", "desktop"],

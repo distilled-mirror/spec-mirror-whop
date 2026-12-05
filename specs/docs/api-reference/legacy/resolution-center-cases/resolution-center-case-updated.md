@@ -33,6 +33,6 @@ Required permissions:
 
 ## Related topics
 
-- [Resolution Center Case Decided (Legacy API)](https://docs.whop.com/api-reference/legacy/resolution-center-cases/resolution-center-case-decided.md)
 - [Resolution Center Case Created (Legacy API)](https://docs.whop.com/api-reference/legacy/resolution-center-cases/resolution-center-case-created.md)
+- [Resolution Center Case Decided (Legacy API)](https://docs.whop.com/api-reference/legacy/resolution-center-cases/resolution-center-case-decided.md)
 - [List Resolution Center Cases (Legacy API)](https://docs.whop.com/api-reference/legacy/resolution-center-cases/list-resolution-center-cases.md)

@@ -39,3 +39,10 @@ The application requests the following information:
 After making a decision, Whop sends the original account owner an email, Whop DM, and notification on the **Payouts** page. Whop contacts you if the application needs more information.
 
 Once approved, you will immediately be able to create higher checkout links.
+
+
+## Related topics
+
+- [Create Checkout Links for Your Products](https://docs.whop.com/payments/create-checkout-link.md)
+- [Create a Checkout Link to Accept Payments](https://docs.whop.com/manage-your-business/payment-processing/create-checkout-link.md)
+- [Create a Waitlist](https://docs.whop.com/manage-your-business/products/create-waitlist.md)

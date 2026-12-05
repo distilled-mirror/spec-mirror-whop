@@ -47,10 +47,3 @@ Payout, transfer, deposit, swap, card, ledger. Each is defined in [Core Concepts
 > [card] [Settle in one currency](https://docs.whop.com/developer/payouts/preferred-settlement-currency.md)
 >
 > Convert every new sale into the currency you pay out in.
-
-
-## Related topics
-
-- [Platform Map](https://docs.whop.com/developer/platform-map.md)
-- [Manual Payouts to Subaccounts](https://docs.whop.com/developer/platforms/manual-payouts.md)
-- [Enable Subaccount Payouts](https://docs.whop.com/developer/platforms/render-payout-portal.md)

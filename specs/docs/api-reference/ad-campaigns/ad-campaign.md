@@ -249,11 +249,122 @@ Conversion value attributed to each custom event, keyed by event name like
 custom\_event\_counts. Sums the value passed to whop.track, normalized to USD;
 events fired without a value contribute 0.
 
+**delivery\_schedule** `object | null` *required*
+
+Hours the campaign runs in each week, keyed by day, in the account's scheduling time zone. Whop turns the campaign off outside these hours and on again inside them. Days it doesn't run are omitted. `null` when it runs at every hour.
+
+> [accordion] Properties
+>
+> **friday** `object[]`
+>
+> Windows it runs in on Friday, in time order. Omitted when it doesn't run that day.
+>
+> > [accordion] Properties
+> >
+> > **end** `string` *required*
+> >
+> > When delivery stops, as a 24-hour `HH:00` time up to `24:00` for midnight.
+> > Later than `start`. A window past midnight is split across two days.
+> >
+> > **start** `string` *required*
+> >
+> > When delivery starts, as a 24-hour `HH:00` time from `00:00` to `23:00`.
+>
+> **monday** `object[]`
+>
+> Windows it runs in on Monday, in time order. Omitted when it doesn't run that day.
+>
+> > [accordion] Properties
+> >
+> > **end** `string` *required*
+> >
+> > When delivery stops, as a 24-hour `HH:00` time up to `24:00` for midnight.
+> > Later than `start`. A window past midnight is split across two days.
+> >
+> > **start** `string` *required*
+> >
+> > When delivery starts, as a 24-hour `HH:00` time from `00:00` to `23:00`.
+>
+> **saturday** `object[]`
+>
+> Windows it runs in on Saturday, in time order. Omitted when it doesn't run that day.
+>
+> > [accordion] Properties
+> >
+> > **end** `string` *required*
+> >
+> > When delivery stops, as a 24-hour `HH:00` time up to `24:00` for midnight.
+> > Later than `start`. A window past midnight is split across two days.
+> >
+> > **start** `string` *required*
+> >
+> > When delivery starts, as a 24-hour `HH:00` time from `00:00` to `23:00`.
+>
+> **sunday** `object[]`
+>
+> Windows it runs in on Sunday, in time order. Omitted when it doesn't run that day.
+>
+> > [accordion] Properties
+> >
+> > **end** `string` *required*
+> >
+> > When delivery stops, as a 24-hour `HH:00` time up to `24:00` for midnight.
+> > Later than `start`. A window past midnight is split across two days.
+> >
+> > **start** `string` *required*
+> >
+> > When delivery starts, as a 24-hour `HH:00` time from `00:00` to `23:00`.
+>
+> **thursday** `object[]`
+>
+> Windows it runs in on Thursday, in time order. Omitted when it doesn't run that day.
+>
+> > [accordion] Properties
+> >
+> > **end** `string` *required*
+> >
+> > When delivery stops, as a 24-hour `HH:00` time up to `24:00` for midnight.
+> > Later than `start`. A window past midnight is split across two days.
+> >
+> > **start** `string` *required*
+> >
+> > When delivery starts, as a 24-hour `HH:00` time from `00:00` to `23:00`.
+>
+> **tuesday** `object[]`
+>
+> Windows it runs in on Tuesday, in time order. Omitted when it doesn't run that day.
+>
+> > [accordion] Properties
+> >
+> > **end** `string` *required*
+> >
+> > When delivery stops, as a 24-hour `HH:00` time up to `24:00` for midnight.
+> > Later than `start`. A window past midnight is split across two days.
+> >
+> > **start** `string` *required*
+> >
+> > When delivery starts, as a 24-hour `HH:00` time from `00:00` to `23:00`.
+>
+> **wednesday** `object[]`
+>
+> Windows it runs in on Wednesday, in time order. Omitted when it doesn't run that day.
+>
+> > [accordion] Properties
+> >
+> > **end** `string` *required*
+> >
+> > When delivery stops, as a 24-hour `HH:00` time up to `24:00` for midnight.
+> > Later than `start`. A window past midnight is split across two days.
+> >
+> > **start** `string` *required*
+> >
+> > When delivery starts, as a 24-hour `HH:00` time from `00:00` to `23:00`.
+
 **delivery\_status** `string` *required*
 
 Whether the campaign's ads are delivering right now, and if not, why. Content review is in\_review; a campaign waiting to start is processing. Account billing failures set payment\_failed without changing the configured status. Successful payment retry clears that block and recalculates delivery. When several states apply at once, the highest-precedence one is returned.
 
-Available options: `payment_failed`, `rejected`, `draft`, `paused`, `in_review`, `learning`, `processing`, `revise_content`, `issues`, `scheduled`, `completed`, `active`
+Available options: `payment_failed`, `rejected`, `draft`, `paused`, `in_review`, `learning`, `processing`, `revise_content`, `issues`, `scheduled`, `completed`, `off_schedule`, `active`
 
 **desired\_cost\_per\_result** `number | null`
 
@@ -323,6 +434,12 @@ Whop pixel-attributed leads, last-click.
 
 Page views on your destination from people who clicked the ad, recorded by the
 Whop pixel. Counted the same way on every ad platform.
+
+**next\_schedule\_change\_at** `string | null` *required*
+
+When the campaign next turns on or off for its `delivery_schedule`, as an ISO
+8601 timestamp. While it's off, `delivery_status` is `off_schedule` and Whop
+pauses the campaign. `null` when it has no schedule.
 
 **objective** `string | null` *required*
 
@@ -499,6 +616,8 @@ Whop pixel-attributed view-content events, last-click.
 		"QualifiedCall": 3500,
 		"BookedDemo": 0
 	},
+	"delivery_schedule": null,
+	"next_schedule_change_at": null,
 	"delivery_status": "issues",
 	"ends_at": null,
 	"frequency": 2.1,
@@ -549,4 +668,4 @@ Whop pixel-attributed view-content events, last-click.
 
 - [Ad Campaigns](https://docs.whop.com/api-reference/legacy/ad-campaigns/ad-campaign.md)
 - [Delete an Ad Campaign](https://docs.whop.com/api-reference/ad-campaigns/delete-an-ad-campaign.md)
-- [Ad campaign updated](https://docs.whop.com/api-reference/ad-campaigns/ad-campaign-updated.md)
+- [Create an Ad Campaign](https://docs.whop.com/api-reference/ad-campaigns/create-an-ad-campaign.md)

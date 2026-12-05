@@ -151,3 +151,10 @@ If you're unsure whether your product or service is eligible for financing, plea
 ### 6. Dispute rate too high
 
 Make sure you haven't exceeded a 2% dispute rate across transactions for the BNPL option (1% for Klarna). If you exceed the acceptable rate, Whop automatically removes that option from checkout. Whop will notify you by email and direct message.
+
+
+## Related topics
+
+- [Financing](https://docs.whop.com/payments/financing.md)
+- [Financing Options](https://docs.whop.com/payments-and-billing/financing/all-bnpl-options.md)
+- [Coaches](https://docs.whop.com/supported-business-models/coaches.md)

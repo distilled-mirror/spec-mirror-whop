@@ -143,6 +143,10 @@ export function AddPayoutMethod({
 
 Mint the `accessToken` on your server for the subaccount, as shown in [Enable Subaccount Payouts](https://docs.whop.com/developer/platforms/render-payout-portal.md). You can also send the user to the [hosted payout portal](https://docs.whop.com/developer/platforms/render-payout-portal.md#hosted-payout-portal) instead. To accept a PayPal account only after its holder logs in to prove they own it, [connect a PayPal payout method](https://docs.whop.com/developer/guides/connect-paypal-payout-method.md).
 
+> [!WARNING]
+>
+> Payout methods must belong to the subaccount's verified holder or business. Withdrawing to a third party's bank account or wallet can pause payouts for compliance review.
+
 **3. Get the default payout method**
 
 List the subaccount's payout methods and find the one with `is_default: true`:
@@ -346,9 +350,11 @@ In this example:
 * `account_id` is the subaccount to pay out
 * `amount` is the payout amount (100.00 USD) - fees will be deducted from this amount
 * `currency` is the ISO currency code
-* `payout_method_id` is the ID of the payout method to use (from step 3)
+* `payout_method_id` is the ID of the payout method to use (from step 3), or `default` to use the subaccount's default payout method
 
 The request will return an error if the amount exceeds the available balance.
+
+To pay many subaccounts without listing their payout methods first, pass `"payout_method_id": "default"` in both the quote and the payout. Set a default with `PATCH /payouts/methods/{id}` and `is_default: true`. A subaccount with no default returns `400`.
 
 ### Cover payout fees for your subaccounts
 

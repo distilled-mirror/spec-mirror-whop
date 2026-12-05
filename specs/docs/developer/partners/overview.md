@@ -92,10 +92,3 @@ Authentication is optional. Anonymous callers get the rankings in `leaders`, and
 > [card] [Partners reference](https://docs.whop.com/api-reference/partners/partner)
 >
 > Every partner endpoint, with a playground.
-
-
-## Related topics
-
-- [Partners API](https://docs.whop.com/api-reference/partners/partner.md)
-- [Whop API Overview](https://docs.whop.com/api-reference/overview.md)
-- [Enroll as a Whop Partner](https://docs.whop.com/api-reference/partners/enroll-as-a-whop-partner.md)

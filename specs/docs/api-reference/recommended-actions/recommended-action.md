@@ -27,6 +27,7 @@ Use the Recommended Actions API to list an account's actions, run a `ready` acti
 | [Retrieve Recommended Action](https://docs.whop.com/api-reference/recommended-actions/retrieve-recommended-action.md) | GET `/recommended_actions/{id}` |
 | [Dismiss Recommended Action](https://docs.whop.com/api-reference/recommended-actions/dismiss-recommended-action.md) | POST `/recommended_actions/{id}/dismiss` |
 | [Execute Recommended Action](https://docs.whop.com/api-reference/recommended-actions/execute-recommended-action.md) | POST `/recommended_actions/{id}/execute` |
+| [Generate Recommended Actions](https://docs.whop.com/api-reference/recommended-actions/generate-recommended-actions.md) | POST `/recommended_actions/generate` |
 | [Update Recommended Action](https://docs.whop.com/api-reference/recommended-actions/update-recommended-action.md) | PATCH `/recommended_actions/{id}` |
 
 ## Attributes
@@ -196,7 +197,6 @@ The API calls the action makes when it runs. `null` while the action is `prepari
 	"created_at": "2026-11-17T05:12:44.318Z",
 	"updated_at": "2026-11-17T05:14:02.907Z",
 	"preview": {
-		"type": "website_ab_test",
 		"app_id": "app_xxxxxxxxxxxxxx",
 		"base_build_id": "apbu_xxxxxxxxxxxxxx",
 		"draft_build_id": "apbu_yyyyyyyyyyyyyy",
@@ -232,6 +232,6 @@ The API calls the action makes when it runs. `null` while the action is `prepari
 
 ## Related topics
 
+- [Generate Recommended Actions](https://docs.whop.com/api-reference/recommended-actions/generate-recommended-actions.md)
 - [Retrieve Recommended Action](https://docs.whop.com/api-reference/recommended-actions/retrieve-recommended-action.md)
 - [List Recommended Actions](https://docs.whop.com/api-reference/users/list-recommended-actions.md)
-- [Execute Recommended Action](https://docs.whop.com/api-reference/recommended-actions/execute-recommended-action.md)

@@ -22,9 +22,3 @@
 ## OpenAPI
 
 <!-- OpenAPI source: `get /reviews/{id}`, docs.whop.com/openapi/api-v1-native.json (inlined by docs.whop.com; stripped on download; see specs/openapi.json) -->
-
-## Related topics
-
-- [Retrieve Review (Legacy API)](https://docs.whop.com/api-reference/legacy/reviews/retrieve-review.md)
-- [Reviews API](https://docs.whop.com/api-reference/reviews/review.md)
-- [Retrieve Trade](https://docs.whop.com/api-reference/trades/retrieve-trade.md)

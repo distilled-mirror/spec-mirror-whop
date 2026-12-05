@@ -49,6 +49,22 @@ Global flags on every command, so an agent can call the CLI directly and parse w
 | `--filter-output <keys>` | Filter output by key paths |
 | `--token-count` / `--token-limit <n>` / `--token-offset <n>` | Token-budget the output |
 
+## Errors and exit codes
+
+Errors go to `stderr`, so `stdout` only carries data. With `--format json` the error is a JSON object with `code`, `message`, `retryable`, `category` and `exitCode`, plus `fieldErrors` for the flags at fault and `details` with the API's own error fields. `--full-output` keeps its whole envelope, errors included, on `stdout`. Branch on the exit code instead of parsing the message:
+
+| Exit code | `category` | When |
+| - | - | - |
+| `0` | | Success |
+| `1` | `unknown` | Any other failure, including API errors outside the categories below (such as 402 or 409) |
+| `2` | `validation` | A missing or invalid flag or argument, or the API rejected the input (400, 422) |
+| `3` | `auth` | Not logged in, a bad key, or a missing permission (401, 403) |
+| `4` | `not_found` | The ID doesn't exist or this login can't see it (404) |
+| `5` | `rate_limit` | Too many requests (429). Wait, then retry |
+| `6` | `server` | Whop had a server error (5xx). Retry |
+| `7` | `network` | The CLI couldn't reach the API |
+| `130` | | Cancelled at a prompt |
+
 ## Signing an agent in
 
 For unattended use, pass `--api-key` or set `WHOP_API_KEY`. For OAuth, follow the CLI's own agent guidance. Run `whop login --method oauth --format jsonl` in the background with output to a file. Open the emitted `authorizationUrl` in the user's browser without truncating it, then wait for the final `done` event.
@@ -62,10 +78,3 @@ For unattended use, pass `--api-key` or set `WHOP_API_KEY`. For OAuth, follow th
 > [card] [AI and MCP](https://docs.whop.com/developer/guides/ai_and_mcp.md)
 >
 > Connect the Whop MCP server.
-
-
-## Related topics
-
-- [Whop CLI](https://docs.whop.com/cli/overview.md)
-- [Whop CLI Commands](https://docs.whop.com/cli/commands.md)
-- [AI Tools for Building on Whop](https://docs.whop.com/developer/ai/overview.md)

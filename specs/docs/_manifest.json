@@ -3,7 +3,7 @@
     "https://docs.whop.com/llms.txt",
     "https://docs.whop.com/sitemap.xml"
   ],
-  "count": 1153,
+  "count": 1160,
   "pages": [
     {
       "page": "https://docs.whop.com/account-settings/account-security/delete-your-account",
@@ -2177,6 +2177,46 @@
       "page": "https://docs.whop.com/api-reference/identity-tokens/identity-token",
       "markdown": "https://docs.whop.com/api-reference/identity-tokens/identity-token.md",
       "file": "api-reference/identity-tokens/identity-token.md",
+      "indexes": [
+        "sitemap"
+      ]
+    },
+    {
+      "page": "https://docs.whop.com/api-reference/imports/confirm",
+      "markdown": "https://docs.whop.com/api-reference/imports/confirm.md",
+      "file": "api-reference/imports/confirm.md",
+      "indexes": [
+        "sitemap"
+      ]
+    },
+    {
+      "page": "https://docs.whop.com/api-reference/imports/create-import",
+      "markdown": "https://docs.whop.com/api-reference/imports/create-import.md",
+      "file": "api-reference/imports/create-import.md",
+      "indexes": [
+        "sitemap"
+      ]
+    },
+    {
+      "page": "https://docs.whop.com/api-reference/imports/import",
+      "markdown": "https://docs.whop.com/api-reference/imports/import.md",
+      "file": "api-reference/imports/import.md",
+      "indexes": [
+        "sitemap"
+      ]
+    },
+    {
+      "page": "https://docs.whop.com/api-reference/imports/list-imports",
+      "markdown": "https://docs.whop.com/api-reference/imports/list-imports.md",
+      "file": "api-reference/imports/list-imports.md",
+      "indexes": [
+        "sitemap"
+      ]
+    },
+    {
+      "page": "https://docs.whop.com/api-reference/imports/retrieve-import",
+      "markdown": "https://docs.whop.com/api-reference/imports/retrieve-import.md",
+      "file": "api-reference/imports/retrieve-import.md",
       "indexes": [
         "sitemap"
       ]
@@ -5831,6 +5871,14 @@
       ]
     },
     {
+      "page": "https://docs.whop.com/api-reference/recommended-actions/generate-recommended-actions",
+      "markdown": "https://docs.whop.com/api-reference/recommended-actions/generate-recommended-actions.md",
+      "file": "api-reference/recommended-actions/generate-recommended-actions.md",
+      "indexes": [
+        "sitemap"
+      ]
+    },
+    {
       "page": "https://docs.whop.com/api-reference/recommended-actions/list-recommended-actions",
       "markdown": "https://docs.whop.com/api-reference/recommended-actions/list-recommended-actions.md",
       "file": "api-reference/recommended-actions/list-recommended-actions.md",
@@ -6260,6 +6308,14 @@
       "file": "api-reference/stability.md",
       "indexes": [
         "llms.txt",
+        "sitemap"
+      ]
+    },
+    {
+      "page": "https://docs.whop.com/api-reference/stats/build-cohorts",
+      "markdown": "https://docs.whop.com/api-reference/stats/build-cohorts.md",
+      "file": "api-reference/stats/build-cohorts.md",
+      "indexes": [
         "sitemap"
       ]
     },

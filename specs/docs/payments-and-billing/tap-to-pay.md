@@ -145,3 +145,10 @@ pricing, see the [Fees](https://docs.whop.com/payments-and-billing/fees/fees.md)
 > [card] [Brick and mortar](https://docs.whop.com/supported-business-models/brick-and-mortar.md)
 >
 > A full walkthrough for running in-store sales on Whop.
+
+
+## Related topics
+
+- [Brick and Mortar](https://docs.whop.com/supported-business-models/brick-and-mortar.md)
+- [Whop Partner Program Guide](https://docs.whop.com/partners.md)
+- [Checkout Branding](https://docs.whop.com/manage-your-business/payment-processing/checkout-branding.md)

@@ -22,9 +22,3 @@
 ## OpenAPI
 
 <!-- OpenAPI source: `post /waitlist_entries/{id}/cancel`, docs.whop.com/openapi/api-v1-native.json (inlined by docs.whop.com; stripped on download; see specs/openapi.json) -->
-
-## Related topics
-
-- [Waitlist Entries API](https://docs.whop.com/api-reference/waitlist-entries/waitlist-entry.md)
-- [Check Permissions](https://docs.whop.com/api-reference/permissions/check-permissions.md)
-- [List Waitlist Entries](https://docs.whop.com/api-reference/waitlist-entries/list-waitlist-entries.md)

@@ -164,3 +164,10 @@ Whop can't issue cards to consumers residing in these countries and regions:
 * Ukraine
 * Venezuela
 * Vietnam
+
+
+## Related topics
+
+- [Whop Cards](https://docs.whop.com/whop-finance/cards.md)
+- [Whop Partner Program Guide](https://docs.whop.com/partners.md)
+- [Regional Fees](https://docs.whop.com/payments-and-billing/fees/regional-fees.md)

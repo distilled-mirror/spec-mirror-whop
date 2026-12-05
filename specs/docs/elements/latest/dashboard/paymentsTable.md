@@ -197,10 +197,3 @@ dashboard.update({
 ```
 
 In React, pass `appearance` to `<Dashboard>`. Set it globally with `WhopElements({ appearance })`.
-
-
-## Related topics
-
-- [Dashboard](https://docs.whop.com/elements/latest/dashboard/overview.md)
-- [Payments](https://docs.whop.com/elements/latest/payments/overview.md)
-- [PaymentElement](https://docs.whop.com/elements/latest/payments/payment.md)

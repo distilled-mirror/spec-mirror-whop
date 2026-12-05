@@ -51,7 +51,7 @@ info:
   termsOfService: https://whop.com/tos-developer-api/
   title: Whop API
   version: 1.0.0
-  x-api-version-date: 2026-12-03-2
+  x-api-version-date: 2026-12-04-3
 servers:
   - description: Production Whop API
     url: https://api.whop.com/api/v1
@@ -147,6 +147,20 @@ tags:
       IDs keep their `sacc_` prefix, and the underlying resource is unchanged.
     name: Social Accounts
     x-whop-summary: Deprecated compatibility endpoints for external accounts.
+  - description: >
+      An Import copies data from another tool into an account. Sources are
+      export files, a customer CSV, a store or creator page, or a connected
+      Stripe account. Creating an import reads the source and returns a preview.
+      Starting it writes the data. Imports never email or charge customers.
+
+
+      Use the Imports API to create an import, poll it until the preview is
+      ready, start it, and poll it again until it completes. List an account's
+      imports to show its history. Import IDs are prefixed `imp_`.
+    name: Imports
+    x-whop-summary: >-
+      Bring an account's customers, products, quotes and invoices over from
+      another tool.
   - description: >
       A Payment is one charge against a buyer, for one or more variants. Create
       an on-session payment with a `confirmation_token` for the method the buyer
@@ -1298,7 +1312,7 @@ components:
       name: Api-Version-Date
       required: false
       schema:
-        example: 2026-12-03-2
+        example: 2026-12-04-3
         type: string
     IdempotencyKey:
       description: >-

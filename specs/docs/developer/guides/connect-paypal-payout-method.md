@@ -327,10 +327,3 @@ PayPal's consent screen names Whop as the app asking for their email, name, and 
 > [card] [Payouts API reference](https://docs.whop.com/api-reference/payouts/payout)
 >
 > Every payout and payout method endpoint
-
-
-## Related topics
-
-- [Manual Payouts to Subaccounts](https://docs.whop.com/developer/platforms/manual-payouts.md)
-- [Create PayPal Link Session](https://docs.whop.com/api-reference/payouts/create-paypal-link-session.md)
-- [Payouts API](https://docs.whop.com/api-reference/payouts/payout.md)

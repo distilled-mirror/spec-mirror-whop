@@ -235,3 +235,10 @@ Select **Remove user**
 Select the red **Remove user** button in the confirmation pop-up
 
 They'll immediately lose access to your whop. To add them back to the team, send a new invitation.
+
+
+## Related topics
+
+- [Pay Your Team](https://docs.whop.com/manage-your-business/manage-payouts/pay-your-team.md)
+- [Business Analytics Dashboard](https://docs.whop.com/manage-your-business/manage-business/analytics.md)
+- [Agencies](https://docs.whop.com/supported-business-models/agency-services.md)

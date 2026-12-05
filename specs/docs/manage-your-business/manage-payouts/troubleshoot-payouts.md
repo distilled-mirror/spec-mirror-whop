@@ -45,6 +45,7 @@ You can also select the payout to see more information on the payout timeline an
 
 **Common reasons for failed payouts:**
 
+* The bank account or wallet belongs to someone else instead of your verified account holder. This can trigger a compliance hold requiring proof of ownership.
 * The bank account doesn't accept the currency of the payout
 * You entered your bank account information incorrectly
 
@@ -76,3 +77,10 @@ There is usually a 14-day waiting period from when the referred customer makes t
 1. Go to your **Profile** > **Balance**
 2. Select **Withdraw**
 3. Input the **Amount** you want to withdraw and select **Confirm withdrawal**
+
+
+## Related topics
+
+- [Set Up Payouts](https://docs.whop.com/manage-your-business/manage-payouts/set-up-payouts.md)
+- [Instant Withdrawals](https://docs.whop.com/manage-your-business/manage-payouts/instant-withdrawals.md)
+- [Payout Methods](https://docs.whop.com/manage-your-business/manage-payouts/payout-methods.md)

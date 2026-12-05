@@ -115,3 +115,10 @@ The Payments category tracks your financial performance with detailed payment an
 The Resolution Center category shows you:
 
 * **Total Refunded**: Total amount refunded to customers in the specified time
+
+
+## Related topics
+
+- [Tracking Integrations](https://docs.whop.com/manage-your-business/growth-marketing/tracking-integrations.md)
+- [Whop Ads](https://docs.whop.com/manage-your-business/growth-marketing/ads.md)
+- [Create a Checkout Link to Accept Payments](https://docs.whop.com/manage-your-business/payment-processing/create-checkout-link.md)

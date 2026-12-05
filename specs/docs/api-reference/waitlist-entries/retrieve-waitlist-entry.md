@@ -22,9 +22,3 @@
 ## OpenAPI
 
 <!-- OpenAPI source: `get /waitlist_entries/{id}`, docs.whop.com/openapi/api-v1-native.json (inlined by docs.whop.com; stripped on download; see specs/openapi.json) -->
-
-## Related topics
-
-- [Waitlist Entries API](https://docs.whop.com/api-reference/waitlist-entries/waitlist-entry.md)
-- [Approve Waitlist Entry](https://docs.whop.com/api-reference/waitlist-entries/approve-waitlist-entry.md)
-- [Approve All Waitlist Entries](https://docs.whop.com/api-reference/waitlist-entries/approve-all-waitlist-entries.md)

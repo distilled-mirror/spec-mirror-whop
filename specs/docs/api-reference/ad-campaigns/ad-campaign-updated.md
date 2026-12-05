@@ -15,7 +15,7 @@
 
 # Ad campaign updated
 
-> Sent when an ad campaign's status, delivery_status, budget_amount, budget_type, or settings change. Its settings are title, objective, special_ad_categories, budget_optimization, starts_at, ends_at, and desired_cost_per_result. Settings edits on a draft campaign send nothing. previous_attributes carries the values the fields changed from. The payload carries no performance stats
+> Sent when an ad campaign's status, delivery_status, budget_amount, budget_type, or settings change. Its settings are title, objective, special_ad_categories, budget_optimization, starts_at, ends_at, delivery_schedule, and desired_cost_per_result. Settings edits on a draft campaign send nothing. previous_attributes carries the values the fields changed from. The payload carries no performance stats
 
 Required permissions:
 

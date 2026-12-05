@@ -22,9 +22,3 @@
 ## OpenAPI
 
 <!-- OpenAPI source: `post /waitlist_entries/{id}/deny`, docs.whop.com/openapi/api-v1-native.json (inlined by docs.whop.com; stripped on download; see specs/openapi.json) -->
-
-## Related topics
-
-- [Waitlist Entries API](https://docs.whop.com/api-reference/waitlist-entries/waitlist-entry.md)
-- [Cancel Waitlist Entry](https://docs.whop.com/api-reference/waitlist-entries/cancel-waitlist-entry.md)
-- [List Waitlist Entries](https://docs.whop.com/api-reference/waitlist-entries/list-waitlist-entries.md)

@@ -26,5 +26,5 @@
 ## Related topics
 
 - [Ad Groups API](https://docs.whop.com/api-reference/ad-groups/ad-group.md)
+- [Unpause an Ad Group](https://docs.whop.com/api-reference/ad-groups/unpause-an-ad-group.md)
 - [Pause an Ad](https://docs.whop.com/api-reference/ads/pause-an-ad.md)
-- [Pause an Ad Campaign](https://docs.whop.com/api-reference/ad-campaigns/pause-an-ad-campaign.md)

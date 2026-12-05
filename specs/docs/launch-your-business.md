@@ -52,3 +52,10 @@ To launch your internet business, make sure you’ve completed the rest of the s
 > [card] [Set up pricing](https://docs.whop.com/manage-your-business/payment-processing/set-up-pricing.md)
 >
 > Choose your pricing model and what members get when they join.
+
+
+## Related topics
+
+- [Get Started with Whop](https://docs.whop.com/get-started.md)
+- [Educational Programs](https://docs.whop.com/supported-business-models/educational-programs.md)
+- [Promote Your Business](https://docs.whop.com/affiliates/promote-your-business.md)

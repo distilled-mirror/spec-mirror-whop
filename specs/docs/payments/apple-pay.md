@@ -181,3 +181,10 @@ Register the domain from the dashboard or through the API. Either way, Whop chec
 > [card] [Checkout Links](https://docs.whop.com/payments/create-checkout-link.md)
 >
 > Create shareable checkout links for your products
+
+
+## Related topics
+
+- [Add Express Checkout](https://docs.whop.com/developer/guides/express-checkout.md)
+- [Open a Wallet Sheet from Your Own Button](https://docs.whop.com/developer/guides/payment-request.md)
+- [Migrate from Previous Versions](https://docs.whop.com/developer/api/migrate-from-previous-versions.md)

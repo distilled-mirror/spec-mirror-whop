@@ -48,3 +48,10 @@ Select **Ask AI** and say what to change, such as the wording or a discount code
 Select **Publish**. You can publish your business’s copy of a Whop default without Economic Intelligence.
 
 To message members at other times, such as after a failed payment or before a trial ends, select **New automation** and choose what it **Starts when**. You can save a new automation as a draft. Publishing it requires Economic Intelligence.
+
+
+## Related topics
+
+- [Checkout Branding](https://docs.whop.com/manage-your-business/payment-processing/checkout-branding.md)
+- [Team Management](https://docs.whop.com/manage-your-business/team-management/manage-team-roles.md)
+- [Transfer a Membership](https://docs.whop.com/memberships-and-access/accessing-your-purchase/transfer-a-membership.md)

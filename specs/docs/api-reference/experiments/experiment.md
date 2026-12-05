@@ -178,6 +178,50 @@ The measures the experiment sets out to move, as the stats API reads them. `null
 >
 > The parameters of that metric beyond the account, as the stats API takes them.
 
+**targeting\_rules** `object[]` *required*
+
+Rules that decide which subjects qualify for the experiment. A subject that matches an `exclude` rule never qualifies. When there are `include` rules, a subject must match one of them and fall within its `pass_percentage`. Empty means every subject qualifies.
+
+> [accordion] Properties
+>
+> **conditions** `object[]` *required*
+>
+> Conditions of the rule. The rule matches a subject only when all of its conditions match.
+>
+> > [accordion] Properties
+> >
+> > **field** `string | null`
+> >
+> > Property name or flag key. Set when `type` is `property` or `flag`.
+> >
+> > **operator** `string` *required*
+> >
+> > Comparison to apply. `any` and `none` test whether the subject's value is in `value`. `eq` and `neq` test equality. `gt`, `gte`, `lt` and `lte` compare numbers, or `major.minor.patch` versions on `property` conditions. A condition never matches a subject that has no value for it.
+> >
+> > Available options: `any`, `none`, `eq`, `neq`, `gt`, `gte`, `lt`, `lte`
+> >
+> > **type** `string` *required*
+> >
+> > What the condition matches. `user_id` matches the subject's user ID. `account_id` matches the subject's account ID, prefixed `biz_`. `property` matches the subject property that `field` names. `flag` matches whether the boolean flag that `field` names is on for the subject. When that flag is not active, the experiment is off for every subject.
+> >
+> > Available options: `user_id`, `account_id`, `property`, `flag`
+> >
+> > **value** `string` *required*
+> >
+> > Value to match. An array for `any` and `none`, a single value for the other operators.
+>
+> **pass\_percentage** `number`
+>
+> Percentage of matching subjects that this rule lets in, from 0 to 100. Absent
+> when the rule lets in every matching subject. Raising it keeps every subject
+> that the rule already lets in.
+>
+> **type** `string`
+>
+> What the rule does to the subjects it matches. `include` lets them in. `exclude` keeps them out, even when an `include` rule matches them. Absent means `include`.
+>
+> Available options: `include`, `exclude`
+
 **updated\_at** `string | null` *required*
 
 **variants** `object[]` *required*
@@ -242,6 +286,19 @@ Always `null` for feature flags, which simply evaluate to disabled once ended.
 	"control": {
 		"related_resource": null
 	},
+	"targeting_rules": [
+		{
+			"type": "include",
+			"conditions": [
+				{
+					"type": "property",
+					"field": "plan",
+					"operator": "any",
+					"value": ["pro", "team"]
+				}
+			]
+		}
+	],
 	"related_resource": null,
 	"winning_arm": null,
 	"findings": null,
@@ -258,4 +315,4 @@ Always `null` for feature flags, which simply evaluate to disabled once ended.
 
 - [Evaluate Experiments](https://docs.whop.com/api-reference/experiments/evaluate-experiments.md)
 - [Pause Experiment](https://docs.whop.com/api-reference/experiments/pause-experiment.md)
-- [Activate Experiment](https://docs.whop.com/api-reference/experiments/activate-experiment.md)
+- [API Versions](https://docs.whop.com/developer/api/versioning.md)

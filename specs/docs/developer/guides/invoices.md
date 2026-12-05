@@ -782,10 +782,3 @@ Voiding a paid invoice is a `400` without a code.
 > [card] [Listen to webhooks](https://docs.whop.com/developer/guides/webhooks.md)
 >
 > Track `payment.created` and `payment.succeeded` for your invoices.
-
-
-## Related topics
-
-- [Invoices API](https://docs.whop.com/api-reference/invoices/invoice.md)
-- [Delete Invoice](https://docs.whop.com/api-reference/invoices/delete-invoice.md)
-- [Update Invoice](https://docs.whop.com/api-reference/invoices/update-invoice.md)

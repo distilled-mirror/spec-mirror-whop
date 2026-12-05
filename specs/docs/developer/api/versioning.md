@@ -50,6 +50,36 @@ When upgrading, review every entry after your current pin through your target ve
 
 The TypeScript SDK releases listed below use the API version in that entry by default. Overriding `apiVersionDate` changes the response version, but not the SDK types.
 
+**2026-12-04-3**
+
+Accounts report Capital history without an application
+
+An account with no Capital application returns `capital` with a null `id` and `status` and an empty `offers` list. Its `has_received_capital` says whether the account has ever received a loan. Earlier versions return `capital` as null in that case.
+
+**2026-12-04-2**
+
+Capital requests default to the lender's portfolio
+
+Capital requests include the account's active requests, completed loans, and closed or declined requests when `status` is omitted. Pass `status=open` to discover funding requests or `status=active` to list active loans.
+
+**2026-12-04-1**
+
+Ads report when their weekly schedule has them off
+
+An [ad campaign](https://docs.whop.com/api-reference/ad-campaigns/retrieve-an-ad-campaign.md), [ad group](https://docs.whop.com/api-reference/ad-groups/retrieve-an-ad-group.md), or [ad](https://docs.whop.com/api-reference/ads/retrieve-an-ad.md) outside its weekly `delivery_schedule` reports the `delivery_status` `off_schedule`. Whop pauses it until the schedule turns it back on, at `next_schedule_change_at`. Earlier versions report `off_schedule` as `scheduled`.
+
+**2026-12-04**
+
+Account reserves list a platform's collateral
+
+On [List Account Reserves](https://docs.whop.com/api-reference/accounts/list-account-reserves.md), `by_type` can include the type `platform_collateral`. It's security that a platform holds for its subaccounts, in an amount Whop sets. It has no release date, so it doesn't appear in `unlocks_by_date`. Earlier versions leave this entry out of `by_type`, and `amount` still counts it.
+
+**2026-12-03-3**
+
+Stats cohorts build from the new stats system
+
+[Build cohorts](https://docs.whop.com/api-reference/stats/build-cohorts.md) (`GET /stats/cohorts`) builds cohorts of the `metrics` you name, by an `anchor` and an `interval`. [List metrics](https://docs.whop.com/api-reference/stats/list-metrics.md) (`GET /stats`) lists the `cohort_anchors` of each metric. Each anchor names its mode and its intervals.
+
 **2026-12-03-2**
 
 Financial reports group Whop Levels activity under `levels` and card activity under `cards`
@@ -78,7 +108,7 @@ On [invoices](https://docs.whop.com/api-reference/invoices/invoice), the `quote_
 
 Covering subaccounts holds a reserve that only Whop can turn off
 
-On [Update Account Preferences](https://docs.whop.com/api-reference/accounts/update-account-preferences.md), `covers_subaccount_negative_balances` no longer moves your money to a subaccount that's below zero. While a subaccount's balance is negative, the same amount in USD is held as a reserve on your account. The reserve is released when the subaccount's balance is back to zero. Once it's on, only Whop can turn it off. Sending `false` then returns a `400`. This applies to every API version, not only this one.
+On [Update Account Preferences](https://docs.whop.com/api-reference/accounts/update-account-preferences.md), `covers_subaccount_negative_balances` no longer moves your money to a subaccount that's below zero. While a subaccount's balance is negative, the same amount in USD is held as a reserve on your account. The reserve is released back to your account when the subaccount's balance is back to zero. A reserve still held 180 days later is paid to the subaccount and never comes back to you. The 180 days start when the subaccount went negative or when you turned this on, whichever is later. Once it's on, only Whop can turn it off. Sending `false` then returns a `400`. This applies to every API version, not only this one.
 
 **2026-11-25**
 

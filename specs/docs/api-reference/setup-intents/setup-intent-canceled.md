@@ -28,9 +28,3 @@ Required permissions:
 ## OpenAPI
 
 <!-- OpenAPI source: `webhook setup_intent.canceled`, docs.whop.com/openapi/api-v1-native.json (inlined by docs.whop.com; stripped on download; see specs/openapi.json) -->
-
-## Related topics
-
-- [Setup Intent Canceled (Legacy API)](https://docs.whop.com/api-reference/legacy/setup-intents/setup-intent-canceled.md)
-- [API Versions](https://docs.whop.com/developer/api/versioning.md)
-- [Webhooks](https://docs.whop.com/developer/guides/webhooks.md)

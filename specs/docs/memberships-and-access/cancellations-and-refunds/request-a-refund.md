@@ -71,3 +71,10 @@ sign-in code sent to your email
 **4. Request your refund**
 
 Follow the preceding steps to request your refund via the Resolution Center
+
+
+## Related topics
+
+- [Splitit Guide](https://docs.whop.com/payments-and-billing/financing/splitit-guide.md)
+- [In-app iOS Purchases](https://docs.whop.com/payments-and-billing/fees/in-app-ios-purchases.md)
+- [Cancel a Subscription](https://docs.whop.com/memberships-and-access/cancellations-and-refunds/cancel-a-subscription.md)

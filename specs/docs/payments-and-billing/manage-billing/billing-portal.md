@@ -55,3 +55,10 @@ This URL is unique to each membership. Users must log in to access the portal. W
 >
 > See the API reference for retrieving memberships and accessing the
 > `manage_url` field.
+
+
+## Related topics
+
+- [Splitit Guide](https://docs.whop.com/payments-and-billing/financing/splitit-guide.md)
+- [Financing Options](https://docs.whop.com/payments-and-billing/financing/all-bnpl-options.md)
+- [Checkout Branding](https://docs.whop.com/manage-your-business/payment-processing/checkout-branding.md)

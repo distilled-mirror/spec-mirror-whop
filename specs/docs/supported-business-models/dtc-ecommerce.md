@@ -49,3 +49,10 @@ email, or DMs.
 > [**Chat**](https://whop.com/apps/app_xml5hbizmZPgUT/install/) app and grant
 > access to everyone who bought this product so owners can get updates, ask
 > questions, and share feedback.
+
+
+## Related topics
+
+- [Consumer Apps](https://docs.whop.com/whop-apps/consumer-apps.md)
+- [Set Up Payouts](https://docs.whop.com/manage-your-business/manage-payouts/set-up-payouts.md)
+- [Whop Ads](https://docs.whop.com/manage-your-business/growth-marketing/ads.md)

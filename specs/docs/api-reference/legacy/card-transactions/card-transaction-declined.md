@@ -35,4 +35,4 @@ Required permissions:
 
 - [Card Transaction Reversed (Legacy API)](https://docs.whop.com/api-reference/legacy/card-transactions/card-transaction-reversed.md)
 - [Card Transaction Created (Legacy API)](https://docs.whop.com/api-reference/legacy/card-transactions/card-transaction-created.md)
-- [Card Transaction Updated (Legacy API)](https://docs.whop.com/api-reference/legacy/card-transactions/card-transaction-updated.md)
+- [Card Transaction Completed (Legacy API)](https://docs.whop.com/api-reference/legacy/card-transactions/card-transaction-completed.md)

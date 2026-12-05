@@ -78,3 +78,10 @@ To extend a customer's access or push back their next renewal date, you can add 
 4. Enter the number of free days you want to add and confirm.
 
 Adding free days moves the customer's next charge date by the number of days you choose.
+
+
+## Related topics
+
+- [Manage Disputes](https://docs.whop.com/manage-your-business/manage-payments/manage-disputes.md)
+- [Business Analytics Dashboard](https://docs.whop.com/manage-your-business/manage-business/analytics.md)
+- [Manage Products](https://docs.whop.com/manage-your-business/products/manage-products.md)

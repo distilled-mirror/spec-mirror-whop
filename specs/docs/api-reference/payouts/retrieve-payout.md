@@ -22,9 +22,3 @@
 ## OpenAPI
 
 <!-- OpenAPI source: `get /payouts/{id}`, docs.whop.com/openapi/api-v1-native.json (inlined by docs.whop.com; stripped on download; see specs/openapi.json) -->
-
-## Related topics
-
-- [Retrieve Payout Account (Legacy API)](https://docs.whop.com/api-reference/legacy/payout-accounts/retrieve-payout-account.md)
-- [Retrieve Payout Method (Legacy API)](https://docs.whop.com/api-reference/legacy/payout-methods/retrieve-payout-method.md)
-- [Payouts API](https://docs.whop.com/api-reference/payouts/payout.md)

@@ -89,6 +89,10 @@ Spend accrues as ads deliver and is charged afterward. **Billing belongs to the 
 
 Collection timing depends on accrued spend and billing thresholds. Consolidation doesn't mean one payment per day. AI creative generation uses its own balance payment. Too little balance returns a `402` carrying a `deposit_url`.
 
+### Card holds for new accounts
+
+A new account that pays by card can get a temporary hold on the card for its next stretch of spend. The hold is one day of budget across the account's live campaigns, at least $15 and at most $250. Once spend reaches the hold, Whop captures it in full. A hold that isn't used up is released, and what the account owes is charged then, so you're only charged for spend that happened. An account with Whop credits gets no hold until it has spent them. Launching or resuming a campaign opens a hold first when none is open, and a declined hold refuses the request. When the next hold is declined, delivery stops before more spend, with the same `payment_failed` state as a failed payment.
+
 ### When a payment fails
 
 An account payment failure blocks delivery across its billable campaigns. Each affected campaign reports `delivery_status: "payment_failed"`, while its configured `status` stays `active` or `paused`. Read `delivery_status` to determine whether a campaign can deliver, and `issues` for the failure reason.
@@ -154,10 +158,3 @@ Ads and ad groups carry their own `delivery_status` with different values. A new
 > [card] [Ads reference](https://docs.whop.com/api-reference/ad-campaigns/ad-campaign)
 >
 > Every advertising endpoint, with a playground.
-
-
-## Related topics
-
-- [Ads](https://docs.whop.com/elements/latest/ads/overview.md)
-- [Whop CLI](https://docs.whop.com/cli/overview.md)
-- [Ads API Overview](https://docs.whop.com/api-reference/ads/overview.md)

@@ -1025,10 +1025,3 @@ Weight of one item, excluding packaging, in the supplied unit. `null` if no weig
 	"weight": null
 }
 ```
-
-
-## Related topics
-
-- [Product (Legacy API)](https://docs.whop.com/api-reference/legacy/products/product.md)
-- [Product Affiliates API](https://docs.whop.com/api-reference/product-affiliates/product-affiliate.md)
-- [Create Product (Legacy API)](https://docs.whop.com/api-reference/legacy/products/create-product.md)

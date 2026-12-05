@@ -437,10 +437,3 @@ The user saving the payment method. Null when the buyer is an account rather tha
 	}
 }
 ```
-
-
-## Related topics
-
-- [Setup Intent (Legacy API)](https://docs.whop.com/api-reference/legacy/setup-intents/setup-intent.md)
-- [Build a Checkout with Payment Elements](https://docs.whop.com/developer/guides/payment-elements.md)
-- [List Setup Intents](https://docs.whop.com/api-reference/setup-intents/list-setup-intents.md)

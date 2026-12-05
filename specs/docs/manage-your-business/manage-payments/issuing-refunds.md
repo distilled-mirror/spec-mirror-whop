@@ -138,3 +138,10 @@ To edit an existing minimum amount, select the 3 dots at the top right of your *
 > [accordion] How long does it take for customers to receive their refunds?
 >
 > It depends on the customer's bank or payment method. Customers can typically expect to see refunds in their account within 3–7 business days after Whop processes them.
+
+
+## Related topics
+
+- [Managing Dispute Rates](https://docs.whop.com/trust-and-safety/account-health/managing-dispute-rates.md)
+- [Local Payment Methods](https://docs.whop.com/payments-and-billing/local-payment-methods.md)
+- [Respond to Refund Requests in the Resolution Center](https://docs.whop.com/manage-your-business/manage-payments/resolution-center.md)

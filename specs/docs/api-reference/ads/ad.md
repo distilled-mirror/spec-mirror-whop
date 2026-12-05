@@ -289,7 +289,7 @@ events fired without a value contribute 0.
 
 Whether the ad is delivering right now, and if not, why. When several states apply at once, the highest-precedence one is returned.
 
-Available options: `rejected`, `in_review`, `draft`, `paused`, `processing`, `revise_content`, `issues`, `scheduled`, `learning`, `active`
+Available options: `rejected`, `in_review`, `draft`, `paused`, `processing`, `revise_content`, `issues`, `scheduled`, `off_schedule`, `learning`, `active`
 
 **descriptions** `object[]` *required*
 

@@ -185,6 +185,10 @@ export function PayoutPortal({ accountId }: { accountId: string }) {
 >
 > On iOS, the wallet SDK ships `BalanceElement`, `ListElement`, and `ActivityElement`. See [Getting Started with Elements](https://docs.whop.com/elements/latest/getting-started.md) and pick the Swift tab.
 
+> [!NOTE]
+>
+> Payout methods added in the portal must belong to the subaccount's verified holder or business. Withdrawing to a third party's bank account or wallet can pause payouts for compliance review.
+
 ### Identity verification
 
 A subaccount must verify its identity before it can withdraw. Mount the [KYC element](https://docs.whop.com/elements/latest/verifications/kyc.md) for the full in-page flow, which collects the details, runs the hosted provider session, and reports the result. Or mount the [RequiredActions element](https://docs.whop.com/elements/latest/dashboard/required-actions.md) to show every outstanding action, verification included, and let the user start each one.
@@ -366,10 +370,3 @@ After creating the account link, redirect the user to the `url` returned in the 
 > [card] [Pay subaccounts](https://docs.whop.com/developer/platforms/collect-payments-for-subaccounts.md)
 >
 > Transfer funds to subaccounts
-
-
-## Related topics
-
-- [Manual Payouts to Subaccounts](https://docs.whop.com/developer/platforms/manual-payouts.md)
-- [Example Integration](https://docs.whop.com/developer/guides/example-integration.md)
-- [Enroll Subaccounts](https://docs.whop.com/developer/platforms/enroll-subaccounts.md)

@@ -495,10 +495,3 @@ Add these from the [Permissions guide](https://docs.whop.com/developer/guides/pe
 > [card] [Embed chat in your app](https://docs.whop.com/developer/guides/chat/quickstart.md)
 >
 > Drop-in Whop chat UI for your frontend (separate product).
-
-
-## Related topics
-
-- [API Versions](https://docs.whop.com/developer/api/versioning.md)
-- [AI Chat (Legacy API)](https://docs.whop.com/api-reference/legacy/ai-chats/ai-chat.md)
-- [Delete AI Chat (Legacy API)](https://docs.whop.com/api-reference/legacy/ai-chats/delete-ai-chat.md)

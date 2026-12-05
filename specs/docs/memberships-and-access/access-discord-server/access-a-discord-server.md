@@ -67,3 +67,10 @@ Choose your linked Discord account and select **Claim Access**.
 ### 4. You're done
 
 Whop opens Discord, where you should now have access to the Discord community.
+
+
+## Related topics
+
+- [Transfer a Membership](https://docs.whop.com/memberships-and-access/accessing-your-purchase/transfer-a-membership.md)
+- [Access Content on Mobile](https://docs.whop.com/memberships-and-access/access-discord-server/access-content-on-mobile.md)
+- [SaaS](https://docs.whop.com/supported-business-models/saas.md)

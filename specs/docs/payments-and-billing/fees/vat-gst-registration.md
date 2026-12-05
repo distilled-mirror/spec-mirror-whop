@@ -172,3 +172,10 @@ This page doesn't provide tax or legal advice. If you're unsure what applies to 
 > [accordion] Who can I contact with questions?
 >
 > If you have an assigned account manager, contact them first. Otherwise, email [tax-registration@whop.com](mailto:tax-registration@whop.com). Whop can't give tax advice about your business's own filings, so for questions about your returns, contact your tax advisor.
+
+
+## Related topics
+
+- [Sales Tax and VAT](https://docs.whop.com/payments-and-billing/fees/taxes.md)
+- [Hide Approximate Location](https://docs.whop.com/account-settings/personal-details/hide-approximate-location.md)
+- [Contact a Merchant](https://docs.whop.com/memberships-and-access/cancellations-and-refunds/contact-a-merchant.md)

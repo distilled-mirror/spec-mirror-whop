@@ -26,5 +26,5 @@
 ## Related topics
 
 - [Shipments API](https://docs.whop.com/api-reference/shipments/shipment.md)
-- [Shipment created](https://docs.whop.com/api-reference/shipments/shipment-created.md)
-- [Shipment updated](https://docs.whop.com/api-reference/shipments/shipment-updated.md)
+- [Update Shipment](https://docs.whop.com/api-reference/shipments/update-shipment.md)
+- [Create Shipment](https://docs.whop.com/api-reference/shipments/create-shipment.md)
