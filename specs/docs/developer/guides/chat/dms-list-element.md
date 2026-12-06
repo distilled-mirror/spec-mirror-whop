@@ -228,3 +228,10 @@ Pass an event callback to listen for channel selections.
 >     .navigationTitle(channel.name)
 > }
 > ```
+
+
+## Related topics
+
+- [ChannelListElement](https://docs.whop.com/elements/latest/chat/channelList.md)
+- [Embedded Chat Channels](https://docs.whop.com/developer/guides/chat/channels.md)
+- [Embedded Chat Direct Messages](https://docs.whop.com/developer/guides/chat/direct-messages.md)

@@ -255,3 +255,10 @@ Shows a placeholder chart while the data loads. If the comparison period fails, 
 > [!NOTE]
 >
 > Call `WhopSDK.configure(tokenProvider:)` once at launch. Views wait for the token. See [Getting started](https://docs.whop.com/elements/latest/getting-started.md). Apply a theme with `.whopTheme(_:)`.
+
+
+## Related topics
+
+- [Balances](https://docs.whop.com/elements/latest/wallet/balances.md)
+- [Getting Started with Elements](https://docs.whop.com/elements/latest/getting-started.md)
+- [ListElement](https://docs.whop.com/elements/latest/wallet/balances-list.md)

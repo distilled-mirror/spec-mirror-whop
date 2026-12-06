@@ -140,3 +140,10 @@ If your claim rate is 1.5% or higher, Whop may increase the fees on your PayPal 
 > [card] [Payment health](https://docs.whop.com/trust-and-safety/account-health/payment-health.md)
 >
 > Your dispute rate per payment method.
+
+
+## Related topics
+
+- [Payment Health](https://docs.whop.com/trust-and-safety/account-health/payment-health.md)
+- [Payment Controls](https://docs.whop.com/trust-and-safety/account-health/controls.md)
+- [Managing Dispute Rates](https://docs.whop.com/trust-and-safety/account-health/managing-dispute-rates.md)

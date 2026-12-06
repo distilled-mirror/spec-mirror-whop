@@ -22,3 +22,9 @@
 ## OpenAPI
 
 <!-- OpenAPI source: `get /permissions`, docs.whop.com/openapi/api-v1-native.json (inlined by docs.whop.com; stripped on download; see specs/openapi.json) -->
+
+## Related topics
+
+- [Permissions API](https://docs.whop.com/api-reference/permissions/permission.md)
+- [Request App Permissions](https://docs.whop.com/developer/guides/permissions.md)
+- [Update Requested Permissions (Legacy API)](https://docs.whop.com/api-reference/legacy/apps/update-requested-permissions.md)

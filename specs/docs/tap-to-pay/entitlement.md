@@ -141,3 +141,10 @@ When Apple asks for changes, reply on the same email thread. After Apple gives t
 > [card] [Go-live checklist](https://docs.whop.com/tap-to-pay/go-live.md)
 >
 > All items to examine before you release your app.
+
+
+## Related topics
+
+- [Tap to Pay Go-Live Checklist](https://docs.whop.com/tap-to-pay/go-live.md)
+- [Getting Started with Tap to Pay](https://docs.whop.com/tap-to-pay/getting-started.md)
+- [Test Tap to Pay in Sandbox](https://docs.whop.com/tap-to-pay/testing.md)

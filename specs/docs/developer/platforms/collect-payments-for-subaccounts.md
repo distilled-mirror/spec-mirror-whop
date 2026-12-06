@@ -307,3 +307,10 @@ Use transfers when your backend controls payout timing and amount. Use direct ch
 > [card] [Enroll subaccounts](https://docs.whop.com/developer/platforms/enroll-subaccounts.md)
 >
 > Create recipient accounts and finish onboarding before paying them
+
+
+## Related topics
+
+- [Add Funds to Your Balance](https://docs.whop.com/developer/platforms/add-funds-to-your-balance.md)
+- [Enroll Subaccounts](https://docs.whop.com/developer/platforms/enroll-subaccounts.md)
+- [Payments](https://docs.whop.com/elements/latest/payments/overview.md)

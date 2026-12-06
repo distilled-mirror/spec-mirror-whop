@@ -233,3 +233,10 @@ Because the dynamic list updates continuously, treat it as a moving target rathe
 > [card] [Whop Cards](https://docs.whop.com/whop-finance/cards.md)
 >
 > Spend your balance instantly and earn cashback on select merchants
+
+
+## Related topics
+
+- [Card Declines & Risk Rules](https://docs.whop.com/whop-finance/card-declines-and-risk-rules.md)
+- [Whop Cards](https://docs.whop.com/whop-finance/cards.md)
+- [Contact a Merchant](https://docs.whop.com/memberships-and-access/cancellations-and-refunds/contact-a-merchant.md)

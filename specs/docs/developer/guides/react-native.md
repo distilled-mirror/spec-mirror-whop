@@ -808,3 +808,10 @@ build/
 * [Set up authentication](https://docs.whop.com/developer/guides/authentication.md) for your API routes
 * [Accept payments](https://docs.whop.com/developer/guides/accept-payments.md) with in-app purchases
 * [Use webhooks](https://docs.whop.com/developer/guides/webhooks.md) to handle events
+
+
+## Related topics
+
+- [Build Whop Apps](https://docs.whop.com/developer/apps/overview.md)
+- [App Build (Legacy API)](https://docs.whop.com/api-reference/legacy/app-builds/app-build.md)
+- [App Views](https://docs.whop.com/developer/guides/app-views.md)

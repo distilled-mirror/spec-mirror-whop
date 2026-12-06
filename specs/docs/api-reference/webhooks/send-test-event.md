@@ -22,3 +22,9 @@
 ## OpenAPI
 
 <!-- OpenAPI source: `post /webhooks/{id}/test`, docs.whop.com/openapi/api-v1-native.json (inlined by docs.whop.com; stripped on download; see specs/openapi.json) -->
+
+## Related topics
+
+- [Send Test Event (Legacy API)](https://docs.whop.com/api-reference/legacy/webhooks/send-test-event.md)
+- [Webhooks API](https://docs.whop.com/api-reference/webhooks/webhook.md)
+- [Send Server-Side Events](https://docs.whop.com/developer/ads/events-api.md)

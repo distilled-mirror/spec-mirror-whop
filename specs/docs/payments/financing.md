@@ -172,3 +172,10 @@ If financing isn't showing on your checkout links after approval, check these co
 
 * Check that your Whop Payments account is fully configured
 * Verify your store page is complete with clear product descriptions
+
+
+## Related topics
+
+- [Apply for Financing](https://docs.whop.com/payments-and-billing/financing/apply.md)
+- [Financing Options](https://docs.whop.com/payments-and-billing/financing/all-bnpl-options.md)
+- [Whop Partner Program Guide](https://docs.whop.com/partners.md)

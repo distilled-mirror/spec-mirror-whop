@@ -31,5 +31,5 @@ Required permissions:
 ## Related topics
 
 - [Membership Trial Ending Soon (Legacy API)](https://docs.whop.com/api-reference/legacy/memberships/membership-trial-ending-soon.md)
-- [Create Automation](https://docs.whop.com/api-reference/automations/create-automation.md)
-- [Update Automation](https://docs.whop.com/api-reference/automations/update-automation.md)
+- [Retrieve Automation Enrollment](https://docs.whop.com/api-reference/automation-enrollments/retrieve-automation-enrollment.md)
+- [List Automations](https://docs.whop.com/api-reference/automations/list-automations.md)

@@ -77,3 +77,8 @@ Go to **Connection** and disconnect. The feed stops, and lines already sent stay
 > [card] [Pricing and fees](https://docs.whop.com/fees.md)
 >
 > See the fees that appear in your bank feed.
+
+
+## Related topics
+
+- [QuickBooks](https://docs.whop.com/third-party-integrations/quickbooks.md)

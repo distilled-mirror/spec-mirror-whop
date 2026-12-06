@@ -467,3 +467,10 @@ When you verify the install live from the dashboard, the overlay follows you acr
 > [!NOTE]
 >
 > Whop's automatic server-side purchase tracking only covers checkouts that happen on Whop itself. A Shopify order is processed entirely inside Shopify, so Whop never sees it unless something reports it — that's what this script's `checkout_completed` (sent as `purchase`) is for. Don't remove it thinking it's a duplicate of Whop's own tracking.
+
+
+## Related topics
+
+- [Install the Whop Pixel](https://docs.whop.com/developer/ads/pixel.md)
+- [Install the Whop Pixel with Calendly](https://docs.whop.com/developer/ads/platforms/calendly.md)
+- [Install the Whop Pixel on Kajabi](https://docs.whop.com/developer/ads/platforms/kajabi.md)

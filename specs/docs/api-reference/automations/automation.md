@@ -129,6 +129,11 @@ The webhook event that enrolls the member it's about, such as `payment.succeeded
 
 Available options: `payment.succeeded`, `payment.failed`, `membership.activated`, `membership.trial_ending_soon`, `membership.cancel_at_period_end_changed`, `member.created`, `invoice.created`, `invoice.paid`, `invoice.past_due`, `refund.created`, `dispute.created`, `resolution_center_case.created`, `resolution_center_case.decided`, `course_lesson_interaction.completed`, `events.created`
 
+**trigger\_filter** `object | null` *required*
+
+Webhook body fields the triggering event must match to enroll its member.
+`null` for every event.
+
 **updated\_at** `string` *required*
 
 When the automation was last updated, as an ISO 8601 timestamp.
@@ -140,6 +145,7 @@ When the automation was last updated, as an ISO 8601 timestamp.
 	"name": "Welcome new customers",
 	"status": "active",
 	"trigger_event": "payment.succeeded",
+	"trigger_filter": null,
 	"published_version": 2,
 	"draft_version": 3,
 	"has_unpublished_changes": false,

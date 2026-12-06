@@ -387,3 +387,10 @@ The elements this group mounts. Each has its own page:
 > [card] [CardFields](https://docs.whop.com/elements/latest/payments/cardFields)
 >
 > Three separately mountable, PCI-isolated card fields for custom layouts: number, expiration, and security code. Create with `payments.create("cardFields")`, place each field, enable your payment button from `onChange`, and confirm with `payments.createConfirmationToken()`. Card numbers remain in hosted fields. *(sub-controller, 3 elements)*
+
+
+## Related topics
+
+- [Payments API](https://docs.whop.com/api-reference/payments/payment.md)
+- [Void Payment](https://docs.whop.com/api-reference/payments/void-payment.md)
+- [Accept Payments](https://docs.whop.com/developer/guides/accept-payments.md)

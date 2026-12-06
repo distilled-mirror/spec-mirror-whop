@@ -44,3 +44,10 @@ You've embedded a payout portal in your application.
 > [card] [Example Integration](https://docs.whop.com/developer/guides/example-integration.md)
 >
 > See checkout, subaccounts, and payouts working together in a full Next.js marketplace.
+
+
+## Related topics
+
+- [Marketplaces & Platforms](https://docs.whop.com/developer/marketplaces/overview.md)
+- [Whop API Core Concepts](https://docs.whop.com/developer/concepts.md)
+- [Platform Map](https://docs.whop.com/developer/platform-map.md)

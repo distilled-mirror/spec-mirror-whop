@@ -312,7 +312,7 @@ Whop answers `400` with a `message` for the holder, such as a name mismatch. Sho
 
 * **The token survives a refusal**, so retry a temporary error with the same token.
 * **If the message says to connect PayPal again**, start a new session once the holder fixes the problem.
-* **An unverified PayPal account or unconfirmed email still saves.**
+* **The PayPal email address must be confirmed.** An account PayPal reports as unverified still saves.
 
 ## What the holder sees
 
@@ -327,3 +327,10 @@ PayPal's consent screen names Whop as the app asking for their email, name, and 
 > [card] [Payouts API reference](https://docs.whop.com/api-reference/payouts/payout)
 >
 > Every payout and payout method endpoint
+
+
+## Related topics
+
+- [Manual Payouts to Subaccounts](https://docs.whop.com/developer/platforms/manual-payouts.md)
+- [Create PayPal Link Session](https://docs.whop.com/api-reference/payouts/create-paypal-link-session.md)
+- [Payouts API](https://docs.whop.com/api-reference/payouts/payout.md)

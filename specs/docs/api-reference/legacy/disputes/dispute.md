@@ -589,5 +589,5 @@ Resolution (RDR).
 ## Related topics
 
 - [Retrieve Dispute (Legacy API)](https://docs.whop.com/api-reference/legacy/disputes/retrieve-dispute.md)
-- [List Disputes (Legacy API)](https://docs.whop.com/api-reference/legacy/disputes/list-disputes.md)
 - [Dispute Alert (Legacy API)](https://docs.whop.com/api-reference/legacy/dispute-alerts/dispute-alert.md)
+- [List Disputes (Legacy API)](https://docs.whop.com/api-reference/legacy/disputes/list-disputes.md)

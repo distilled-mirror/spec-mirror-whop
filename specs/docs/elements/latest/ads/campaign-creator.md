@@ -170,3 +170,10 @@ ads.update({
 ```
 
 In React, pass `appearance` to `<Ads>`. Set it globally with `WhopElements({ appearance })`.
+
+
+## Related topics
+
+- [Ads](https://docs.whop.com/elements/latest/ads/overview.md)
+- [AdsAgreementElement](https://docs.whop.com/elements/latest/ads/ads-agreement.md)
+- [Reporting](https://docs.whop.com/elements/latest/ads/reporting.md)

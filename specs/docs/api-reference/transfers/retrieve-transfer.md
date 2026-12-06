@@ -22,3 +22,9 @@
 ## OpenAPI
 
 <!-- OpenAPI source: `get /transfers/{id}`, docs.whop.com/openapi/api-v1-native.json (inlined by docs.whop.com; stripped on download; see specs/openapi.json) -->
+
+## Related topics
+
+- [Transfers API](https://docs.whop.com/api-reference/transfers/transfer.md)
+- [Transfer completed](https://docs.whop.com/api-reference/transfers/transfer-completed.md)
+- [Transfer created](https://docs.whop.com/api-reference/transfers/transfer-created.md)

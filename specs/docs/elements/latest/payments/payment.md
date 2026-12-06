@@ -639,3 +639,10 @@ Three skeleton rows until the method matrix lands, then the tiles. Selecting a t
 > [!NOTE]
 >
 > Wrap your app in `<WhopElements getToken={…}>` once, then mount `<Payments>` around the elements. See [Getting started](https://docs.whop.com/elements/latest/getting-started.md) and [Appearance](https://docs.whop.com/elements/latest/appearance.md).
+
+
+## Related topics
+
+- [Payments](https://docs.whop.com/elements/latest/payments/overview.md)
+- [Build a Checkout with Payment Elements](https://docs.whop.com/developer/guides/payment-elements.md)
+- [CardElement](https://docs.whop.com/elements/latest/payments/card.md)

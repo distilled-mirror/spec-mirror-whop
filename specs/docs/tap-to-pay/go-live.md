@@ -64,3 +64,10 @@
 > [card] [Refunds and disputes](https://docs.whop.com/developer/guides/refunds-and-disputes.md)
 >
 > Refund Tap to Pay payments as you refund other Whop payments.
+
+
+## Related topics
+
+- [Request the Tap to Pay on iPhone Entitlement](https://docs.whop.com/tap-to-pay/entitlement.md)
+- [Onboard Accounts to Tap to Pay](https://docs.whop.com/tap-to-pay/onboarding.md)
+- [Tap to Pay SwiftUI Example](https://docs.whop.com/tap-to-pay/example-app.md)

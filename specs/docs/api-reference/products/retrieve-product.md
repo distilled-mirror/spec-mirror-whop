@@ -22,3 +22,9 @@
 ## OpenAPI
 
 <!-- OpenAPI source: `get /products/{id}`, docs.whop.com/openapi/api-v1-native.json (inlined by docs.whop.com; stripped on download; see specs/openapi.json) -->
+
+## Related topics
+
+- [Retrieve Product (Legacy API)](https://docs.whop.com/api-reference/legacy/products/retrieve-product.md)
+- [Products API](https://docs.whop.com/api-reference/products/product.md)
+- [Retrieve Review](https://docs.whop.com/api-reference/reviews/retrieve-review.md)

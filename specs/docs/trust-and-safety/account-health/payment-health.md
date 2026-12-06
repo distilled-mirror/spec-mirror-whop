@@ -92,3 +92,10 @@ The **Why customers dispute** card breaks your disputes down by reason. Each rea
 > [card] [Managing dispute rates](https://docs.whop.com/trust-and-safety/account-health/managing-dispute-rates.md)
 >
 > The concrete steps that bring a dispute rate down.
+
+
+## Related topics
+
+- [Payment Controls](https://docs.whop.com/trust-and-safety/account-health/controls.md)
+- [Reserves](https://docs.whop.com/trust-and-safety/account-health/reserves.md)
+- [Dispute Monitoring Programs](https://docs.whop.com/trust-and-safety/account-health/dispute-monitoring-programs.md)

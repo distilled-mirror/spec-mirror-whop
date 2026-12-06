@@ -22,3 +22,9 @@
 ## OpenAPI
 
 <!-- OpenAPI source: `get /webhooks`, docs.whop.com/openapi/api-v1-native.json (inlined by docs.whop.com; stripped on download; see specs/openapi.json) -->
+
+## Related topics
+
+- [List Webhooks (Legacy API)](https://docs.whop.com/api-reference/legacy/webhooks/list-webhooks.md)
+- [Webhooks API](https://docs.whop.com/api-reference/webhooks/webhook.md)
+- [Migrate from Previous Versions](https://docs.whop.com/developer/api/migrate-from-previous-versions.md)

@@ -610,3 +610,10 @@ def fulfill_order(payment):
 * [Add express checkout](https://docs.whop.com/developer/guides/express-checkout.md): let Whop render the wallet buttons for a variant and confirm the payment for you.
 * [Enable Apple Pay and Google Pay](https://docs.whop.com/payments/apple-pay.md): add Apple Pay to your domain.
 * [Webhooks](https://docs.whop.com/developer/guides/webhooks.md): create the endpoint, store the signing secret, and handle retries.
+
+
+## Related topics
+
+- [Add Express Checkout](https://docs.whop.com/developer/guides/express-checkout.md)
+- [Accept Payments](https://docs.whop.com/developer/guides/accept-payments.md)
+- [ExpressCheckoutElement](https://docs.whop.com/elements/latest/checkout/expressCheckout.md)

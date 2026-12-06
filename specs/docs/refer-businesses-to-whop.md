@@ -40,3 +40,10 @@ The `a` parameter identifies your Whop username so Whop can attribute referred b
 3. Enter the owner's email address, then select **Create & invite**.
 
 Whop creates the business and emails the owner an invitation to take ownership. The business appears in your partners dashboard so you can track the referral.
+
+
+## Related topics
+
+- [Whop Partner Program Guide](https://docs.whop.com/partners.md)
+- [Promote Your Business](https://docs.whop.com/affiliates/promote-your-business.md)
+- [Affiliate Program](https://docs.whop.com/manage-your-business/growth-marketing/affiliate-program.md)

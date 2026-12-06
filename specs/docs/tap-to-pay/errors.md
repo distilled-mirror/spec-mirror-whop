@@ -173,3 +173,10 @@ After a charge fails, `TapToPay.lastError` contains the same error until the nex
 > [card] [SDK reference](https://docs.whop.com/tap-to-pay/reference.md)
 >
 > All public types and members.
+
+
+## Related topics
+
+- [Tap to Pay SDK Reference](https://docs.whop.com/tap-to-pay/reference.md)
+- [Tap to Pay Troubleshooting and FAQ](https://docs.whop.com/tap-to-pay/troubleshooting.md)
+- [Build the Tap to Pay Payment Screen](https://docs.whop.com/tap-to-pay/payment-screen.md)

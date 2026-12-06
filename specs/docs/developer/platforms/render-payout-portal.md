@@ -370,3 +370,10 @@ After creating the account link, redirect the user to the `url` returned in the 
 > [card] [Pay subaccounts](https://docs.whop.com/developer/platforms/collect-payments-for-subaccounts.md)
 >
 > Transfer funds to subaccounts
+
+
+## Related topics
+
+- [Manual Payouts to Subaccounts](https://docs.whop.com/developer/platforms/manual-payouts.md)
+- [Example Integration](https://docs.whop.com/developer/guides/example-integration.md)
+- [Enroll Subaccounts](https://docs.whop.com/developer/platforms/enroll-subaccounts.md)

@@ -22,3 +22,9 @@
 ## OpenAPI
 
 <!-- OpenAPI source: `post /social_accounts/{id}/refresh`, docs.whop.com/openapi/api-v1-native.json (inlined by docs.whop.com; stripped on download; see specs/openapi.json) -->
+
+## Related topics
+
+- [Social Accounts API (Deprecated)](https://docs.whop.com/api-reference/social-accounts/social-account.md)
+- [Create a Social Account](https://docs.whop.com/api-reference/social-accounts/create-a-social-account.md)
+- [List Social Accounts](https://docs.whop.com/api-reference/social-accounts/list-social-accounts.md)

@@ -47,3 +47,10 @@ Subaccount, affiliate, verification. Each is defined in [Core Concepts](https://
 > [card] [Affiliates](https://docs.whop.com/developer/guides/affiliates.md)
 >
 > Assign and pay commissions.
+
+
+## Related topics
+
+- [Platform Quickstart](https://docs.whop.com/developer/platforms/quickstart.md)
+- [Platform Map](https://docs.whop.com/developer/platform-map.md)
+- [Business Types and Industries](https://docs.whop.com/api-reference/accounts/business-types.md)

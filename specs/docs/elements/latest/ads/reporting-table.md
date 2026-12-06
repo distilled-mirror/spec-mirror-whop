@@ -256,3 +256,10 @@ Merges new props into the mounted element. In React, change the component props 
 ## Styling
 
 This element doesn't expose class names for styling. Use `appearance` (theme, accent color, variables) to restyle it.
+
+
+## Related topics
+
+- [Reporting](https://docs.whop.com/elements/latest/ads/reporting.md)
+- [PaymentsTableElement](https://docs.whop.com/elements/latest/dashboard/paymentsTable.md)
+- [WebsitesElement](https://docs.whop.com/elements/latest/websites/websites.md)

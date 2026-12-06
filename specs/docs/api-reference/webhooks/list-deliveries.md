@@ -22,3 +22,9 @@
 ## OpenAPI
 
 <!-- OpenAPI source: `get /webhooks/{id}/deliveries`, docs.whop.com/openapi/api-v1-native.json (inlined by docs.whop.com; stripped on download; see specs/openapi.json) -->
+
+## Related topics
+
+- [List Deliveries (Legacy API)](https://docs.whop.com/api-reference/legacy/webhooks/list-deliveries.md)
+- [Webhooks API](https://docs.whop.com/api-reference/webhooks/webhook.md)
+- [Replay Delivery](https://docs.whop.com/api-reference/webhooks/replay-delivery.md)

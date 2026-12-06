@@ -701,3 +701,10 @@ puts "Payment: #{payment.id} #{payment.status}"
 > [card] [Billing portal](https://docs.whop.com/payments-and-billing/manage-billing/billing-portal.md)
 >
 > Let customers manage and remove their saved payment methods.
+
+
+## Related topics
+
+- [Accept Payments](https://docs.whop.com/developer/guides/accept-payments.md)
+- [Build a Checkout with Payment Elements](https://docs.whop.com/developer/guides/payment-elements.md)
+- [Payments Overview](https://docs.whop.com/developer/payments/overview.md)

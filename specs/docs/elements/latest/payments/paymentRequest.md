@@ -1256,3 +1256,10 @@ dependencies: [
 > [!NOTE]
 >
 > `WhopPaymentRequest` needs no scope and no mounted element, so it is the one payments surface that does not require `WhopBrandingElement` on screen. Show the merchant-of-record line yourself. The module is `Elements`, not the wallet SDK's `WhopElements`. See [Getting started](https://docs.whop.com/elements/latest/getting-started.md).
+
+
+## Related topics
+
+- [Payments](https://docs.whop.com/elements/latest/payments/overview.md)
+- [Open a Wallet Sheet from Your Own Button](https://docs.whop.com/developer/guides/payment-request.md)
+- [Void Payment](https://docs.whop.com/api-reference/payments/void-payment.md)

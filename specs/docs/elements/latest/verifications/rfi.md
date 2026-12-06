@@ -169,3 +169,10 @@ verifications.update({
 ```
 
 In React, pass `appearance` to `<Verifications>`. Set it globally with `WhopElements({ appearance })`.
+
+
+## Related topics
+
+- [Verifications](https://docs.whop.com/elements/latest/verifications/overview.md)
+- [Chat Element](https://docs.whop.com/developer/guides/chat/chat-element.md)
+- [Getting Started with Elements](https://docs.whop.com/elements/latest/getting-started.md)

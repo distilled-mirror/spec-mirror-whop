@@ -80,3 +80,10 @@ business account.
 	"user_id": null
 }
 ```
+
+
+## Related topics
+
+- [ConvertElement](https://docs.whop.com/elements/latest/wallet/convert.md)
+- [List Swaps](https://docs.whop.com/api-reference/swaps/list-swaps.md)
+- [Retrieve Swap](https://docs.whop.com/api-reference/swaps/retrieve-swap.md)

@@ -393,3 +393,10 @@ A document requested to verify a payout destination names the document itself. U
 | `anything_else` | `text` or `files` | Anything else the review team should know |
 | `accept_tos` | `text` | Confirmation that the user accepts the terms of service |
 | `signature` | `files` | Signature image for an agreement |
+
+
+## Related topics
+
+- [Verifications](https://docs.whop.com/elements/latest/verifications/overview.md)
+- [Check Verification Status](https://docs.whop.com/developer/verification/retrieve.md)
+- [Verify User Identities with KYC](https://docs.whop.com/developer/verification/overview.md)

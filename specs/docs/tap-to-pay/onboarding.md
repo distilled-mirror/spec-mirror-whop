@@ -97,3 +97,10 @@ The countries where Tap to Pay on iPhone is available, and the currency to charg
 > [card] [Go live](https://docs.whop.com/tap-to-pay/go-live.md)
 >
 > The checklist to complete before you release your app.
+
+
+## Related topics
+
+- [Tap to Pay SDK Reference](https://docs.whop.com/tap-to-pay/reference.md)
+- [Build the Tap to Pay Payment Screen](https://docs.whop.com/tap-to-pay/payment-screen.md)
+- [Getting Started with Tap to Pay](https://docs.whop.com/tap-to-pay/getting-started.md)

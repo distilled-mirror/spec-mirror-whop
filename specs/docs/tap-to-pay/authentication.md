@@ -201,3 +201,10 @@ Each environment rejects tokens from the other environment. `TapToPayEnvironment
 > [card] [Test in sandbox](https://docs.whop.com/tap-to-pay/testing.md)
 >
 > Do a test of the full procedure without real money.
+
+
+## Related topics
+
+- [Tap to Pay SDK Reference](https://docs.whop.com/tap-to-pay/reference.md)
+- [Accept Tap to Pay Payments](https://docs.whop.com/tap-to-pay/accept-payments.md)
+- [Handle Tap to Pay Errors](https://docs.whop.com/tap-to-pay/errors.md)

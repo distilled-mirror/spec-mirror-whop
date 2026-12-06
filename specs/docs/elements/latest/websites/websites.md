@@ -195,3 +195,10 @@ websites.update({
 ```
 
 In React, pass `appearance` to `<Websites>`. Set it globally with `WhopElements({ appearance })`.
+
+
+## Related topics
+
+- [Websites](https://docs.whop.com/elements/latest/websites/overview.md)
+- [PixelSetupElement](https://docs.whop.com/elements/latest/websites/pixel-setup.md)
+- [Getting Started with Elements](https://docs.whop.com/elements/latest/getting-started.md)

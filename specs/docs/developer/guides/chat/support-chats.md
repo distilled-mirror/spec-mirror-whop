@@ -127,3 +127,10 @@ Support chats also support inbox-style workflows. You can build views for open c
 > [card] [Authentication](https://docs.whop.com/developer/guides/chat/authentication.md)
 >
 > Add support chat scopes to your token endpoint.
+
+
+## Related topics
+
+- [Chat API](https://docs.whop.com/developer/guides/chat.md)
+- [Chat Authentication](https://docs.whop.com/developer/guides/chat/authentication.md)
+- [Chat Quickstart](https://docs.whop.com/developer/guides/chat/quickstart.md)

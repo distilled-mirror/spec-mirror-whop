@@ -57,3 +57,10 @@ You can also send money to any Whop user through their profile — even if they'
 4. Select **Send** to send the money.
 
 They'll receive an email and message notification, and can cash out through **Profile** → **Balance**.
+
+
+## Related topics
+
+- [Agencies](https://docs.whop.com/supported-business-models/agency-services.md)
+- [Payout Methods](https://docs.whop.com/manage-your-business/manage-payouts/payout-methods.md)
+- [Team Management](https://docs.whop.com/manage-your-business/team-management/manage-team-roles.md)

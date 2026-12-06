@@ -158,3 +158,10 @@ Ads and ad groups carry their own `delivery_status` with different values. A new
 > [card] [Ads reference](https://docs.whop.com/api-reference/ad-campaigns/ad-campaign)
 >
 > Every advertising endpoint, with a playground.
+
+
+## Related topics
+
+- [Ads](https://docs.whop.com/elements/latest/ads/overview.md)
+- [Whop CLI](https://docs.whop.com/cli/overview.md)
+- [Ads API Overview](https://docs.whop.com/api-reference/ads/overview.md)

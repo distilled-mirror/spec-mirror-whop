@@ -83,3 +83,10 @@ The [SDK repository](https://github.com/whopio/ttp-swift) contains `TTPExample`.
 > [card] [Troubleshooting](https://docs.whop.com/tap-to-pay/troubleshooting.md)
 >
 > Solutions for frequent setup problems.
+
+
+## Related topics
+
+- [Tap to Pay Troubleshooting and FAQ](https://docs.whop.com/tap-to-pay/troubleshooting.md)
+- [Getting Started with Tap to Pay](https://docs.whop.com/tap-to-pay/getting-started.md)
+- [Authenticate the Tap to Pay SDK](https://docs.whop.com/tap-to-pay/authentication.md)

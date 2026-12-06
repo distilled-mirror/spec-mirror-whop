@@ -22,3 +22,9 @@
 ## OpenAPI
 
 <!-- OpenAPI source: `patch /shipments/{id}`, docs.whop.com/openapi/api-v1-native.json (inlined by docs.whop.com; stripped on download; see specs/openapi.json) -->
+
+## Related topics
+
+- [Shipments API](https://docs.whop.com/api-reference/shipments/shipment.md)
+- [Shipment updated](https://docs.whop.com/api-reference/shipments/shipment-updated.md)
+- [Shipment Updated (Legacy API)](https://docs.whop.com/api-reference/legacy/shipments/shipment-updated.md)

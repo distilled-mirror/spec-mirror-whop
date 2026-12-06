@@ -1069,3 +1069,10 @@ Disputes arriving on payments with no matches mean a rule is too narrow. A rule 
 > [card] [Refunds and disputes](https://docs.whop.com/developer/guides/refunds-and-disputes.md)
 >
 > Respond to the chargebacks that still get through.
+
+
+## Related topics
+
+- [Payments Overview](https://docs.whop.com/developer/payments/overview.md)
+- [Invoices](https://docs.whop.com/developer/guides/invoices.md)
+- [Payment Rules API](https://docs.whop.com/api-reference/payment-rules/payment-rule.md)

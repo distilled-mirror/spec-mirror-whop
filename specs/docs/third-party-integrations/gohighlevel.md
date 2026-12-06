@@ -79,3 +79,10 @@ In the sub-account, go to **Payments** → **Integrations** and check that Whop 
 > [card] [Pricing and fees](https://docs.whop.com/fees.md)
 >
 > See which payment methods Whop supports.
+
+
+## Related topics
+
+- [Install the Whop Pixel on GoHighLevel](https://docs.whop.com/developer/ads/platforms/gohighlevel.md)
+- [HubSpot](https://docs.whop.com/third-party-integrations/hubspot.md)
+- [Install the Whop Pixel](https://docs.whop.com/developer/ads/pixel.md)

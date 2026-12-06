@@ -52,3 +52,10 @@ This list changes when Whop adds new countries. Do not put the list in your code
 | Sweden | `SE` | `SEK` |
 | United Kingdom | `GB` | `GBP` |
 | United States | `US` | `USD` |
+
+
+## Related topics
+
+- [Onboard Accounts to Tap to Pay](https://docs.whop.com/tap-to-pay/onboarding.md)
+- [Build the Tap to Pay Payment Screen](https://docs.whop.com/tap-to-pay/payment-screen.md)
+- [Tap to Pay SDK Reference](https://docs.whop.com/tap-to-pay/reference.md)

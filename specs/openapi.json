@@ -11010,6 +11010,14 @@
               "null"
             ]
           },
+          "trigger_filter": {
+            "description": "Webhook body fields the triggering event must match to enroll its member. `null` for every event.",
+            "example": null,
+            "type": [
+              "object",
+              "null"
+            ]
+          },
           "updated_at": {
             "description": "When the automation was last updated, as an ISO 8601 timestamp.",
             "example": "2026-01-01T12:00:00.000Z",
@@ -11022,6 +11030,7 @@
           "name",
           "status",
           "trigger_event",
+          "trigger_filter",
           "published_version",
           "draft_version",
           "has_unpublished_changes",
@@ -53942,7 +53951,7 @@
             ]
           },
           "suspension_country": {
-            "description": "Where the account holder's sanctioned location is, as an ISO 3166-1 alpha-2 code. `UA` means one of the sanctioned regions of Ukraine, not the whole country. Null unless the code is `sanctions` and that location is sanctioned.",
+            "description": "Always `null`. Whop no longer shares the location behind a suspension.",
             "example": null,
             "type": [
               "string",
@@ -85268,6 +85277,58 @@
                       "string",
                       "null"
                     ]
+                  },
+                  "trigger_filter": {
+                    "additionalProperties": {
+                      "oneOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "number"
+                        },
+                        {
+                          "type": "boolean"
+                        },
+                        {
+                          "type": "null"
+                        },
+                        {
+                          "items": {
+                            "oneOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "number"
+                              },
+                              {
+                                "type": "boolean"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "maxItems": 20,
+                          "minItems": 1,
+                          "type": "array"
+                        }
+                      ]
+                    },
+                    "description": "Webhook body fields the triggering event must match to enroll its member. `null` for every event. Each key is a dotted path into the trigger event's webhook `data`, such as `product.id`, and takes a value or a list of values. An event must match one value of every path. For `events.created`, paths go into one entry of the webhook's `events`.",
+                    "example": {
+                      "product.id": "prod_1",
+                      "variant_id": [
+                        "plan_1",
+                        "plan_2"
+                      ]
+                    },
+                    "maxProperties": 20,
+                    "type": [
+                      "object",
+                      "null"
+                    ]
                   }
                 },
                 "required": [
@@ -85453,6 +85514,58 @@
                     "example": "payment.succeeded",
                     "type": [
                       "string",
+                      "null"
+                    ]
+                  },
+                  "trigger_filter": {
+                    "additionalProperties": {
+                      "oneOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "number"
+                        },
+                        {
+                          "type": "boolean"
+                        },
+                        {
+                          "type": "null"
+                        },
+                        {
+                          "items": {
+                            "oneOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "number"
+                              },
+                              {
+                                "type": "boolean"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "maxItems": 20,
+                          "minItems": 1,
+                          "type": "array"
+                        }
+                      ]
+                    },
+                    "description": "Webhook body fields the triggering event must match to enroll its member. `null` for every event. Each key is a dotted path into the trigger event's webhook `data`, such as `product.id`, and takes a value or a list of values. An event must match one value of every path. For `events.created`, paths go into one entry of the webhook's `events`.",
+                    "example": {
+                      "product.id": "prod_1",
+                      "variant_id": [
+                        "plan_1",
+                        "plan_2"
+                      ]
+                    },
+                    "maxProperties": 20,
+                    "type": [
+                      "object",
                       "null"
                     ]
                   }
@@ -151327,6 +151440,69 @@
                     "limits": {
                       "description": "The live per-speed payout caps for the account in the requested currency — the numbers a payout request is validated against at submit time, so clients can cap an amount input at a value the request will accept. Only present when include_limits is true.",
                       "properties": {
+                        "card_deposit": {
+                          "description": "Caps for an instant deposit from this balance to the account's own Whop card. A card deposit has its own daily allowance and restrictions, separate from a payout that leaves Whop. Null when the account has no approved card.",
+                          "properties": {
+                            "daily_amount_remaining": {
+                              "description": "How much of the account's daily card deposit allowance is left, in the requested currency. Null when the account is exempt from the daily cap.",
+                              "example": 49999,
+                              "format": "float",
+                              "type": [
+                                "number",
+                                "null"
+                              ]
+                            },
+                            "error_code": {
+                              "description": "Why instant card deposits are unavailable for this account, or null when they are available.",
+                              "enum": [
+                                "amount_too_high",
+                                "account_daily_limit_reached",
+                                "restricted_account",
+                                "feature_disabled",
+                                null
+                              ],
+                              "example": "amount_too_high",
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            },
+                            "error_message": {
+                              "description": "Human-readable form of error_code, or null when instant card deposits are available.",
+                              "example": null,
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            },
+                            "max_amount": {
+                              "description": "The maximum amount an instant card deposit can move right now, in whole currency units. Already bounded by the remaining daily card deposit allowance, and by settled funds alone for an account that cannot yet use pending funds.",
+                              "example": 21295.13,
+                              "format": "float",
+                              "type": "number"
+                            },
+                            "resets_at": {
+                              "description": "When the daily card deposit allowance resets, or null when the account is exempt from the daily cap.",
+                              "example": "2026-01-01T12:00:00.000Z",
+                              "format": "date-time",
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "max_amount",
+                            "error_code",
+                            "error_message",
+                            "daily_amount_remaining",
+                            "resets_at"
+                          ],
+                          "type": [
+                            "object",
+                            "null"
+                          ]
+                        },
                         "currency": {
                           "description": "The currency the caps are denominated in.",
                           "example": "usd",
@@ -151452,7 +151628,8 @@
                         "object",
                         "currency",
                         "standard",
-                        "instant"
+                        "instant",
+                        "card_deposit"
                       ],
                       "type": "object"
                     },
@@ -151587,7 +151764,7 @@
                     "type": "string"
                   },
                   "paypal_link_token": {
-                    "description": "The token your `return_url` received after a Log in with PayPal session started with `POST /payouts/paypal_link_sessions`. Use it for a PayPal supported payout method instead of `fields`. Sending `fields` or `plaid_public_token` alongside it is rejected, and `nickname` is ignored because Whop names the method after the PayPal email. The PayPal holder's name must match the name on the account's payout setup. An account PayPal reports as unverified, or with an unconfirmed email, is saved and flagged on the method's log rather than refused. Single use; expires 15 minutes after the login.",
+                    "description": "The token your `return_url` received after a Log in with PayPal session started with `POST /payouts/paypal_link_sessions`. Use it for a PayPal supported payout method instead of `fields`. Sending `fields` or `plaid_public_token` alongside it is rejected, and `nickname` is ignored because Whop names the method after the PayPal email. The PayPal holder's name must match the name on the account's payout setup, and the PayPal email address must be confirmed. An account PayPal reports as unverified is saved and flagged on the method's log rather than refused. Single use. Expires 15 minutes after the login.",
                     "example": "pplt_mYWzcqskZuBf2-JTpooLjo5hl5HdE2P68o90dgJjWGQ",
                     "type": "string"
                   },
@@ -159047,7 +159224,8 @@
                     ]
                   },
                   "send_welcome_message": {
-                    "description": "Whether to send an automated welcome message via support chat when a user joins this product. Defaults to true.",
+                    "deprecated": true,
+                    "description": "Deprecated: use `/api/v1/automations` to welcome new members. Whether to send an automated welcome message in a support chat when a user joins this product.",
                     "example": true,
                     "type": [
                       "boolean",
@@ -159392,7 +159570,8 @@
                     ]
                   },
                   "send_welcome_message": {
-                    "description": "Whether to send an automated welcome message via support chat when a user joins this product.",
+                    "deprecated": true,
+                    "description": "Deprecated: use `/api/v1/automations` to welcome new members. Whether to send an automated welcome message in a support chat when a user joins this product.",
                     "example": true,
                     "type": [
                       "boolean",

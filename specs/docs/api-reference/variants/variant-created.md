@@ -25,3 +25,9 @@ Required permissions:
 ## OpenAPI
 
 <!-- OpenAPI source: `webhook plan.created`, docs.whop.com/openapi/api-v1-native.json (inlined by docs.whop.com; stripped on download; see specs/openapi.json) -->
+
+## Related topics
+
+- [Product created](https://docs.whop.com/api-reference/products/product-created.md)
+- [List Variants](https://docs.whop.com/api-reference/variants/list-variants.md)
+- [Variant deleted](https://docs.whop.com/api-reference/variants/variant-deleted.md)

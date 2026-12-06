@@ -296,3 +296,10 @@ The three fields render together once the publishable key resolves. `onChange` r
 > [!NOTE]
 >
 > Wrap your app in `<WhopElements getToken={…}>` once, then mount `<Payments>` around the elements. See [Getting started](https://docs.whop.com/elements/latest/getting-started.md) and [Appearance](https://docs.whop.com/elements/latest/appearance.md).
+
+
+## Related topics
+
+- [CardFields](https://docs.whop.com/elements/latest/payments/cardFields.md)
+- [Getting Started with Elements](https://docs.whop.com/elements/latest/getting-started.md)
+- [PaymentElement](https://docs.whop.com/elements/latest/payments/payment.md)

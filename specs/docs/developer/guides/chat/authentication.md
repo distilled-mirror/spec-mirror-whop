@@ -279,3 +279,10 @@ Use OAuth when your app wants users to sign in to Whop themselves through a sign
 > [card] [OAuth](https://docs.whop.com/developer/guides/chat/oauth.md)
 >
 > Set up OAuth scopes, redirect URIs, web token endpoints, and SDK-managed OAuth on iOS.
+
+
+## Related topics
+
+- [Support Chats](https://docs.whop.com/developer/guides/chat/support-chats.md)
+- [Chat Quickstart](https://docs.whop.com/developer/guides/chat/quickstart.md)
+- [Embedded Chat Channels](https://docs.whop.com/developer/guides/chat/channels.md)

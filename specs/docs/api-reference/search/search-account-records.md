@@ -28,3 +28,9 @@ Each `type` needs its own read permission on the record's account, and rows you 
 ## OpenAPI
 
 <!-- OpenAPI source: `get /search`, docs.whop.com/openapi/api-v1-native.json (inlined by docs.whop.com; stripped on download; see specs/openapi.json) -->
+
+## Related topics
+
+- [Search API](https://docs.whop.com/api-reference/search/search.md)
+- [Whop API Overview](https://docs.whop.com/api-reference/overview.md)
+- [Search Messages](https://docs.whop.com/api-reference/messages/search-messages.md)

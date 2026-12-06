@@ -153,3 +153,10 @@ The elements this sub-controller mounts. Each has its own page:
 > [card] [ListElement](https://docs.whop.com/elements/latest/wallet/balances-list.md)
 >
 > The holdings behind an account's balance. Every currency and token gets its own row, showing its name and its value in dollars, largest first. Rows can report which one the viewer tapped, so you can open your own screen for it. When `openHoldingOnSelect` is on, a row click shows that holding's balance page in place of this unit's chart and list.
+
+
+## Related topics
+
+- [BalanceElement](https://docs.whop.com/elements/latest/wallet/balances-balance.md)
+- [BalanceReportElement](https://docs.whop.com/elements/latest/wallet/reports-balanceReport.md)
+- [Add Funds to Your Balance](https://docs.whop.com/developer/platforms/add-funds-to-your-balance.md)

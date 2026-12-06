@@ -124,3 +124,10 @@ Merges new props into the mounted element. In React, change the component props 
 ## Styling
 
 This element doesn't expose class names for styling. Use `appearance` (theme, accent color, variables) to restyle it.
+
+
+## Related topics
+
+- [Embed the Channel List Element](https://docs.whop.com/developer/guides/chat/dms-list-element.md)
+- [Chat](https://docs.whop.com/elements/latest/chat/overview.md)
+- [List Channels](https://docs.whop.com/api-reference/channels/list-channels.md)

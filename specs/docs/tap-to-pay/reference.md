@@ -282,3 +282,10 @@ The HTTP status for a refused request, or the numeric code of the reader for a r
 The Whop payment that the error is about, after Whop created a payment.
 
 `TapToPayError.Code` is a `String`-backed enum. Thus, `error.code.rawValue` gives a name that does not change, for logs. A token provider can use the public `init`, `TapToPayError(code:message:underlyingCode:paymentID:)`, to throw an error. The SDK gives you that error without a change.
+
+
+## Related topics
+
+- [Authenticate the Tap to Pay SDK](https://docs.whop.com/tap-to-pay/authentication.md)
+- [Handle Tap to Pay Errors](https://docs.whop.com/tap-to-pay/errors.md)
+- [Tap to Pay SwiftUI Example](https://docs.whop.com/tap-to-pay/example-app.md)

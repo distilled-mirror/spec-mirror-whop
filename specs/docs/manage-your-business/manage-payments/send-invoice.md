@@ -152,3 +152,10 @@ Pick which columns to include, or export all
 
 Select **Export** to download a CSV file you can use for accounting or
 record-keeping
+
+
+## Related topics
+
+- [Invoice Customers from Your Dashboard](https://docs.whop.com/payments/send-an-invoice.md)
+- [Create a Whop](https://docs.whop.com/payments/create-a-whop.md)
+- [Get Started with Whop](https://docs.whop.com/get-started.md)

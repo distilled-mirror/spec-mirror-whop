@@ -17,3 +17,10 @@
 
 > Try Whop's embedded chat in a live demo on the page before you add it to your app.
 
+
+
+## Related topics
+
+- [Embedded Chat Channels](https://docs.whop.com/developer/guides/chat/channels.md)
+- [Theme and Style Embedded Chat](https://docs.whop.com/developer/guides/chat/theming-and-styles.md)
+- [Sync Users to Embedded Chat](https://docs.whop.com/developer/guides/chat/sync-users.md)

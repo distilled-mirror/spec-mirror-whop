@@ -1257,3 +1257,10 @@ Shows a skeleton list while the first page loads, `No activity found` when the l
 > [!NOTE]
 >
 > Call `WhopSDK.configure(tokenProvider:)` once at launch. Views wait for the token. See [Getting started](https://docs.whop.com/elements/latest/getting-started.md). Apply a theme with `.whopTheme(_:)`.
+
+
+## Related topics
+
+- [Getting Started with Elements](https://docs.whop.com/elements/latest/getting-started.md)
+- [Balances](https://docs.whop.com/elements/latest/wallet/balances.md)
+- [Enable Subaccount Payouts](https://docs.whop.com/developer/platforms/render-payout-portal.md)

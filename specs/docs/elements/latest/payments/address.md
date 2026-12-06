@@ -589,3 +589,10 @@ A three-field skeleton while the country catalog loads, then the form. Changing 
 > [!NOTE]
 >
 > Wrap your app in `<WhopElements getToken={…}>` once, then mount `<Payments>` around the elements. See [Getting started](https://docs.whop.com/elements/latest/getting-started.md) and [Appearance](https://docs.whop.com/elements/latest/appearance.md).
+
+
+## Related topics
+
+- [PaymentElement](https://docs.whop.com/elements/latest/payments/payment.md)
+- [Getting Started with Elements](https://docs.whop.com/elements/latest/getting-started.md)
+- [BrandingElement](https://docs.whop.com/elements/latest/payments/branding.md)

@@ -106,3 +106,10 @@ use.
 Link that Discord account to Whop following the preceding steps.
 
 To switch: go to the **[External accounts](https://whop.com/@me/settings/external-accounts/)** page on Whop, disconnect the current Discord account, then connect the new one.
+
+
+## Related topics
+
+- [How to Find Your Purchase](https://docs.whop.com/memberships-and-access/accessing-your-purchase/how-to-find-your-purchase.md)
+- [Duplicate Whop Accounts](https://docs.whop.com/memberships-and-access/accessing-your-purchase/duplicate-whop-accounts.md)
+- [Billing Portal](https://docs.whop.com/payments-and-billing/manage-billing/billing-portal.md)
