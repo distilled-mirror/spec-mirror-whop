@@ -15,16 +15,16 @@
 
 # Accept Tap to Pay Payments
 
-> Charge a product variant or a custom amount with the Tap to Pay SDK.
+> Charge a product variant, a custom amount, or a payment that your server created with the Tap to Pay SDK.
 
-`charge` creates the payment on Whop. If the reader of the iPhone is not connected, `charge` connects it. Then `charge` waits for the card of the buyer. It returns when Whop has the result.
+`charge` creates the payment on Whop, or uses a payment that your server created. If the reader of the iPhone is not connected, `charge` connects it. Then `charge` waits for the card of the buyer. It returns when Whop has the result.
 
-| | Charge a variant | Charge a custom amount |
-| - | - | - |
-| **Call** | `charge(variantID:)` | `charge(_:currency:)` |
-| **Source of the price** | The variant on Whop | Your app |
-| **The buyer receives** | The access that the variant gives, for example a membership | A one-time payment without a product |
-| **Use for** | A fixed list of items or passes | Tips, custom prices, amounts that are not fixed |
+| | Charge a variant | Charge a custom amount | Charge a payment from your server |
+| - | - | - | - |
+| **Call** | `charge(variantID:)` | `charge(_:currency:)` | `charge(paymentID:)` |
+| **Source of the price** | The variant on Whop | Your app | Your server |
+| **The buyer receives** | The access that the variant gives, for example a membership | A one-time payment without a product | The variant or one-time payment that your server sold |
+| **Use for** | A fixed list of items or passes | Tips, custom prices, amounts that are not fixed | Sales that your server must approve before the tap |
 
 ## Charge a variant
 
@@ -49,6 +49,53 @@ let payment = try await tapToPay.charge(Decimal(string: "49.99")!, currency: "us
 > Make amounts with cents from a string, as in this example, or from integers. `Decimal(49.99)` uses a `Double`, and the result can be `49.990000000000002`. Literals are safe for whole numbers: `charge(25, currency: "usd")`.
 
 The currency code can be in upper case or lower case. Charge in the currency of the country of the business address of the account, as shown in [Supported countries](https://docs.whop.com/tap-to-pay/supported-countries.md). Whop refuses other currencies with `.requestFailed`.
+
+## Charge a payment from your server
+
+Use this method when your server must examine a sale before the buyer taps. For example, your server makes sure that the seller can sell that amount. Your server creates the payment. Then the app gives the payment ID to `charge(paymentID:)`, and the SDK reads the card.
+
+**1. Your server creates the payment**
+
+Call [Create Payment](https://docs.whop.com/api-reference/payments/create-payment.md) with your API key. The key must have `payment:charge` on the account. Set `payment_method` to `card_present`. Sell a variant with `variant_id`, or an amount with an inline `variant`:
+
+```js theme={null}
+// Node 18+. WHOP_API_KEY never leaves your server.
+export async function createTapToPayPayment(accountId, orderId) {
+  const response = await fetch("https://api.whop.com/api/v1/payments", {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${process.env.WHOP_API_KEY}`,
+      "Content-Type": "application/json",
+      "Idempotency-Key": orderId,
+    },
+    body: JSON.stringify({
+      account_id: accountId,
+      variant: { billing_type: "one_time", currency: "usd", initial_price: 49.99 },
+      metadata: { order_id: orderId },
+      payment_method: { type: "card_present", card_present: { platform: "ios" } },
+    }),
+  });
+  if (!response.ok) throw new Error(`Whop returned ${response.status}: ${await response.text()}`);
+  return (await response.json()).id;
+}
+```
+
+Your server returns the payment ID, `pay_…`, to the app.
+
+**2. The app charges the payment**
+
+```swift theme={null}
+let paymentID = try await yourServer.createPayment(orderID: "ord_1042")
+let payment = try await tapToPay.charge(paymentID: paymentID)
+```
+
+**3. Your server examines the result**
+
+Read the payment with [Retrieve Payment](https://docs.whop.com/api-reference/payments/retrieve-payment.md), or use the `payment.succeeded` webhook.
+
+The payment must be part of the account that you gave to `TapToPay`. If it is not, `charge(paymentID:)` throws `.invalidPayment` before the reader starts. The method also throws `.invalidPayment` if the payment does not wait for a card. In these two conditions, the SDK does not change the payment.
+
+Your server sets the email and the metadata when it creates the payment. Thus, `charge(paymentID:)` has no `email` or `metadata` parameters, and `canAttachBuyer` is always `false`. To attach a buyer after the payment, call [Attach a buyer to an in-person payment](https://docs.whop.com/api-reference/payments/attach-a-buyer-to-an-in-person-payment.md) from your server.
 
 ## Know the buyer's email
 
@@ -100,7 +147,7 @@ Whop gives the purchase to the buyer with that email. Whop also sends the receip
 
 ## Add metadata
 
-The two `charge` methods accept `metadata`. This is a `[String: String]` dictionary that Whop saves on the payment:
+`charge(variantID:)` and `charge(_:currency:)` accept `metadata`. This is a `[String: String]` dictionary that Whop saves on the payment:
 
 ```swift theme={null}
 let payment = try await tapToPay.charge(
@@ -109,7 +156,7 @@ let payment = try await tapToPay.charge(
 )
 ```
 
-Whop returns it as `metadata` on the payment from [Retrieve Payment](https://docs.whop.com/api-reference/payments/retrieve-payment.md). Use it to find the sale in your records.
+Whop returns it as `metadata` on the payment from [Retrieve Payment](https://docs.whop.com/api-reference/payments/retrieve-payment.md). Use it to find the sale in your records. For `charge(paymentID:)`, your server gives `metadata` when it creates the payment.
 
 ## Read the result
 
@@ -132,7 +179,7 @@ if let total = payment.total {
 
 **1. Whop creates the payment**
 
-Whop creates the payment for the variant or amount that you gave. The payment contains your email and metadata.
+Whop creates the payment for the variant or amount that you gave. The payment contains your email and metadata. With `charge(paymentID:)`, your server did this step, and the SDK makes sure that the payment is part of the account.
 
 **2. The reader connects**
 
@@ -146,7 +193,7 @@ iOS shows its Tap to Pay screen. iOS reads the card, phone, or watch.
 
 The SDK waits until Whop records the result. Then the SDK returns the payment or throws an error.
 
-Sometimes a charge stops before the reader gets the card. For example, you call `cancel()`, the `Task` ends, or an error occurs. Then the SDK voids the payment that it created. Thus, the payment does not stay open or keep the stock of the variant. Only one charge can run on a device at a time. If you start a second `charge` while a charge runs, it throws `.busy`.
+Sometimes a charge stops before the reader gets the card. For example, you call `cancel()`, the `Task` ends, or an error occurs. Then the SDK voids the payment. This is also true for a payment that your server created, after the SDK starts to read the card. Thus, the payment does not stay open or keep the stock of the variant. Only one charge can run on a device at a time. If you start a second `charge` while a charge runs, it throws `.busy`.
 
 ## Next steps
 

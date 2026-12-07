@@ -73,7 +73,7 @@ The external account this one belongs to on the platform, such as the Facebook p
 >
 > The platform the parent external account exists on.
 >
-> Available options: `x`, `instagram`, `youtube`, `tiktok`, `facebook`, `linkedin`, `snapchat`, `klaviyo`, `quickbooks`, `aimerce`, `stripe`
+> Available options: `x`, `instagram`, `youtube`, `tiktok`, `facebook`, `linkedin`, `snapchat`, `klaviyo`, `quickbooks`, `aimerce`, `stripe`, `shopify`
 >
 > **profile\_picture\_url** `string | null` *required*
 >
@@ -96,7 +96,7 @@ Always `null`. Partnership ads are no longer available.
 
 The platform the external account exists on.
 
-Available options: `x`, `instagram`, `youtube`, `tiktok`, `facebook`, `linkedin`, `snapchat`, `klaviyo`, `quickbooks`, `aimerce`, `stripe`
+Available options: `x`, `instagram`, `youtube`, `tiktok`, `facebook`, `linkedin`, `snapchat`, `klaviyo`, `quickbooks`, `aimerce`, `stripe`, `shopify`
 
 **profile\_picture\_url** `string | null` *required*
 

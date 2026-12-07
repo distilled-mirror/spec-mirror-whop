@@ -93,6 +93,18 @@ The email of the buyer. Whop attaches the purchase to that buyer and sends a rec
 
 Your key-value data. Whop saves it on the payment as `metadata`.
 
+### `charge(paymentID:)`
+
+```swift theme={null}
+public func charge(paymentID: String) async throws(TapToPayError) -> TapToPayPayment
+```
+
+Reads the card for a `card_present` payment that your server created with [Create Payment](https://docs.whop.com/api-reference/payments/create-payment.md). Then it returns when Whop has the result. The payment must be part of the account of this `TapToPay` and must wait for a card. If not, the method throws `.invalidPayment` before the reader starts. The SDK voids the payment if the reader started but did not get the card. The result has `canAttachBuyer` set to `false`. Refer to [Charge a payment from your server](https://docs.whop.com/tap-to-pay/accept-payments.md#charge-a-payment-from-your-server).
+
+**paymentID** `String` *required*
+
+The Whop payment ID, `pay_…`, that your server got from Create Payment.
+
 ### `attachBuyer(email:to:)`
 
 ```swift theme={null}

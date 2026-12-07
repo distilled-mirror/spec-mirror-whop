@@ -25,7 +25,7 @@ Add the package to your `Package.swift` file. You can also select **File → Add
 
 ```swift Package.swift theme={null}
 dependencies: [
-    .package(url: "https://github.com/whopio/ttp-swift.git", from: "1.0.0")
+    .package(url: "https://github.com/whopio/ttp-swift.git", from: "1.1.0")
 ]
 ```
 
@@ -193,10 +193,3 @@ Run the code on an iPhone. The first charge connects the reader. Thus, the first
 > [card] [Go live](https://docs.whop.com/tap-to-pay/go-live.md)
 >
 > The checklist to complete before you send your app to the App Store.
-
-
-## Related topics
-
-- [Request the Tap to Pay on iPhone Entitlement](https://docs.whop.com/tap-to-pay/entitlement.md)
-- [Getting Started with Elements](https://docs.whop.com/elements/latest/getting-started.md)
-- [Authenticate the Tap to Pay SDK](https://docs.whop.com/tap-to-pay/authentication.md)

@@ -145,7 +145,7 @@ After a charge fails, `TapToPay.lastError` contains the same error until the nex
 > * You charged the payment with an email.
 > * A different `TapToPay` instance charged the payment.
 >
-> `charge` throws this error when the Whop payment does not wait for a card. `message` gives the cause.
+> `charge` throws this error when the Whop payment does not wait for a card. `charge(paymentID:)` also throws it when the payment is not part of the account of the `TapToPay`. `message` gives the cause.
 
 > [accordion] requestFailed
 >
