@@ -25,6 +25,6 @@
 
 ## Related topics
 
-- [Retrieve Payout Account (Legacy API)](https://docs.whop.com/api-reference/legacy/payout-accounts/retrieve-payout-account.md)
 - [Retrieve Payout Method (Legacy API)](https://docs.whop.com/api-reference/legacy/payout-methods/retrieve-payout-method.md)
+- [Retrieve Payout Account (Legacy API)](https://docs.whop.com/api-reference/legacy/payout-accounts/retrieve-payout-account.md)
 - [Payouts API](https://docs.whop.com/api-reference/payouts/payout.md)

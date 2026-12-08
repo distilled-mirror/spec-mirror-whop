@@ -108,6 +108,11 @@ event, normalized to USD; events without a value contribute 0.
 
 Whop pixel-attributed add-to-cart events, last-click.
 
+**allows\_optimizations** `boolean` *required*
+
+Whether Whop's ads engine can add creatives and adjust targeting on this
+campaign.
+
 **budget\_amount** `number | null` *required*
 
 The campaign's budget in USD, which is what it is stored and billed in. `null`
@@ -582,6 +587,7 @@ Whop pixel-attributed view-content events, last-click.
 	],
 	"added_to_cart_value": 2100,
 	"added_to_carts": 42,
+	"allows_optimizations": true,
 	"budget_amount": 250,
 	"budget_amount_local": 250,
 	"budget_currency": "usd",

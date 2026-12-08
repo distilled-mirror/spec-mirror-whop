@@ -31,6 +31,7 @@ Use the Partner Referral Requests API to create referral links and send attribut
 | [Accept a partner referral request](https://docs.whop.com/api-reference/partner-referral-requests/accept-a-partner-referral-request.md) | POST `/partner_referral_requests/{id}/accept` |
 | [Cancel a partner referral request](https://docs.whop.com/api-reference/partner-referral-requests/cancel-a-partner-referral-request.md) | POST `/partner_referral_requests/{id}/cancel` |
 | [Decline a partner referral request](https://docs.whop.com/api-reference/partner-referral-requests/decline-a-partner-referral-request.md) | POST `/partner_referral_requests/{id}/decline` |
+| [Update a partner referral request](https://docs.whop.com/api-reference/partner-referral-requests/update-a-partner-referral-request.md) | PATCH `/partner_referral_requests/{id}` |
 
 ## Attributes
 
@@ -205,6 +206,11 @@ Maximum permitted redemptions, when limited.
 The partner's member record this referral was created for, prefixed `mber_`,
 when their role on that business is held on their member record. `null`
 otherwise.
+
+**name** `string | null` *required*
+
+Name of the referral link, up to 255 characters. `null` when the link has no
+name or the request is not a link.
 
 **partner** `object` *required*
 
@@ -404,6 +410,7 @@ The user an attribution request was sent to. Deprecated: requests to a user have
 	"status": "accepted",
 	"status_reason": null,
 	"code": null,
+	"name": null,
 	"max_redemptions": null,
 	"account": {
 		"id": "biz_xxxxxxxxxxxxxx",

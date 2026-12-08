@@ -550,6 +550,14 @@
       ]
     },
     {
+      "page": "https://docs.whop.com/api-reference/ai-chats/list-ai-chats",
+      "markdown": "https://docs.whop.com/api-reference/ai-chats/list-ai-chats.md",
+      "file": "api-reference/ai-chats/list-ai-chats.md",
+      "indexes": [
+        "sitemap"
+      ]
+    },
+    {
       "page": "https://docs.whop.com/api-reference/api-keys/api-key",
       "markdown": "https://docs.whop.com/api-reference/api-keys/api-key.md",
       "file": "api-reference/api-keys/api-key.md",
@@ -2537,14 +2545,6 @@
       "page": "https://docs.whop.com/api-reference/legacy/ai-chats/delete-ai-chat",
       "markdown": "https://docs.whop.com/api-reference/legacy/ai-chats/delete-ai-chat.md",
       "file": "api-reference/legacy/ai-chats/delete-ai-chat.md",
-      "indexes": [
-        "sitemap"
-      ]
-    },
-    {
-      "page": "https://docs.whop.com/api-reference/legacy/ai-chats/list-ai-chats",
-      "markdown": "https://docs.whop.com/api-reference/legacy/ai-chats/list-ai-chats.md",
-      "file": "api-reference/legacy/ai-chats/list-ai-chats.md",
       "indexes": [
         "sitemap"
       ]
@@ -5079,6 +5079,14 @@
       ]
     },
     {
+      "page": "https://docs.whop.com/api-reference/partner-referral-requests/update-a-partner-referral-request",
+      "markdown": "https://docs.whop.com/api-reference/partner-referral-requests/update-a-partner-referral-request.md",
+      "file": "api-reference/partner-referral-requests/update-a-partner-referral-request.md",
+      "indexes": [
+        "sitemap"
+      ]
+    },
+    {
       "page": "https://docs.whop.com/api-reference/partners/accept-a-cpa-offer",
       "markdown": "https://docs.whop.com/api-reference/partners/accept-a-cpa-offer.md",
       "file": "api-reference/partners/accept-a-cpa-offer.md",
@@ -5186,14 +5194,6 @@
       "page": "https://docs.whop.com/api-reference/payment-method-types/payment-method-type",
       "markdown": "https://docs.whop.com/api-reference/payment-method-types/payment-method-type.md",
       "file": "api-reference/payment-method-types/payment-method-type.md",
-      "indexes": [
-        "sitemap"
-      ]
-    },
-    {
-      "page": "https://docs.whop.com/api-reference/payment-method-types/request-card-present-onboarding",
-      "markdown": "https://docs.whop.com/api-reference/payment-method-types/request-card-present-onboarding.md",
-      "file": "api-reference/payment-method-types/request-card-present-onboarding.md",
       "indexes": [
         "sitemap"
       ]

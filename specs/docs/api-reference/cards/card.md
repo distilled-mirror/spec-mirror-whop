@@ -150,9 +150,9 @@ Total spend in the last 30 days, in cents.
 
 **status** `string | null` *required*
 
-The card status. `denied` means the issuer declined the cardholder, so the card will never be issued.
+The card status. `frozen` cards decline every purchase until unfrozen. `invited`, `pending` and `manual_review` mean the card is waiting for the cardholder to finish onboarding or review. `denied` means the issuer declined the cardholder, so the card will never be issued.
 
-Available options: `active`, `frozen`, `canceled`, `invited`, `denied`
+Available options: `active`, `frozen`, `canceled`, `invited`, `pending`, `manual_review`, `denied`
 
 **type** `string | null` *required*
 
@@ -205,5 +205,5 @@ Cardholder user ID, prefixed `user_`, when assigned.
 ## Related topics
 
 - [Card Transaction (Legacy API)](https://docs.whop.com/api-reference/legacy/card-transactions/card-transaction.md)
-- [Card Transaction Completed (Legacy API)](https://docs.whop.com/api-reference/legacy/card-transactions/card-transaction-completed.md)
-- [Card Transaction Updated (Legacy API)](https://docs.whop.com/api-reference/legacy/card-transactions/card-transaction-updated.md)
+- [Retrieve Card Transaction (Legacy API)](https://docs.whop.com/api-reference/legacy/card-transactions/retrieve-card-transaction.md)
+- [List Card Transactions (Legacy API)](https://docs.whop.com/api-reference/legacy/card-transactions/list-card-transactions.md)

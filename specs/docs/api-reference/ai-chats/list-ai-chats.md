@@ -13,25 +13,18 @@
 > API: send `Authorization: Bearer <API_KEY>` from your server only, and pin a dated version with the `Api-Version-Date` header. OpenAPI spec: https://api.whop.com/api/v1/openapi.json
 > Which API: build on the Current API, whose pages live under https://docs.whop.com/api-reference/ (start at https://docs.whop.com/api-reference/overview.md). Pages under /api-reference/legacy/ are the Legacy API. Use one only when https://docs.whop.com/api-reference/stability.md lists the resource as Legacy-only.
 
-# List AI Chats (Legacy API)
+# List AI Chats
 
 > Returns a paginated list of AI chat threads for the current authenticated user.
 
-> [!NOTE]
->
-> This page documents the Legacy API, which is still supported. Before you start a new integration, check [API Stability](https://docs.whop.com/api-reference/stability.md) to see whether a newer version of this resource exists.
-
-Required permissions:
-
-* `ai_chat:read`
 
 
 ## OpenAPI
 
-<!-- OpenAPI source: `get /ai_chats`, docs.whop.com/openapi/api-v1-stable.json (inlined by docs.whop.com; stripped on download; see specs/openapi.json) -->
+<!-- OpenAPI source: `get /ai_chats`, docs.whop.com/openapi/api-v1-native.json (inlined by docs.whop.com; stripped on download; see specs/openapi.json) -->
 
 ## Related topics
 
 - [Delete AI Chat (Legacy API)](https://docs.whop.com/api-reference/legacy/ai-chats/delete-ai-chat.md)
-- [AI Chat (Legacy API)](https://docs.whop.com/api-reference/legacy/ai-chats/ai-chat.md)
 - [Create AI Chat (Legacy API)](https://docs.whop.com/api-reference/legacy/ai-chats/create-ai-chat.md)
+- [AI Chat (Legacy API)](https://docs.whop.com/api-reference/legacy/ai-chats/ai-chat.md)

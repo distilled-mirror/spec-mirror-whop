@@ -50,6 +50,24 @@ When upgrading, review every entry after your current pin through your target ve
 
 The TypeScript SDK releases listed below use the API version in that entry by default. Overriding `apiVersionDate` changes the response version, but not the SDK types.
 
+**2026-12-08-1**
+
+Shipments take line items instead of a payment
+
+[Create shipment](https://docs.whop.com/api-reference/shipments/create-shipment.md) (`POST /shipments`) takes `tracking_number` and `line_items` instead of `payment_id`. `line_items` is required, and the payments come from the lines. All lines must be on paid payments of one order: one membership, or one payment without a membership. A request with `payment_id` is refused. [Update shipment](https://docs.whop.com/api-reference/shipments/update-shipment.md) takes `line_items` only from this version. A [shipment](https://docs.whop.com/api-reference/shipments/shipment) no longer returns `payment_id`. Read `payment_ids` and `membership_id` instead.
+
+**2026-12-08**
+
+Tap to Pay is turned on in account preferences
+
+Account preferences return `card_present_enabled`, which says whether Tap to Pay is on for the account. To turn it on, set `card_present_enabled` to `true` with [Update Account Preferences](https://docs.whop.com/api-reference/accounts/update-account-preferences.md). `POST /payment_method_types/card_present/onboarding` is deprecated and no longer listed in the API reference. It keeps responding for existing integrations, with a `Deprecation` header and a `Link` header to its successor on every response. [Retrieve Card Present onboarding](https://docs.whop.com/api-reference/payment-method-types/retrieve-card-present-onboarding.md) is unchanged.
+
+**2026-12-07**
+
+Account preferences report dispute insurance as an object
+
+Account preferences return `dispute_insurance`, an object with `enrolled` and `status` (`calibrating` or `active`), in place of the `dispute_insurance_status` string. Set `dispute_insurance.enrolled` to enroll an account or to leave. Earlier versions keep reading and writing `dispute_insurance_status`.
+
 **2026-12-04-3**
 
 Accounts report Capital history without an application

@@ -388,6 +388,16 @@ The payment methods the customer can choose from when paying through the invoice
 
 **payment\_method\_id** `string | null` *required*
 
+**pdf\_download\_url** `string | null` *required*
+
+A durable link that downloads this invoice as a PDF. Unlike a checkout link it
+keeps working after the invoice is paid, so you can share it with the customer
+for their records. The PDF shows the customer's name, email, and billing
+address, so anyone with the link can see them. Present once the invoice is
+issued, to team members who can read the customer's details. `null` while the
+invoice is a draft or when you cannot read those details. Also `null` on an
+unauthenticated read with the invoice or quote token.
+
 **quote** `object | null` *required*
 
 The quote this draft was emailed as: when it was sent and signed, its deposit, and the invoices that bill it. `null` until the draft is first sent with `send_as` set to `quote`. That send also sets the deposit, so an invoice without a quote has no deposit.
@@ -707,6 +717,7 @@ Available options: `estimated`, `final`
 		"display_decimals": 2
 	},
 	"checkout_link": "https://whop.com/checkout/pay_xxxxxxxxxxxxxx",
+	"pdf_download_url": "https://whop.com/api/invoice_pdf/?invoiceToken=xxxxxxxxxxxxxx",
 	"line_items": [
 		{
 			"id": "li_xxxxxxxxxxxxxx",

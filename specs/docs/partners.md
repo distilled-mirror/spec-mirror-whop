@@ -49,6 +49,8 @@ After signup, check the referred user, the business owner, and the referral rela
 
 If the business already has a Whop account, use post-onboarding attribution: add its business ID or link in your partners dashboard, and the owner accepts the request in their business settings. Creating another account or using a different link doesn't change who it's attributed to.
 
+Requests only work for businesses created in the last 120 days. You can't request a business older than that.
+
 For step-by-step referral links and invitations, see [Refer a business](https://docs.whop.com/refer-businesses-to-whop.md).
 
 ## Payments and financing

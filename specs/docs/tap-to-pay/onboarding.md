@@ -38,7 +38,7 @@ Most integrations do a readiness check when the payment screen opens. If the ans
 
 > [tab] On your server
 >
-> Call [Retrieve Card Present onboarding](https://docs.whop.com/api-reference/payment-method-types/retrieve-card-present-onboarding.md) with `platform=ios`. The API key or token must have `payment:basic:read` on the account.
+> Read `capabilities.accept_card_present_payments` on [Retrieve Account](https://docs.whop.com/api-reference/accounts/retrieve-account.md) for the account-wide status. This field requires `company:balance:read`. For the status on iPhone and the supported countries, call [Retrieve Card Present onboarding](https://docs.whop.com/api-reference/payment-method-types/retrieve-card-present-onboarding.md) with `platform=ios`. The API key or token must have `payment:basic:read` on the account.
 >
 > ```bash theme={null}
 > curl "https://api.whop.com/api/v1/payment_method_types/card_present/onboarding?account_id=biz_xxxxxxxxxxxxx&platform=ios" \
@@ -63,16 +63,16 @@ Most integrations do a readiness check when the payment screen opens. If the ans
 
 ## Turn it on
 
-Call [Request Card Present onboarding](https://docs.whop.com/api-reference/payment-method-types/request-card-present-onboarding.md) (`POST /payment_method_types/card_present/onboarding`) from your server with the account and the platform. The API key must have `payout:account:update` on the account:
+From your server, set `card_present_enabled` to `true` with [Update Account Preferences](https://docs.whop.com/api-reference/accounts/update-account-preferences.md). The API key must have `payout:account:update` on the account.
 
 ```bash theme={null}
-curl -X POST https://api.whop.com/api/v1/payment_method_types/card_present/onboarding \
+curl -X PATCH https://api.whop.com/api/v1/accounts/biz_xxxxxxxxxxxxx/preferences \
   -H "Authorization: Bearer $WHOP_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{ "account_id": "biz_xxxxxxxxxxxxx", "platform": "ios" }'
+  -d '{ "card_present_enabled": true }'
 ```
 
-The response is the same onboarding object as the readiness check, with the new `status` of the account. If the account was `needs_onboarding`, the new status is `active` or `pending`.
+The response is the account preferences, with `card_present_enabled` set to `true`. Then do the readiness check again. If the account was `needs_onboarding`, the new status is `active` or `pending`. If Tap to Pay is already on, the call changes nothing.
 
 > [!NOTE]
 >

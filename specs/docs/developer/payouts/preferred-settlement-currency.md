@@ -21,8 +21,8 @@ Set a preferred settlement currency to put all new revenue into one balance. Who
 
 | | Original currency (default) | Preferred settlement currency |
 | - | - | - |
-| **Where a sale settles** | A balance in the plan's currency | A balance in the currency you choose |
-| **Balances to manage** | One for each plan currency | One |
+| **Where a sale settles** | A balance in the variant's currency | A balance in the currency you choose |
+| **Balances to manage** | One for each variant currency | One |
 | **Extra fee** | None | 0.5% on each converted sale |
 
 ## Choose a currency
@@ -98,11 +98,11 @@ A change applies only to new sales. Money already in your balances stays in its 
 
 ## Know which sales convert
 
-A sale converts when its plan's currency isn't your preferred currency. The currency that the buyer pays in doesn't change this.
+A sale converts when its variant's currency isn't your preferred currency. The currency that the buyer pays in doesn't change this.
 
 These sales never convert:
 
-* Sales on plans already in your preferred currency.
+* Sales on variants already in your preferred currency.
 * App Store purchases. Apple pays them in USD.
 * Sales that settle outside your Whop balance, such as sales through a Stripe account that you connected.
 
@@ -112,13 +112,13 @@ Whop sets the exchange rate when the buyer pays and stores it on the payment. Th
 
 Each converted sale has a 0.5% fee. Your usual fees also apply. The payment shows the 0.5% on the **Currency conversion** line.
 
-Whop doesn't charge the 0.5% when the buyer pays in a currency other than the plan's. [Adaptive pricing](https://docs.whop.com/payments-and-billing/fees/adaptive-pricing.md) already charges for that conversion at checkout.
+Whop doesn't charge the 0.5% when the buyer pays in a currency other than the variant's. [Adaptive pricing](https://docs.whop.com/payments-and-billing/fees/adaptive-pricing.md) already charges for that conversion at checkout.
 
 These examples use USD as the preferred currency:
 
-| Plan currency | Buyer pays in | Settles in | 0.5% fee |
+| Variant currency | Buyer pays in | Settles in | 0.5% fee |
 | - | - | - | - |
-| USD | USD or EUR | USD | No. The plan is already in USD. |
+| USD | USD or EUR | USD | No. The variant is already in USD. |
 | GBP | GBP | USD | Yes |
 | GBP | EUR or USD | USD | No. The buyer paid in another currency. |
 | MXN | MXN | USD | Yes |
@@ -137,7 +137,7 @@ The setting applies only to the account that sets it. A subaccount doesn't get i
 
 Your application fees follow your setting. Whop converts each fee into your currency at the exchange rate on the day of the sale. The subaccount's share follows the subaccount's setting.
 
-Whop charges you 0.5% on a converted application fee. Whop doesn't charge the 0.5% when the sale's plan is already in your currency.
+Whop charges you 0.5% on a converted application fee. Whop doesn't charge the 0.5% when the sale's variant is already in your currency.
 
 ## Read amounts on a payment
 

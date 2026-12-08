@@ -27,4 +27,4 @@
 
 - [Resolution Center Cases API](https://docs.whop.com/api-reference/resolution-center-cases/resolution-center-case.md)
 - [Whop CLI Commands](https://docs.whop.com/cli/commands.md)
-- [Deny a Case](https://docs.whop.com/api-reference/resolution-center-cases/deny-a-case.md)
+- [Appeal a Case](https://docs.whop.com/api-reference/resolution-center-cases/appeal-a-case.md)

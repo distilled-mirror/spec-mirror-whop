@@ -30,4 +30,4 @@ Required permissions:
 
 - [Update Variant](https://docs.whop.com/api-reference/variants/update-variant.md)
 - [Product updated](https://docs.whop.com/api-reference/products/product-updated.md)
-- [Dispute updated](https://docs.whop.com/api-reference/disputes/dispute-updated.md)
+- [Shipment updated](https://docs.whop.com/api-reference/shipments/shipment-updated.md)

@@ -27,4 +27,4 @@
 
 - [Retrieve Product (Legacy API)](https://docs.whop.com/api-reference/legacy/products/retrieve-product.md)
 - [Products API](https://docs.whop.com/api-reference/products/product.md)
-- [Retrieve Review](https://docs.whop.com/api-reference/reviews/retrieve-review.md)
+- [Retrieve Shipment](https://docs.whop.com/api-reference/shipments/retrieve-shipment.md)

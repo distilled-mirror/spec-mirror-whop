@@ -15,9 +15,11 @@
 
 # Shipments API
 
-> A Shipment attaches a carrier tracking number to a payment and follows the package from label creation to delivery, exposing the current delivery status and a customer-facing tracking URL.
+> A Shipment is one parcel with a carrier tracking number. It carries line items from the payments of one order.
 
-Use the Shipments API to list an account's shipments, retrieve one by its ID or the payment it fulfills, attach a tracking number to a payment, and update the tracking number on an existing shipment.
+It follows the package from label creation to delivery, with the delivery status and a tracking URL for the customer.
+
+Use the Shipments API to list an account's shipments and retrieve one by its ID or by a payment it carries. You can also ship line items with a tracking number, and change a shipment's tracking number or contents.
 
 ## Endpoints
 
@@ -74,9 +76,52 @@ Carrier scan history for this shipment, oldest scan first. Empty until the carri
 
 The datetime the shipment was created (ISO 8601).
 
-**payment\_id** `string` *required*
+**line\_items** `object[]` *required*
 
-The payment this shipment fulfills, prefixed `pay_`.
+The items this parcel carries, with the units of each. Empty for a shipment that carries no recorded items.
+
+> [accordion] Properties
+>
+> **id** `string` *required*
+>
+> Shipment line item ID, prefixed `li_`.
+>
+> **label** `string | null` *required*
+>
+> The item's name as shown at checkout.
+>
+> **product\_id** `string | null` *required*
+>
+> The product the variant belongs to, prefixed `prod_`. Null for a variant with
+> no product.
+>
+> **product\_title** `string | null` *required*
+>
+> The product's current title, or `null` when the item has no product.
+>
+> **quantity** `number` *required*
+>
+> How many units of the line this parcel carries.
+>
+> **variant\_id** `string | null` *required*
+>
+> The variant this parcel carries, prefixed `plan_`. It names the line of the
+> shipment's payment that this parcel fulfills. Null when the variant has since
+> been deleted.
+>
+> **variant\_title** `string | null` *required*
+>
+> The variant's current title, or `null` when the variant has been deleted or has no title.
+
+**membership\_id** `string | null` *required*
+
+The membership of the order this parcel ships, prefixed `mem_`. `null` when
+the payment has no membership.
+
+**payment\_ids** `string[]` *required*
+
+Every payment this parcel carries, each prefixed `pay_`. The first is the
+payment the parcel was created on, and the rest follow oldest first.
 
 **product** `object | null` *required*
 
@@ -119,12 +164,24 @@ The datetime the shipment was last updated (ISO 8601).
 {
 	"id": "ship_xxxxxxxxxxxxxx",
 	"account_id": "biz_xxxxxxxxxxxxxx",
-	"payment_id": "pay_xxxxxxxxxxxxxx",
+	"membership_id": "mem_xxxxxxxxxxxxxx",
+	"payment_ids": ["pay_xxxxxxxxxxxxxx"],
 	"product": {
 		"id": "prod_xxxxxxxxxxxxxx",
 		"title": "Ceramic Coating Package",
 		"image_url": "https://img.whop.com/ceramic-coating-package.png"
 	},
+	"line_items": [
+		{
+			"id": "li_xxxxxxxxxxxxxx",
+			"variant_id": "plan_xxxxxxxxxxxxx",
+			"variant_title": "Monthly",
+			"product_id": "prod_xxxxxxxxxxxxx",
+			"product_title": "Ceramic Coating Package",
+			"label": "Ceramic Coating Package",
+			"quantity": 1
+		}
+	],
 	"carrier": "ups",
 	"tracking_number": "1Z999AA10123456784",
 	"tracking_url": "https://track.aftership.com/xxxxxxxxxxxxxxxxxx",

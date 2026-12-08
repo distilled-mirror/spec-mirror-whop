@@ -15,7 +15,7 @@
 
 # Update Shipment
 
-> Updates a shipment's tracking number and re-tracks it with the carrier, up to 50 orders per tracking number.
+> Updates a shipment's tracking number or contents. A new tracking number re-tracks the shipment with the carrier. It is refused when another shipment of the same order already has that number. One tracking number can cover up to 50 orders. Pass `line_items` to replace what the box carries.
 
 
 
@@ -26,5 +26,5 @@
 ## Related topics
 
 - [Shipments API](https://docs.whop.com/api-reference/shipments/shipment.md)
+- [API Versions](https://docs.whop.com/developer/api/versioning.md)
 - [Shipment updated](https://docs.whop.com/api-reference/shipments/shipment-updated.md)
-- [Shipment Updated (Legacy API)](https://docs.whop.com/api-reference/legacy/shipments/shipment-updated.md)

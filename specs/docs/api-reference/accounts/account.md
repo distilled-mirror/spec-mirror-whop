@@ -399,6 +399,12 @@ Payment rails enabled for this account, each `active`, `inactive`, or `pending` 
 >
 > Available options: `active`, `inactive`, `pending`
 >
+> **accept\_card\_present\_payments** `string` *required*
+>
+> In-person card payments with Tap to Pay. Use the Tap to Pay readiness check for the status on a specific platform.
+>
+> Available options: `active`, `inactive`, `pending`
+>
 > **bank\_deposit** `string` *required*
 >
 > Deposits by bank wire or ACH to the account's virtual bank account
@@ -1036,6 +1042,23 @@ Payment health controls currently applied to the account. Computed only on `retr
 > **dispute\_alert\_fee\_usd** `number | null` *required*
 >
 > Fee charged for each dispute alert in USD. `null` when unavailable.
+>
+> **dispute\_insurance** `object | null` *required*
+>
+> The account's dispute insurance. Enroll or leave with `dispute_insurance` on `PATCH /accounts/\{id}/preferences`. `null` when dispute insurance is not available to the account.
+>
+> > [accordion] Properties
+> >
+> > **enrolled** `boolean` *required*
+> >
+> > Whether the account is enrolled in dispute insurance. While it is, Whop sends
+> > the account's card payments to an insurer for fraud review.
+> >
+> > **status** `string | null` *required*
+> >
+> > Whether fraud disputes on the account's payments are covered yet. `calibrating`: the insurer is learning the account's payments after it enrolled, so no fraud dispute is covered yet. `active`: a fraud dispute is covered when the insurer approved its payment. Whop moves the account from `calibrating` to `active`. `null` when the account is not enrolled.
+> >
+> > Available options: `calibrating`, `active`
 >
 > **enforce\_3ds** `boolean` *required*
 >
@@ -2892,6 +2915,7 @@ turns Whop Partner mode on by sending `whop_partner_enabled: true` on update.
 	"collect_vat_id": false,
 	"capabilities": {
 		"accept_card_payments": "active",
+		"accept_card_present_payments": "inactive",
 		"accept_bank_payments": "active",
 		"accept_bnpl_payments": "inactive",
 		"standard_payout": "inactive",
@@ -2924,6 +2948,7 @@ turns Whop Partner mode on by sending `whop_partner_enabled: true` on update.
 		"enforce_3ds": false,
 		"restricted_payment_methods": [],
 		"payment_method_warnings": [],
+		"dispute_insurance": null,
 		"reserve": {
 			"percentage": null,
 			"hold_period_days": 90

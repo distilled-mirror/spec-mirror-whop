@@ -314,5 +314,5 @@ Always `null` for feature flags, which simply evaluate to disabled once ended.
 ## Related topics
 
 - [Evaluate Experiments](https://docs.whop.com/api-reference/experiments/evaluate-experiments.md)
-- [Pause Experiment](https://docs.whop.com/api-reference/experiments/pause-experiment.md)
 - [API Versions](https://docs.whop.com/developer/api/versioning.md)
+- [Pause Experiment](https://docs.whop.com/api-reference/experiments/pause-experiment.md)

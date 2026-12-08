@@ -27,4 +27,4 @@
 
 - [CheckoutSession](https://docs.whop.com/elements/latest/checkout/checkoutSession.md)
 - [Checkout](https://docs.whop.com/elements/latest/checkout/overview.md)
-- [Update Webhook (Legacy API)](https://docs.whop.com/api-reference/legacy/webhooks/update-webhook.md)
+- [Update Webhook](https://docs.whop.com/api-reference/webhooks/update-webhook.md)

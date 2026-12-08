@@ -34,4 +34,4 @@ Required permissions:
 
 - [List Shipments (Legacy API)](https://docs.whop.com/api-reference/legacy/shipments/list-shipments.md)
 - [List Products (Legacy API)](https://docs.whop.com/api-reference/legacy/products/list-products.md)
-- [List Affiliates (Legacy API)](https://docs.whop.com/api-reference/legacy/affiliates/list-affiliates.md)
+- [List Reviews (Legacy API)](https://docs.whop.com/api-reference/legacy/reviews/list-reviews.md)

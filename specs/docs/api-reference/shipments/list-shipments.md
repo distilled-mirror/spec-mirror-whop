@@ -27,4 +27,4 @@
 
 - [List Shipments (Legacy API)](https://docs.whop.com/api-reference/legacy/shipments/list-shipments.md)
 - [Shipments API](https://docs.whop.com/api-reference/shipments/shipment.md)
-- [List Payments (Legacy API)](https://docs.whop.com/api-reference/legacy/payments/list-payments.md)
+- [Create Shipment](https://docs.whop.com/api-reference/shipments/create-shipment.md)

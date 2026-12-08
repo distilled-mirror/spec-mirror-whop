@@ -22,9 +22,3 @@
 ## OpenAPI
 
 <!-- OpenAPI source: `patch /disputes/{id}`, docs.whop.com/openapi/api-v1-native.json (inlined by docs.whop.com; stripped on download; see specs/openapi.json) -->
-
-## Related topics
-
-- [Disputes API](https://docs.whop.com/api-reference/disputes/dispute.md)
-- [Dispute updated](https://docs.whop.com/api-reference/disputes/dispute-updated.md)
-- [Refunds and Disputes](https://docs.whop.com/developer/guides/refunds-and-disputes.md)

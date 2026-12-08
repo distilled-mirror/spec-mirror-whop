@@ -7,7 +7,7 @@
         "name": "Api-Version-Date",
         "required": false,
         "schema": {
-          "example": "2026-12-04-3",
+          "example": "2026-12-08-1",
           "type": "string"
         }
       },
@@ -41,12 +41,23 @@
         }
       },
       "StatsBreakdownByQuery": {
-        "description": "Property that splits the answer into one row for each value, such as `source`. Each metric must have the property. A property also filters the answer: pass its key with a comma-separated list of values.\n\n| Property | Description |\n| --- | --- |\n| `account_country` | Country of the account. |\n| `business_type` | Business type of the account, such as `education`. |\n| `category` | Category of the ledger line, such as `application_fee`. |\n| `customer_country` | Country of the customer who paid. |\n| `daily_budget_band` | Band of the daily budget of the ad campaign that spent, in US dollars, such as `100_250` or `no_daily_budget`. |\n| `industry_type` | Industry type of the account. Each industry type is in one business type. |\n| `member` | Member of the team of a partner organization, prefixed `mber_`. |\n| `metadata_key` | Key in the metadata of the records that a metric counts, such as members. |\n| `product_category` | Category of the product that was sold. |\n| `source` | Kind of money movement, such as `payments`, `withdrawals` or `card_spend`. |",
+        "description": "Property that splits the answer into one row for each value, such as `source`. Each metric must have the property. A property also filters the answer: pass its key with a comma-separated list of values.\n\n| Property | Description |\n| --- | --- |\n| `account` | Business that the figures came from, prefixed `biz_`. Figures of users, and figures that came from no business, have no account. |\n| `account_country` | Country of the account. |\n| `business_type` | Business type of the account, such as `education`. |\n| `category` | Category of the ledger line, such as `application_fee`. |\n| `customer_country` | Country of the customer who paid. |\n| `daily_budget_band` | Band of the daily budget of the ad campaign that spent, in US dollars, such as `100_250` or `no_daily_budget`. |\n| `industry_type` | Industry type of the account. Each industry type is in one business type. |\n| `member` | Member of the team of a partner organization, prefixed `mber_`. |\n| `metadata_key` | Key in the metadata of the records that a metric counts, such as members. |\n| `product_category` | Category of the product that was sold. |\n| `source` | Kind of money movement, such as `payments`, `withdrawals` or `card_spend`. |\n| `status` | Status of the records a metric counts, such as `pending` or `completed`. |\n| `tier` | Partner tier of a payout: `first`, `second`, `blueprint` or `deal_participants`. |",
         "in": "query",
         "name": "breakdown_by",
         "required": false,
         "schema": {
           "type": "string"
+        }
+      },
+      "StatsBreakdownLimitQuery": {
+        "description": "With `breakdown_by`, how many values keep a row of their own: the largest by the metric over the period, from 1 to 500. The rest are summed into one more row, whose property has a `null` `id`. Takes one metric and no `compare_to`.",
+        "in": "query",
+        "name": "breakdown_limit",
+        "required": false,
+        "schema": {
+          "maximum": 500,
+          "minimum": 1,
+          "type": "integer"
         }
       },
       "StatsCompareToQuery": {
@@ -72,7 +83,7 @@
         }
       },
       "StatsMetricsQuery": {
-        "description": "Comma-separated keys of 1 to 10 metrics. List the metrics with `GET /stats`.\n\n| Metric | Description |\n| --- | --- |\n| `ad_spend_usd` | Ad spend in US dollars, as each business is charged it. With mode=global, across Whop. |\n| `gmv_usd` | Gross merchandise value in US dollars, from the ledger. It counts payments into the balance of a business and passthrough GMV, less reversals. With mode=global or mode=public, across Whop. Without a mode, of the account named. |\n| `gross_profit_usd` | Whop's gross profit in US dollars, from the ledger. It is Whop's income less its costs, without FX gains and losses. A cost counts when its payment settles, so the last few days are too high until their costs count. With mode=global, across Whop. With mode=partners and account_id, of the businesses that the team of that partner organization referred. It counts each referred business from the UTC day the organization first referred it, also after the referral expires. |\n| `income_usd` | Whop's own income in US dollars, from the ledger. It is the signed sum of the ledger lines that Whop books as income. With mode=global, across Whop. With mode=partners and account_id, of the businesses that the team of that partner organization referred. It counts each referred business from the UTC day the organization first referred it, also after the referral expires. |\n| `member_count` | Number of members of the account, without drafted members. By `metadata_key`, the number of the account's newest 50,000 members that have each metadata key, for at most 500 keys. Filtered by `metadata_key`, the number of those newest members that have at least one of the keys. |\n| `network_volume_usd` | Network volume in US dollars. With mode=global, across Whop. With mode=platforms and account_id, of the connected accounts of that platform. With mode=partners and account_id, of the businesses that the team of that partner organization referred. It counts each referred business from the UTC day the organization first referred it, also after the referral expires. Without a mode, of the account named. |",
+        "description": "Comma-separated keys of 1 to 10 metrics. List the metrics with `GET /stats`.\n\n| Metric | Description |\n| --- | --- |\n| `ad_spend_usd` | Ad spend in US dollars, as each business is charged it. With mode=global, across Whop. |\n| `gmv_usd` | Gross merchandise value in US dollars, from the ledger. It counts payments into the balance of a business and passthrough GMV, less reversals. With mode=global or mode=public, across Whop. Without a mode, of the account named. |\n| `gross_profit_usd` | Whop's gross profit in US dollars, from the ledger. It is Whop's income less its costs, without FX gains and losses. A cost counts when its payment settles, so the last few days are too high until their costs count. With mode=global, across Whop. With mode=partners and account_id, of the businesses that the team of that partner organization referred. It counts each referred business from the UTC day the organization first referred it, also after the referral expires. |\n| `income_usd` | Whop's own income in US dollars, from the ledger. It is the signed sum of the ledger lines that Whop books as income. With mode=global, across Whop. With mode=partners and account_id, of the businesses that the team of that partner organization referred. It counts each referred business from the UTC day the organization first referred it, also after the referral expires. |\n| `member_count` | Number of members of the account, without drafted members. By `metadata_key`, the number of the account's newest 50,000 members that have each metadata key, for at most 500 keys. Filtered by `metadata_key`, the number of those newest members that have at least one of the keys. |\n| `network_volume_usd` | Network volume in US dollars. With mode=global, across Whop. With mode=platforms and account_id, of the connected accounts of that platform. With mode=partners and account_id, of the businesses that the team of that partner organization referred. It counts each referred business from the UTC day the organization first referred it, also after the referral expires. Without a mode, of the account named. |\n| `partners_payouts_usd` | What partners are paid on businesses' sales and other income, in US dollars, at the time each payout was created. A payout counts at its projected amount until it settles, then at the amount paid. It counts first tier, second tier, blueprint and deal participant payouts that are awaiting settlement, pending or completed, commission advances included. With mode=global, across Whop. With mode=partners and account_id, the payouts credited to that partner organization, each under the business it was earned on or that business's parent. |",
         "in": "query",
         "name": "metrics",
         "required": true,
@@ -1282,6 +1293,16 @@
             "example": "active",
             "type": "string"
           },
+          "accept_card_present_payments": {
+            "description": "In-person card payments with Tap to Pay. Use the Tap to Pay readiness check for the status on a specific platform.",
+            "enum": [
+              "active",
+              "inactive",
+              "pending"
+            ],
+            "example": "inactive",
+            "type": "string"
+          },
           "bank_deposit": {
             "description": "Deposits by bank wire or ACH to the account's virtual bank account",
             "enum": [
@@ -1375,6 +1396,7 @@
         },
         "required": [
           "accept_card_payments",
+          "accept_card_present_payments",
           "accept_bank_payments",
           "accept_bnpl_payments",
           "standard_payout",
@@ -1695,6 +1717,32 @@
         "required": [
           "threshold_usd",
           "locked"
+        ],
+        "type": "object"
+      },
+      "AccountDisputeInsurance": {
+        "properties": {
+          "enrolled": {
+            "description": "Whether the account is enrolled in dispute insurance. While it is, Whop sends the account's card payments to an insurer for fraud review.",
+            "type": "boolean"
+          },
+          "status": {
+            "description": "Whether fraud disputes on the account's payments are covered yet. `calibrating`: the insurer is learning the account's payments after it enrolled, so no fraud dispute is covered yet. `active`: a fraud dispute is covered when the insurer approved its payment. Whop moves the account from `calibrating` to `active`. `null` when the account is not enrolled.",
+            "enum": [
+              "calibrating",
+              "active",
+              null
+            ],
+            "example": "calibrating",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "enrolled",
+          "status"
         ],
         "type": "object"
       },
@@ -4068,6 +4116,17 @@
               "null"
             ]
           },
+          "dispute_insurance": {
+            "description": "The account's dispute insurance. Enroll or leave with `dispute_insurance` on `PATCH /accounts/{id}/preferences`. `null` when dispute insurance is not available to the account.",
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/AccountDisputeInsurance"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "enforce_3ds": {
             "description": "Whether 3-D Secure is forced on every card payment at checkout. The account cannot bypass it while set.",
             "example": false,
@@ -4196,7 +4255,8 @@
           "undated_pending_reason",
           "enforce_3ds",
           "restricted_payment_methods",
-          "payment_method_warnings"
+          "payment_method_warnings",
+          "dispute_insurance"
         ],
         "type": "object"
       },
@@ -4249,6 +4309,10 @@
             "description": "Whether Whop emails members when their membership is canceled or terminated. `true` by default. Set it to `false` to stop these emails while keeping the account's other customer emails. They also stop while the account's `send_customer_emails` is `false`.",
             "type": "boolean"
           },
+          "card_present_enabled": {
+            "description": "Whether Tap to Pay is on for the account. Set it to `true` to turn it on. Whop first checks the payment account that the account collects on, and returns an error when the account cannot take in-person payments. It can stay `false` when Whop does not offer Tap to Pay to the account. Setting it to `false` is not supported and returns a `400`. Read `capabilities.accept_card_present_payments` on the account for the status of in-person payments.",
+            "type": "boolean"
+          },
           "card_surcharge": {
             "$ref": "#/components/schemas/CardSurchargePreferences",
             "description": "The card surcharge a point of sale adds to credit card payments. Debit and prepaid cards never pay it."
@@ -4294,6 +4358,17 @@
           "dispute_fighter_enabled": {
             "description": "Whether Whop assembles and files the evidence response when this account's payments are disputed. Off by default; enabling it also opts the account into the success fee charged only on disputes it wins.",
             "type": "boolean"
+          },
+          "dispute_insurance": {
+            "description": "The account's dispute insurance. Set `enrolled` to `true` to enroll the account and accept the dispute insurance fee on each payment. Whop then sends the account's card payments to an insurer for fraud review. Set `enrolled` to `false` to leave: Whop stops sending the account's payments to the insurer, and payments made after that are not covered. `null` when dispute insurance is not available to the account.",
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/AccountDisputeInsurance"
+              },
+              {
+                "type": "null"
+              }
+            ]
           },
           "economic_intelligence": {
             "description": "Whether Economic Intelligence is on for the account. It turns off automatically at `economic_intelligence_ends_at`. While it is off, the account can't activate an experiment or run a recommendation.",
@@ -4441,6 +4516,7 @@
           "cards_notifications",
           "covers_subaccount_negative_balances",
           "dispute_fighter_enabled",
+          "dispute_insurance",
           "feedback_options",
           "economic_intelligence",
           "economic_intelligence_auto_renew",
@@ -4462,6 +4538,7 @@
           "customer_tracking",
           "off_session_payment_rules",
           "card_surcharge",
+          "card_present_enabled",
           "apple_iap_fee_payer",
           "affiliate_program",
           "dispute_alert_auto_refund_threshold_usd",
@@ -5850,6 +5927,11 @@
             "example": 165,
             "type": "number"
           },
+          "allows_optimizations": {
+            "description": "Whether Whop's ads engine can add creatives and adjust targeting on this campaign.",
+            "example": false,
+            "type": "boolean"
+          },
           "budget_amount": {
             "description": "The campaign's budget in USD, which is what it is stored and billed in. `null` when each ad group sets its own budget instead.",
             "example": 50,
@@ -6406,6 +6488,7 @@
           "updated_at",
           "account",
           "account_ads_certifications",
+          "allows_optimizations",
           "target_cost_per_result",
           "target_result_event",
           "issues"
@@ -7915,7 +7998,7 @@
             ]
           },
           "external_id": {
-            "description": "The pixel's ID on the ad platform: a Meta pixel or dataset ID, TikTok pixel code, Google Ads customer ID, or Thrad tag ID.",
+            "description": "The pixel's ID on Meta, TikTok, Google, Thrad, AppLovin, Taboola, or NewsBreak.",
             "example": "111222001",
             "type": "string"
           },
@@ -7938,7 +8021,10 @@
               "meta",
               "tiktok",
               "google",
-              "thrad"
+              "thrad",
+              "applovin",
+              "taboola",
+              "newsbreak"
             ],
             "example": "meta",
             "type": "string"
@@ -8046,6 +8132,13 @@
             "example": "ad_xxxxxxxxxxxxxx",
             "type": "string"
           },
+          "breakdowns": {
+            "items": {
+              "$ref": "#/components/schemas/AdStatBreakdown",
+              "description": "The ad's hour split by each dimension reported for it. A dimension's values can add up to less than the hour's totals. Empty for an hour that repeats when the campaign's reporting time zone sets its clocks back."
+            },
+            "type": "array"
+          },
           "clicks": {
             "description": "Always 0. Whop stores no clicks for a runner's hour: an ad's clicks are its Whop pixel page views, counted when its stats are shown.",
             "example": 0,
@@ -8073,7 +8166,46 @@
           "hour_started_at",
           "spend",
           "impressions",
-          "clicks"
+          "clicks",
+          "breakdowns"
+        ],
+        "type": "object"
+      },
+      "AdStatBreakdown": {
+        "properties": {
+          "dimension": {
+            "description": "What the hour is broken down by.",
+            "enum": [
+              "age",
+              "gender",
+              "country",
+              "device",
+              "operating_system",
+              "placement"
+            ],
+            "example": "gender",
+            "type": "string"
+          },
+          "impressions": {
+            "description": "The impressions recorded for this value in the hour.",
+            "example": 2400,
+            "type": "integer"
+          },
+          "spend": {
+            "$ref": "#/components/schemas/Money",
+            "description": "The spend recorded for this value in the hour, exactly as reported."
+          },
+          "value": {
+            "description": "The dimension's value, from Whop's list for that dimension. A country is its ISO 3166-1 alpha-2 code.",
+            "example": "male",
+            "type": "string"
+          }
+        },
+        "required": [
+          "dimension",
+          "value",
+          "spend",
+          "impressions"
         ],
         "type": "object"
       },
@@ -8568,10 +8700,10 @@
           "automation_editor",
           "customer_agent"
         ],
+        "example": "general",
         "type": "string"
       },
       "AiChatListItem": {
-        "description": "An AI-powered chat conversation belonging to a user, with optional scheduled automation.",
         "properties": {
           "agent_identifier": {
             "$ref": "#/components/schemas/AiChatAgentIdentifiers",
@@ -8579,23 +8711,23 @@
           },
           "blended_token_usage": {
             "description": "The total number of tokens consumed across all messages in this conversation.",
-            "example": "123.45",
+            "example": "1200",
             "type": "string"
           },
           "created_at": {
             "description": "The datetime the ai chat was created.",
-            "example": "2023-12-01T05:00:00.401Z",
+            "example": "2026-01-01T12:00:00.000Z",
             "format": "date-time",
             "type": "string"
           },
           "id": {
             "description": "The unique identifier for the ai chat.",
-            "example": "aich_xxxxxxxxxxxxx",
+            "example": "aich_xxxxxxxxxxxxxx",
             "type": "string"
           },
           "last_message_at": {
             "description": "The timestamp of the most recent message in this conversation. Null if no messages have been sent yet.",
-            "example": "2023-12-01T05:00:00.401Z",
+            "example": "2026-01-01T12:00:00.000Z",
             "format": "date-time",
             "type": [
               "string",
@@ -8604,7 +8736,7 @@
           },
           "message_count": {
             "description": "The total number of messages exchanged in this conversation.",
-            "example": 42,
+            "example": 4,
             "type": "integer"
           },
           "notification_preference": {
@@ -8613,7 +8745,7 @@
           },
           "title": {
             "description": "A short descriptive title for this AI chat conversation. Null if no title has been set.",
-            "example": "Weekly Revenue Analysis",
+            "example": "Refund help",
             "type": [
               "string",
               "null"
@@ -8621,23 +8753,13 @@
           },
           "updated_at": {
             "description": "The datetime the ai chat was last updated.",
-            "example": "2023-12-01T05:00:00.401Z",
+            "example": "2026-01-01T12:00:00.000Z",
             "format": "date-time",
             "type": "string"
           },
           "user": {
-            "description": "The user who owns this AI chat conversation.",
-            "properties": {
-              "id": {
-                "description": "The unique identifier for the user.",
-                "example": "user_xxxxxxxxxxxxx",
-                "type": "string"
-              }
-            },
-            "required": [
-              "id"
-            ],
-            "type": "object"
+            "$ref": "#/components/schemas/AiChatListItemUser",
+            "description": "The user who owns this AI chat conversation."
           }
         },
         "required": [
@@ -8651,6 +8773,19 @@
           "updated_at",
           "last_message_at",
           "user"
+        ],
+        "type": "object"
+      },
+      "AiChatListItemUser": {
+        "properties": {
+          "id": {
+            "description": "The unique identifier for the user.",
+            "example": "user_xxxxxxxxxxxxxx",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id"
         ],
         "type": "object"
       },
@@ -8669,6 +8804,7 @@
           "all",
           "none"
         ],
+        "example": "all",
         "type": "string"
       },
       "ApiKey": {
@@ -8806,9 +8942,12 @@
               "2026-12-04",
               "2026-12-04-1",
               "2026-12-04-2",
-              "2026-12-04-3"
+              "2026-12-04-3",
+              "2026-12-07",
+              "2026-12-08",
+              "2026-12-08-1"
             ],
-            "example": "2026-12-04-3",
+            "example": "2026-12-08-1",
             "type": "string"
           },
           "created_at": {
@@ -26004,6 +26143,14 @@
               "null"
             ]
           },
+          "pdf_download_url": {
+            "description": "A durable link that downloads this invoice as a PDF. Unlike a checkout link it keeps working after the invoice is paid, so you can share it with the customer for their records. The PDF shows the customer's name, email, and billing address, so anyone with the link can see them. Present once the invoice is issued, to team members who can read the customer's details. `null` while the invoice is a draft or when you cannot read those details. Also `null` on an unauthenticated read with the invoice or quote token.",
+            "example": "https://whop.com/api/invoice_pdf/",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
           "quote": {
             "description": "The quote this draft was emailed as: when it was sent and signed, its deposit, and the invoices that bill it. `null` until the draft is first sent with `send_as` set to `quote`. That send also sets the deposit, so an invoice without a quote has no deposit.",
             "oneOf": [
@@ -26148,6 +26295,7 @@
           "total",
           "amount_due",
           "checkout_link",
+          "pdf_download_url",
           "line_items",
           "payment_method_configuration",
           "memo",
@@ -34226,7 +34374,7 @@
           },
           "code": {
             "description": "Unique referral code, when assigned.",
-            "example": null,
+            "example": "named-link",
             "type": [
               "string",
               "null"
@@ -34272,6 +34420,14 @@
           "member_id": {
             "description": "The partner's member record this referral was created for, prefixed `mber_`, when their role on that business is held on their member record. `null` otherwise.",
             "example": null,
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "name": {
+            "description": "Name of the referral link, up to 255 characters. `null` when the link has no name or the request is not a link.",
+            "example": "Prerit's Link 1",
             "type": [
               "string",
               "null"
@@ -34362,6 +34518,7 @@
           "status",
           "request_type",
           "code",
+          "name",
           "max_redemptions",
           "authorized_user_id",
           "member_id",
@@ -44492,6 +44649,7 @@
           "partner:commission_advance:accept",
           "partner:commission_advance:update",
           "partner:create",
+          "partner:deal_participants:update",
           "partner:email:read",
           "partner:fees:update",
           "partner:handoff",
@@ -44501,6 +44659,7 @@
           "partner:referral_request:create",
           "partner:referral_request:decline",
           "partner:referral_request:read",
+          "partner:referral_request:update",
           "payment:basic:export",
           "payment:basic:read",
           "payment:charge",
@@ -44797,6 +44956,7 @@
           "PartnerCommissionAdvanceAccept",
           "PartnerCommissionAdvanceUpdate",
           "PartnerCreate",
+          "PartnerDealParticipantsUpdate",
           "PartnerEmailRead",
           "PartnerFeesUpdate",
           "PartnerHandoff",
@@ -44806,6 +44966,7 @@
           "PartnerReferralRequestCreate",
           "PartnerReferralRequestDecline",
           "PartnerReferralRequestRead",
+          "PartnerReferralRequestUpdate",
           "PaymentBasicExport",
           "PaymentBasicRead",
           "PaymentCharge",
@@ -48143,7 +48304,7 @@
             ]
           },
           "id": {
-            "description": "Line item ID, prefixed `li_`. Null when the payment predates item snapshots and the item is read from the payment's variant.",
+            "description": "Line item ID, prefixed `li_`. `null` on an older payment whose line is read from the payment's variant. A line item whose `id` is `null` can't be shipped.",
             "example": "li_xxxxxxxxxxxxxx",
             "type": [
               "string",
@@ -48159,7 +48320,7 @@
             ]
           },
           "product_id": {
-            "description": "The product the variant belongs to, prefixed `prod_`. On a payment that predates item snapshots this falls back to the variant's product, so it can be set where the parent's own `product_id` is null. Null for a variant with no product.",
+            "description": "The product the variant belongs to, prefixed `prod_`. When the line item's `id` is `null`, this falls back to the variant's product, so it can be set where the parent's own `product_id` is null. Null for a variant with no product.",
             "example": "prod_xxxxxxxxxxxxxx",
             "type": [
               "string",
@@ -48179,8 +48340,23 @@
             "example": 1,
             "type": "number"
           },
+          "refunded_quantity": {
+            "description": "How many units of this item were paid back by this payment's pending or succeeded refunds. A refund of an amount, not of items, adds nothing.",
+            "example": 0,
+            "type": "number"
+          },
+          "shippable_quantity": {
+            "description": "How many units of this item are left to ship: the units that no shipment carries and no refund paid back. A shipment counts as soon as it has tracking, before the carrier reports on it. This is the default `quantity` when you create a shipment. 0 when the line item's `id` is `null`.",
+            "example": 1,
+            "type": "number"
+          },
+          "shipped_quantity": {
+            "description": "How many units of this item have shipped. Only units on shipments that the carrier has reported on count.",
+            "example": 0,
+            "type": "number"
+          },
           "sku": {
-            "description": "The variant's stock keeping unit, free text set by the seller (e.g. `TSHIRT-LARGE-BLUE`). Accounts with billing-reason SKU suffixes enabled receive it stamped with why the charge happened: `-S` for a first subscription charge, `-R` for a renewal, `-C` for a one-time purchase, `-U` when the payment's own metadata carries `upsell: true`, `-F` when nothing was charged. Other billing reasons carry the bare SKU. `null` when the variant has no SKU or has been deleted.",
+            "description": "The variant's stock keeping unit, such as `TSHIRT-LARGE-BLUE`. The seller sets it as free text. An account with billing-reason SKU suffixes gets a suffix that tells why the charge happened. `-S` is a first subscription charge, `-R` is a renewal, and `-C` is a one-time purchase. `-U` means the payment's own metadata has `upsell: true`, and `-F` means nothing was charged. Other billing reasons get the bare SKU. `null` when the variant has no SKU or was deleted.",
             "example": null,
             "type": [
               "string",
@@ -48225,7 +48401,10 @@
           "quantity",
           "subtotal",
           "discount_amount",
-          "sku"
+          "sku",
+          "shipped_quantity",
+          "refunded_quantity",
+          "shippable_quantity"
         ],
         "type": "object"
       },
@@ -48364,6 +48543,7 @@
               "improve_landing_page",
               "fix_broken_website",
               "clone_and_ab_test_site",
+              "create_website",
               "optimize_checkout"
             ],
             "example": "improve_landing_page",
@@ -52447,10 +52627,28 @@
             "example": "ship_xxxxxxxxxxxxxx",
             "type": "string"
           },
-          "payment_id": {
-            "description": "The payment this shipment fulfills, prefixed `pay_`.",
-            "example": "pay_xxxxxxxxxxxxxx",
-            "type": "string"
+          "line_items": {
+            "items": {
+              "$ref": "#/components/schemas/ShipmentLineItem",
+              "description": "The items this parcel carries, with the units of each. Empty for a shipment that carries no recorded items."
+            },
+            "type": "array"
+          },
+          "membership_id": {
+            "description": "The membership of the order this parcel ships, prefixed `mem_`. `null` when the payment has no membership.",
+            "example": "mem_xxxxxxxxxxxxxx",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "payment_ids": {
+            "items": {
+              "description": "Every payment this parcel carries, each prefixed `pay_`. The first is the payment the parcel was created on, and the rest follow oldest first.",
+              "example": "pay_xxxxxxxxxxxxxx",
+              "type": "string"
+            },
+            "type": "array"
           },
           "product": {
             "description": "The product bought with the payment this shipment fulfills. `null` when the payment has no product.",
@@ -52504,8 +52702,10 @@
           "carrier",
           "tracking_url",
           "checkpoints",
-          "payment_id",
+          "membership_id",
+          "payment_ids",
           "product",
+          "line_items",
           "created_at",
           "updated_at"
         ],
@@ -52648,6 +52848,63 @@
           "service",
           "delivery_estimate",
           "payment"
+        ],
+        "type": "object"
+      },
+      "ShipmentLineItem": {
+        "properties": {
+          "id": {
+            "description": "Shipment line item ID, prefixed `li_`.",
+            "type": "string"
+          },
+          "label": {
+            "description": "The item's name as shown at checkout.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "product_id": {
+            "description": "The product the variant belongs to, prefixed `prod_`. Null for a variant with no product.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "product_title": {
+            "description": "The product's current title, or `null` when the item has no product.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "quantity": {
+            "description": "How many units of the line this parcel carries.",
+            "type": "number"
+          },
+          "variant_id": {
+            "description": "The variant this parcel carries, prefixed `plan_`. It names the line of the shipment's payment that this parcel fulfills. Null when the variant has since been deleted.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "variant_title": {
+            "description": "The variant's current title, or `null` when the variant has been deleted or has no title.",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "variant_id",
+          "variant_title",
+          "product_id",
+          "product_title",
+          "label",
+          "quantity"
         ],
         "type": "object"
       },
@@ -53305,10 +53562,17 @@
                     "type": "object"
                   },
                   "type": "array"
+                },
+                "size": {
+                  "description": "How many accounts the cohort holds: those whose anchor falls in it and, with filters, that have rows of the metric in the values named. `null` across Whop (`mode=global`), for an anchor whose cohorts overlap, and for a read with filters that names several metrics. A live read does not update it.",
+                  "example": null,
+                  "nullable": true,
+                  "type": "integer"
                 }
               },
               "required": [
                 "cohort",
+                "size",
                 "points"
               ],
               "type": "object"
@@ -53457,7 +53721,8 @@
       "StatsPropertyValue": {
         "properties": {
           "id": {
-            "description": "Value of the property, such as `payments` for `source`.",
+            "description": "Value of the property, such as `payments` for `source`. `null` for the row that `breakdown_limit` sums the rest into.",
+            "nullable": true,
             "type": "string"
           },
           "name": {
@@ -53543,10 +53808,10 @@
         "description": "One column of a stats row. A property is an object with its `id` and `name`. A `currency` metric is a Money object. Other metrics are numbers. `null` when a metric has no value for the row.",
         "oneOf": [
           {
-            "$ref": "#/components/schemas/StatsPropertyValue"
+            "$ref": "#/components/schemas/Money"
           },
           {
-            "$ref": "#/components/schemas/Money"
+            "$ref": "#/components/schemas/StatsPropertyValue"
           },
           {
             "type": "number"
@@ -57975,7 +58240,7 @@
           },
           "api_version_date": {
             "description": "The dated API version (Api-Version-Date) that v1 payloads for this endpoint are pinned to: events serialize exactly like a REST read at this version (the native serializer where the resource has one). Null when unpinned — legacy (v2/v5) webhooks, and v1 webhooks on the legacy payload shape.",
-            "example": "2026-12-04-3",
+            "example": "2026-12-08-1",
             "type": [
               "string",
               "null"
@@ -58005,9 +58270,10 @@
             ]
           },
           "disabled_reason": {
-            "description": "Why Whop disabled this webhook. `delivery_failures` means every delivery failed for 3 days straight. `null` when `disabled_at` is `null`.",
+            "description": "Why Whop disabled this webhook. `delivery_failures` means every delivery failed for 3 days straight. `blocked_destination` means the URL resolved to a private or internal network address, which Whop never delivers to. `null` when `disabled_at` is `null`.",
             "enum": [
               "delivery_failures",
+              "blocked_destination",
               null
             ],
             "example": "delivery_failures",
@@ -58109,6 +58375,7 @@
                 "ad_campaign.events",
                 "ad_campaign.deleted",
                 "ad_campaign.claim_ended",
+                "ad_campaign.claim_ending",
                 "ad_group.created",
                 "ad_group.updated",
                 "ad_group.deleted",
@@ -58268,6 +58535,7 @@
                 "ad_campaign.events",
                 "ad_campaign.deleted",
                 "ad_campaign.claim_ended",
+                "ad_campaign.claim_ending",
                 "ad_group.created",
                 "ad_group.updated",
                 "ad_group.deleted",
@@ -58537,6 +58805,7 @@
           "ad_campaign.events",
           "ad_campaign.deleted",
           "ad_campaign.claim_ended",
+          "ad_campaign.claim_ending",
           "ad_group.created",
           "ad_group.updated",
           "ad_group.deleted",
@@ -58577,7 +58846,7 @@
           },
           "api_version_date": {
             "description": "The dated API version (Api-Version-Date) that v1 payloads for this endpoint are pinned to: events serialize exactly like a REST read at this version (the native serializer where the resource has one). Null when unpinned — legacy (v2/v5) webhooks, and v1 webhooks on the legacy payload shape.",
-            "example": "2026-12-04-3",
+            "example": "2026-12-08-1",
             "type": [
               "string",
               "null"
@@ -58607,9 +58876,10 @@
             ]
           },
           "disabled_reason": {
-            "description": "Why Whop disabled this webhook. `delivery_failures` means every delivery failed for 3 days straight. `null` when `disabled_at` is `null`.",
+            "description": "Why Whop disabled this webhook. `delivery_failures` means every delivery failed for 3 days straight. `blocked_destination` means the URL resolved to a private or internal network address, which Whop never delivers to. `null` when `disabled_at` is `null`.",
             "enum": [
               "delivery_failures",
+              "blocked_destination",
               null
             ],
             "example": "delivery_failures",
@@ -58711,6 +58981,7 @@
                 "ad_campaign.events",
                 "ad_campaign.deleted",
                 "ad_campaign.claim_ended",
+                "ad_campaign.claim_ending",
                 "ad_group.created",
                 "ad_group.updated",
                 "ad_group.deleted",
@@ -58992,7 +59263,7 @@
     "termsOfService": "https://whop.com/tos-developer-api/",
     "title": "Whop API",
     "version": "1.0.0",
-    "x-api-version-date": "2026-12-04-3"
+    "x-api-version-date": "2026-12-08-1"
   },
   "openapi": "3.1.0",
   "paths": {
@@ -63205,6 +63476,11 @@
                       "example": true,
                       "type": "boolean"
                     },
+                    "card_present_enabled": {
+                      "description": "Whether Tap to Pay is on for the account. Set it to `true` to turn it on. Whop first checks the payment account that the account collects on, and returns an error when the account cannot take in-person payments. It can stay `false` when Whop does not offer Tap to Pay to the account. Setting it to `false` is not supported and returns a `400`. Read `capabilities.accept_card_present_payments` on the account for the status of in-person payments.",
+                      "example": false,
+                      "type": "boolean"
+                    },
                     "card_surcharge": {
                       "$ref": "#/components/schemas/CardSurchargePreferences",
                       "description": "The card surcharge a point of sale adds to credit card payments. Debit and prepaid cards never pay it."
@@ -63258,6 +63534,18 @@
                       "description": "Whether Whop assembles and files the evidence response when this account's payments are disputed. Off by default; enabling it also opts the account into the success fee charged only on disputes it wins.",
                       "example": false,
                       "type": "boolean"
+                    },
+                    "dispute_insurance": {
+                      "description": "The account's dispute insurance. Set `enabled` to `true` to enroll the account and accept the dispute insurance fee on each payment. Whop then sends the account's card payments to an insurer for fraud review. Set `enabled` to `false` to leave: Whop stops sending the account's payments to the insurer, and payments made after that are not covered. `null` when dispute insurance is not available to the account.",
+                      "oneOf": [
+                        {
+                          "$ref": "#/components/schemas/AccountDisputeInsurance"
+                        },
+                        {
+                          "example": null,
+                          "type": "null"
+                        }
+                      ]
                     },
                     "economic_intelligence": {
                       "description": "Whether Economic Intelligence is on for the account. It turns off automatically at `economic_intelligence_ends_at`.",
@@ -63516,7 +63804,9 @@
                     "dispute_alert_auto_refund_threshold_usd",
                     "dispute_alert_auto_refund_minimum_usd",
                     "dispute_alert_auto_refund_locked",
+                    "card_present_enabled",
                     "dispute_fighter_enabled",
+                    "dispute_insurance",
                     "feedback_options",
                     "economic_intelligence",
                     "economic_intelligence_auto_renew",
@@ -63598,7 +63888,7 @@
         }
       ],
       "patch": {
-        "description": "Updates the account's preferences. Keys left out keep their current values. In `affiliate_program` and `ads_triple_whale_integration`, only the fields you send change. `customer_tracking`, `card_surcharge` and `ads_payment_methods` replace their stored value as a whole.\n\nThe required scope depends on which preferences you update.\n\n- `ad_campaign:create`: `ads_payment_methods`, `ads_reporting_currency`, `ads_scheduling_timezone`, `ads_triple_whale_integration`, `ads_certifications`.\n- `payout:account:update`: `cards_auto_top_up`, `cards_notifications`, `covers_subaccount_negative_balances`, `merchant_of_record`.\n- `payment:manage`: `off_session_payment_rules`.\n- `payment:dispute`: `dispute_fighter_enabled`.\n- `company:update`: `economic_intelligence_duration_key`, `economic_intelligence_auto_renew`, `review_request_emails`, `cancellation_emails`, `renewal_reminder_emails`, `failed_payment_emails`, `subaccount_notifications`, `subaccount_team_view_only`, `card_surcharge`, `apple_iap_fee_payer`.\n- `company:manage_checkout`: `feedback_options`, `customer_tracking`, `pos_receipt`.\n- `affiliate:update`: `affiliate_program`.\n\nTo update keys under more than one scope, the API key needs all of those scopes.\n",
+        "description": "Updates the account's preferences. Keys left out keep their current values. In `affiliate_program` and `ads_triple_whale_integration`, only the fields you send change. `customer_tracking`, `card_surcharge` and `ads_payment_methods` replace their stored value as a whole.\n\nThe required scope depends on which preferences you update.\n\n- `ad_campaign:create`: `ads_payment_methods`, `ads_reporting_currency`, `ads_scheduling_timezone`, `ads_triple_whale_integration`, `ads_certifications`.\n- `payout:account:update`: `cards_auto_top_up`, `cards_notifications`, `covers_subaccount_negative_balances`, `merchant_of_record`, `card_present_enabled`.\n- `payment:manage`: `off_session_payment_rules`.\n- `payment:dispute`: `dispute_fighter_enabled`, `dispute_insurance`.\n- `company:update`: `economic_intelligence_duration_key`, `economic_intelligence_auto_renew`, `review_request_emails`, `cancellation_emails`, `renewal_reminder_emails`, `failed_payment_emails`, `subaccount_notifications`, `subaccount_team_view_only`, `card_surcharge`, `apple_iap_fee_payer`.\n- `company:manage_checkout`: `feedback_options`, `customer_tracking`, `pos_receipt`.\n- `affiliate:update`: `affiliate_program`.\n\nTo update keys under more than one scope, the API key needs all of those scopes.\n",
         "operationId": "updateAccountPreferences",
         "parameters": [
           {
@@ -63800,6 +64090,10 @@
                     "example": true,
                     "type": "boolean"
                   },
+                  "card_present_enabled": {
+                    "description": "Set it to `true` to turn on Tap to Pay for the account. Whop first checks the payment account that the account collects on, and returns an error when the account cannot take in-person payments. Setting it to `false` is not supported and returns a `400`. Requires the `payout:account:update` scope on your API key.",
+                    "type": "boolean"
+                  },
                   "card_surcharge": {
                     "additionalProperties": false,
                     "description": "The card surcharge a point of sale adds to credit card payments, replaced as a whole. You can always turn it off. You can turn it on only when `card_surcharge.maximum_percentage` is not null. Requires the `company:update` scope on your API key.",
@@ -63897,6 +64191,17 @@
                     "description": "Whether Whop assembles and files the evidence response when this account's payments are disputed. Off by default; enabling it also opts the account into the success fee charged only on disputes it wins. Requires the `payment:dispute` scope on your API key.",
                     "example": true,
                     "type": "boolean"
+                  },
+                  "dispute_insurance": {
+                    "additionalProperties": false,
+                    "description": "The account's dispute insurance. Not available to all accounts yet. Requires the `payment:dispute` scope on your API key.",
+                    "properties": {
+                      "enrolled": {
+                        "description": "Set it to `true` to enroll the account in dispute insurance and accept the dispute insurance fee on each payment. Whop then sends the account's card payments to an insurer for fraud review. Whop also describes the business to the insurer from what it already knows. Set it to `false` to leave.",
+                        "type": "boolean"
+                      }
+                    },
+                    "type": "object"
                   },
                   "economic_intelligence_auto_renew": {
                     "description": "`false` stops renewing: Economic Intelligence stays on until the end of the current period, and the fee is charged until then. `true` keeps it renewing again before then, or turns it on like the `3_days` offer. Can't be combined with `economic_intelligence_duration_key`. Requires the `company:update` scope on your API key.",
@@ -64527,6 +64832,11 @@
                       "example": true,
                       "type": "boolean"
                     },
+                    "card_present_enabled": {
+                      "description": "Whether Tap to Pay is on for the account. Set it to `true` to turn it on. Whop first checks the payment account that the account collects on, and returns an error when the account cannot take in-person payments. It can stay `false` when Whop does not offer Tap to Pay to the account. Setting it to `false` is not supported and returns a `400`. Read `capabilities.accept_card_present_payments` on the account for the status of in-person payments.",
+                      "example": false,
+                      "type": "boolean"
+                    },
                     "card_surcharge": {
                       "$ref": "#/components/schemas/CardSurchargePreferences",
                       "description": "The card surcharge a point of sale adds to credit card payments. Debit and prepaid cards never pay it."
@@ -64580,6 +64890,18 @@
                       "description": "Whether Whop assembles and files the evidence response when this account's payments are disputed. Off by default; enabling it also opts the account into the success fee charged only on disputes it wins.",
                       "example": false,
                       "type": "boolean"
+                    },
+                    "dispute_insurance": {
+                      "description": "The account's dispute insurance. Set `enabled` to `true` to enroll the account and accept the dispute insurance fee on each payment. Whop then sends the account's card payments to an insurer for fraud review. Set `enabled` to `false` to leave: Whop stops sending the account's payments to the insurer, and payments made after that are not covered. `null` when dispute insurance is not available to the account.",
+                      "oneOf": [
+                        {
+                          "$ref": "#/components/schemas/AccountDisputeInsurance"
+                        },
+                        {
+                          "example": null,
+                          "type": "null"
+                        }
+                      ]
                     },
                     "economic_intelligence": {
                       "description": "Whether Economic Intelligence is on for the account. It turns off automatically at `economic_intelligence_ends_at`.",
@@ -64836,7 +65158,9 @@
                     "dispute_alert_auto_refund_threshold_usd",
                     "dispute_alert_auto_refund_minimum_usd",
                     "dispute_alert_auto_refund_locked",
+                    "card_present_enabled",
                     "dispute_fighter_enabled",
+                    "dispute_insurance",
                     "feedback_options",
                     "economic_intelligence",
                     "economic_intelligence_auto_renew",
@@ -67043,6 +67367,10 @@
                     "example": "biz_xxxxxxxxxxxxxx",
                     "type": "string"
                   },
+                  "allows_optimizations": {
+                    "description": "Whether Whop's ads engine can add creatives and adjust targeting on this campaign. Defaults to `true`. Set to `false` to run only your own ads.",
+                    "type": "boolean"
+                  },
                   "budget_amount": {
                     "description": "The campaign's budget in USD, which is what it is stored and billed in. Required when budget_optimization is `ad_campaign` (or send budget_amount_local instead); omit when each ad group sets its own budget.",
                     "example": 25,
@@ -67533,6 +67861,10 @@
             "application/json": {
               "schema": {
                 "properties": {
+                  "allows_optimizations": {
+                    "description": "Whether Whop's ads engine can add creatives and adjust targeting on this campaign. Set to `false` to run only your own ads.",
+                    "type": "boolean"
+                  },
                   "budget_amount": {
                     "description": "The campaign budget in USD, which is what it is stored and billed in. Spent per day, or over the campaign's full run when its `budget_type` is `lifetime`.",
                     "example": 40,
@@ -69860,7 +70192,7 @@
               "schema": {
                 "properties": {
                   "access_token": {
-                    "description": "A credential that can send events to the pixel on the ad platform. For `meta`, a Conversions API access token. For `tiktok`, an Events API access token. For `thrad`, an API key with `events:write` for the tag. For `google`, the JSON key of a Google Cloud service account. Give the service account Standard access to the Google Ads account. In its project, turn on the Google Ads API and the Data Manager API. The project also needs Explorer access or higher to the Google Ads API. Use a service account made only for Whop, with no roles in its project. Whop never returns it.",
+                    "description": "A credential that can send events to the pixel on the ad platform. For `meta`, a Conversions API access token. For `tiktok`, an Events API access token. For `thrad`, an API key with `events:write` for the tag. For `applovin`, a Conversion API key. For `taboola`, paste the account ID again to confirm. For `newsbreak`, an Access-Token for the ad account. For `google`, the JSON key of a Google Cloud service account. Give the service account Standard access to the Google Ads account. In its project, turn on the Google Ads API and the Data Manager API. The project also needs Explorer access or higher to the Google Ads API. Use a service account made only for Whop, with no roles in its project. Whop never returns it.",
                     "example": "new-token",
                     "type": "string",
                     "writeOnly": true
@@ -69871,7 +70203,7 @@
                     "type": "string"
                   },
                   "external_id": {
-                    "description": "The pixel's ID on the ad platform: a Meta pixel or dataset ID, TikTok pixel code, Google Ads customer ID, or Thrad tag ID.",
+                    "description": "The pixel's ID on Meta, TikTok, Google, Thrad, AppLovin, Taboola, or NewsBreak.",
                     "example": "998877665544",
                     "type": "string"
                   },
@@ -69881,7 +70213,10 @@
                       "meta",
                       "tiktok",
                       "google",
-                      "thrad"
+                      "thrad",
+                      "applovin",
+                      "taboola",
+                      "newsbreak"
                     ],
                     "example": "meta",
                     "type": "string"
@@ -70055,7 +70390,7 @@
               "schema": {
                 "properties": {
                   "access_token": {
-                    "description": "A credential that can send events to the pixel on the ad platform. For `meta`, a Conversions API access token. For `tiktok`, an Events API access token. For `thrad`, an API key with `events:write` for the tag. For `google`, the JSON key of a Google Cloud service account. Give the service account Standard access to the Google Ads account. In its project, turn on the Google Ads API and the Data Manager API. The project also needs Explorer access or higher to the Google Ads API. Use a service account made only for Whop, with no roles in its project. Whop never returns it.",
+                    "description": "A credential that can send events to the pixel on the ad platform. For `meta`, a Conversions API access token. For `tiktok`, an Events API access token. For `thrad`, an API key with `events:write` for the tag. For `applovin`, a Conversion API key. For `taboola`, paste the account ID again to confirm. For `newsbreak`, an Access-Token for the ad account. For `google`, the JSON key of a Google Cloud service account. Give the service account Standard access to the Google Ads account. In its project, turn on the Google Ads API and the Data Manager API. The project also needs Explorer access or higher to the Google Ads API. Use a service account made only for Whop, with no roles in its project. Whop never returns it.",
                     "example": "new-token",
                     "type": "string",
                     "writeOnly": true
@@ -70113,7 +70448,7 @@
         }
       ],
       "post": {
-        "description": "Records a runner's stats for one of their ads in one hour, and pays them for the spend. Send the ad's totals so far for an hour that has started. They replace what the ad held for that hour. Its ad group's and campaign's hours are rebuilt from their ads. The spend can go up but never down. Hours before the runner's first report on the campaign can be reported too. The spend is recorded and paid as sent, with no markup added. Send it with the runner's markup already applied. A day's spend can reach its budget plus 25%. That budget is the ad group's daily budget, or the campaign's when the campaign sets the budget. A report that would go past it is refused, and the error names the most the ad's hour can hold. Takes the runner's Whop session, a user API key, or a user OAuth token with `ad_campaign:update`. A token without that scope gets a 403, and anyone not holding the ad's campaign gets a 404.",
+        "description": "Records a runner's stats for one of their ads in one hour, and pays them for the spend. Send the ad's totals so far for an hour that has started. They replace what the ad held for that hour. Its ad group's and campaign's hours are rebuilt from their ads. The spend can go up but never down. Hours before the runner's first report on the campaign can be reported too. breakdowns can split the hour by audience or placement. They show how the hour spent and are never paid on their own. The spend is recorded and paid as sent, with no markup added. Send it with the runner's markup already applied. A day's spend can reach its budget plus 25%. That budget is the ad group's daily budget, or the campaign's when the campaign sets the budget. A report that would go past it is refused, and the error names the most the ad's hour can hold. Takes the runner's Whop session, a user API key, or a user OAuth token with `ad_campaign:update`. A token without that scope gets a 403, and anyone not holding the ad's campaign gets a 404.",
         "operationId": "createAdStats",
         "parameters": [
           {
@@ -70129,6 +70464,55 @@
                     "description": "The ad's ID, prefixed `ad_`: the campaign's ad or the runner's copy of it.",
                     "example": "ad_xxxxxxxxxxxxxx",
                     "type": "string"
+                  },
+                  "breakdowns": {
+                    "description": "The ad's hour split by audience or placement, such as by gender or age. Each entry is one value of one dimension, with its spend and impressions so far. A dimension sent replaces what the hour held for it, and a value left out of it drops to zero. A dimension not sent keeps what it held. A dimension's values can add up to less than the hour's totals, but not more.",
+                    "items": {
+                      "properties": {
+                        "dimension": {
+                          "description": "What the entry is broken down by.",
+                          "enum": [
+                            "age",
+                            "gender",
+                            "country",
+                            "device",
+                            "operating_system",
+                            "placement"
+                          ],
+                          "example": "gender",
+                          "type": "string"
+                        },
+                        "impressions": {
+                          "description": "This value's impressions in the hour so far. Zero when left out.",
+                          "example": 2400,
+                          "type": [
+                            "integer",
+                            "string"
+                          ]
+                        },
+                        "spend": {
+                          "description": "The USD to be paid for this value in the hour so far, to the cent, like the hour's own `spend`.",
+                          "example": "30.20",
+                          "type": [
+                            "number",
+                            "string"
+                          ]
+                        },
+                        "value": {
+                          "description": "One of Whop's values for the dimension, such as `female` or `25-34`. Send a country as its ISO 3166-1 alpha-2 code. A value outside the list is refused, and the error names the values the dimension takes.",
+                          "example": "male",
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "dimension",
+                        "value",
+                        "spend"
+                      ],
+                      "type": "object"
+                    },
+                    "maxItems": 300,
+                    "type": "array"
                   },
                   "hour_started_at": {
                     "description": "Start of the hour, on the hour, for an hour that has already started.",
@@ -76141,87 +76525,74 @@
     },
     "/ai_chats": {
       "get": {
-        "description": "Returns a paginated list of AI chat threads for the current authenticated user.\n\nRequired permissions:\n - `ai_chat:read`",
+        "description": "Returns a paginated list of AI chat threads for the current authenticated user.",
         "operationId": "listAiChat",
         "parameters": [
           {
-            "explode": true,
-            "in": "query",
-            "name": "after",
-            "required": false,
-            "schema": {
-              "description": "Returns the elements in the list that come after the specified cursor.",
-              "type": "string"
-            },
-            "style": "form"
-          },
-          {
-            "explode": true,
-            "in": "query",
-            "name": "before",
-            "required": false,
-            "schema": {
-              "description": "Returns the elements in the list that come before the specified cursor.",
-              "type": "string"
-            },
-            "style": "form"
-          },
-          {
-            "explode": true,
+            "description": "Number of results to return from the start of the range.",
             "in": "query",
             "name": "first",
             "required": false,
             "schema": {
-              "description": "Returns the first _n_ elements from the list.",
-              "example": 42,
+              "default": 100,
+              "maximum": 100,
               "type": "integer"
-            },
-            "style": "form"
+            }
           },
           {
-            "explode": true,
+            "description": "Return results after this cursor. Use `page_info.end_cursor` from the previous response to fetch the next page.",
+            "in": "query",
+            "name": "after",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Number of results to return from the end of the range.",
             "in": "query",
             "name": "last",
             "required": false,
             "schema": {
-              "description": "Returns the last _n_ elements from the list.",
-              "example": 42,
+              "maximum": 100,
               "type": "integer"
-            },
-            "style": "form"
+            }
           },
           {
-            "explode": true,
+            "description": "Return results before this cursor. Use `page_info.start_cursor` from the previous response to fetch the previous page.",
+            "in": "query",
+            "name": "before",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Only return chats handled by this agent.",
             "in": "query",
             "name": "agent_identifier",
             "required": false,
             "schema": {
-              "$ref": "#/components/schemas/AiChatAgentIdentifiers",
-              "description": "Only return chats handled by this agent."
-            },
-            "style": "form"
+              "$ref": "#/components/schemas/AiChatAgentIdentifiers"
+            }
           },
           {
-            "explode": true,
+            "description": "Only return chats associated with this business account.",
             "in": "query",
             "name": "account_id",
             "required": false,
             "schema": {
-              "description": "Only return chats associated with this business account.",
               "type": "string"
-            },
-            "style": "form"
+            }
           },
           {
-            "explode": true,
+            "description": "When true, returns only chats with an active cron schedule",
             "in": "query",
             "name": "only_active_crons",
             "required": false,
             "schema": {
-              "description": "When true, returns only chats with an active cron schedule",
               "type": "boolean"
-            },
-            "style": "form"
+            }
           }
         ],
         "responses": {
@@ -76229,18 +76600,45 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "description": "The connection type for AiChat.",
                   "properties": {
                     "data": {
-                      "description": "A list of nodes.",
                       "items": {
                         "$ref": "#/components/schemas/AiChatListItem"
                       },
                       "type": "array"
                     },
                     "page_info": {
-                      "$ref": "#/components/schemas/PageInfo",
-                      "description": "Information to aid in pagination."
+                      "properties": {
+                        "end_cursor": {
+                          "example": null,
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "has_next_page": {
+                          "example": false,
+                          "type": "boolean"
+                        },
+                        "has_previous_page": {
+                          "example": false,
+                          "type": "boolean"
+                        },
+                        "start_cursor": {
+                          "example": "WyJjdXJzb3IiLDFd",
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "end_cursor",
+                        "start_cursor",
+                        "has_next_page",
+                        "has_previous_page"
+                      ],
+                      "type": "object"
                     }
                   },
                   "required": [
@@ -76251,359 +76649,19 @@
                 }
               }
             },
-            "description": "A successful response"
+            "description": "AI chats listed"
           },
           "400": {
-            "content": {
-              "application/json": {
-                "example": {
-                  "error": {
-                    "code": "parameter_missing",
-                    "message": "Missing required parameter: amount.",
-                    "param": "amount",
-                    "type": "invalid_request_error"
-                  }
-                },
-                "schema": {
-                  "properties": {
-                    "error": {
-                      "properties": {
-                        "code": {
-                          "description": "A short string indicating the specific error code, e.g. 'parameter_missing', 'parameter_invalid', 'invalid_json'",
-                          "type": [
-                            "string",
-                            "null"
-                          ]
-                        },
-                        "message": {
-                          "type": "string"
-                        },
-                        "param": {
-                          "description": "The parameter that caused the error, if applicable",
-                          "type": [
-                            "string",
-                            "null"
-                          ]
-                        },
-                        "type": {
-                          "type": "string"
-                        }
-                      },
-                      "required": [
-                        "type",
-                        "message"
-                      ],
-                      "type": "object"
-                    }
-                  },
-                  "required": [
-                    "error"
-                  ],
-                  "type": "object"
-                }
-              }
-            },
-            "description": "Bad request"
+            "$ref": "#/components/responses/InvalidParameters",
+            "description": "an agent this list does not know"
           },
           "401": {
-            "content": {
-              "application/json": {
-                "example": {
-                  "error": {
-                    "message": "Invalid or missing API key",
-                    "type": "unauthorized"
-                  }
-                },
-                "schema": {
-                  "properties": {
-                    "error": {
-                      "properties": {
-                        "code": {
-                          "description": "A short string indicating the specific error code, e.g. 'parameter_missing', 'parameter_invalid', 'invalid_json'",
-                          "type": [
-                            "string",
-                            "null"
-                          ]
-                        },
-                        "message": {
-                          "type": "string"
-                        },
-                        "param": {
-                          "description": "The parameter that caused the error, if applicable",
-                          "type": [
-                            "string",
-                            "null"
-                          ]
-                        },
-                        "type": {
-                          "type": "string"
-                        }
-                      },
-                      "required": [
-                        "type",
-                        "message"
-                      ],
-                      "type": "object"
-                    }
-                  },
-                  "required": [
-                    "error"
-                  ],
-                  "type": "object"
-                }
-              }
-            },
-            "description": "Unauthorized"
+            "$ref": "#/components/responses/Unauthorized",
+            "description": "missing or invalid authentication"
           },
           "403": {
-            "content": {
-              "application/json": {
-                "example": {
-                  "error": {
-                    "message": "You do not have permission to access this resource",
-                    "type": "forbidden"
-                  }
-                },
-                "schema": {
-                  "properties": {
-                    "error": {
-                      "properties": {
-                        "code": {
-                          "description": "A short string indicating the specific error code, e.g. 'parameter_missing', 'parameter_invalid', 'invalid_json'",
-                          "type": [
-                            "string",
-                            "null"
-                          ]
-                        },
-                        "message": {
-                          "type": "string"
-                        },
-                        "param": {
-                          "description": "The parameter that caused the error, if applicable",
-                          "type": [
-                            "string",
-                            "null"
-                          ]
-                        },
-                        "type": {
-                          "type": "string"
-                        }
-                      },
-                      "required": [
-                        "type",
-                        "message"
-                      ],
-                      "type": "object"
-                    }
-                  },
-                  "required": [
-                    "error"
-                  ],
-                  "type": "object"
-                }
-              }
-            },
-            "description": "Forbidden"
-          },
-          "404": {
-            "content": {
-              "application/json": {
-                "example": {
-                  "error": {
-                    "message": "Resource not found",
-                    "type": "not_found"
-                  }
-                },
-                "schema": {
-                  "properties": {
-                    "error": {
-                      "properties": {
-                        "code": {
-                          "description": "A short string indicating the specific error code, e.g. 'parameter_missing', 'parameter_invalid', 'invalid_json'",
-                          "type": [
-                            "string",
-                            "null"
-                          ]
-                        },
-                        "message": {
-                          "type": "string"
-                        },
-                        "param": {
-                          "description": "The parameter that caused the error, if applicable",
-                          "type": [
-                            "string",
-                            "null"
-                          ]
-                        },
-                        "type": {
-                          "type": "string"
-                        }
-                      },
-                      "required": [
-                        "type",
-                        "message"
-                      ],
-                      "type": "object"
-                    }
-                  },
-                  "required": [
-                    "error"
-                  ],
-                  "type": "object"
-                }
-              }
-            },
-            "description": "Not found"
-          },
-          "422": {
-            "content": {
-              "application/json": {
-                "example": {
-                  "error": {
-                    "message": "Validation failed: amount must be greater than 0",
-                    "type": "unprocessable_entity"
-                  }
-                },
-                "schema": {
-                  "properties": {
-                    "error": {
-                      "properties": {
-                        "code": {
-                          "description": "A short string indicating the specific error code, e.g. 'parameter_missing', 'parameter_invalid', 'invalid_json'",
-                          "type": [
-                            "string",
-                            "null"
-                          ]
-                        },
-                        "message": {
-                          "type": "string"
-                        },
-                        "param": {
-                          "description": "The parameter that caused the error, if applicable",
-                          "type": [
-                            "string",
-                            "null"
-                          ]
-                        },
-                        "type": {
-                          "type": "string"
-                        }
-                      },
-                      "required": [
-                        "type",
-                        "message"
-                      ],
-                      "type": "object"
-                    }
-                  },
-                  "required": [
-                    "error"
-                  ],
-                  "type": "object"
-                }
-              }
-            },
-            "description": "Unprocessable entity"
-          },
-          "429": {
-            "content": {
-              "application/json": {
-                "example": {
-                  "error": {
-                    "message": "Too many requests",
-                    "type": "too_many_requests"
-                  }
-                },
-                "schema": {
-                  "properties": {
-                    "error": {
-                      "properties": {
-                        "code": {
-                          "description": "A short string indicating the specific error code, e.g. 'parameter_missing', 'parameter_invalid', 'invalid_json'",
-                          "type": [
-                            "string",
-                            "null"
-                          ]
-                        },
-                        "message": {
-                          "type": "string"
-                        },
-                        "param": {
-                          "description": "The parameter that caused the error, if applicable",
-                          "type": [
-                            "string",
-                            "null"
-                          ]
-                        },
-                        "type": {
-                          "type": "string"
-                        }
-                      },
-                      "required": [
-                        "type",
-                        "message"
-                      ],
-                      "type": "object"
-                    }
-                  },
-                  "required": [
-                    "error"
-                  ],
-                  "type": "object"
-                }
-              }
-            },
-            "description": "Too many requests"
-          },
-          "500": {
-            "content": {
-              "application/json": {
-                "example": {
-                  "error": {
-                    "message": "An unexpected error occurred",
-                    "type": "internal_server_error"
-                  }
-                },
-                "schema": {
-                  "properties": {
-                    "error": {
-                      "properties": {
-                        "code": {
-                          "description": "A short string indicating the specific error code, e.g. 'parameter_missing', 'parameter_invalid', 'invalid_json'",
-                          "type": [
-                            "string",
-                            "null"
-                          ]
-                        },
-                        "message": {
-                          "type": "string"
-                        },
-                        "param": {
-                          "description": "The parameter that caused the error, if applicable",
-                          "type": [
-                            "string",
-                            "null"
-                          ]
-                        },
-                        "type": {
-                          "type": "string"
-                        }
-                      },
-                      "required": [
-                        "type",
-                        "message"
-                      ],
-                      "type": "object"
-                    }
-                  },
-                  "required": [
-                    "error"
-                  ],
-                  "type": "object"
-                }
-              }
-            },
-            "description": "Internal server error"
+            "$ref": "#/components/responses/Forbidden",
+            "description": "the chats of every user without access to them"
           }
         },
         "security": [
@@ -76617,8 +76675,13 @@
         "tags": [
           "Ai chats"
         ],
-        "x-group-title": "AI"
+        "x-whop-surface": "native"
       },
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/ApiVersionDate"
+        }
+      ],
       "post": {
         "description": "Create a new AI chat thread and send the first message to the AI agent.\n\nRequired permissions:\n - `ai_chat:create`",
         "operationId": "createAiChat",
@@ -78659,9 +78722,12 @@
                       "2026-12-04",
                       "2026-12-04-1",
                       "2026-12-04-2",
-                      "2026-12-04-3"
+                      "2026-12-04-3",
+                      "2026-12-07",
+                      "2026-12-08",
+                      "2026-12-08-1"
                     ],
-                    "example": "2026-12-04-3",
+                    "example": "2026-12-08-1",
                     "type": "string"
                   },
                   "expires_at": {
@@ -79153,9 +79219,12 @@
                       "2026-12-04",
                       "2026-12-04-1",
                       "2026-12-04-2",
-                      "2026-12-04-3"
+                      "2026-12-04-3",
+                      "2026-12-07",
+                      "2026-12-08",
+                      "2026-12-08-1"
                     ],
-                    "example": "2026-12-04-3",
+                    "example": "2026-12-08-1",
                     "type": "string"
                   },
                   "expires_at": {
@@ -88070,13 +88139,15 @@
                             ]
                           },
                           "status": {
-                            "description": "The card status. `denied` means the issuer declined the cardholder, so the card will never be issued.",
+                            "description": "The card status. `frozen` cards decline every purchase until unfrozen. `invited`, `pending` and `manual_review` mean the card is waiting for the cardholder to finish onboarding or review. `denied` means the issuer declined the cardholder, so the card will never be issued.",
                             "enum": [
                               null,
                               "active",
                               "frozen",
                               "canceled",
                               "invited",
+                              "pending",
+                              "manual_review",
                               "denied"
                             ],
                             "example": "invited",
@@ -88546,13 +88617,15 @@
                       ]
                     },
                     "status": {
-                      "description": "The card status. `denied` means the issuer declined the cardholder, so the card will never be issued.",
+                      "description": "The card status. `frozen` cards decline every purchase until unfrozen. `invited`, `pending` and `manual_review` mean the card is waiting for the cardholder to finish onboarding or review. `denied` means the issuer declined the cardholder, so the card will never be issued.",
                       "enum": [
                         null,
                         "active",
                         "frozen",
                         "canceled",
                         "invited",
+                        "pending",
+                        "manual_review",
                         "denied"
                       ],
                       "example": "active",
@@ -88836,13 +88909,15 @@
                           ]
                         },
                         "status": {
-                          "description": "The card status. `denied` means the issuer declined the cardholder, so the card will never be issued.",
+                          "description": "The card status. `frozen` cards decline every purchase until unfrozen. `invited`, `pending` and `manual_review` mean the card is waiting for the cardholder to finish onboarding or review. `denied` means the issuer declined the cardholder, so the card will never be issued.",
                           "enum": [
                             null,
                             "active",
                             "frozen",
                             "canceled",
                             "invited",
+                            "pending",
+                            "manual_review",
                             "denied"
                           ],
                           "example": "invited",
@@ -89279,13 +89354,15 @@
                       ]
                     },
                     "status": {
-                      "description": "The card status. `denied` means the issuer declined the cardholder, so the card will never be issued.",
+                      "description": "The card status. `frozen` cards decline every purchase until unfrozen. `invited`, `pending` and `manual_review` mean the card is waiting for the cardholder to finish onboarding or review. `denied` means the issuer declined the cardholder, so the card will never be issued.",
                       "enum": [
                         null,
                         "active",
                         "frozen",
                         "canceled",
                         "invited",
+                        "pending",
+                        "manual_review",
                         "denied"
                       ],
                       "example": "active",
@@ -89746,13 +89823,15 @@
                       ]
                     },
                     "status": {
-                      "description": "The card status. `denied` means the issuer declined the cardholder, so the card will never be issued.",
+                      "description": "The card status. `frozen` cards decline every purchase until unfrozen. `invited`, `pending` and `manual_review` mean the card is waiting for the cardholder to finish onboarding or review. `denied` means the issuer declined the cardholder, so the card will never be issued.",
                       "enum": [
                         null,
                         "active",
                         "frozen",
                         "canceled",
                         "invited",
+                        "pending",
+                        "manual_review",
                         "denied"
                       ],
                       "example": "active",
@@ -94035,6 +94114,16 @@
                       "example": "25.00",
                       "type": "string"
                     },
+                    "claim_status": {
+                      "description": "Your claim of this link. `succeeded` means the money is in your balance. `pending` means an on-chain send is still finishing. `in_review` means Whop is checking the payment. After the check, the money reaches your balance, or the claim fails and the money goes back to the sender.",
+                      "enum": [
+                        "succeeded",
+                        "pending",
+                        "in_review"
+                      ],
+                      "example": "succeeded",
+                      "type": "string"
+                    },
                     "claim_url": {
                       "description": "Shareable claim URL. Null when retrieving by ID without claim-link management access.",
                       "example": "https://whop.com/claim",
@@ -94242,9 +94331,10 @@
                     "expires_at",
                     "created_at",
                     "source",
-                    "sender"
+                    "sender",
+                    "claim_status"
                   ],
-                  "title": "ClaimLink",
+                  "title": "ClaimedClaimLink",
                   "type": "object"
                 }
               }
@@ -136434,7 +136524,7 @@
                   },
                   {
                     "additionalProperties": false,
-                    "description": "Create your own referral link with an optional custom code and redemption limit. Without configuration, returns your oldest saved link for the selected team membership, or your personal context when `authorized_user_id` is omitted, creating a random code when none exists.",
+                    "description": "Create your own referral link with an optional name, custom code and redemption limit. Send none of them to get your oldest saved link instead. That is the link for the selected team membership, or your personal link when `authorized_user_id` is omitted. When no saved link exists, a link with a random code is created.",
                     "properties": {
                       "authorized_user_id": {
                         "description": "The partner's team membership on the business this link is made for, prefixed `ausr_`. Omit for a personal link.",
@@ -136461,8 +136551,17 @@
                         "description": "The partner's member record on the business this link is made for, prefixed `mber_`, when their role there is held on their member record. Send this or `authorized_user_id`, not both.",
                         "type": "string"
                       },
+                      "name": {
+                        "description": "Name of the referral link, up to 255 characters. Spaces at the start and end are removed. A name creates a new link instead of returning a saved one.",
+                        "example": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+                        "maxLength": 255,
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
                       "partner_id": {
-                        "description": "Optional. Your own partner ID, prefixed `user_`; you cannot create a link for another partner.",
+                        "description": "Optional. Your own partner ID, prefixed `user_`. You cannot create a link for another partner.",
                         "example": "user_xxxxxxxxxxxxxx",
                         "type": "string"
                       },
@@ -136604,6 +136703,76 @@
           }
         }
       ],
+      "patch": {
+        "description": "Updates the name of one of your referral links. Only the partner who owns the link can update it. The partner must be enrolled and not suspended. Other request types return a `400`.",
+        "operationId": "updatePartnerReferralRequest",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "name": {
+                    "description": "Name of the referral link, up to 255 characters. Spaces at the start and end are removed. Send `null` to remove the name. An empty string does the same.",
+                    "example": "Spring launch",
+                    "maxLength": 255,
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                },
+                "required": [],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PartnerReferralRequest"
+                }
+              }
+            },
+            "description": "Link updated."
+          },
+          "400": {
+            "$ref": "#/components/responses/InvalidParameters",
+            "description": "Name is longer than 255 characters."
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized",
+            "description": "Authentication is required."
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden",
+            "description": "An API key without update permission cannot update a link."
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound",
+            "description": "Another partner's link is not found."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": [
+              "partner:referral_request:update"
+            ]
+          }
+        ],
+        "summary": "Update a partner referral request",
+        "tags": [
+          "Partner Referral Requests"
+        ],
+        "x-whop-credentials": [
+          "account_api_key",
+          "oauth_token"
+        ]
+      },
       "x-whop-surface": "native"
     },
     "/partner_referral_requests/{id}/accept": {
@@ -141335,7 +141504,8 @@
         }
       ],
       "post": {
-        "description": "Requests in-person payments with Tap to Pay for the account, and returns the onboarding state. Whop checks the payment account that the account collects on before it records the request. When the account is eligible, the request enables Tap to Pay, so the returned state moves past `needs_onboarding`. A repeated request returns the current state. Requires the `payout:account:update` scope, because the request changes how the account takes money. A retry with the same `Idempotency-Key` returns the first response, including a refusal. After you fix the cause of a refusal, send the request again with a new key.",
+        "deprecated": true,
+        "description": "Deprecated. Set `card_present_enabled` to `true` with `PATCH /accounts/{account_id}/preferences` instead. Requests in-person payments with Tap to Pay for the account, and returns the onboarding state. Whop checks the payment account that the account collects on before it records the request. When the account is eligible, the request enables Tap to Pay, so the returned state moves past `needs_onboarding`. A repeated request returns the current state. Requires the `payout:account:update` scope, because the request changes how the account takes money. A retry with the same `Idempotency-Key` returns the first response, including a refusal. After you fix the cause of a refusal, send the request again with a new key.",
         "operationId": "requestCardPresentOnboarding",
         "parameters": [
           {
@@ -141394,7 +141564,10 @@
         "summary": "Request Card Present onboarding",
         "tags": [
           "Payment Method Types"
-        ]
+        ],
+        "x-whop-deprecated-since": "2026-12-08",
+        "x-whop-docs": "hidden",
+        "x-whop-successor": "PATCH /accounts/{account_id}/preferences"
       },
       "x-whop-surface": "native"
     },
@@ -154123,7 +154296,7 @@
                     },
                     "recipient_name": {
                       "description": "The recipient's first name and last initial, or null when no recipient name is available.",
-                      "example": "Rishabh J.",
+                      "example": "Rowan T.",
                       "type": [
                         "string",
                         "null"
@@ -154131,7 +154304,7 @@
                     },
                     "sender_name": {
                       "description": "The sending business's display name, or a personal sender's first name and last initial.",
-                      "example": "Whop Blueprints",
+                      "example": "Example Studio",
                       "type": [
                         "string",
                         "null"
@@ -167185,6 +167358,16 @@
             "style": "form"
           },
           {
+            "description": "Only shipments for this membership's order, prefixed `mem_`.",
+            "in": "query",
+            "name": "membership_id",
+            "required": false,
+            "schema": {
+              "example": "mem_xxxxxxxxxxxxxx",
+              "type": "string"
+            }
+          },
+          {
             "description": "`me` lists the shipments of the payments the authenticated user made, across all accounts, and needs a user credential. A user ID, prefixed `user_`, narrows the account's shipments to that buyer's payments.",
             "in": "query",
             "name": "user_id",
@@ -167368,7 +167551,7 @@
         }
       ],
       "post": {
-        "description": "Attaches a carrier tracking number to a payment and begins tracking it, up to 50 orders per tracking number.",
+        "description": "Ships one box with a carrier tracking number and starts tracking it. The box carries the named lines, such as part of an order, or a checkout and its add-ons. All lines must be on paid payments of one order: one membership, or one payment without a membership. The shipment lists each payment it carries in `payment_ids`. When the account already has a box with this tracking number on the same order, the lines join that shipment. For a line that shipment already carries, a request without `quantity` adds the units left to ship. A request with `quantity` leaves that line as it is, so a repeated request changes nothing. To change a line's units, update the shipment. Otherwise each call creates a new shipment and never replaces tracking. One tracking number can cover up to 50 orders. A line item whose `id` is `null` can't be shipped.",
         "operationId": "createShipment",
         "parameters": [
           {
@@ -167385,10 +167568,34 @@
                     "example": "biz_xxxxxxxxxxxxxx",
                     "type": "string"
                   },
-                  "payment_id": {
-                    "description": "The payment to attach the shipment to, prefixed `pay_`.",
-                    "example": "pay_xxxxxxxxxxxxxx",
-                    "type": "string"
+                  "line_items": {
+                    "description": "The payment lines this box carries. The payments come from these lines.",
+                    "items": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "line_item_id": {
+                          "description": "The payment line item to ship, prefixed `li_`.",
+                          "example": "li_xxxxxxxxxxxxxx",
+                          "type": "string"
+                        },
+                        "quantity": {
+                          "description": "How many units of the line to ship. Defaults to the line's units that are not yet in a shipment or refunded.",
+                          "example": 1,
+                          "multipleOf": 0.01,
+                          "type": [
+                            "number",
+                            "null"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "line_item_id"
+                      ],
+                      "type": "object"
+                    },
+                    "maxItems": 100,
+                    "minItems": 1,
+                    "type": "array"
                   },
                   "tracking_number": {
                     "description": "The carrier-assigned tracking number.",
@@ -167397,8 +167604,8 @@
                   }
                 },
                 "required": [
-                  "payment_id",
-                  "tracking_number"
+                  "tracking_number",
+                  "line_items"
                 ],
                 "type": "object"
               }
@@ -167419,7 +167626,7 @@
           },
           "400": {
             "$ref": "#/components/responses/InvalidParameters",
-            "description": "missing tracking_number"
+            "description": "with a payment_id"
           },
           "401": {
             "$ref": "#/components/responses/Unauthorized",
@@ -167430,7 +167637,8 @@
             "description": "insufficient permissions"
           },
           "409": {
-            "$ref": "#/components/responses/Conflict"
+            "$ref": "#/components/responses/Conflict",
+            "description": "another request is changing a shipment with this tracking number"
           }
         },
         "security": [
@@ -167590,7 +167798,7 @@
         }
       ],
       "patch": {
-        "description": "Updates a shipment's tracking number and re-tracks it with the carrier, up to 50 orders per tracking number.",
+        "description": "Updates a shipment's tracking number or contents. A new tracking number re-tracks the shipment with the carrier. It is refused when another shipment of the same order already has that number. One tracking number can cover up to 50 orders. Pass `line_items` to replace what the box carries.",
         "operationId": "updateShipment",
         "parameters": [],
         "requestBody": {
@@ -167598,15 +167806,41 @@
             "application/json": {
               "schema": {
                 "properties": {
+                  "line_items": {
+                    "description": "The lines this box carries, replaced as a whole. Each line must be on a paid payment of the shipment's order.",
+                    "items": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "line_item_id": {
+                          "description": "The payment line item to ship, prefixed `li_`.",
+                          "example": "li_xxxxxxxxxxxxxx",
+                          "type": "string"
+                        },
+                        "quantity": {
+                          "description": "How many units of the line to ship. Defaults to the line's units that are not yet in a shipment or refunded.",
+                          "example": 1,
+                          "multipleOf": 0.01,
+                          "type": [
+                            "number",
+                            "null"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "line_item_id"
+                      ],
+                      "type": "object"
+                    },
+                    "maxItems": 100,
+                    "minItems": 1,
+                    "type": "array"
+                  },
                   "tracking_number": {
                     "description": "The new carrier-assigned tracking number.",
                     "example": "9400111899223456789012",
                     "type": "string"
                   }
                 },
-                "required": [
-                  "tracking_number"
-                ],
                 "type": "object"
               }
             }
@@ -167626,7 +167860,7 @@
           },
           "400": {
             "$ref": "#/components/responses/InvalidParameters",
-            "description": "missing tracking_number"
+            "description": "nothing to change"
           },
           "401": {
             "$ref": "#/components/responses/Unauthorized",
@@ -167639,6 +167873,10 @@
           "404": {
             "$ref": "#/components/responses/NotFound",
             "description": "shipment not found"
+          },
+          "409": {
+            "$ref": "#/components/responses/Conflict",
+            "description": "another request changed the shipment"
           }
         },
         "security": [
@@ -168251,6 +168489,11 @@
                                   },
                                   "type": "array"
                                 },
+                                "is_overlapping": {
+                                  "description": "Whether an owner can be in more than one cohort, such as each interval it is active in. When true, the values of different cohorts must not be added up.",
+                                  "example": false,
+                                  "type": "boolean"
+                                },
                                 "mode": {
                                   "description": "Value of `mode` that the cohorts take.",
                                   "enum": [
@@ -168262,12 +168505,30 @@
                                   ],
                                   "example": "partners",
                                   "type": "string"
+                                },
+                                "one_value_properties": {
+                                  "description": "Keys in `properties` that a filter must name one value of. Filtered by one of them, the cohorts start an owner at its own time in that value. For `source`, that is its first network volume from that source. Without the filter, they start an owner at its time in any value.",
+                                  "items": {
+                                    "type": "string"
+                                  },
+                                  "type": "array"
+                                },
+                                "properties": {
+                                  "description": "Keys of the properties that filter the cohorts. A cohort read that filters by another property returns a 400 error. Empty when the cohorts take no filter.",
+                                  "items": {
+                                    "example": "daily_budget_band",
+                                    "type": "string"
+                                  },
+                                  "type": "array"
                                 }
                               },
                               "required": [
                                 "mode",
                                 "anchor",
-                                "intervals"
+                                "intervals",
+                                "properties",
+                                "one_value_properties",
+                                "is_overlapping"
                               ],
                               "type": "object"
                             },
@@ -168357,26 +168618,26 @@
                                 "breakdown_modes": {
                                   "description": "Values of `mode` in which `breakdown_by` takes the property. The property breaks the metric down only in these modes. Empty when the metric cannot be broken down.",
                                   "items": {
-                                    "example": "public",
+                                    "example": "global",
                                     "type": "string"
                                   },
                                   "type": "array"
                                 },
                                 "description": {
                                   "description": "What the property is.",
-                                  "example": "Member of the team of a partner organization, prefixed `mber_`.",
+                                  "example": "Business that the figures came from, prefixed `biz_`. Figures of users, and figures that came from no business, have no account.",
                                   "nullable": true,
                                   "type": "string"
                                 },
                                 "key": {
                                   "description": "Key of the property. Pass it as `breakdown_by`, or as a filter with a comma-separated list of values.",
-                                  "example": "member",
+                                  "example": "account",
                                   "type": "string"
                                 },
                                 "modes": {
                                   "description": "Values of `mode` in which the property filters the metric. A read in another mode that filters by it returns a 400 error.",
                                   "items": {
-                                    "example": "public",
+                                    "example": "global",
                                     "type": "string"
                                   },
                                   "type": "array"
@@ -168657,6 +168918,9 @@
           },
           {
             "$ref": "#/components/parameters/StatsBreakdownByQuery"
+          },
+          {
+            "$ref": "#/components/parameters/StatsBreakdownLimitQuery"
           },
           {
             "$ref": "#/components/parameters/StatsWindowQuery"
@@ -170888,6 +171152,9 @@
           },
           {
             "$ref": "#/components/parameters/StatsBreakdownByQuery"
+          },
+          {
+            "$ref": "#/components/parameters/StatsBreakdownLimitQuery"
           },
           {
             "$ref": "#/components/parameters/StatsWindowQuery"
@@ -174135,7 +174402,7 @@
                       "type": "object"
                     },
                     "mid_market_rate": {
-                      "description": "Mid-market exchange rate for a fiat pair, before the FX charge, as a decimal string. `rate` is after the FX charge. `null` for a crypto pair.",
+                      "description": "Mid-market exchange rate for a fiat pair, as a decimal string: the midpoint of the latest market bid and ask, or Whop's reference rate when no recent market quote is available. `rate` is the rate the swap fills at, after the FX charge. `null` for a crypto pair.",
                       "example": null,
                       "type": [
                         "string",
@@ -178697,7 +178964,8 @@
             "description": "the credential is not a user session"
           },
           "409": {
-            "$ref": "#/components/responses/Conflict"
+            "$ref": "#/components/responses/Conflict",
+            "description": "the passkey is already added"
           }
         },
         "security": [
@@ -187073,7 +187341,7 @@
                 "properties": {
                   "api_version_date": {
                     "description": "The dated API version (Api-Version-Date) to pin this webhook's payloads to. Omit to leave the webhook unpinned, tracking the current payload shape.",
-                    "example": "2026-12-04-3",
+                    "example": "2026-12-08-1",
                     "type": [
                       "string",
                       "null"
@@ -187174,6 +187442,7 @@
                         "ad_campaign.events",
                         "ad_campaign.deleted",
                         "ad_campaign.claim_ended",
+                        "ad_campaign.claim_ending",
                         "ad_group.created",
                         "ad_group.updated",
                         "ad_group.deleted",
@@ -187418,7 +187687,7 @@
                 "properties": {
                   "api_version_date": {
                     "description": "The dated API version (Api-Version-Date) to pin this webhook's payloads to. Only valid for `v1` webhooks. Omit to leave the current pin unchanged, or pass `null` to unpin and track the current payload shape.",
-                    "example": "2026-12-04-3",
+                    "example": "2026-12-08-1",
                     "type": [
                       "string",
                       "null"
@@ -187519,6 +187788,7 @@
                         "ad_campaign.events",
                         "ad_campaign.deleted",
                         "ad_campaign.claim_ended",
+                        "ad_campaign.claim_ending",
                         "ad_group.created",
                         "ad_group.updated",
                         "ad_group.deleted",
@@ -187754,6 +188024,7 @@
                   "ad_campaign.events",
                   "ad_campaign.deleted",
                   "ad_campaign.claim_ended",
+                  "ad_campaign.claim_ending",
                   "ad_group.created",
                   "ad_group.updated",
                   "ad_group.deleted",
@@ -188368,7 +188639,7 @@
       "x-whop-summary": "A short-lived reference to payment details collected from a buyer."
     },
     {
-      "description": "A Payment Method Type is one way a buyer can pay an account. Examples are a card, a wallet, and a card tapped on the seller's phone (`card_present`).\n\nUse the Payment Method Types API to [check whether an account can take in-person payments](/api-reference/payment-method-types/retrieve-card-present-onboarding) with Tap to Pay. When the answer is `needs_onboarding`, [request onboarding](/api-reference/payment-method-types/request-card-present-onboarding) for the account. Then [create the short-lived credentials](/api-reference/payment-method-types/create-card-present-session) that a reader connects with. After the reader connects, [create a payment](/api-reference/payments/create-payment) with a `card_present` payment method. To send the buyer a receipt, [attach their email](/api-reference/payments/attach-a-buyer-to-an-in-person-payment).\n",
+      "description": "A Payment Method Type is one way a buyer can pay an account. Examples are a card, a wallet, and a card tapped on the seller's phone (`card_present`).\n\nUse the Payment Method Types API to [check whether an account can take in-person payments](/api-reference/payment-method-types/retrieve-card-present-onboarding) with Tap to Pay. When the answer is `needs_onboarding`, set `card_present_enabled` to `true` with [Update Account Preferences](/api-reference/accounts/update-account-preferences). Then [create the short-lived credentials](/api-reference/payment-method-types/create-card-present-session) that a reader connects with. After the reader connects, [create a payment](/api-reference/payments/create-payment) with a `card_present` payment method. To send the buyer a receipt, [attach their email](/api-reference/payments/attach-a-buyer-to-an-in-person-payment).\n",
       "name": "Payment Method Types",
       "x-whop-summary": "The ways a buyer can pay, and what a seller's phone needs to take a card in person."
     },
@@ -188494,7 +188765,7 @@
       "x-whop-summary": "A customer's purchase of a variant, from checkout through cancellation."
     },
     {
-      "description": "A Shipment attaches a carrier tracking number to a payment and follows the package from label creation to delivery, exposing the current delivery status and a customer-facing tracking URL.\n\nUse the Shipments API to list an account's shipments, retrieve one by its ID or the payment it fulfills, attach a tracking number to a payment, and update the tracking number on an existing shipment.\n",
+      "description": "A Shipment is one parcel with a carrier tracking number. It carries line items from the payments of one order. It follows the package from label creation to delivery, with the delivery status and a tracking URL for the customer.\n\nUse the Shipments API to list an account's shipments and retrieve one by its ID or by a payment it carries. You can also ship line items with a tracking number, and change a shipment's tracking number or contents.\n",
       "name": "Shipments",
       "x-whop-summary": "Track the delivery of an order by its carrier tracking number."
     },
@@ -188766,7 +189037,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-04-3",
+                "api_version_date": "2026-12-08-1",
                 "data": {
                   "ads_spend_usd": null,
                   "balances": [],
@@ -188780,6 +189051,7 @@
                     "accept_bank_payments": "active",
                     "accept_bnpl_payments": "inactive",
                     "accept_card_payments": "active",
+                    "accept_card_present_payments": "inactive",
                     "bank_deposit": "inactive",
                     "card_deposit": "inactive",
                     "card_issuing": "inactive",
@@ -188841,6 +189113,7 @@
                       "threshold_usd": 500
                     },
                     "dispute_alert_fee_usd": 29,
+                    "dispute_insurance": null,
                     "enforce_3ds": false,
                     "financing_disabled": false,
                     "high_risk_processing_fee_percentage": 0,
@@ -189100,7 +189373,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-04-3",
+                "api_version_date": "2026-12-08-1",
                 "data": {
                   "ads_spend_usd": null,
                   "balances": [],
@@ -189114,6 +189387,7 @@
                     "accept_bank_payments": "active",
                     "accept_bnpl_payments": "inactive",
                     "accept_card_payments": "active",
+                    "accept_card_present_payments": "inactive",
                     "bank_deposit": "inactive",
                     "card_deposit": "inactive",
                     "card_issuing": "inactive",
@@ -189175,6 +189449,7 @@
                       "threshold_usd": 500
                     },
                     "dispute_alert_fee_usd": 29,
+                    "dispute_insurance": null,
                     "enforce_3ds": false,
                     "financing_disabled": false,
                     "high_risk_processing_fee_percentage": 0,
@@ -189434,7 +189709,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-04-3",
+                "api_version_date": "2026-12-08-1",
                 "data": {
                   "account_id": "biz_xxxxxxxxxxxxxx",
                   "disabled_at": "2026-01-01T12:00:00.000Z",
@@ -189567,7 +189842,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-04-3",
+                "api_version_date": "2026-12-08-1",
                 "data": {
                   "ads_spend_usd": null,
                   "balances": [],
@@ -189581,6 +189856,7 @@
                     "accept_bank_payments": "active",
                     "accept_bnpl_payments": "inactive",
                     "accept_card_payments": "active",
+                    "accept_card_present_payments": "inactive",
                     "bank_deposit": "inactive",
                     "card_deposit": "inactive",
                     "card_issuing": "inactive",
@@ -189642,6 +189918,7 @@
                       "threshold_usd": 500
                     },
                     "dispute_alert_fee_usd": 29,
+                    "dispute_insurance": null,
                     "enforce_3ds": false,
                     "financing_disabled": false,
                     "high_risk_processing_fee_percentage": 0,
@@ -189907,7 +190184,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-04-3",
+                "api_version_date": "2026-12-08-1",
                 "data": {
                   "ad_campaign": {
                     "id": "adcamp_xxxxxxxxxxxxxx"
@@ -190248,7 +190525,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-04-3",
+                "api_version_date": "2026-12-08-1",
                 "data": {
                   "account": {
                     "banner_image_url": null,
@@ -190258,6 +190535,7 @@
                     "title": "Shine Time Auto Detailing"
                   },
                   "account_ads_certifications": [],
+                  "allows_optimizations": false,
                   "budget_amount": 50,
                   "budget_amount_local": 50,
                   "budget_currency": "usd",
@@ -190327,6 +190605,11 @@
                           "description": "The account's approved advertising certifications, one per type, such as its LegitScript certification for prescription drug ads. Set on campaigns you run or can claim for another account. Empty on your own account's campaigns and when the account has none."
                         },
                         "type": "array"
+                      },
+                      "allows_optimizations": {
+                        "description": "Whether Whop's ads engine can add creatives and adjust targeting on this campaign.",
+                        "example": false,
+                        "type": "boolean"
                       },
                       "budget_amount": {
                         "description": "The campaign's budget in USD, which is what it is stored and billed in. `null` when each ad group sets its own budget instead.",
@@ -190556,6 +190839,7 @@
                       "updated_at",
                       "account",
                       "account_ads_certifications",
+                      "allows_optimizations",
                       "target_cost_per_result",
                       "target_result_event",
                       "issues"
@@ -190650,7 +190934,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-04-3",
+                "api_version_date": "2026-12-08-1",
                 "data": {
                   "account": {
                     "banner_image_url": null,
@@ -190660,6 +190944,7 @@
                     "title": "Shine Time Auto Detailing"
                   },
                   "account_ads_certifications": [],
+                  "allows_optimizations": false,
                   "budget_amount": 50,
                   "budget_amount_local": 50,
                   "budget_currency": "usd",
@@ -190732,6 +191017,11 @@
                           "description": "The account's approved advertising certifications, one per type, such as its LegitScript certification for prescription drug ads. Set on campaigns you run or can claim for another account. Empty on your own account's campaigns and when the account has none."
                         },
                         "type": "array"
+                      },
+                      "allows_optimizations": {
+                        "description": "Whether Whop's ads engine can add creatives and adjust targeting on this campaign.",
+                        "example": false,
+                        "type": "boolean"
                       },
                       "budget_amount": {
                         "description": "The campaign's budget in USD, which is what it is stored and billed in. `null` when each ad group sets its own budget instead.",
@@ -190961,6 +191251,7 @@
                       "updated_at",
                       "account",
                       "account_ads_certifications",
+                      "allows_optimizations",
                       "target_cost_per_result",
                       "target_result_event",
                       "issues"
@@ -191058,7 +191349,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-04-3",
+                "api_version_date": "2026-12-08-1",
                 "data": {
                   "ad_campaign": {
                     "id": "adcamp_xxxxxxxxxxxxxx"
@@ -191491,7 +191782,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-04-3",
+                "api_version_date": "2026-12-08-1",
                 "data": {
                   "account": {
                     "id": "biz_xxxxxxxxxxxxx2",
@@ -191637,7 +191928,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-04-3",
+                "api_version_date": "2026-12-08-1",
                 "data": {
                   "account": {
                     "id": "biz_xxxxxxxxxxxxx2",
@@ -191783,7 +192074,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-04-3",
+                "api_version_date": "2026-12-08-1",
                 "data": {
                   "billing": null,
                   "canceled_at": null,
@@ -192059,13 +192350,15 @@
                         ]
                       },
                       "status": {
-                        "description": "The card status. `denied` means the issuer declined the cardholder, so the card will never be issued.",
+                        "description": "The card status. `frozen` cards decline every purchase until unfrozen. `invited`, `pending` and `manual_review` mean the card is waiting for the cardholder to finish onboarding or review. `denied` means the issuer declined the cardholder, so the card will never be issued.",
                         "enum": [
                           null,
                           "active",
                           "frozen",
                           "canceled",
                           "invited",
+                          "pending",
+                          "manual_review",
                           "denied"
                         ],
                         "example": "active",
@@ -192204,7 +192497,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-04-3",
+                "api_version_date": "2026-12-08-1",
                 "data": {
                   "billing": null,
                   "canceled_at": null,
@@ -192480,13 +192773,15 @@
                         ]
                       },
                       "status": {
-                        "description": "The card status. `denied` means the issuer declined the cardholder, so the card will never be issued.",
+                        "description": "The card status. `frozen` cards decline every purchase until unfrozen. `invited`, `pending` and `manual_review` mean the card is waiting for the cardholder to finish onboarding or review. `denied` means the issuer declined the cardholder, so the card will never be issued.",
                         "enum": [
                           null,
                           "active",
                           "frozen",
                           "canceled",
                           "invited",
+                          "pending",
+                          "manual_review",
                           "denied"
                         ],
                         "example": "active",
@@ -192625,7 +192920,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-04-3",
+                "api_version_date": "2026-12-08-1",
                 "data": {
                   "billing": null,
                   "canceled_at": null,
@@ -192901,13 +193196,15 @@
                         ]
                       },
                       "status": {
-                        "description": "The card status. `denied` means the issuer declined the cardholder, so the card will never be issued.",
+                        "description": "The card status. `frozen` cards decline every purchase until unfrozen. `invited`, `pending` and `manual_review` mean the card is waiting for the cardholder to finish onboarding or review. `denied` means the issuer declined the cardholder, so the card will never be issued.",
                         "enum": [
                           null,
                           "active",
                           "frozen",
                           "canceled",
                           "invited",
+                          "pending",
+                          "manual_review",
                           "denied"
                         ],
                         "example": "active",
@@ -193046,7 +193343,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-04-3",
+                "api_version_date": "2026-12-08-1",
                 "data": {
                   "billing": null,
                   "canceled_at": null,
@@ -193322,13 +193619,15 @@
                         ]
                       },
                       "status": {
-                        "description": "The card status. `denied` means the issuer declined the cardholder, so the card will never be issued.",
+                        "description": "The card status. `frozen` cards decline every purchase until unfrozen. `invited`, `pending` and `manual_review` mean the card is waiting for the cardholder to finish onboarding or review. `denied` means the issuer declined the cardholder, so the card will never be issued.",
                         "enum": [
                           null,
                           "active",
                           "frozen",
                           "canceled",
                           "invited",
+                          "pending",
+                          "manual_review",
                           "denied"
                         ],
                         "example": "active",
@@ -193467,7 +193766,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-04-3",
+                "api_version_date": "2026-12-08-1",
                 "data": {
                   "hosted_url": null,
                   "id": "ciac_xxxxxxxxxxxxxx",
@@ -193636,7 +193935,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-04-3",
+                "api_version_date": "2026-12-08-1",
                 "data": {
                   "hosted_url": null,
                   "id": "ciac_xxxxxxxxxxxxxx",
@@ -193805,7 +194104,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-04-3",
+                "api_version_date": "2026-12-08-1",
                 "data": {
                   "hosted_url": null,
                   "id": "ciac_xxxxxxxxxxxxxx",
@@ -193974,7 +194273,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-04-3",
+                "api_version_date": "2026-12-08-1",
                 "data": {
                   "hosted_url": null,
                   "id": "ciac_xxxxxxxxxxxxxx",
@@ -194143,7 +194442,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-04-3",
+                "api_version_date": "2026-12-08-1",
                 "data": {
                   "card_id": "icrd_xxxxxxxxxxxxxx",
                   "cardholder_id": null,
@@ -194284,7 +194583,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-04-3",
+                "api_version_date": "2026-12-08-1",
                 "data": {
                   "card_id": "icrd_xxxxxxxxxxxxxx",
                   "cardholder_id": null,
@@ -194425,7 +194724,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-04-3",
+                "api_version_date": "2026-12-08-1",
                 "data": {
                   "card_id": "icrd_xxxxxxxxxxxxxx",
                   "cardholder_id": null,
@@ -194566,7 +194865,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-04-3",
+                "api_version_date": "2026-12-08-1",
                 "data": {
                   "card_id": "icrd_xxxxxxxxxxxxxx",
                   "cardholder_id": null,
@@ -194707,7 +195006,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-04-3",
+                "api_version_date": "2026-12-08-1",
                 "data": {
                   "card_id": "icrd_xxxxxxxxxxxxxx",
                   "cardholder_id": null,
@@ -194848,7 +195147,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-04-3",
+                "api_version_date": "2026-12-08-1",
                 "data": {
                   "audience": {
                     "type": "channel",
@@ -195113,7 +195412,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-04-3",
+                "api_version_date": "2026-12-08-1",
                 "data": {
                   "audience": {
                     "type": "channel",
@@ -195392,7 +195691,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-04-3",
+                "api_version_date": "2026-12-08-1",
                 "data": {
                   "completed": true,
                   "course": {
@@ -195536,7 +195835,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-04-3",
+                "api_version_date": "2026-12-08-1",
                 "data": {
                   "amount": "75000000000",
                   "available_at": null,
@@ -195677,7 +195976,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-04-3",
+                "api_version_date": "2026-12-08-1",
                 "data": {
                   "acceptable": true,
                   "account_id": "biz_xxxxxxxxxxxxxx",
@@ -195725,6 +196024,9 @@
                       "product_id": "prod_xxxxxxxxxxxxxx",
                       "product_title": "Ceramic Coating Package",
                       "quantity": 1,
+                      "refunded_quantity": 0,
+                      "shippable_quantity": 0,
+                      "shipped_quantity": 0,
                       "sku": null,
                       "subtotal": null,
                       "variant_id": "plan_xxxxxxxxxxxxxx",
@@ -195870,7 +196172,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-04-3",
+                "api_version_date": "2026-12-08-1",
                 "data": {
                   "acceptable": false,
                   "account_id": "biz_xxxxxxxxxxxxxx",
@@ -195918,6 +196220,9 @@
                       "product_id": "prod_xxxxxxxxxxxxxx",
                       "product_title": "Ceramic Coating Package",
                       "quantity": 1,
+                      "refunded_quantity": 0,
+                      "shippable_quantity": 0,
+                      "shipped_quantity": 0,
                       "sku": null,
                       "subtotal": null,
                       "variant_id": "plan_xxxxxxxxxxxxxx",
@@ -196063,7 +196368,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-04-3",
+                "api_version_date": "2026-12-08-1",
                 "data": {
                   "account_id": null,
                   "amount": 25,
@@ -196204,7 +196509,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-04-3",
+                "api_version_date": "2026-12-08-1",
                 "data": {
                   "account_id": "biz_xxxxxxxxxxxxxx",
                   "apple_pay": null,
@@ -196349,7 +196654,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-04-3",
+                "api_version_date": "2026-12-08-1",
                 "data": {
                   "account_id": "biz_xxxxxxxxxxxxxx",
                   "apple_pay": null,
@@ -196494,7 +196799,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-04-3",
+                "api_version_date": "2026-12-08-1",
                 "data": {
                   "account_id": "biz_xxxxxxxxxxxxxx",
                   "apple_pay": null,
@@ -196639,7 +196944,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-04-3",
+                "api_version_date": "2026-12-08-1",
                 "data": {
                   "created_at": "2026-01-01T12:00:00.000Z",
                   "custom_field_responses": [
@@ -196784,7 +197089,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-04-3",
+                "api_version_date": "2026-12-08-1",
                 "data": {
                   "created_at": "2026-01-01T12:00:00.000Z",
                   "custom_field_responses": [
@@ -196929,7 +197234,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-04-3",
+                "api_version_date": "2026-12-08-1",
                 "data": {
                   "created_at": "2026-01-01T12:00:00.000Z",
                   "custom_field_responses": [
@@ -197074,7 +197379,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-04-3",
+                "api_version_date": "2026-12-08-1",
                 "data": {
                   "created_at": "2026-01-01T12:00:00.000Z",
                   "custom_field_responses": [
@@ -197219,7 +197524,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-04-3",
+                "api_version_date": "2026-12-08-1",
                 "data": {
                   "events": [
                     {
@@ -197306,6 +197611,18 @@
                                     "null"
                                   ]
                                 },
+                                "alart": {
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ]
+                                },
+                                "aleid": {
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ]
+                                },
                                 "fbclid": {
                                   "type": [
                                     "string",
@@ -197342,6 +197659,12 @@
                                     "null"
                                   ]
                                 },
+                                "newsbreak_cid": {
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ]
+                                },
                                 "rdt_cid": {
                                   "type": [
                                     "string",
@@ -197349,6 +197672,12 @@
                                   ]
                                 },
                                 "sccid": {
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ]
+                                },
+                                "tblci": {
                                   "type": [
                                     "string",
                                     "null"
@@ -197655,7 +197984,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-04-3",
+                "api_version_date": "2026-12-08-1",
                 "data": {
                   "created_at": "2026-01-01T12:00:00.000Z",
                   "download_url": "https://s3.amazonaws.com/uploads/exports/members-export.csv",
@@ -197785,7 +198114,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-04-3",
+                "api_version_date": "2026-12-08-1",
                 "data": {
                   "created_at": "2026-01-01T12:00:00.000Z",
                   "download_url": null,
@@ -197915,7 +198244,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-04-3",
+                "api_version_date": "2026-12-08-1",
                 "data": {
                   "amount": "512345000000",
                   "available_at": "2026-01-01T12:00:00.000Z",
@@ -198055,7 +198384,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-04-3",
+                "api_version_date": "2026-12-08-1",
                 "data": {
                   "id": "idpf_xxxxxxxxxxxxxx"
                 },
@@ -198188,7 +198517,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-04-3",
+                "api_version_date": "2026-12-08-1",
                 "data": {
                   "automatically_finalizes_at": null,
                   "charge_buyer_fee": false,
@@ -198372,7 +198701,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-04-3",
+                "api_version_date": "2026-12-08-1",
                 "data": {
                   "automatically_finalizes_at": null,
                   "charge_buyer_fee": false,
@@ -198556,7 +198885,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-04-3",
+                "api_version_date": "2026-12-08-1",
                 "data": {
                   "automatically_finalizes_at": null,
                   "charge_buyer_fee": false,
@@ -198740,7 +199069,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-04-3",
+                "api_version_date": "2026-12-08-1",
                 "data": {
                   "automatically_finalizes_at": null,
                   "charge_buyer_fee": false,
@@ -198924,7 +199253,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-04-3",
+                "api_version_date": "2026-12-08-1",
                 "data": {
                   "automatically_finalizes_at": null,
                   "charge_buyer_fee": false,
@@ -199108,7 +199437,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-04-3",
+                "api_version_date": "2026-12-08-1",
                 "data": {
                   "balances": [
                     {
@@ -199252,7 +199581,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-04-3",
+                "api_version_date": "2026-12-08-1",
                 "data": {
                   "access_level": "customer",
                   "account_id": "biz_xxxxxxxxxxxxxx",
@@ -199418,7 +199747,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-04-3",
+                "api_version_date": "2026-12-08-1",
                 "data": {
                   "access_level": "customer",
                   "account_id": "biz_xxxxxxxxxxxxxx",
@@ -199584,7 +199913,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-04-3",
+                "api_version_date": "2026-12-08-1",
                 "data": {
                   "account": {
                     "banner_image_url": null,
@@ -199761,7 +200090,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-04-3",
+                "api_version_date": "2026-12-08-1",
                 "data": {
                   "account": {
                     "banner_image_url": null,
@@ -199938,7 +200267,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-04-3",
+                "api_version_date": "2026-12-08-1",
                 "data": {
                   "account": {
                     "banner_image_url": null,
@@ -200115,7 +200444,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-04-3",
+                "api_version_date": "2026-12-08-1",
                 "data": {
                   "account_id": "biz_xxxxxxxxxxxxxx",
                   "amount_after_fees": {
@@ -200162,6 +200491,9 @@
                       "product_id": "prod_xxxxxxxxxxxxxx",
                       "product_title": "Ceramic Coating Package",
                       "quantity": 1,
+                      "refunded_quantity": 0,
+                      "shippable_quantity": 0,
+                      "shipped_quantity": 0,
                       "sku": "CERAMIC-COAT-3YR",
                       "subtotal": {
                         "amount": "50.00",
@@ -200429,7 +200761,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-04-3",
+                "api_version_date": "2026-12-08-1",
                 "data": {
                   "account_id": "biz_xxxxxxxxxxxxxx",
                   "amount_after_fees": {
@@ -200476,6 +200808,9 @@
                       "product_id": "prod_xxxxxxxxxxxxxx",
                       "product_title": "Ceramic Coating Package",
                       "quantity": 1,
+                      "refunded_quantity": 0,
+                      "shippable_quantity": 0,
+                      "shipped_quantity": 0,
                       "sku": "CERAMIC-COAT-3YR",
                       "subtotal": {
                         "amount": "50.00",
@@ -200743,7 +201078,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-04-3",
+                "api_version_date": "2026-12-08-1",
                 "data": {
                   "account_id": "biz_xxxxxxxxxxxxxx",
                   "amount_after_fees": {
@@ -200790,6 +201125,9 @@
                       "product_id": "prod_xxxxxxxxxxxxxx",
                       "product_title": "Ceramic Coating Package",
                       "quantity": 1,
+                      "refunded_quantity": 0,
+                      "shippable_quantity": 0,
+                      "shipped_quantity": 0,
                       "sku": "CERAMIC-COAT-3YR",
                       "subtotal": {
                         "amount": "50.00",
@@ -201057,7 +201395,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-04-3",
+                "api_version_date": "2026-12-08-1",
                 "data": {
                   "account_id": "biz_xxxxxxxxxxxxxx",
                   "amount_after_fees": {
@@ -201104,6 +201442,9 @@
                       "product_id": "prod_xxxxxxxxxxxxxx",
                       "product_title": "Ceramic Coating Package",
                       "quantity": 1,
+                      "refunded_quantity": 0,
+                      "shippable_quantity": 0,
+                      "shipped_quantity": 0,
                       "sku": "CERAMIC-COAT-3YR",
                       "subtotal": {
                         "amount": "50.00",
@@ -201371,7 +201712,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-04-3",
+                "api_version_date": "2026-12-08-1",
                 "data": {
                   "account_id": "biz_xxxxxxxxxxxxxx",
                   "amount_after_fees": {
@@ -201418,6 +201759,9 @@
                       "product_id": "prod_xxxxxxxxxxxxxx",
                       "product_title": "Ceramic Coating Package",
                       "quantity": 1,
+                      "refunded_quantity": 0,
+                      "shippable_quantity": 0,
+                      "shipped_quantity": 0,
                       "sku": "CERAMIC-COAT-3YR",
                       "subtotal": {
                         "amount": "50.00",
@@ -201677,7 +202021,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-04-3",
+                "api_version_date": "2026-12-08-1",
                 "data": {
                   "account_id": "biz_xxxxxxxxxxxxxx",
                   "amount_after_fees": {
@@ -201724,6 +202068,9 @@
                       "product_id": "prod_xxxxxxxxxxxxxx",
                       "product_title": "Ceramic Coating Package",
                       "quantity": 1,
+                      "refunded_quantity": 0,
+                      "shippable_quantity": 0,
+                      "shipped_quantity": 0,
                       "sku": "CERAMIC-COAT-3YR",
                       "subtotal": {
                         "amount": "50.00",
@@ -201991,7 +202338,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-04-3",
+                "api_version_date": "2026-12-08-1",
                 "data": {
                   "account_id": "biz_xxxxxxxxxxxxxx",
                   "amount_after_fees": {
@@ -202038,6 +202385,9 @@
                       "product_id": "prod_xxxxxxxxxxxxxx",
                       "product_title": "Ceramic Coating Package",
                       "quantity": 1,
+                      "refunded_quantity": 0,
+                      "shippable_quantity": 0,
+                      "shipped_quantity": 0,
                       "sku": "CERAMIC-COAT-3YR",
                       "subtotal": {
                         "amount": "50.00",
@@ -202305,7 +202655,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-04-3",
+                "api_version_date": "2026-12-08-1",
                 "data": {
                   "amount": "10.0",
                   "cancelable": false,
@@ -202860,7 +203210,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-04-3",
+                "api_version_date": "2026-12-08-1",
                 "data": {
                   "amount": "10.0",
                   "cancelable": false,
@@ -203413,7 +203763,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-04-3",
+                "api_version_date": "2026-12-08-1",
                 "data": {
                   "amount": "10.0",
                   "cancelable": false,
@@ -203960,7 +204310,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-04-3",
+                "api_version_date": "2026-12-08-1",
                 "data": {
                   "address": {
                     "city": "Austin",
@@ -204102,7 +204452,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-04-3",
+                "api_version_date": "2026-12-08-1",
                 "data": {
                   "account_reference": "4483",
                   "bank_verification_state": null,
@@ -204709,7 +205059,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-04-3",
+                "api_version_date": "2026-12-08-1",
                 "data": {
                   "account": {
                     "id": "biz_xxxxxxxxxxxxxx",
@@ -205026,7 +205376,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-04-3",
+                "api_version_date": "2026-12-08-1",
                 "data": {
                   "account": {
                     "id": "biz_xxxxxxxxxxxxxx",
@@ -205343,7 +205693,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-04-3",
+                "api_version_date": "2026-12-08-1",
                 "data": {
                   "account": {
                     "id": "biz_xxxxxxxxxxxxxx",
@@ -205660,7 +206010,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-04-3",
+                "api_version_date": "2026-12-08-1",
                 "data": {
                   "account": {
                     "id": "biz_xxxxxxxxxxxxxx",
@@ -205826,7 +206176,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-04-3",
+                "api_version_date": "2026-12-08-1",
                 "data": {
                   "account": {
                     "id": "biz_xxxxxxxxxxxxxx",
@@ -205992,7 +206342,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-04-3",
+                "api_version_date": "2026-12-08-1",
                 "data": {
                   "account": {
                     "id": "biz_xxxxxxxxxxxxxx",
@@ -206158,7 +206508,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-04-3",
+                "api_version_date": "2026-12-08-1",
                 "data": {
                   "account": {
                     "id": "biz_xxxxxxxxxxxxxx",
@@ -206324,7 +206674,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-04-3",
+                "api_version_date": "2026-12-08-1",
                 "data": {
                   "account": {
                     "id": "biz_xxxxxxxxxxxxxx",
@@ -206490,7 +206840,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-04-3",
+                "api_version_date": "2026-12-08-1",
                 "data": {
                   "amount": 50,
                   "created_at": "2026-01-01T12:00:00.000Z",
@@ -206660,7 +207010,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-04-3",
+                "api_version_date": "2026-12-08-1",
                 "data": {
                   "amount": 50,
                   "created_at": "2026-01-01T12:00:00.000Z",
@@ -206830,7 +207180,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-04-3",
+                "api_version_date": "2026-12-08-1",
                 "data": {
                   "account": {
                     "id": "biz_xxxxxxxxxxxxxx",
@@ -206864,6 +207214,9 @@
                       "product_id": "prod_xxxxxxxxxxxxxx",
                       "product_title": "Ceramic Coating Package",
                       "quantity": 1,
+                      "refunded_quantity": 0,
+                      "shippable_quantity": 0,
+                      "shipped_quantity": 0,
                       "sku": null,
                       "subtotal": null,
                       "variant_id": "plan_xxxxxxxxxxxxxx",
@@ -207006,7 +207359,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-04-3",
+                "api_version_date": "2026-12-08-1",
                 "data": {
                   "account": {
                     "id": "biz_xxxxxxxxxxxxxx",
@@ -207036,6 +207389,9 @@
                       "product_id": "prod_xxxxxxxxxxxxxx",
                       "product_title": "Ceramic Coating Package",
                       "quantity": 1,
+                      "refunded_quantity": 0,
+                      "shippable_quantity": 0,
+                      "shipped_quantity": 0,
                       "sku": null,
                       "subtotal": null,
                       "variant_id": "plan_xxxxxxxxxxxxxx",
@@ -207178,7 +207534,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-04-3",
+                "api_version_date": "2026-12-08-1",
                 "data": {
                   "account": {
                     "id": "biz_xxxxxxxxxxxxxx",
@@ -207208,6 +207564,9 @@
                       "product_id": "prod_xxxxxxxxxxxxxx",
                       "product_title": "Ceramic Coating Package",
                       "quantity": 1,
+                      "refunded_quantity": 0,
+                      "shippable_quantity": 0,
+                      "shipped_quantity": 0,
                       "sku": null,
                       "subtotal": null,
                       "variant_id": "plan_xxxxxxxxxxxxxx",
@@ -207350,7 +207709,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-04-3",
+                "api_version_date": "2026-12-08-1",
                 "data": {
                   "account_id": "biz_xxxxxxxxxxxxxx",
                   "checkout_configuration_id": null,
@@ -207501,7 +207860,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-04-3",
+                "api_version_date": "2026-12-08-1",
                 "data": {
                   "account_id": "biz_xxxxxxxxxxxxxx",
                   "checkout_configuration_id": null,
@@ -207649,7 +208008,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-04-3",
+                "api_version_date": "2026-12-08-1",
                 "data": {
                   "account_id": "biz_xxxxxxxxxxxxxx",
                   "checkout_configuration_id": null,
@@ -207841,14 +208200,18 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-04-3",
+                "api_version_date": "2026-12-08-1",
                 "data": {
                   "account_id": "biz_xxxxxxxxxxxxxx",
                   "carrier": "ups",
                   "checkpoints": [],
                   "created_at": "2026-01-01T12:00:00.000Z",
                   "id": "ship_xxxxxxxxxxxxxx",
-                  "payment_id": "pay_xxxxxxxxxxxxxx",
+                  "line_items": [],
+                  "membership_id": "mem_xxxxxxxxxxxxxx",
+                  "payment_ids": [
+                    "pay_xxxxxxxxxxxxxx"
+                  ],
                   "product": {
                     "id": "prod_xxxxxxxxxxxxxx",
                     "image_url": null,
@@ -207979,14 +208342,18 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-04-3",
+                "api_version_date": "2026-12-08-1",
                 "data": {
                   "account_id": "biz_xxxxxxxxxxxxxx",
                   "carrier": "ups",
                   "checkpoints": [],
                   "created_at": "2026-01-01T12:00:00.000Z",
                   "id": "ship_xxxxxxxxxxxxxx",
-                  "payment_id": "pay_xxxxxxxxxxxxxx",
+                  "line_items": [],
+                  "membership_id": "mem_xxxxxxxxxxxxxx",
+                  "payment_ids": [
+                    "pay_xxxxxxxxxxxxxx"
+                  ],
                   "product": {
                     "id": "prod_xxxxxxxxxxxxxx",
                     "image_url": null,
@@ -208117,7 +208484,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-04-3",
+                "api_version_date": "2026-12-08-1",
                 "data": {
                   "amount": {
                     "amount": "-1234.56",
@@ -208303,7 +208670,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-04-3",
+                "api_version_date": "2026-12-08-1",
                 "data": {
                   "account": {
                     "id": "biz_xxxxxxxxxxxxxx",
@@ -208556,7 +208923,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-04-3",
+                "api_version_date": "2026-12-08-1",
                 "data": {
                   "amount": {
                     "amount": "250.00",
@@ -208946,7 +209313,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-04-3",
+                "api_version_date": "2026-12-08-1",
                 "data": {
                   "amount": {
                     "amount": "250.00",
@@ -209336,7 +209703,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-04-3",
+                "api_version_date": "2026-12-08-1",
                 "data": {
                   "amount": null,
                   "created_at": "2026-01-01T12:00:00.000Z",
@@ -209714,7 +210081,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-04-3",
+                "api_version_date": "2026-12-08-1",
                 "data": {
                   "id": "verf_xxxxxxxxxxxxxx",
                   "last_error_code": null,

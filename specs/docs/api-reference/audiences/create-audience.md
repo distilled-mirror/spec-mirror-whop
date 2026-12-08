@@ -51,7 +51,7 @@ info:
   termsOfService: https://whop.com/tos-developer-api/
   title: Whop API
   version: 1.0.0
-  x-api-version-date: 2026-12-04-3
+  x-api-version-date: 2026-12-08-1
 servers:
   - description: Production Whop API
     url: https://api.whop.com/api/v1
@@ -220,9 +220,10 @@ tags:
       Use the Payment Method Types API to [check whether an account can take
       in-person
       payments](/api-reference/payment-method-types/retrieve-card-present-onboarding)
-      with Tap to Pay. When the answer is `needs_onboarding`, [request
-      onboarding](/api-reference/payment-method-types/request-card-present-onboarding)
-      for the account. Then [create the short-lived
+      with Tap to Pay. When the answer is `needs_onboarding`, set
+      `card_present_enabled` to `true` with [Update Account
+      Preferences](/api-reference/accounts/update-account-preferences). Then
+      [create the short-lived
       credentials](/api-reference/payment-method-types/create-card-present-session)
       that a reader connects with. After the reader connects, [create a
       payment](/api-reference/payments/create-payment) with a `card_present`
@@ -555,14 +556,15 @@ tags:
     name: Memberships
     x-whop-summary: A customer's purchase of a variant, from checkout through cancellation.
   - description: >
-      A Shipment attaches a carrier tracking number to a payment and follows the
-      package from label creation to delivery, exposing the current delivery
-      status and a customer-facing tracking URL.
+      A Shipment is one parcel with a carrier tracking number. It carries line
+      items from the payments of one order. It follows the package from label
+      creation to delivery, with the delivery status and a tracking URL for the
+      customer.
 
 
-      Use the Shipments API to list an account's shipments, retrieve one by its
-      ID or the payment it fulfills, attach a tracking number to a payment, and
-      update the tracking number on an existing shipment.
+      Use the Shipments API to list an account's shipments and retrieve one by
+      its ID or by a payment it carries. You can also ship line items with a
+      tracking number, and change a shipment's tracking number or contents.
     name: Shipments
     x-whop-summary: Track the delivery of an order by its carrier tracking number.
   - description: >
@@ -1312,7 +1314,7 @@ components:
       name: Api-Version-Date
       required: false
       schema:
-        example: 2026-12-04-3
+        example: 2026-12-08-1
         type: string
     IdempotencyKey:
       description: >-

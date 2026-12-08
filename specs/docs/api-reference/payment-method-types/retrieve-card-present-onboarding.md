@@ -27,4 +27,4 @@
 
 - [Payment Method Types API](https://docs.whop.com/api-reference/payment-method-types/payment-method-type.md)
 - [Onboard Accounts to Tap to Pay](https://docs.whop.com/tap-to-pay/onboarding.md)
-- [Request Card Present Onboarding](https://docs.whop.com/api-reference/payment-method-types/request-card-present-onboarding.md)
+- [API Versions](https://docs.whop.com/developer/api/versioning.md)
