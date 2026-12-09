@@ -39,12 +39,12 @@ After Whop approves your business for financing, all eligible options automatica
 
 | Method | Countries | Maximum amount | Maximum term | Credit score |
 | - | - | - | - | - |
-| Zip Pay | USA, Australia | \$1.5k US / A\$20k AU | 4 months | Around 460 |
+| Zip Pay | USA | \$1.5k | 4 months | Around 460 |
 | Afterpay / ClearPay | USA, UK, Australia | \$4k | 12 months | Around 600 |
 | Klarna | USA, EU, UK, Canada, Australia | \$10k | 24 months | Around 600 |
 | Sezzle | USA, Canada | \$2.5k | 24 months | Around 550 |
 | Splitit | USA, International | \$20k | 6 months | No credit score required |
-| Scalapay | Italy, France, Spain, Portugal | €3k | 4 months | No credit score required |
+| Scalapay | Italy, France, Spain, Portugal | €5k | 4 months | No credit score required |
 | ClarityPay | US, Puerto Rico | \$30k | 36 months | Around 550–600 |
 | PayPal | US, UK (Pay in 4 also in EU, AU) | \$10k (PayPal Credit) / \$1.5k (Pay in 4) | 48 months | Around 670 for PayPal Credit; soft check for Pay in 4 |
 | Tamara | UAE, Saudi Arabia | AED 5k | 4 months | No credit score required |
@@ -94,6 +94,11 @@ Learn more about Whop's financing options below:
 * **Maximum term length:** 24 months
 * **Approvals**: starting around 600 credit score
 
+Klarna appears at checkout as two options:
+
+* **Klarna Pay Over Time**: available in every country in the table below.
+* **Klarna Pay Later**: customers pay in 30 days. Available for one-time payments in Austria, Finland, Germany, Greece, the Netherlands, Norway, Sweden, and the UK, with the same limits as Klarna Pay Over Time. If you choose a checkout link's payment methods yourself, add Klarna Pay Later to offer it.
+
 | Country | Minimum amount | Maximum amount |
 | - | - | - |
 | Austria | €25,00 | €10.000,00 |
@@ -129,9 +134,9 @@ Learn more about Whop's financing options below:
 
 **Overview:** ZipPay is an ideal buy now pay later option for shorter plans and lower-priced offers. Zip's most popular product lets shoppers split purchases into 4 installments over 6 weeks, with payments charged every two weeks.
 
-* **Supported countries:** USA, Australia
-* **Maximum amount:** \$1,500 (US); A\$20,000 (AU)
-* **Checkout link currency:** USD for US, AUD for AU
+* **Supported countries:** USA
+* **Maximum amount:** \$1,500
+* **Checkout link currency:** USD
 * **Maximum term length:** 4 months
 * **Requirements:** Works with credit and debit cards
 * **Approvals**: starting around 460 credit score
@@ -172,7 +177,7 @@ To enable ClarityPay on your checkout, [contact Whop Support](https://whop.com/s
 To enable Scalapay on your checkout, [contact Whop Support](https://whop.com/support).
 
 * **Supported countries:** Italy, France, Spain, Portugal
-* **Maximum amount:** €3,000
+* **Maximum amount:** €5,000
 * **Checkout link currency:** Euros only
 * **Maximum term length:** 4 months
 * **Funding terms:** Merchants receive the full payment upfront. Customers pay no additional fees.

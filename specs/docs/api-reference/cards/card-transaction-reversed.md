@@ -31,4 +31,4 @@ Required permissions:
 
 - [Card Transaction Reversed (Legacy API)](https://docs.whop.com/api-reference/legacy/card-transactions/card-transaction-reversed.md)
 - [Update Webhook (Legacy API)](https://docs.whop.com/api-reference/legacy/webhooks/update-webhook.md)
-- [Create Webhook (Legacy API)](https://docs.whop.com/api-reference/legacy/webhooks/create-webhook.md)
+- [Webhooks](https://docs.whop.com/developer/guides/webhooks.md)

@@ -29,7 +29,7 @@ Find it from your [Whop Dashboard](https://whop.com/dashboard/) - the part of th
 
 ## 2. Install the snippet
 
-Paste this snippet inside the `<head>` of **every page** in your funnel — landing pages, advertorials, checkouts, and thank-you pages, not just your homepage. Replace `biz_xxxxxxxxxxxxx` with your own account ID.
+Paste this snippet inside the `<head>` of **every page** in your funnel — landing pages, advertorials, checkouts, and thank-you pages, not just your homepage. That includes every domain and subdomain a visitor passes through. A separate booking domain or checkout domain needs it too. Replace `biz_xxxxxxxxxxxxx` with the ID of the account that runs your ads: events scoped to any other account don't count for its campaigns.
 
 ```html Pixel snippet theme={null}
 <script>
@@ -97,6 +97,10 @@ form.addEventListener("submit", async (e) => {
 });
 ```
 
+**Fire a conversion only after the action happened, once per action.** Never fire one just because a page loaded if a visitor can open that page without completing the action. Landing pages, booking pages, and thank-you pages linked from an ad, email, or menu all fall in this group. Those events report conversions that never happened, and the ad platforms learn to find people who don't convert.
+
+**Keep the visitor when they move between pages.** If you redirect from one funnel page to another, keep the query string of the URL, because the pixel reads ad IDs like `fbclid`, `ttclid` and `gclid`, and UTMs, from it. Link to Whop checkout with a normal `<a href>` link: the pixel adds the visitor to a whop.com link when the visitor follows it, which a script redirect skips.
+
 **It's important to include any information you have about the customer at every stage of the funnel.** If you accept a lead with a name, email and phone number, include those in the event fired to Whop.
 
 ```html Lead with customer details theme={null}
@@ -131,6 +135,10 @@ whop.track("add_to_cart", {
   currency: "USD",
 });
 ```
+
+## Optimize for an event your funnel fires
+
+Your campaign learns only from the conversion event it optimizes for. Before launching, check that the funnel the ad sends people to fires that event for real conversions, and often enough to learn from. If sales are rare, optimize for an earlier step that fires reliably, like `lead`, rather than a `purchase` that seldom comes.
 
 ## Custom events
 

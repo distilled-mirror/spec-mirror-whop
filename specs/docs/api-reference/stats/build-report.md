@@ -15,13 +15,13 @@
 
 # Build Report
 
-> Builds a report of the metrics you name, with one value for each metric over the period. With `breakdown_by`, each period has one row for each value of the property, ranked by `order`. To get a value for each interval, use `GET /stats/time_series`.
+> Builds a report of the metric in the path and any `additional_metrics`, with one value for each metric over the period. With `breakdown_by`, each period has one row for each value of the property, ranked by `order`. Filtering by one cohort, as `{anchor}_{interval}={start date}`, and breaking down by `account` lists that cohort's members. To get a value for each interval, use `GET /stats/{metric}/time_series`.
 
 
 
 ## OpenAPI
 
-<!-- OpenAPI source: `get /stats/reports`, docs.whop.com/openapi/api-v1-native.json (inlined by docs.whop.com; stripped on download; see specs/openapi.json) -->
+<!-- OpenAPI source: `get /stats/{metric}/reports`, docs.whop.com/openapi/api-v1-native.json (inlined by docs.whop.com; stripped on download; see specs/openapi.json) -->
 
 ## Related topics
 

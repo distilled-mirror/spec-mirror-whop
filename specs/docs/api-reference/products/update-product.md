@@ -27,4 +27,4 @@
 
 - [Update Product (Legacy API)](https://docs.whop.com/api-reference/legacy/products/update-product.md)
 - [Products API](https://docs.whop.com/api-reference/products/product.md)
-- [Product updated](https://docs.whop.com/api-reference/products/product-updated.md)
+- [Product Tax Codes](https://docs.whop.com/api-reference/products/tax-codes.md)

@@ -30,4 +30,4 @@ Required permissions:
 
 - [Create Webhook](https://docs.whop.com/api-reference/webhooks/create-webhook.md)
 - [Retrieve Webhook](https://docs.whop.com/api-reference/webhooks/retrieve-webhook.md)
-- [Update Webhook](https://docs.whop.com/api-reference/webhooks/update-webhook.md)
+- [Webhooks](https://docs.whop.com/developer/guides/webhooks.md)

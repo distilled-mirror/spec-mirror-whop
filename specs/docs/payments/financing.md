@@ -28,7 +28,7 @@ Whop partners with five financing providers. Depending on your business, you may
 * **Splitit**
 * **Sezzle**
 * **Afterpay**
-* **Klarna**
+* **Klarna** (Klarna Pay Over Time and Klarna Pay Later)
 * **Zip Pay**
 
 ## How to apply for financing

@@ -32,6 +32,6 @@ Required permissions:
 
 ## Related topics
 
-- [Retrieve Refund (Legacy API)](https://docs.whop.com/api-reference/legacy/refunds/retrieve-refund.md)
 - [Webhook (Legacy API)](https://docs.whop.com/api-reference/legacy/webhooks/webhook.md)
+- [Retrieve Refund (Legacy API)](https://docs.whop.com/api-reference/legacy/refunds/retrieve-refund.md)
 - [Retrieve Membership (Legacy API)](https://docs.whop.com/api-reference/legacy/memberships/retrieve-membership.md)

@@ -30,4 +30,4 @@ Required permissions:
 
 - [Update Card](https://docs.whop.com/api-reference/cards/update-card.md)
 - [Retrieve Card](https://docs.whop.com/api-reference/cards/retrieve-card.md)
-- [Card updated](https://docs.whop.com/api-reference/cards/card-updated.md)
+- [Card canceled](https://docs.whop.com/api-reference/cards/card-canceled.md)

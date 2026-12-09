@@ -51,7 +51,7 @@ You usually don't need to hold, track, or file this tax yourself for these sales
 
 | | What Whop does | What you do | Where it works |
 | :- | :- | :- | :- |
-| **Whop collects tax, I remit** *(Recommended)* | Calculates the applicable tax at checkout and includes the collected tax in your payout. | Register where required, then remit the tax and file returns. | All states and territories in the United States, plus the international jurisdictions on [Numeral's coverage list](https://www.numeral.com/coverage) (90+ countries). |
+| **Whop collects tax, I remit** *(Recommended)* | Calculates the applicable tax at checkout and includes the collected tax in your payout. | Register where required, then remit the tax and file returns. | All states and territories in the United States, plus more than 90 other countries. |
 | **Whop collects and remits tax** | Calculates and collects the tax at checkout, then remits it and files the returns. | Under the current business model, you usually need to evaluate tax requirements for jurisdictions outside the United States, EU, and UK. | The states and territories in the United States, EU, and UK. |
 | **I'll handle tax myself** | Nothing. | Everything: register, collect, remit, and file the tax yourself, everywhere you sell. | You handle every jurisdiction. |
 
@@ -108,6 +108,8 @@ Whop stays out of tax entirely on your direct sales. You take full responsibilit
 ***
 
 ## Frequently asked questions
+
+To tell Whop what each product sells, so it charges the right tax, see [Product tax categories](https://docs.whop.com/payments-and-billing/fees/tax-categories.md).
 
 > [tab] Sales tax
 >
@@ -227,5 +229,5 @@ Whop stays out of tax entirely on your direct sales. You take full responsibilit
 ## Related topics
 
 - [VAT and GST Registration Details](https://docs.whop.com/payments-and-billing/fees/vat-gst-registration.md)
+- [Product Tax Categories](https://docs.whop.com/payments-and-billing/fees/tax-categories.md)
 - [Whop Pricing and Fees](https://docs.whop.com/payments-and-billing/fees/fees.md)
-- [Business Analytics Dashboard](https://docs.whop.com/manage-your-business/manage-business/analytics.md)

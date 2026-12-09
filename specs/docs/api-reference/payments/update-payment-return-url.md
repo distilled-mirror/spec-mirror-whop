@@ -27,4 +27,4 @@
 
 - [Payments API](https://docs.whop.com/api-reference/payments/payment.md)
 - [Update Setup Return URL](https://docs.whop.com/api-reference/setup-intents/update-setup-return-url.md)
-- [Update Payment](https://docs.whop.com/api-reference/payments/update-payment.md)
+- [Payments](https://docs.whop.com/elements/latest/payments/overview.md)

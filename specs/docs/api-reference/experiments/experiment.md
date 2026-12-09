@@ -76,7 +76,7 @@ the assignment seed.
 > >
 > > **object** `string` *required*
 > >
-> > Available options: `app`, `app_build`, `product`, `plan`, `account`, `checkout_configuration`
+> > Available options: `app`, `app_build`, `product`, `plan`, `account`, `checkout_configuration`, `automation`
 
 **created\_at** `string | null`
 
@@ -140,7 +140,7 @@ Resource owned by the account that this experiment is bound to, such as an app o
 >
 > **object** `string` *required*
 >
-> Available options: `app`, `app_build`, `product`, `plan`, `account`, `checkout_configuration`
+> Available options: `app`, `app_build`, `product`, `plan`, `account`, `checkout_configuration`, `automation`
 
 **started\_at** `string | null`
 
@@ -250,7 +250,7 @@ Treatment arms. Users outside every arm's allocation form the implicit `control`
 > >
 > > **object** `string` *required*
 > >
-> > Available options: `app`, `app_build`, `product`, `plan`, `account`, `checkout_configuration`
+> > Available options: `app`, `app_build`, `product`, `plan`, `account`, `checkout_configuration`, `automation`
 >
 > **weight** `integer` *required*
 >
@@ -314,5 +314,5 @@ Always `null` for feature flags, which simply evaluate to disabled once ended.
 ## Related topics
 
 - [Evaluate Experiments](https://docs.whop.com/api-reference/experiments/evaluate-experiments.md)
-- [API Versions](https://docs.whop.com/developer/api/versioning.md)
 - [Pause Experiment](https://docs.whop.com/api-reference/experiments/pause-experiment.md)
+- [API Versions](https://docs.whop.com/developer/api/versioning.md)

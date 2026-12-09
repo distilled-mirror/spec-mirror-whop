@@ -145,8 +145,8 @@ A [payment](https://docs.whop.com/api-reference/payments/payment) gives amounts 
 
 | Fields | Currency | Use for |
 | - | - | - |
-| `total`, `subtotal`, `tax_amount`, `refunded_amount`, `amount_after_fees` | The settlement currency | Balances, payouts, and ledger reconciliation |
-| `presentment_total`, `presentment_tax_amount`, `presentment_refunded_amount` | The currency the buyer paid in | Order totals, receipts, and customer emails |
+| `total`, `subtotal`, `tax.amount`, `refunded_amount`, `amount_after_fees` | The settlement currency | Balances, payouts, and ledger reconciliation |
+| `presentment_total`, `tax.presentment_amount`, `presentment_refunded_amount` | The currency the buyer paid in | Order totals, receipts, and customer emails |
 
 To match a payment to an order in your system, compare `presentment_total`. The setting doesn't change it. `presentment_total` doesn't include buyer fees. [Payment webhooks](https://docs.whop.com/developer/guides/webhooks.md) send the same fields.
 

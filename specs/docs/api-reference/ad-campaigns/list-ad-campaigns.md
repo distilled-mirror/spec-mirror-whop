@@ -15,7 +15,7 @@
 
 # List Ad Campaigns
 
-> Lists the ad campaigns for an account, with stats over the requested window.
+> Lists the ad campaigns for an account, with stats over the requested window. Each caller can list campaigns 90 times in a minute. A caller past that limit gets 429 until the next minute.
 
 
 

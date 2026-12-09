@@ -27,5 +27,5 @@ The Transfers API is served by the versioned `/api/v1` API, so it is not part of
 ## Related topics
 
 - [Transfers API](https://docs.whop.com/api-reference/transfers/transfer.md)
+- [Retrieve Transfer](https://docs.whop.com/api-reference/transfers/retrieve-transfer.md)
 - [Transfer completed](https://docs.whop.com/api-reference/transfers/transfer-completed.md)
-- [Transfer created](https://docs.whop.com/api-reference/transfers/transfer-created.md)

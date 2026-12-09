@@ -46,9 +46,8 @@ sent `account_id`. `null` when the rates are the caller's own.
 
 **certification\_complete** `boolean` *required*
 
-Whether the user finished the partner certification course: every visible quiz
-and knowledge check has a passing result, or, when the course has none, every
-visible lesson is marked completed.
+Whether the user has access to the partner certification course. A Verified
+Partner application requires this access. The course quizzes are optional.
 
 **joined\_at** `string | null` *required*
 

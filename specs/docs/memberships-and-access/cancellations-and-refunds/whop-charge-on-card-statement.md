@@ -13,18 +13,44 @@
 > API: send `Authorization: Bearer <API_KEY>` from your server only, and pin a dated version with the `Api-Version-Date` header. OpenAPI spec: https://api.whop.com/api/v1/openapi.json
 > Which API: build on the Current API, whose pages live under https://docs.whop.com/api-reference/ (start at https://docs.whop.com/api-reference/overview.md). Pages under /api-reference/legacy/ are the Legacy API. Use one only when https://docs.whop.com/api-reference/stability.md lists the resource as Legacy-only.
 
-# Create Card Present Session
+# WHOP* Charge on Your Card Statement
 
-> Creates the short-lived credentials a device needs to collect in-person payments for the account. The credentials let a device collect payments for the account, so the caller must hold `payment:charge` on it. Create a new session for each reader connection.
+> A WHOP* or WHOP.COM charge is a purchase from a business that sells on Whop. Find the order, contact the seller, cancel, or request a refund.
 
+A charge that reads **WHOP\*** followed by a name (for example **WHOP\*ACME**) or **WHOP.COM** is a purchase from a business that sells through Whop. To see what it was for, log in at whop.com with the email you used at checkout and open your [Orders](https://whop.com/@me/settings/orders/).
 
+## How the charge appears
 
-## OpenAPI
+* **WHOP\*** plus a name: most charges show the name of the business you bought from, shortened to fit your statement.
+* **WHOP.COM**: shown when Whop can't put the business name on your statement.
+* **The business name alone**, or **WHOP** and the name without the asterisk: some businesses and some American Express cards use this shorter form.
+* **WHOP\*TEMPORARY**, or a name followed by **TEMP**: a temporary authorization to check your card, not a completed purchase.
 
-<!-- OpenAPI source: `post /payment_method_types/card_present/session`, docs.whop.com/openapi/api-v1-native.json (inlined by docs.whop.com; stripped on download; see specs/openapi.json) -->
+## What to do about the charge
+
+**1. Find the order**
+
+Select your profile photo > [Orders](https://whop.com/@me/settings/orders/) and match the date and amount. If it's not there, search your inbox for an **Order Confirmation** email and follow [How to find your purchase](https://docs.whop.com/memberships-and-access/accessing-your-purchase/how-to-find-your-purchase.md).
+
+**2. Contact the seller**
+
+Message the business from the order. See [Contact a merchant](https://docs.whop.com/memberships-and-access/cancellations-and-refunds/contact-a-merchant.md).
+
+**3. Stop future charges**
+
+If it's a subscription, [cancel it](https://docs.whop.com/memberships-and-access/cancellations-and-refunds/cancel-a-subscription.md) so you aren't charged again.
+
+**4. Request a refund**
+
+Open a case in the Resolution Center: [Request a refund](https://docs.whop.com/memberships-and-access/cancellations-and-refunds/request-a-refund.md).
+
+> [!NOTE]
+>
+> If you don't recognize the purchase and can't find it under any of your email addresses, contact [Whop support](https://docs.whop.com/get-help/whop-support.md) before disputing the charge with your bank.
+
 
 ## Related topics
 
-- [Payment Method Types API](https://docs.whop.com/api-reference/payment-method-types/payment-method-type.md)
-- [Create Card](https://docs.whop.com/api-reference/cards/create-card.md)
-- [Create a Payment Rule](https://docs.whop.com/api-reference/payment-rules/create-a-payment-rule.md)
+- [Whop Cards](https://docs.whop.com/whop-finance/cards.md)
+- [Checkout Branding](https://docs.whop.com/manage-your-business/payment-processing/checkout-branding.md)
+- [How to Find Your Purchase](https://docs.whop.com/memberships-and-access/accessing-your-purchase/how-to-find-your-purchase.md)

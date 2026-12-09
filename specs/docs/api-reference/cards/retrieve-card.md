@@ -26,5 +26,5 @@
 ## Related topics
 
 - [Retrieve Card Transaction](https://docs.whop.com/api-reference/cards/retrieve-card-transaction.md)
-- [Retrieve Card Present Onboarding](https://docs.whop.com/api-reference/payment-method-types/retrieve-card-present-onboarding.md)
+- [Retrieve Card Present Onboarding](https://docs.whop.com/api-reference/in-person-payments/retrieve-card-present-onboarding.md)
 - [Cards API](https://docs.whop.com/api-reference/cards/card.md)

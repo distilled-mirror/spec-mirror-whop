@@ -50,6 +50,30 @@ When upgrading, review every entry after your current pin through your target ve
 
 The TypeScript SDK releases listed below use the API version in that entry by default. Overriding `apiVersionDate` changes the response version, but not the SDK types.
 
+**2026-12-08-5**
+
+Payments group their tax fields under a `tax` object
+
+On [payments](https://docs.whop.com/api-reference/payments/payment) and payment webhooks, `tax_amount`, `tax_behavior`, `tax_refunded_amount`, and `presentment_tax_amount` move into the `tax` object as `tax.amount`, `tax.behavior`, `tax.refunded_amount`, and `tax.presentment_amount`. `tax` also includes `tax.charged_amount` and `tax.breakdown` for jurisdiction-level rates.
+
+**2026-12-08-4**
+
+Stats reads take the metric in the path
+
+[Build time series](https://docs.whop.com/api-reference/stats/build-time-series.md) (`GET /stats/{metric}/time_series`), [Build report](https://docs.whop.com/api-reference/stats/build-report.md) (`GET /stats/{metric}/reports`) and [Build cohorts](https://docs.whop.com/api-reference/stats/build-cohorts.md) (`GET /stats/{metric}/cohorts`) read the primary metric from the path. Pass optional comma-separated keys in `additional_metrics` to read up to 10 metrics in one request. Duplicates are read once. Passing `metrics` on these paths returns a `400`. `GET /stats/time_series`, `GET /stats/reports` and `GET /stats/cohorts` return `404` from this version. Earlier versions keep their previous behavior.
+
+**2026-12-08-3**
+
+Tap to Pay is turned on only in account preferences
+
+To turn on Tap to Pay, set `card_present_enabled` to `true` with [Update Account Preferences](https://docs.whop.com/api-reference/accounts/update-account-preferences.md). From this version, `POST /payment_method_types/card_present/onboarding` returns `410`. Earlier versions can use the previous request and receive a `Link` header with the replacement URL. Use [Retrieve Card Present onboarding](https://docs.whop.com/api-reference/payment-method-types/retrieve-card-present-onboarding.md) for device-specific readiness.
+
+**2026-12-08-2**
+
+Shipping address edits close after 30 minutes
+
+On [Update Payment](https://docs.whop.com/api-reference/payments/update-payment.md), `shipping_address` can change only in the 30 minutes after the membership's first paid payment. A payment with no membership counts from when it was paid. A later change fails with the error code `order_edit_window_closed`.
+
 **2026-12-08-1**
 
 Shipments take line items instead of a payment
@@ -60,7 +84,7 @@ Shipments take line items instead of a payment
 
 Tap to Pay is turned on in account preferences
 
-Account preferences return `card_present_enabled`, which says whether Tap to Pay is on for the account. To turn it on, set `card_present_enabled` to `true` with [Update Account Preferences](https://docs.whop.com/api-reference/accounts/update-account-preferences.md). `POST /payment_method_types/card_present/onboarding` is deprecated and no longer listed in the API reference. It keeps responding for existing integrations, with a `Deprecation` header and a `Link` header to its successor on every response. [Retrieve Card Present onboarding](https://docs.whop.com/api-reference/payment-method-types/retrieve-card-present-onboarding.md) is unchanged.
+Account preferences return `card_present_enabled`, which says whether Tap to Pay is on for the account. To turn it on, set `card_present_enabled` to `true` with [Update Account Preferences](https://docs.whop.com/api-reference/accounts/update-account-preferences.md). `POST /payment_method_types/card_present/onboarding` is deprecated and no longer listed in the API reference. It keeps responding for existing integrations, with a `Deprecation` header and a `Link` header to its successor on every response. [Retrieve Card Present onboarding](https://docs.whop.com/api-reference/in-person-payments/retrieve-card-present-onboarding.md) is unchanged.
 
 **2026-12-07**
 

@@ -140,4 +140,4 @@ Create a product to define what you sell, how much it costs, and which apps or c
 
 - [Set Up Pricing](https://docs.whop.com/manage-your-business/payment-processing/set-up-pricing.md)
 - [Manage Products](https://docs.whop.com/manage-your-business/products/manage-products.md)
-- [Create Checkout Links for Your Products](https://docs.whop.com/payments/create-checkout-link.md)
+- [Product Tax Categories](https://docs.whop.com/payments-and-billing/fees/tax-categories.md)

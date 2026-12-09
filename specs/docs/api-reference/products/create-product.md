@@ -27,4 +27,4 @@
 
 - [Create Product (Legacy API)](https://docs.whop.com/api-reference/legacy/products/create-product.md)
 - [Products API](https://docs.whop.com/api-reference/products/product.md)
-- [Product created](https://docs.whop.com/api-reference/products/product-created.md)
+- [Product Tax Codes](https://docs.whop.com/api-reference/products/tax-codes.md)

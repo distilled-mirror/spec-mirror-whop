@@ -319,7 +319,9 @@ User who owns the account selling this product.
 
 **product\_tax\_code** `object | null` *required*
 
-Tax classification code for this product, or `null` if no tax code is set.
+Tax code for this product. Whop uses it only on direct sales when the
+account's `tax_remitted_by` is `self`. `null` when the product has no tax
+code.
 
 **published\_reviews\_count** `number` *required*
 
@@ -328,6 +330,18 @@ Published customer reviews for this product.
 **route** `string` *required*
 
 URL slug for the product's public link.
+
+**tax\_category** `string | null` *required*
+
+Category of what the product sells. Whop uses it to choose the tax code of the product. On direct sales when the account's `tax_remitted_by` is `self`, a tax code on the product or the account takes priority. See [Tax Categories](https://docs.whop.com/api-reference/products/tax-categories.md) for the meaning of each value. `null` when the product has no category.
+
+Available options: `community`, `prerecorded`, `downloads`, `newsletter`, `bundle`, `livestream_business`, `livestream_personal`, `learning_membership_with_library`, `learning_membership_live_only`, `coaching_business`, `coaching_personal`, `software_business`, `software_personal`, `done_for_you`, `in_person_business`, `in_person_social`, `physical`, `physical_bundle`
+
+**tax\_category\_set\_by** `string | null` *required*
+
+Who set `tax_category`. `self` means that the account set it. The account can change it. `whop` means that Whop set it. An update that sends a different category returns a `409`. `null` when `tax_category` is `null`.
+
+Available options: `self`, `whop`
 
 **title** `string` *required*
 
@@ -722,6 +736,8 @@ Weight of one item, excluding packaging, in the supplied unit. `null` if no weig
 	},
 	"published_reviews_count": 12,
 	"route": "ceramic-coating-package",
+	"tax_category": "done_for_you",
+	"tax_category_set_by": "self",
 	"title": "Ceramic Coating Package",
 	"updated_at": "2023-12-01T05:00:00.401Z",
 	"variant_attributes": {

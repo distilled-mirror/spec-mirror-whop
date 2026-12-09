@@ -26,5 +26,5 @@
 ## Related topics
 
 - [People API](https://docs.whop.com/api-reference/people/person.md)
-- [Retrieve Card Present Onboarding](https://docs.whop.com/api-reference/payment-method-types/retrieve-card-present-onboarding.md)
-- [Retrieve Metric Time Series](https://docs.whop.com/api-reference/stats/retrieve-metric-time-series.md)
+- [Retrieve Card Present Onboarding](https://docs.whop.com/api-reference/in-person-payments/retrieve-card-present-onboarding.md)
+- [In Person Payments API](https://docs.whop.com/api-reference/in-person-payments/in-person-payment.md)

@@ -70,7 +70,7 @@ When the transfer was created.
 
 **destination** `object | null` *required*
 
-Business account or user receiving the transfer.
+Business account or user receiving the transfer. Null on Capital funding transfers.
 
 > [accordion] Properties
 >
@@ -142,7 +142,7 @@ The object type.
 
 **origin** `object | null` *required*
 
-Business account or user sending the transfer.
+Business account or user sending the transfer. Null on Capital funding transfers.
 
 > [accordion] Properties
 >

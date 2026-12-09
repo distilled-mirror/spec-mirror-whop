@@ -45,6 +45,6 @@ If the merchant doesn't respond to your requests for refunds or account reinstat
 
 ## Related topics
 
+- [WHOP* Charge on Your Card Statement](https://docs.whop.com/memberships-and-access/cancellations-and-refunds/whop-charge-on-card-statement.md)
 - [Blocked Categories & Merchants](https://docs.whop.com/whop-finance/blocked-categories-and-merchants.md)
 - [Failed Subscription Payments](https://docs.whop.com/payments-and-billing/payment-issues/troubleshoot-failed-payments.md)
-- [SeQura Guide](https://docs.whop.com/payments-and-billing/financing/sequra-guide.md)

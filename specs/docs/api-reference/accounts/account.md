@@ -401,7 +401,7 @@ Payment rails enabled for this account, each `active`, `inactive`, or `pending` 
 >
 > **accept\_card\_present\_payments** `string` *required*
 >
-> In-person card payments with Tap to Pay. Use the Tap to Pay readiness check for the status on a specific platform.
+> In-person card payments with Tap to Pay. Read `card_present_readiness` on the account for the status on each platform.
 >
 > Available options: `active`, `inactive`, `pending`
 >
@@ -458,6 +458,28 @@ Payment rails enabled for this account, each `active`, `inactive`, or `pending` 
 > Transfers to other accounts
 >
 > Available options: `active`, `inactive`, `pending`
+
+**card\_present\_readiness** `object[] | null` *required*
+
+Tap to Pay readiness on each platform, one entry per platform. Computed only on `retrieve` and `me` for callers with `payment:basic:read` scope. `null` otherwise.
+
+> [accordion] Properties
+>
+> **platform** `string` *required*
+>
+> The Tap to Pay platform this entry is for.
+>
+> Available options: `ios`, `android`
+>
+> **status** `string` *required*
+>
+> Whether the account can collect in-person payments on this platform. `active`: the account can collect. `needs_onboarding`: the account is eligible but Tap to Pay is off. Turn it on with `card_present_enabled` in the account preferences. `pending`: Tap to Pay is on and Whop is still enabling card payments on the account. `unsupported`: the country, the account state, or the payment account does not allow it.
+>
+> Available options: `unsupported`, `needs_onboarding`, `pending`, `active`
+>
+> **supported\_countries** `string[]` *required*
+>
+> The seller countries Tap to Pay is offered in on this platform. Two-letter ISO 3166-1 codes.
 
 **cards** `object | null` *required*
 
@@ -1148,7 +1170,7 @@ Payment health controls currently applied to the account. Computed only on `retr
 >
 > Card brands blocked at checkout for this account. Empty when none are blocked. The account cannot re-enable them itself.
 >
-> Available options: `card_visa`, `card_mastercard`, `card_american_express`, `card_discover_global_network`, `addi`, `affirm`, `afterpay_clearpay`, `alma`, `billie`, `capchase_pay`, `claritypay`, `flex_pay`, `klarna`, `kriya`, `kueski`, `mondu`, `oney`, `scalapay`, `sequra`, `sezzle`, `splitit`, `sunbit`, `tabby`, `tamara`, `zip`, `card_installments_three`, `card_installments_six`, `card_installments_twelve`, `oney_3x`, `oney_4x`, `klarna_pay_now`, `us_bank_account`, `sepa_debit`, `bacs_debit`, `au_becs_debit`, `acss_debit`, `pay_by_bank`, `payto`, `paypal`, `cashapp`, `venmo`, `amazon_pay`, `link`, `wechat_pay`
+> Available options: `card_visa`, `card_mastercard`, `card_american_express`, `card_discover_global_network`, `addi`, `affirm`, `afterpay_clearpay`, `alma`, `billie`, `capchase_pay`, `claritypay`, `flex_pay`, `klarna`, `kriya`, `kueski`, `mondu`, `oney`, `scalapay`, `sequra`, `sezzle`, `splitit`, `sunbit`, `tabby`, `tamara`, `zip`, `card_installments_three`, `card_installments_six`, `card_installments_twelve`, `oney_3x`, `oney_4x`, `alma_3x`, `alma_4x`, `klarna_pay_now`, `us_bank_account`, `sepa_debit`, `bacs_debit`, `au_becs_debit`, `acss_debit`, `pay_by_bank`, `payto`, `paypal`, `cashapp`, `venmo`, `amazon_pay`, `link`, `wechat_pay`
 >
 > **undated\_pending\_reason** `string | null` *required*
 >
@@ -1336,8 +1358,8 @@ The account's privacy policy document, or `null` if they have not published one.
 
 **product\_tax\_code** `object | null` *required*
 
-Tax classification code applied by default to the account's products, with
-`id`, `name`, and `product_type`. `null` when no default is set.
+Default tax code for the account's products. `null` when the account has no
+default tax code.
 
 **recommended\_actions** `object[] | null` *required*
 
@@ -2928,6 +2950,82 @@ turns Whop Partner mode on by sending `whop_partner_enabled: true` on update.
 		"card_issuing": "inactive",
 		"run_ads": "active"
 	},
+	"card_present_readiness": [
+		{
+			"platform": "ios",
+			"status": "needs_onboarding",
+			"supported_countries": [
+				"AT",
+				"AU",
+				"BE",
+				"BG",
+				"CA",
+				"CY",
+				"CZ",
+				"DE",
+				"DK",
+				"EE",
+				"ES",
+				"FI",
+				"FR",
+				"GB",
+				"HR",
+				"HU",
+				"IE",
+				"IT",
+				"LT",
+				"LU",
+				"LV",
+				"MT",
+				"NL",
+				"NO",
+				"PL",
+				"PT",
+				"RO",
+				"SE",
+				"SI",
+				"SK",
+				"US"
+			]
+		},
+		{
+			"platform": "android",
+			"status": "needs_onboarding",
+			"supported_countries": [
+				"AT",
+				"AU",
+				"BE",
+				"BG",
+				"CA",
+				"CY",
+				"CZ",
+				"DE",
+				"DK",
+				"EE",
+				"ES",
+				"FI",
+				"FR",
+				"GB",
+				"HR",
+				"HU",
+				"IE",
+				"IT",
+				"LT",
+				"LU",
+				"LV",
+				"MT",
+				"NL",
+				"NO",
+				"PL",
+				"PT",
+				"RO",
+				"SE",
+				"SI",
+				"SK",
+				"US"
+			]
+		}
+	],
 	"payment_controls": {
 		"dispute_alert_auto_refund": {
 			"threshold_usd": 250,

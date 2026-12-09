@@ -103,6 +103,8 @@ per successful transaction through a financing partner\\
 
 **Klarna supported countries & transaction limits**
 
+Klarna Pay Over Time is available in every country below. Klarna Pay Later, where customers pay in 30 days, is available in Austria, Finland, Germany, Greece, the Netherlands, Norway, Sweden, and the United Kingdom, with the same limits.
+
 | Country | Minimum Amount | Maximum Amount |
 | - | - | - |
 | Austria | €25,00 | €10.000,00 |
@@ -119,6 +121,8 @@ per successful transaction through a financing partner\\
 | Spain | €1,00 | €1.500,00 |
 | Sweden | 250,00 kr | 150.000,00 kr |
 | United Kingdom | £1.00 | £2,000.00 |
+| Canada | C\$1.00 | C\$1,500.00 |
+| Australia | A\$1.00 | A\$1,500.00 |
 | United States | \$0.50 | \$10,000.00 |
 
 ### Collect ACH payments

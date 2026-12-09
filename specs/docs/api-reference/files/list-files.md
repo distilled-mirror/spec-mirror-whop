@@ -27,4 +27,4 @@
 
 - [Files API](https://docs.whop.com/api-reference/files/file.md)
 - [List Channels](https://docs.whop.com/api-reference/channels/list-channels.md)
-- [List Accounts](https://docs.whop.com/api-reference/accounts/list-accounts.md)
+- [List Messages](https://docs.whop.com/api-reference/messages/list-messages.md)

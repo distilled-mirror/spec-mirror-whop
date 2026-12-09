@@ -111,7 +111,7 @@ What the action does, written for the account owner.
 
 What kind of change the action makes. New values can be added, so skip an action whose type you do not know.
 
-Available options: `add_cancel_offer`, `create_message_automation`, `create_email_automation`, `improve_landing_page`, `fix_broken_website`, `clone_and_ab_test_site`, `create_website`, `optimize_checkout`
+Available options: `create_message_automation`, `create_email_automation`, `improve_landing_page`, `fix_broken_website`, `create_website`, `optimize_checkout`
 
 **updated\_at** `string` *required*
 

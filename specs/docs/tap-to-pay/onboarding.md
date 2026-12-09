@@ -38,7 +38,7 @@ Most integrations do a readiness check when the payment screen opens. If the ans
 
 > [tab] On your server
 >
-> Read `capabilities.accept_card_present_payments` on [Retrieve Account](https://docs.whop.com/api-reference/accounts/retrieve-account.md) for the account-wide status. This field requires `company:balance:read`. For the status on iPhone and the supported countries, call [Retrieve Card Present onboarding](https://docs.whop.com/api-reference/payment-method-types/retrieve-card-present-onboarding.md) with `platform=ios`. The API key or token must have `payment:basic:read` on the account.
+> Read `capabilities.accept_card_present_payments` on [Retrieve Account](https://docs.whop.com/api-reference/accounts/retrieve-account.md) for the account-wide status. This field requires `company:balance:read`. For the status on iPhone and the supported countries, call [Retrieve Card Present onboarding](https://docs.whop.com/api-reference/in-person-payments/retrieve-card-present-onboarding.md) with `platform=ios`. The API key or token must have `payment:basic:read` on the account.
 >
 > ```bash theme={null}
 > curl "https://api.whop.com/api/v1/payment_method_types/card_present/onboarding?account_id=biz_xxxxxxxxxxxxx&platform=ios" \

@@ -721,30 +721,6 @@ How much has been refunded so far, in the currency presented to the buyer. Zero 
 >
 > How many decimal places to SHOW. Usually equal to `decimals`, and deliberately not always: COP is charged in centavos but written in whole pesos, so it is `2` and `0`. Format the number in your own locale using this.
 
-**presentment\_tax\_amount** `object | null` *required*
-
-The sales tax or VAT collected, in the currency presented to the buyer. Null when no tax applied.
-
-> [accordion] Properties
->
-> **amount** `string` *required*
->
-> The amount in major units, as an exact decimal string. For example, `"10.00"`
-> is ten dollars. It is a string so that no float rounds it in transit.
->
-> **currency** `string` *required*
->
-> Three-letter ISO 4217 currency code, lowercase.
->
-> **decimals** `integer` *required*
->
-> How many decimal places the amount carries. This is the precision the charge
-> itself runs at.
->
-> **display\_decimals** `integer` *required*
->
-> How many decimal places to SHOW. Usually equal to `decimals`, and deliberately not always: COP is charged in centavos but written in whole pesos, so it is `2` and `0`. Format the number in your own locale using this.
-
 **presentment\_total** `object | null` *required*
 
 The account-facing total in the currency presented to the buyer, before conversion into the settlement currency. Excludes buyer fees.
@@ -781,7 +757,7 @@ The promo code applied at checkout, prefixed `promo_`, or null.
 **quote\_id** `string | null` *required*
 
 The payment quote this payment charged, prefixed `pq_`: its purchase, promo
-code and `tax_amount` are the quote's. Null when the payment named no quote
+code and `tax.amount` are the quote's. Null when the payment named no quote
 and tax was calculated at charge time.
 
 **recovery\_url** `string | null` *required*
@@ -968,58 +944,193 @@ The card surcharge the buyer pays for paying by credit card. It is included in `
 >
 > How many decimal places to SHOW. Usually equal to `decimals`, and deliberately not always: COP is charged in centavos but written in whole pesos, so it is `2` and `0`. Format the number in your own locale using this.
 
-**tax\_amount** `object | null` *required*
+**tax** `object` *required*
 
-The sales tax or VAT collected. Null when no tax applied.
-
-> [accordion] Properties
->
-> **amount** `string` *required*
->
-> The amount in major units, as an exact decimal string. For example, `"10.00"`
-> is ten dollars. It is a string so that no float rounds it in transit.
->
-> **currency** `string` *required*
->
-> Three-letter ISO 4217 currency code, lowercase.
->
-> **decimals** `integer` *required*
->
-> How many decimal places the amount carries. This is the precision the charge
-> itself runs at.
->
-> **display\_decimals** `integer` *required*
->
-> How many decimal places to SHOW. Usually equal to `decimals`, and deliberately not always: COP is charged in centavos but written in whole pesos, so it is `2` and `0`. Format the number in your own locale using this.
-
-**tax\_behavior** `string | null` *required*
-
-Whether `tax_amount` was added on top of the price (`exclusive`) or was
-already inside it (`inclusive`).
-
-**tax\_refunded\_amount** `object` *required*
-
-How much of the collected tax has been returned to the buyer so far. Zero when the payment carried no tax, or when nothing has been refunded.
+Tax details for the payment, including collected amounts, refunded tax, behavior, and jurisdiction breakdown.
 
 > [accordion] Properties
 >
-> **amount** `string` *required*
+> **amount** `object | null` *required*
 >
-> The amount in major units, as an exact decimal string. For example, `"10.00"`
-> is ten dollars. It is a string so that no float rounds it in transit.
+> Total tax collected in the settlement `currency`, including any tax on buyer fees. Equals `charged_amount` when no currency conversion occurred. Refunds do not reduce this amount. Zero when tax calculated to zero. `null` when no tax amount was recorded.
 >
-> **currency** `string` *required*
+> > [accordion] Properties
+> >
+> > **amount** `string` *required*
+> >
+> > The amount in major units, as an exact decimal string. For example, `"10.00"`
+> > is ten dollars. It is a string so that no float rounds it in transit.
+> >
+> > **currency** `string` *required*
+> >
+> > Three-letter ISO 4217 currency code, lowercase.
+> >
+> > **decimals** `integer` *required*
+> >
+> > How many decimal places the amount carries. This is the precision the charge
+> > itself runs at.
+> >
+> > **display\_decimals** `integer` *required*
+> >
+> > How many decimal places to SHOW. Usually equal to `decimals`, and deliberately not always: COP is charged in centavos but written in whole pesos, so it is `2` and `0`. Format the number in your own locale using this.
 >
-> Three-letter ISO 4217 currency code, lowercase.
+> **behavior** `string | null` *required*
 >
-> **decimals** `integer` *required*
+> How tax relates to `subtotal` and `total`. With `inclusive`, tax is already
+> inside `subtotal` and `total`. With `exclusive`, tax is outside `subtotal` and
+> added on top into `total`. `null` when no tax behavior was recorded.
 >
-> How many decimal places the amount carries. This is the precision the charge
-> itself runs at.
+> **breakdown** `object[] | null` *required*
 >
-> **display\_decimals** `integer` *required*
+> Tax split by jurisdiction and rate, in the currency of `amount_charged`. Row `amount` values sum to `charged_amount`. Refunds do not change this list. Empty when the payment carried no tax. `null` when the payment was taxed but no matching split was recorded.
 >
-> How many decimal places to SHOW. Usually equal to `decimals`, and deliberately not always: COP is charged in centavos but written in whole pesos, so it is `2` and `0`. Format the number in your own locale using this.
+> > [accordion] Properties
+> >
+> > **amount** `object` *required*
+> >
+> > Tax collected at this rate, in the currency of `amount_charged`. All row `amount` values in `tax.breakdown` sum to `tax.charged_amount`. Unchanged after refunds.
+> >
+> > > [accordion] Properties
+> > >
+> > > **amount** `string` *required*
+> > >
+> > > The amount in major units, as an exact decimal string. For example, `"10.00"`
+> > > is ten dollars. It is a string so that no float rounds it in transit.
+> > >
+> > > **currency** `string` *required*
+> > >
+> > > Three-letter ISO 4217 currency code, lowercase.
+> > >
+> > > **decimals** `integer` *required*
+> > >
+> > > How many decimal places the amount carries. This is the precision the charge
+> > > itself runs at.
+> > >
+> > > **display\_decimals** `integer` *required*
+> > >
+> > > How many decimal places to SHOW. Usually equal to `decimals`, and deliberately not always: COP is charged in centavos but written in whole pesos, so it is `2` and `0`. Format the number in your own locale using this.
+> >
+> > **label** `string | null` *required*
+> >
+> > Name that the tax provider gives the rate, for example `GENERAL STATE SALES
+> >               	TAX`. `null` when the tax provider names none.
+> >
+> > **level** `string | null` *required*
+> >
+> > Level of the jurisdiction that charges the tax. `null` when the tax provider reports no level, or a level outside this list.
+> >
+> > Available options: `country`, `state`, `province`, `county`, `city`, `district`, `special`
+> >
+> > **name** `string` *required*
+> >
+> > Name of the jurisdiction as the tax provider reports it, for example
+> > `Illinois` or `Chicago`. A country can appear as its ISO 3166-1 alpha-2 code.
+> >
+> > **percentage** `number | null` *required*
+> >
+> > Tax rate as a percentage, where `6.25` means 6.25%. `null` when the tax
+> > provider reports no rate.
+> >
+> > **tax\_kind** `string | null` *required*
+> >
+> > Kind of tax, for example `sales`, `vat` or `gst`. `null` when the tax provider
+> > names none.
+> >
+> > **taxable\_amount** `object` *required*
+> >
+> > Pre-tax amount that this jurisdiction rate applies to, in the currency of `amount_charged`. Unchanged after refunds.
+> >
+> > > [accordion] Properties
+> > >
+> > > **amount** `string` *required*
+> > >
+> > > The amount in major units, as an exact decimal string. For example, `"10.00"`
+> > > is ten dollars. It is a string so that no float rounds it in transit.
+> > >
+> > > **currency** `string` *required*
+> > >
+> > > Three-letter ISO 4217 currency code, lowercase.
+> > >
+> > > **decimals** `integer` *required*
+> > >
+> > > How many decimal places the amount carries. This is the precision the charge
+> > > itself runs at.
+> > >
+> > > **display\_decimals** `integer` *required*
+> > >
+> > > How many decimal places to SHOW. Usually equal to `decimals`, and deliberately not always: COP is charged in centavos but written in whole pesos, so it is `2` and `0`. Format the number in your own locale using this.
+>
+> **charged\_amount** `object | null` *required*
+>
+> Total tax collected in the currency of `amount_charged`, including any tax on buyer fees. Equals `amount` when no currency conversion occurred. Equals `presentment_amount` when recorded and buyer fees carry no tax. The `amount` values in `breakdown` sum to this figure. Refunds do not reduce this amount. Zero when tax calculated to zero. `null` when no tax amount was recorded.
+>
+> > [accordion] Properties
+> >
+> > **amount** `string` *required*
+> >
+> > The amount in major units, as an exact decimal string. For example, `"10.00"`
+> > is ten dollars. It is a string so that no float rounds it in transit.
+> >
+> > **currency** `string` *required*
+> >
+> > Three-letter ISO 4217 currency code, lowercase.
+> >
+> > **decimals** `integer` *required*
+> >
+> > How many decimal places the amount carries. This is the precision the charge
+> > itself runs at.
+> >
+> > **display\_decimals** `integer` *required*
+> >
+> > How many decimal places to SHOW. Usually equal to `decimals`, and deliberately not always: COP is charged in centavos but written in whole pesos, so it is `2` and `0`. Format the number in your own locale using this.
+>
+> **presentment\_amount** `object | null` *required*
+>
+> Tax collected on the items, in the currency displayed to the buyer (`presentment_total` and `amount_charged`). Excludes tax on buyer fees. Equals `charged_amount` when buyer fees carry no tax and this field is recorded. Refunds do not reduce this amount. Zero when tax calculated to zero. `null` when no presentment tax amount was recorded.
+>
+> > [accordion] Properties
+> >
+> > **amount** `string` *required*
+> >
+> > The amount in major units, as an exact decimal string. For example, `"10.00"`
+> > is ten dollars. It is a string so that no float rounds it in transit.
+> >
+> > **currency** `string` *required*
+> >
+> > Three-letter ISO 4217 currency code, lowercase.
+> >
+> > **decimals** `integer` *required*
+> >
+> > How many decimal places the amount carries. This is the precision the charge
+> > itself runs at.
+> >
+> > **display\_decimals** `integer` *required*
+> >
+> > How many decimal places to SHOW. Usually equal to `decimals`, and deliberately not always: COP is charged in centavos but written in whole pesos, so it is `2` and `0`. Format the number in your own locale using this.
+>
+> **refunded\_amount** `object` *required*
+>
+> Collected tax returned to the buyer so far, in the settlement `currency`. Matches the currency of `tax.amount` and the payment's `refunded_amount`. Refunds increase this field and leave `amount`, `charged_amount`, `presentment_amount`, and `breakdown` unchanged. Zero when no tax was collected or refunded.
+>
+> > [accordion] Properties
+> >
+> > **amount** `string` *required*
+> >
+> > The amount in major units, as an exact decimal string. For example, `"10.00"`
+> > is ten dollars. It is a string so that no float rounds it in transit.
+> >
+> > **currency** `string` *required*
+> >
+> > Three-letter ISO 4217 currency code, lowercase.
+> >
+> > **decimals** `integer` *required*
+> >
+> > How many decimal places the amount carries. This is the precision the charge
+> > itself runs at.
+> >
+> > **display\_decimals** `integer` *required*
+> >
+> > How many decimal places to SHOW. Usually equal to `decimals`, and deliberately not always: COP is charged in centavos but written in whole pesos, so it is `2` and `0`. Format the number in your own locale using this.
 
 **three\_ds\_verified** `boolean` *required*
 
@@ -1301,12 +1412,6 @@ present at checkout, or without the member:basic:read permission.
 	"payments_failed": 0,
 	"variant_id": "plan_xxxxxxxxxxxxxx",
 	"presentment_refunded_amount": null,
-	"presentment_tax_amount": {
-		"amount": "0.00",
-		"currency": "usd",
-		"decimals": 2,
-		"display_decimals": 2
-	},
 	"presentment_total": {
 		"amount": "29.99",
 		"currency": "usd",
@@ -1364,20 +1469,74 @@ present at checkout, or without the member:basic:read permission.
 		"display_decimals": 2
 	},
 	"surcharge": null,
-	"tax_amount": {
-		"amount": "2.00",
-		"currency": "usd",
-		"decimals": 2,
-		"display_decimals": 2
+	"tax": {
+		"amount": {
+			"amount": "2.00",
+			"currency": "usd",
+			"decimals": 2,
+			"display_decimals": 2
+		},
+		"behavior": "exclusive",
+		"breakdown": [
+			{
+				"amount": {
+					"amount": "1.75",
+					"currency": "usd",
+					"decimals": 2,
+					"display_decimals": 2
+				},
+				"label": "GENERAL STATE SALES TAX",
+				"level": "state",
+				"name": "Texas",
+				"percentage": 6.25,
+				"tax_kind": "sales",
+				"taxable_amount": {
+					"amount": "27.99",
+					"currency": "usd",
+					"decimals": 2,
+					"display_decimals": 2
+				}
+			},
+			{
+				"amount": {
+					"amount": "0.25",
+					"currency": "usd",
+					"decimals": 2,
+					"display_decimals": 2
+				},
+				"label": "GENERAL CITY LOCAL SALES TAX",
+				"level": "city",
+				"name": "Austin",
+				"percentage": 0.9,
+				"tax_kind": "sales",
+				"taxable_amount": {
+					"amount": "27.99",
+					"currency": "usd",
+					"decimals": 2,
+					"display_decimals": 2
+				}
+			}
+		],
+		"charged_amount": {
+			"amount": "2.00",
+			"currency": "usd",
+			"decimals": 2,
+			"display_decimals": 2
+		},
+		"presentment_amount": {
+			"amount": "2.00",
+			"currency": "usd",
+			"decimals": 2,
+			"display_decimals": 2
+		},
+		"refunded_amount": {
+			"amount": "0.00",
+			"currency": "usd",
+			"decimals": 2,
+			"display_decimals": 2
+		}
 	},
-	"tax_behavior": "exclusive",
 	"quote_id": "pq_xxxxxxxxxxxxxx",
-	"tax_refunded_amount": {
-		"amount": "0.00",
-		"currency": "usd",
-		"decimals": 2,
-		"display_decimals": 2
-	},
 	"three_ds_verified": true,
 	"total": {
 		"amount": "29.99",
@@ -1425,5 +1584,5 @@ present at checkout, or without the member:basic:read permission.
 ## Related topics
 
 - [Payment (Legacy API)](https://docs.whop.com/api-reference/legacy/payments/payment.md)
+- [In Person Payments API](https://docs.whop.com/api-reference/in-person-payments/in-person-payment.md)
 - [API Versions](https://docs.whop.com/developer/api/versioning.md)
-- [Payment Rules API](https://docs.whop.com/api-reference/payment-rules/payment-rule.md)

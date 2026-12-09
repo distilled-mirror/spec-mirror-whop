@@ -104,7 +104,7 @@ Accept payments from buyers and handle what comes after.
 | [Payments](https://docs.whop.com/api-reference/payments/payment) | A charge against a buyer, and the step they still owe. |
 | [Invoices](https://docs.whop.com/api-reference/invoices/invoice) | A payment request that keeps the same receipt from draft through collection. |
 | [Confirmation Tokens](https://docs.whop.com/api-reference/confirmation-tokens/confirmation-token) | A short-lived reference to payment details collected from a buyer. |
-| [Payment Method Types](https://docs.whop.com/api-reference/payment-method-types/payment-method-type) | The ways a buyer can pay, and what a seller's phone needs to take a card in person. |
+| [In Person Payments](https://docs.whop.com/api-reference/in-person-payments/in-person-payment) | What a seller's phone needs to take a card in person. |
 | [Payment Quotes](https://docs.whop.com/api-reference/payment-quotes/payment-quote) | A purchase priced before it is paid: its lines, promo code and tax. |
 | [Setup Intents](https://docs.whop.com/api-reference/setup-intents/setup-intent) | Saving a buyer's payment method without charging it. |
 | [Refunds](https://docs.whop.com/api-reference/refunds/refund) | Money returned to a buyer from a payment. |

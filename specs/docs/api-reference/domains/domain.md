@@ -241,13 +241,140 @@ The account that has proven it owns this hostname on Whop, which can be your own
 
 **pixel** `object | null` *required*
 
-Tracking page views on the domain with the Whop pixel. `null` when not tracked or not visible to you.
+Tracking page views on the domain with the Whop pixel, and its latest audit. `null` when neither is on the domain or not visible to you.
 
 > [accordion] Properties
 >
-> **state** `string` *required*
+> **audit** `object | null` *required*
 >
-> `ready` while the Whop pixel recorded a page view on the domain in the last 7 days. `pending` until a pixel you asked for records its first one, and `action_required` once it goes 7 days without one; its issue says what to do.
+> The latest audit of what the domain's site reports to the Whop pixel about visits and sales, with what to fix. Checking the domain with `pixel_audit` starts a new one. `null` when the site has no audit, or in a list of domains.
+>
+> > [accordion] Properties
+> >
+> > **checked\_at** `string` *required*
+> >
+> > When the latest audit finished, as an ISO 8601 timestamp.
+> >
+> > **fix\_prompt** `string | null` *required*
+> >
+> > Step-by-step instructions for the AI assistant or developer that edits the
+> > site, with the code to add. `null` when there is nothing to fix.
+> >
+> > **fixes** `object[]` *required*
+> >
+> > The problems the account has to fix on the site, each with its fix. Empty when the audit found none.
+> >
+> > > [accordion] Properties
+> > >
+> > > **campaign\_ids** `string[]` *required*
+> > >
+> > > The campaigns to change in the ads dashboard, prefixed `adcamp_`. Empty when
+> > > the fix is on the site.
+> > >
+> > > **last\_spend\_date** `string | null` *required*
+> > >
+> > > The last day those campaigns spent, as an ISO 8601 date. `null` when they
+> > > spent nothing in the last 30 days.
+> > >
+> > > **recording\_id** `string | null` *required*
+> > >
+> > > The recording that shows the problem, from `recordings`. `null` when no
+> > > recording shows it.
+> > >
+> > > **recording\_seconds** `number | null` *required*
+> > >
+> > > How many seconds into that recording the problem shows.
+> > >
+> > > **selector** `string | null` *required*
+> > >
+> > > A CSS selector for the element at fault on the recorded page, when there is
+> > > one.
+> > >
+> > > **sentence** `string` *required*
+> > >
+> > > What goes wrong and how big it is, in one plain sentence with the account's
+> > > own numbers.
+> > >
+> > > **spend** `object | null` *required*
+> > >
+> > > What the campaigns this problem costs spent in the last 30 days. `null` when it costs no campaign.
+> > >
+> > > > [accordion] Properties
+> > > >
+> > > > **amount** `string` *required*
+> > > >
+> > > > The amount in major units, as an exact decimal string. For example, `"10.00"`
+> > > > is ten dollars. It is a string so that no float rounds it in transit.
+> > > >
+> > > > **currency** `string` *required*
+> > > >
+> > > > Three-letter ISO 4217 currency code, lowercase.
+> > > >
+> > > > **decimals** `integer` *required*
+> > > >
+> > > > How many decimal places the amount carries. This is the precision the charge
+> > > > itself runs at.
+> > > >
+> > > > **display\_decimals** `integer` *required*
+> > > >
+> > > > How many decimal places to SHOW. Usually equal to `decimals`, and deliberately not always: COP is charged in centavos but written in whole pesos, so it is `2` and `0`. Format the number in your own locale using this.
+> > >
+> > > **title** `string` *required*
+> > >
+> > > The problem in a few plain words.
+> >
+> > **headline** `string | null` *required*
+> >
+> > What the latest audit found, in one plain sentence for the account's owner,
+> > with the account's own numbers.
+> >
+> > **next\_check\_at** `string | null` *required*
+> >
+> > When checking the domain with `pixel_audit` can start a new audit, as an ISO
+> > 8601 timestamp. A site is audited at most once an hour. `null` when the next
+> > check can start one now.
+> >
+> > **pages\_checked** `string[]` *required*
+> >
+> > The pages the audit loaded in a browser, as URLs without their query strings.
+> >
+> > **recordings** `object[]` *required*
+> >
+> > Recordings of the audit's browsers going through the site. Empty when the audit has none.
+> >
+> > > [accordion] Properties
+> > >
+> > > **id** `string` *required*
+> > >
+> > > The ID fixes use to point at this recording.
+> > >
+> > > **duration\_seconds** `number` *required*
+> > >
+> > > How long the recording runs, in seconds.
+> > >
+> > > **url** `string` *required*
+> > >
+> > > A link to the recording's browser events as JSON, valid for an hour.
+> >
+> > **status** `string` *required*
+> >
+> > Whether an audit is running now. `running`: a new audit is checking the site, and its result replaces this one when it finishes. `idle`: no audit is running.
+> >
+> > Available options: `running`, `idle`
+> >
+> > **verdict** `string` *required*
+> >
+> > The result of the latest audit. `healthy`: tracking works on the pages checked. `issues_found`: the audit proved problems the account has to fix. `needs_review`: the audit found likely problems it could not prove.
+> >
+> > Available options: `healthy`, `issues_found`, `needs_review`
+> >
+> > **whop\_website\_id** `string | null` *required*
+> >
+> > The ID of the account's Whop website, prefixed `app_`, when the audit checked a page it serves. `null` when the checked pages are hosted elsewhere.
+>
+> **state** `string | null` *required*
+>
+> `ready` while the Whop pixel recorded a page view on the domain in the last 7 days. `pending` until a pixel you asked for records its first one, and `action_required` once it goes 7 days without one. Its issue says what to do. `null` when the domain keeps an audit but isn't tracked with the pixel.
 >
 > Available options: `pending`, `ready`, `action_required`
 

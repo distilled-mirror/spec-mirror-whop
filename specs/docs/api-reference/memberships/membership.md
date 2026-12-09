@@ -171,6 +171,14 @@ recorded.
 Free-text explanation provided when canceling. `null` when no reason was
 provided.
 
+**cancels\_at** `string | null` *required*
+
+The date after which the membership stops renewing, as an ISO 8601 timestamp.
+Renewals due before it still charge, and the membership cancels at the first
+renewal on or after it. A membership that also has `cancel_at_period_end` set
+ends at the end of the current period instead, and the date applies again if
+that cancellation is reversed. `null` when no date is set.
+
 **collection\_method** `string | null` *required*
 
 How renewals are collected. `charge_automatically` charges the saved payment method each period; `send_invoice` emails the buyer an invoice each period. `null` when not set.
@@ -432,6 +440,7 @@ The variant the buyer purchased, prefixed `plan_`.
 	"license_key": "A1B2C3-D4E5F6-G7H8I9",
 	"phone_number": "+12025550123",
 	"cancel_at_period_end": false,
+	"cancels_at": null,
 	"current_period_start": "2026-07-01T00:00:00.000Z",
 	"current_period_end": "2026-08-01T00:00:00.000Z",
 	"canceled_at": null,

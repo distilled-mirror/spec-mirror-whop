@@ -68,7 +68,7 @@ selected, the total invoice amount includes the payment processing fees.
 
 When you are happy with the email and checkout link previews, and you're sure all the details are correct, select **Send invoice**. Your customer will immediately receive the invoice in their email inbox.
 
-The customer pays a 5% service fee on invoices, which is automatically added on to the invoiced amount. This service fee is to cover the cost of payment processing.
+If you select **Pass payment processing fees on to customer**, the customer pays a 5% service fee, which is automatically added on to the invoiced amount. This option is off by default.
 
 ## How reminders work
 

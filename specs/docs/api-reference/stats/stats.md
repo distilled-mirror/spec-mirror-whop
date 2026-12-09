@@ -26,11 +26,11 @@ Use the Stats API to list metrics. Then build a time series or a report from the
 | Endpoint | Request |
 | - | - |
 | [List Metrics](https://docs.whop.com/api-reference/stats/list-metrics.md) | GET `/stats` |
-| [Build Cohorts](https://docs.whop.com/api-reference/stats/build-cohorts.md) | GET `/stats/cohorts` |
-| [Build Report](https://docs.whop.com/api-reference/stats/build-report.md) | GET `/stats/reports` |
+| [Build Cohorts](https://docs.whop.com/api-reference/stats/build-cohorts.md) | GET `/stats/{metric}/cohorts` |
+| [Build Report](https://docs.whop.com/api-reference/stats/build-report.md) | GET `/stats/{metric}/reports` |
+| [Build Time Series](https://docs.whop.com/api-reference/stats/build-time-series.md) | GET `/stats/{metric}/time_series` |
 | [Retrieve Partner Revenue Lines](https://docs.whop.com/api-reference/stats/retrieve-partner-revenue-lines.md) | GET `/stats/reports/partner_revenue_lines` |
 | [Retrieve Platform Trends](https://docs.whop.com/api-reference/stats/retrieve-platform-trends.md) | GET `/stats/reports/platform_trends` |
-| [Build Time Series](https://docs.whop.com/api-reference/stats/build-time-series.md) | GET `/stats/time_series` |
 | [Retrieve Metric Time Series](https://docs.whop.com/api-reference/stats/retrieve-metric-time-series.md) | GET `/stats/time_series/{metric}` |
 
 ## Metrics glossary

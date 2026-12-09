@@ -35,6 +35,7 @@ Use the Verifications API to start or resume a hosted verification session, chec
 | [Retrieve Verification](https://docs.whop.com/api-reference/verifications/retrieve-verification.md) | GET `/verifications/{id}` |
 | [Create Verification](https://docs.whop.com/api-reference/verifications/create-verification.md) | POST `/verifications` |
 | [Update Verification](https://docs.whop.com/api-reference/verifications/update-verification.md) | PATCH `/verifications/{id}` |
+| [Delete Verification](https://docs.whop.com/api-reference/verifications/delete-verification.md) | DELETE `/verifications/{id}` |
 
 ## Attributes
 
@@ -76,6 +77,12 @@ Address on the verification profile. `null` when no address is set.
 > **state** `string | null`
 >
 > State, province, or region code, for example `CA`.
+
+**available\_actions** `string[]` *required*
+
+Actions you can take on this verification. Use `DELETE` to unlink it when the list includes `unlink`. Use `PATCH` to edit approved details when the list includes `update_details`.
+
+Available options: `unlink`, `update_details`
 
 **business\_name** `string | null`
 
@@ -514,6 +521,7 @@ When the verification profile was last updated, as an ISO 8601 timestamp.
 		"postal_code": "10012",
 		"state": "NY"
 	},
+	"available_actions": [],
 	"owners": [
 		{
 			"id": "idpf_xxxxxxxxxxxx",

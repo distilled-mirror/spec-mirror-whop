@@ -15,7 +15,7 @@
 
 # Imports API
 
-> An Import copies data from another tool into an account. Sources are export files, a customer CSV, a store or creator page, or a connected Stripe account.
+> An Import copies data from another tool into an account. Sources are export files, a customer CSV, or a store or creator page.
 
 Creating an import reads the source and returns a preview. Starting it writes the data. Imports never email or charge customers.
 
@@ -74,7 +74,7 @@ The first 100 records that failed.
 >
 > The data type of the record that failed.
 >
-> Available options: `customers`, `products`, `quotes`, `invoices`, `subscriptions`, `payment_methods`
+> Available options: `customers`, `products`, `quotes`, `invoices`, `subscriptions`
 
 **preview** `object[]` *required*
 
@@ -90,7 +90,7 @@ How many records the source has per data type. Empty until `status` is `ready`.
 >
 > The data type these counts are for.
 >
-> Available options: `customers`, `products`, `quotes`, `invoices`, `subscriptions`, `payment_methods`
+> Available options: `customers`, `products`, `quotes`, `invoices`, `subscriptions`
 
 **results** `object[]` *required*
 
@@ -119,7 +119,7 @@ Progress per data type once the import has started.
 >
 > The data type these counts are for.
 >
-> Available options: `customers`, `products`, `quotes`, `invoices`, `subscriptions`, `payment_methods`
+> Available options: `customers`, `products`, `quotes`, `invoices`, `subscriptions`
 >
 > **updated** `integer` *required*
 >
@@ -129,7 +129,7 @@ Progress per data type once the import has started.
 
 Where the data comes from, like `jobber` or `shopify`.
 
-Available options: `jobber`, `housecall_pro`, `servicetitan`, `csv_customers`, `stripe`, `shopify`, `woocommerce`, `gumroad`, `kajabi`, `skool`, `patreon`, `stan`, `teachable`, `squarespace`, `wix`, `magento`, `nas`, `hotmart`, `stripe_links`
+Available options: `jobber`, `housecall_pro`, `servicetitan`, `csv_customers`, `shopify`, `woocommerce`, `gumroad`, `kajabi`, `skool`, `patreon`, `stan`, `teachable`, `squarespace`, `wix`, `magento`, `nas`, `hotmart`, `stripe_links`
 
 **started\_at** `string | null` *required*
 
@@ -137,15 +137,15 @@ When the import started writing, as an ISO 8601 timestamp.
 
 **status** `string` *required*
 
-`previewing` reads the source. `ready` has a preview and waits for you to start it. `running` writes the data. `awaiting_transfer` is a Stripe import that wrote everything it could and waits for Stripe to send the saved cards, which subscriptions and payment methods need. `completed` and `failed` are final.
+`previewing` reads the source. `ready` has a preview and waits for you to start it. `running` writes the data. `completed` and `failed` are final.
 
-Available options: `previewing`, `ready`, `running`, `awaiting_transfer`, `completed`, `failed`
+Available options: `previewing`, `ready`, `running`, `completed`, `failed`
 
 **types** `string[]` *required*
 
 The data types this import covers.
 
-Available options: `customers`, `products`, `quotes`, `invoices`, `subscriptions`, `payment_methods`
+Available options: `customers`, `products`, `quotes`, `invoices`, `subscriptions`
 
 **updated\_at** `string` *required*
 
@@ -153,7 +153,7 @@ When the import last changed, as an ISO 8601 timestamp.
 
 **url** `string | null` *required*
 
-The store or creator page address. Null for file and Stripe sources.
+The store or creator page address. Null for file sources.
 
 ```json Import theme={null}
 {

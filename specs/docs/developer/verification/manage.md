@@ -15,11 +15,11 @@
 
 # Update or Delete a Verification
 
-> Update identity fields before verification, or remove a verification entirely.
+> Update identity details or unlink a verification from an account.
 
 ## Update a verification
 
-Update fields on a verification that Whop hasn't approved yet. Use this to correct pre-filled data before the user completes Know Your Customer (KYC) verification.
+Use `PATCH` to correct identity details before the user completes Know Your Customer (KYC) verification.
 
 ```bash cURL theme={null}
 curl -X PATCH https://api.whop.com/api/v1/verifications/idpf_xxxxxxxxxxxxx \
@@ -44,16 +44,18 @@ curl -X PATCH https://api.whop.com/api/v1/verifications/idpf_xxxxxxxxxxxxx \
 | `business_address` | Registered business address |
 | `business_structure` | Legal entity structure — every value and its countries in [Business structures](https://docs.whop.com/developer/verification/business-structures.md) |
 
-> [!WARNING]
+> [!NOTE]
 >
-> You can't update a verification that's already `approved`. The identity data is locked once verified. Delete it and create a new one if you need to start over.
+> After approval, check `available_actions` for `update_details` before you edit identity details. When you submit a change, the verification returns to review.
 
 ## Delete a verification
 
-Remove a verification from an account. Whop retains the data but detaches the verification and removes it from the list.
+When `available_actions` includes `unlink`, you can remove the link between a verification and an account. Whop keeps the verification data.
+
+Pass `account_id` to unlink only that account. If you omit it, Whop unlinks the verification from each linked account where you have write access.
 
 ```bash cURL theme={null}
-curl -X DELETE https://api.whop.com/api/v1/verifications/idpf_xxxxxxxxxxxxx \
+curl -X DELETE 'https://api.whop.com/api/v1/verifications/idpf_xxxxxxxxxxxxx?account_id=biz_xxxxxxxxxxxxx' \
   -H "Authorization: Bearer $WHOP_API_KEY"
 ```
 
@@ -89,13 +91,13 @@ This abandons the old session and gives you a fresh `session_url`.
 
 ## Authentication
 
-All write endpoints require an Account API key with the `identity:write` scope.
+Use a credential with the `identity:write` permission for the account you want to update.
 
 ### Errors
 
 | Status | Message | When |
 | - | - | - |
-| `400` | `Cannot update an approved verification.` | Profile is already verified |
+| `400` | `This approved verification can't be updated. Start a new verification instead.` | The verification doesn't allow this edit |
 | `400` | `at least one field is required` | Empty request body |
 | `400` | `Whop can't support users in {place} because it is a sanctioned jurisdiction.` (code `address_country_sanctioned`) | `personal_address` or `business_address` is in a [sanctioned country or region](https://docs.whop.com/trust-and-safety/trust-safety-overview/sanctioned-countries.md) |
 | `401` | — | Missing or invalid API key |
@@ -106,5 +108,5 @@ All write endpoints require an Account API key with the `identity:write` scope.
 ## Related topics
 
 - [Update Verification](https://docs.whop.com/api-reference/verifications/update-verification.md)
-- [Verification (Legacy API)](https://docs.whop.com/api-reference/legacy/verifications/verification.md)
-- [Verifications](https://docs.whop.com/elements/latest/verifications/overview.md)
+- [Delete Verification](https://docs.whop.com/api-reference/verifications/delete-verification.md)
+- [Verifications API](https://docs.whop.com/api-reference/verifications/verification.md)

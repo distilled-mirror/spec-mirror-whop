@@ -69,16 +69,16 @@ ACH, SEPA Debit, iDEAL, Cash App, and PayPal support one-time payments and recur
 | **US bank transfer** ¹ | US | USD | $5–$1M | 1% (capped at \$5) |
 | **Bank wire** | US | USD | $1–$1M | 0.8% (capped at \$5) |
 | **International bank wire** | All countries except US | USD | $1–$1M | 0.8% (capped at \$5) |
-| **EU bank transfers** | All countries except Germany | EUR | €1–€1M | 1% (capped at €5) |
+| **EU bank transfers** | All countries except Germany | EUR | €5–€1M | 1% (capped at €5) |
 | **UK bank transfer** | UK | GBP | £5–£1M | 1% (capped at £5) |
 | **Australian bank transfer** | AU | AUD | A$5–A$1M | 1% (capped at A\$5) |
 | **Canadian bank transfer** | CA | CAD | C$5–C$1M | 1% (capped at C\$5) |
-| **SEPA Debit** | EU | EUR | €0.50–€20k | 1% + €0.30 |
-| **iDEAL** | EU | EUR | €0–€1M | 1.5% + €0.80 |
+| **SEPA Debit** | EU | EUR | €0.50–€100k | 1% + \$0.30 |
+| **iDEAL** | EU | EUR | €0–€1M | 1.5% + \$0.80 |
 | **Bancontact** | EU | EUR | €0.50–€1M | 2.7% + \$0.30 |
 | **Blik** ¹ | PL | PLN | zł0.01–zł50k | 15% + \$0.30 |
 | **PayTo** | AU | AUD | A$5–A$10M | 2.9% + \$0.30 |
-| **Pix** | BR | BRL | R$0.01–R$1M | 2.9% + \$0.30 |
+| **Pix** | BR | BRL | R$1–R$1M | 2.7% + \$0.30 |
 | **SPEI** | MX | MXN | MX$1–MX$100M | 2.9% + \$0.30 |
 | **PSE** | CO | COP | COP 1,600–100M | 2.9% + \$0.30 |
 | **Bancolombia** | CO | COP | COP 100–100M | 2.9% + \$0.30 |
@@ -136,7 +136,8 @@ Buy now, pay later methods have no fixed fee unless one is listed. See [Financin
 
 | Method | Countries | Currency | Minimum–maximum | Fee |
 | - | - | - | - | - |
-| **Klarna** ¹ | US, CA, AU, UK, AT, CZ, DE, ES, FI, FR, GR, IE, IT, NL, NO, PT, SE | USD, EUR, GBP, CAD, AUD, SEK, NOK, CZK | Varies by country | 15% |
+| **Klarna Pay Over Time** ¹ | US, CA, AU, UK, AT, CZ, DE, ES, FI, FR, GR, IE, IT, NL, NO, PT, SE | USD, EUR, GBP, CAD, AUD, SEK, NOK, CZK | Varies by country | 15% |
+| **Klarna Pay Later** ¹ | UK, AT, DE, FI, GR, NL, NO, SE | EUR, GBP, SEK, NOK | Varies by country | 15% |
 | **Afterpay / Clearpay** ¹ | US, UK, AU | USD, GBP, AUD | $1–$4k / £1–£1k / A$1–A$2k | 15% |
 | **Zip** ¹ | US | USD | $35–$1.5k | 15% |
 | **Sezzle** ¹ | Global | USD | Up to \$2.5k | 15% |
@@ -178,7 +179,7 @@ Whop accepts one-time payments via EU bank transfers.
 
 * **Country:** All countries except Germany
 * **Currency:** EUR
-* **Minimum–maximum amount:** €1 – €1M
+* **Minimum–maximum amount:** €5 – €1M
 * **Fees:** 1% (capped at €5)
 * **Payment support:** One-time payments only
 * **Settlement:** The transfer usually arrives in 1 business day, followed by the standard payout time for your country (e.g. 3 business days in many EU countries).
@@ -192,7 +193,7 @@ iDEAL is the most widely used online banking payment method in the Netherlands a
 * **Country:** EU
 * **Currency:** EUR
 * **Minimum–maximum amount:** €0 – €1M
-* **Fees:** 1.5% + €0.80
+* **Fees:** 1.5% + \$0.80
 * **Payment support:** One-time and recurring subscriptions
 * **Where it shows:** Only in the checkout that opens from your Whop store page or product page. iDEAL doesn't appear on direct checkout links (`whop.com/checkout/...`) or in embedded checkouts, even when you've turned it on and priced in EUR.
 * **Settlement:** Instant bank-to-bank transfer. The standard country payout follows (e.g. Netherlands 3 business days after settlement).
@@ -218,8 +219,8 @@ SEPA Direct Debit lets EU customers pay from their bank account over European ba
 
 * **Country:** EU
 * **Currency:** EUR
-* **Minimum–maximum amount:** €0.50 – €20k
-* **Fees:** 1% + €0.30
+* **Minimum–maximum amount:** €0.50 – €100k
+* **Fees:** 1% + \$0.30
 * **Payment support:** One-time and recurring subscriptions
 * **Settlement:** 6 business days (Stripe: T+6 from payment creation). Longer than cards because of SEPA scheme and return risk.
 * **Refunds:** Yes. Standard full and partial SEPA refunds often reach the customer in 3–4 business days.

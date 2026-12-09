@@ -120,4 +120,4 @@ The elements this group mounts. Each has its own page:
 
 - [Verifications API](https://docs.whop.com/api-reference/verifications/verification.md)
 - [Create Verification](https://docs.whop.com/api-reference/verifications/create-verification.md)
-- [List Verifications](https://docs.whop.com/api-reference/verifications/list-verifications.md)
+- [Delete Verification](https://docs.whop.com/api-reference/verifications/delete-verification.md)

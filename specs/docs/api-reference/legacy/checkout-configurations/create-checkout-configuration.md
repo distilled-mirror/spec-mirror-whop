@@ -15,7 +15,7 @@
 
 # Create Checkout Configuration (Legacy API)
 
-> Creates a new checkout configuration
+> Create a checkout configuration for a plan or setup flow. In payment mode, provide a plan or plan_id to generate a checkout link. In setup mode, provide a company_id to collect a payment method without charging.
 
 > [!NOTE]
 >

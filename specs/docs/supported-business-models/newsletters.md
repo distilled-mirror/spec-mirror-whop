@@ -52,3 +52,4 @@ email, or DMs.
 ## Related topics
 
 - [Get Started with Whop](https://docs.whop.com/get-started.md)
+- [Product Tax Categories](https://docs.whop.com/payments-and-billing/fees/tax-categories.md)

@@ -33,7 +33,7 @@ info:
   termsOfService: https://whop.com/tos-developer-api/
   title: Whop API
   version: 1.0.0
-  x-api-version-date: 2026-12-08-1
+  x-api-version-date: 2026-12-08-5
 servers:
   - description: Production Whop API
     url: https://api.whop.com/api/v1
@@ -131,9 +131,9 @@ tags:
     x-whop-summary: Deprecated compatibility endpoints for external accounts.
   - description: >
       An Import copies data from another tool into an account. Sources are
-      export files, a customer CSV, a store or creator page, or a connected
-      Stripe account. Creating an import reads the source and returns a preview.
-      Starting it writes the data. Imports never email or charge customers.
+      export files, a customer CSV, or a store or creator page. Creating an
+      import reads the source and returns a preview. Starting it writes the
+      data. Imports never email or charge customers.
 
 
       Use the Imports API to create an import, poll it until the preview is
@@ -194,27 +194,24 @@ tags:
     name: Confirmation Tokens
     x-whop-summary: A short-lived reference to payment details collected from a buyer.
   - description: >
-      A Payment Method Type is one way a buyer can pay an account. Examples are
-      a card, a wallet, and a card tapped on the seller's phone
-      (`card_present`).
+      In Person Payments let a seller take a card in person by tapping it on
+      their phone (`card_present`).
 
 
-      Use the Payment Method Types API to [check whether an account can take
+      Use the In Person Payments API to [check whether an account can take
       in-person
-      payments](/api-reference/payment-method-types/retrieve-card-present-onboarding)
+      payments](/api-reference/in-person-payments/retrieve-card-present-onboarding)
       with Tap to Pay. When the answer is `needs_onboarding`, set
       `card_present_enabled` to `true` with [Update Account
       Preferences](/api-reference/accounts/update-account-preferences). Then
       [create the short-lived
-      credentials](/api-reference/payment-method-types/create-card-present-session)
+      credentials](/api-reference/in-person-payments/create-card-present-session)
       that a reader connects with. After the reader connects, [create a
       payment](/api-reference/payments/create-payment) with a `card_present`
       payment method. To send the buyer a receipt, [attach their
       email](/api-reference/payments/attach-a-buyer-to-an-in-person-payment).
-    name: Payment Method Types
-    x-whop-summary: >-
-      The ways a buyer can pay, and what a seller's phone needs to take a card
-      in person.
+    name: In Person Payments
+    x-whop-summary: What a seller's phone needs to take a card in person.
   - description: >
       A Payment Quote prices a purchase exactly as a payment for it will be
       charged: the same line pricing, promo code, and tax, for a buyer located
@@ -1512,7 +1509,7 @@ components:
       name: Api-Version-Date
       required: false
       schema:
-        example: 2026-12-08-1
+        example: 2026-12-08-5
         type: string
     IdempotencyKey:
       description: >-

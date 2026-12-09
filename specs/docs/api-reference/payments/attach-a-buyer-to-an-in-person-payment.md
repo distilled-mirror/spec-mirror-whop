@@ -27,4 +27,4 @@
 
 - [Accept Tap to Pay Payments](https://docs.whop.com/tap-to-pay/accept-payments.md)
 - [Payments API](https://docs.whop.com/api-reference/payments/payment.md)
-- [Payment Method Types API](https://docs.whop.com/api-reference/payment-method-types/payment-method-type.md)
+- [In Person Payments API](https://docs.whop.com/api-reference/in-person-payments/in-person-payment.md)

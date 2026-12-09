@@ -3,7 +3,7 @@
     "https://docs.whop.com/llms.txt",
     "https://docs.whop.com/sitemap.xml"
   ],
-  "count": 1160,
+  "count": 1165,
   "pages": [
     {
       "page": "https://docs.whop.com/account-settings/account-security/delete-your-account",
@@ -2225,6 +2225,30 @@
       "page": "https://docs.whop.com/api-reference/imports/retrieve-import",
       "markdown": "https://docs.whop.com/api-reference/imports/retrieve-import.md",
       "file": "api-reference/imports/retrieve-import.md",
+      "indexes": [
+        "sitemap"
+      ]
+    },
+    {
+      "page": "https://docs.whop.com/api-reference/in-person-payments/create-card-present-session",
+      "markdown": "https://docs.whop.com/api-reference/in-person-payments/create-card-present-session.md",
+      "file": "api-reference/in-person-payments/create-card-present-session.md",
+      "indexes": [
+        "sitemap"
+      ]
+    },
+    {
+      "page": "https://docs.whop.com/api-reference/in-person-payments/in-person-payment",
+      "markdown": "https://docs.whop.com/api-reference/in-person-payments/in-person-payment.md",
+      "file": "api-reference/in-person-payments/in-person-payment.md",
+      "indexes": [
+        "sitemap"
+      ]
+    },
+    {
+      "page": "https://docs.whop.com/api-reference/in-person-payments/retrieve-card-present-onboarding",
+      "markdown": "https://docs.whop.com/api-reference/in-person-payments/retrieve-card-present-onboarding.md",
+      "file": "api-reference/in-person-payments/retrieve-card-present-onboarding.md",
       "indexes": [
         "sitemap"
       ]
@@ -5183,30 +5207,6 @@
       ]
     },
     {
-      "page": "https://docs.whop.com/api-reference/payment-method-types/create-card-present-session",
-      "markdown": "https://docs.whop.com/api-reference/payment-method-types/create-card-present-session.md",
-      "file": "api-reference/payment-method-types/create-card-present-session.md",
-      "indexes": [
-        "sitemap"
-      ]
-    },
-    {
-      "page": "https://docs.whop.com/api-reference/payment-method-types/payment-method-type",
-      "markdown": "https://docs.whop.com/api-reference/payment-method-types/payment-method-type.md",
-      "file": "api-reference/payment-method-types/payment-method-type.md",
-      "indexes": [
-        "sitemap"
-      ]
-    },
-    {
-      "page": "https://docs.whop.com/api-reference/payment-method-types/retrieve-card-present-onboarding",
-      "markdown": "https://docs.whop.com/api-reference/payment-method-types/retrieve-card-present-onboarding.md",
-      "file": "api-reference/payment-method-types/retrieve-card-present-onboarding.md",
-      "indexes": [
-        "sitemap"
-      ]
-    },
-    {
       "page": "https://docs.whop.com/api-reference/payment-quotes/create-payment-quote",
       "markdown": "https://docs.whop.com/api-reference/payment-quotes/create-payment-quote.md",
       "file": "api-reference/payment-quotes/create-payment-quote.md",
@@ -5778,6 +5778,22 @@
       "page": "https://docs.whop.com/api-reference/products/retrieve-product",
       "markdown": "https://docs.whop.com/api-reference/products/retrieve-product.md",
       "file": "api-reference/products/retrieve-product.md",
+      "indexes": [
+        "sitemap"
+      ]
+    },
+    {
+      "page": "https://docs.whop.com/api-reference/products/tax-categories",
+      "markdown": "https://docs.whop.com/api-reference/products/tax-categories.md",
+      "file": "api-reference/products/tax-categories.md",
+      "indexes": [
+        "sitemap"
+      ]
+    },
+    {
+      "page": "https://docs.whop.com/api-reference/products/tax-codes",
+      "markdown": "https://docs.whop.com/api-reference/products/tax-codes.md",
+      "file": "api-reference/products/tax-codes.md",
       "indexes": [
         "sitemap"
       ]
@@ -6827,6 +6843,14 @@
       "page": "https://docs.whop.com/api-reference/verifications/create-verification",
       "markdown": "https://docs.whop.com/api-reference/verifications/create-verification.md",
       "file": "api-reference/verifications/create-verification.md",
+      "indexes": [
+        "sitemap"
+      ]
+    },
+    {
+      "page": "https://docs.whop.com/api-reference/verifications/delete-verification",
+      "markdown": "https://docs.whop.com/api-reference/verifications/delete-verification.md",
+      "file": "api-reference/verifications/delete-verification.md",
       "indexes": [
         "sitemap"
       ]
@@ -8737,6 +8761,14 @@
       ]
     },
     {
+      "page": "https://docs.whop.com/memberships-and-access/cancellations-and-refunds/whop-charge-on-card-statement",
+      "markdown": "https://docs.whop.com/memberships-and-access/cancellations-and-refunds/whop-charge-on-card-statement.md",
+      "file": "memberships-and-access/cancellations-and-refunds/whop-charge-on-card-statement.md",
+      "indexes": [
+        "sitemap"
+      ]
+    },
+    {
       "page": "https://docs.whop.com/memberships-and-access/third-party-apps/content-rewards",
       "markdown": "https://docs.whop.com/memberships-and-access/third-party-apps/content-rewards.md",
       "file": "memberships-and-access/third-party-apps/content-rewards.md",
@@ -8780,6 +8812,14 @@
       "page": "https://docs.whop.com/payments-and-billing/fees/regional-fees",
       "markdown": "https://docs.whop.com/payments-and-billing/fees/regional-fees.md",
       "file": "payments-and-billing/fees/regional-fees.md",
+      "indexes": [
+        "sitemap"
+      ]
+    },
+    {
+      "page": "https://docs.whop.com/payments-and-billing/fees/tax-categories",
+      "markdown": "https://docs.whop.com/payments-and-billing/fees/tax-categories.md",
+      "file": "payments-and-billing/fees/tax-categories.md",
       "indexes": [
         "sitemap"
       ]

@@ -345,4 +345,4 @@ Every object carries a prefixed ID. When you are staring at a payload, this tabl
 
 - [Whop Partners API](https://docs.whop.com/developer/partners/overview.md)
 - [Whop API Overview](https://docs.whop.com/api-reference/overview.md)
-- [Accounts API](https://docs.whop.com/api-reference/accounts/account.md)
+- [Users API](https://docs.whop.com/api-reference/users/user.md)
