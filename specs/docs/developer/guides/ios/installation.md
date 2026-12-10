@@ -174,6 +174,6 @@ struct YourApp: App {
 
 ## Related topics
 
-- [iOS Checkout SDK](https://docs.whop.com/developer/guides/ios/overview.md)
-- [Tap to Pay SDK Reference](https://docs.whop.com/tap-to-pay/reference.md)
-- [Whop CLI](https://docs.whop.com/cli/overview.md)
+- [Sell In-App Purchases on iOS](https://docs.whop.com/developer/guides/ios/overview.md)
+- [Add Checkout to Your Site](https://docs.whop.com/developer/guides/embed-checkout.md)
+- [Add Apple Pay and Google Pay Buttons](https://docs.whop.com/developer/guides/express-checkout.md)

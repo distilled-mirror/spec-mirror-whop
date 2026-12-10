@@ -274,5 +274,5 @@ See where the platform is heading by comparing the seven business models side by
 ## Related topics
 
 - [Whop Trends Metrics and Definitions](https://docs.whop.com/developer/guides/trends-metrics.md)
+- [HubSpot](https://docs.whop.com/third-party-integrations/hubspot.md)
 - [Retrieve Platform Trends](https://docs.whop.com/api-reference/stats/retrieve-platform-trends.md)
-- [Build Whop Apps](https://docs.whop.com/developer/apps/overview.md)

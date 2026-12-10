@@ -63,6 +63,6 @@ Two rules apply to every blueprint:
 
 ## Related topics
 
-- [Website Hosting on Whop](https://docs.whop.com/developer/websites/hosting.md)
+- [How Website Hosting Works](https://docs.whop.com/developer/websites/hosting.md)
 - [Build a Website with the CLI](https://docs.whop.com/developer/websites/quickstart.md)
 - [Deploy a Blueprint Business](https://docs.whop.com/developer/websites/blueprints.md)

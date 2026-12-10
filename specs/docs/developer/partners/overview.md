@@ -13,7 +13,7 @@
 > API: send `Authorization: Bearer <API_KEY>` from your server only, and pin a dated version with the `Api-Version-Date` header. OpenAPI spec: https://api.whop.com/api/v1/openapi.json
 > Which API: build on the Current API, whose pages live under https://docs.whop.com/api-reference/ (start at https://docs.whop.com/api-reference/overview.md). Pages under /api-reference/legacy/ are the Legacy API. Use one only when https://docs.whop.com/api-reference/stability.md lists the resource as Legacy-only.
 
-# Whop Partners API
+# Refer Businesses as a Partner
 
 > Refer businesses onto Whop and earn on their activity, with a referral link and earnings you can read from the API.
 
@@ -96,6 +96,6 @@ Authentication is optional. Anonymous callers get the rankings in `leaders`, and
 
 ## Related topics
 
+- [Delete a Partner Business](https://docs.whop.com/api-reference/partners/delete-a-partner-business.md)
 - [Partners API](https://docs.whop.com/api-reference/partners/partner.md)
-- [Whop API Overview](https://docs.whop.com/api-reference/overview.md)
-- [Enroll as a Whop Partner](https://docs.whop.com/api-reference/partners/enroll-as-a-whop-partner.md)
+- [List Referred Businesses](https://docs.whop.com/api-reference/partners/list-referred-businesses.md)

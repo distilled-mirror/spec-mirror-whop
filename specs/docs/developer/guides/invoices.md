@@ -13,7 +13,7 @@
 > API: send `Authorization: Bearer <API_KEY>` from your server only, and pin a dated version with the `Api-Version-Date` header. OpenAPI spec: https://api.whop.com/api/v1/openapi.json
 > Which API: build on the Current API, whose pages live under https://docs.whop.com/api-reference/ (start at https://docs.whop.com/api-reference/overview.md). Pages under /api-reference/legacy/ are the Legacy API. Use one only when https://docs.whop.com/api-reference/stability.md lists the resource as Legacy-only.
 
-# Invoices
+# Send an Invoice
 
 > Bill a customer with a numbered invoice through the API and collect payment from a saved method or hosted checkout.
 
@@ -786,6 +786,6 @@ Voiding a paid invoice is a `400` without a code.
 
 ## Related topics
 
+- [Send Invoice](https://docs.whop.com/api-reference/invoices/send-invoice.md)
 - [Invoices API](https://docs.whop.com/api-reference/invoices/invoice.md)
-- [Delete Invoice](https://docs.whop.com/api-reference/invoices/delete-invoice.md)
-- [Update Invoice](https://docs.whop.com/api-reference/invoices/update-invoice.md)
+- [Cancel Scheduled Send](https://docs.whop.com/api-reference/invoices/cancel-scheduled-send.md)

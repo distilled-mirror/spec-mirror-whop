@@ -143,5 +143,5 @@ To edit an existing minimum amount, select the 3 dots at the top right of your *
 ## Related topics
 
 - [Managing Dispute Rates](https://docs.whop.com/trust-and-safety/account-health/managing-dispute-rates.md)
-- [Local Payment Methods](https://docs.whop.com/payments-and-billing/local-payment-methods.md)
 - [Respond to Refund Requests in the Resolution Center](https://docs.whop.com/manage-your-business/manage-payments/resolution-center.md)
+- [Review Refund Claims in the Resolution Center](https://docs.whop.com/payments/resolution-center.md)

@@ -26,5 +26,5 @@
 ## Related topics
 
 - [Memberships API](https://docs.whop.com/api-reference/memberships/membership.md)
-- [Memberships](https://docs.whop.com/developer/guides/memberships.md)
 - [Whop CLI Commands](https://docs.whop.com/cli/commands.md)
+- [Transfer Membership](https://docs.whop.com/api-reference/memberships/transfer-membership.md)

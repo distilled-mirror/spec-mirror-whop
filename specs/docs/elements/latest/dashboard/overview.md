@@ -119,5 +119,5 @@ The elements this group mounts. Each has its own page:
 ## Related topics
 
 - [Enable Apple Pay and Google Pay](https://docs.whop.com/payments/apple-pay.md)
-- [Preferred Settlement Currency](https://docs.whop.com/developer/payouts/preferred-settlement-currency.md)
+- [Settle in One Currency](https://docs.whop.com/developer/payouts/preferred-settlement-currency.md)
 - [Webhooks](https://docs.whop.com/developer/guides/webhooks.md)

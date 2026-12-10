@@ -27,4 +27,4 @@
 
 - [Disputes API](https://docs.whop.com/api-reference/disputes/dispute.md)
 - [Dispute updated](https://docs.whop.com/api-reference/disputes/dispute-updated.md)
-- [Refunds and Disputes](https://docs.whop.com/developer/guides/refunds-and-disputes.md)
+- [Handle Refunds and Disputes](https://docs.whop.com/developer/guides/refunds-and-disputes.md)

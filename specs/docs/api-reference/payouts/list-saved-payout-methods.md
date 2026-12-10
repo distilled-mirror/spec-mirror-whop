@@ -26,5 +26,5 @@
 ## Related topics
 
 - [Payouts API](https://docs.whop.com/api-reference/payouts/payout.md)
-- [API Versions](https://docs.whop.com/developer/api/versioning.md)
+- [Versioning](https://docs.whop.com/developer/api/versioning.md)
 - [Create Saved Payout Method](https://docs.whop.com/api-reference/payouts/create-saved-payout-method.md)

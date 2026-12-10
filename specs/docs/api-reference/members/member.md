@@ -108,72 +108,10 @@ When the member last opened the account's content, as an ISO 8601 timestamp.
 
 **last\_activity** `object | null` *required*
 
-What happened at `last_activity_at`: a message in the member's support chat. `type` says which kind of activity it is. `null` without `support_chat:read` on the account, or when `last_activity_at` is `null`.
-
-> [accordion] Properties
->
-> **id** `string` *required*
->
-> The message ID.
->
-> **author** `object | null` *required*
->
-> Who sent the message: the member, or someone on the account's team. `null` when the sender's account no longer exists.
->
-> > [accordion] Properties
-> >
-> > **id** `string` *required*
-> >
-> > User ID, prefixed `user_`.
-> >
-> > **badges** `object[]` *required*
-> >
-> > Public badges for the user, in display order. Empty when the user has no badges or is suspended.
-> >
-> > > [accordion] Properties
-> > >
-> > > **type** `string` *required*
-> > >
-> > > Badge category. `whop_team` identifies a Whop team member. `verified_partner` identifies a verified member of the Whop Partners program.
-> > >
-> > > Available options: `whop_team`, `verified_partner`
-> >
-> > **name** `string | null` *required*
-> >
-> > Display name.
-> >
-> > **profile\_picture** `object` *required*
-> >
-> > Avatar wrapper. Its `url` is always present, and is a generated placeholder when the user set no picture.
-> >
-> > > [accordion] Properties
-> > >
-> > > **url** `string` *required*
-> > >
-> > > Avatar image URL. Always present. It is a generated placeholder when the user set no picture.
-> >
-> > **username** `string` *required*
-> >
-> > Public username.
->
-> **channel\_id** `string` *required*
->
-> The support chat the message was sent in.
->
-> **created\_at** `string` *required*
->
-> When the message was sent, as an ISO 8601 timestamp.
->
-> **plain\_content** `string | null` *required*
->
-> The message text without formatting. `null` when the message has no text, such
-> as an attachment on its own.
->
-> **type** `string` *required*
->
-> Always `message`.
->
-> Available options: `message`
+What happened at `last_activity_at`: a message in the member's support chat,
+or an event such as a successful payment. `type` says which kind of activity
+it is. `null` without `support_chat:read` on the account, or when
+`last_activity_at` is `null`.
 
 **last\_activity\_at** `string | null` *required*
 

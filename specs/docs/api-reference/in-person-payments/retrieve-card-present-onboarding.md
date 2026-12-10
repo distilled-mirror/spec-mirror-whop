@@ -27,4 +27,4 @@
 
 - [In Person Payments API](https://docs.whop.com/api-reference/in-person-payments/in-person-payment.md)
 - [Onboard Accounts to Tap to Pay](https://docs.whop.com/tap-to-pay/onboarding.md)
-- [API Versions](https://docs.whop.com/developer/api/versioning.md)
+- [Versioning](https://docs.whop.com/developer/api/versioning.md)

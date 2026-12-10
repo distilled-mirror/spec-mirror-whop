@@ -13,7 +13,7 @@
 > API: send `Authorization: Bearer <API_KEY>` from your server only, and pin a dated version with the `Api-Version-Date` header. OpenAPI spec: https://api.whop.com/api/v1/openapi.json
 > Which API: build on the Current API, whose pages live under https://docs.whop.com/api-reference/ (start at https://docs.whop.com/api-reference/overview.md). Pages under /api-reference/legacy/ are the Legacy API. Use one only when https://docs.whop.com/api-reference/stability.md lists the resource as Legacy-only.
 
-# App Installations
+# Know When Your App Is Installed
 
 > Know when an account installs or removes your app, and link each installation to the record it belongs to in your own system.
 
@@ -147,6 +147,6 @@ If the business installs the app again, you get another `app_installation.create
 
 ## Related topics
 
-- [App Installations API](https://docs.whop.com/api-reference/app-installations/app-installation.md)
-- [List App Installations](https://docs.whop.com/api-reference/app-installations/list-app-installations.md)
-- [Retrieve App Installation](https://docs.whop.com/api-reference/app-installations/retrieve-app-installation.md)
+- [List Your App on the App Store](https://docs.whop.com/developer/apps/listing-requirements.md)
+- [App installation deleted](https://docs.whop.com/api-reference/app-installations/app-installation-deleted.md)
+- [App installation created](https://docs.whop.com/api-reference/app-installations/app-installation-created.md)

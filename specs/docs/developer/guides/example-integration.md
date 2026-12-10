@@ -13,7 +13,7 @@
 > API: send `Authorization: Bearer <API_KEY>` from your server only, and pin a dated version with the `Api-Version-Date` header. OpenAPI spec: https://api.whop.com/api/v1/openapi.json
 > Which API: build on the Current API, whose pages live under https://docs.whop.com/api-reference/ (start at https://docs.whop.com/api-reference/overview.md). Pages under /api-reference/legacy/ are the Legacy API. Use one only when https://docs.whop.com/api-reference/stability.md lists the resource as Legacy-only.
 
-# Example Integration
+# Build a Marketplace with Next.js
 
 > Build a Mercor-style marketplace on Whop with Next.js: set up the pages, take payments with the Checkout element, and pay subaccounts at scale.
 
@@ -591,6 +591,6 @@ Reference repository: [Mercor clone](https://github.com/whopio/mercor-clone)
 
 ## Related topics
 
-- [Platform Quickstart](https://docs.whop.com/developer/platforms/quickstart.md)
-- [Troubleshoot Whop Integrations](https://docs.whop.com/developer/troubleshooting.md)
-- [Zapier](https://docs.whop.com/third-party-integrations/zapier.md)
+- [Build Your Own Checkout](https://docs.whop.com/developer/guides/payment-elements.md)
+- [Run a Marketplace That Takes a Cut](https://docs.whop.com/developer/platforms/quickstart.md)
+- [How Marketplaces Work on Whop](https://docs.whop.com/developer/marketplaces/overview.md)

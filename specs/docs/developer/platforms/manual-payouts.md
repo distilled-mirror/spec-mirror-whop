@@ -13,7 +13,7 @@
 > API: send `Authorization: Bearer <API_KEY>` from your server only, and pin a dated version with the `Api-Version-Date` header. OpenAPI spec: https://api.whop.com/api/v1/openapi.json
 > Which API: build on the Current API, whose pages live under https://docs.whop.com/api-reference/ (start at https://docs.whop.com/api-reference/overview.md). Pages under /api-reference/legacy/ are the Legacy API. Use one only when https://docs.whop.com/api-reference/stability.md lists the resource as Legacy-only.
 
-# Manual Payouts to Subaccounts
+# Pay Out Sellers
 
 > Send payouts to subaccounts from your platform balance: onboard them through KYC, add a payout method, get the default method, and create a payout.
 
@@ -438,6 +438,6 @@ When `platform_covers_fees` is `true`, the subaccount receives the full payout a
 
 ## Related topics
 
-- [Enable Subaccount Payouts](https://docs.whop.com/developer/platforms/render-payout-portal.md)
-- [Example Integration](https://docs.whop.com/developer/guides/example-integration.md)
-- [Platform Quickstart](https://docs.whop.com/developer/platforms/quickstart.md)
+- [Pay Out Cashback](https://docs.whop.com/api-reference/cashback-rules/pay-out-cashback.md)
+- [Cashback Rules API](https://docs.whop.com/api-reference/cashback-rules/cashback-rule.md)
+- [How Marketplaces Work on Whop](https://docs.whop.com/developer/marketplaces/overview.md)

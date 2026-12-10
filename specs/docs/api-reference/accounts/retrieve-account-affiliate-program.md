@@ -27,4 +27,4 @@
 
 - [Accounts API](https://docs.whop.com/api-reference/accounts/account.md)
 - [Retrieve Account Preferences](https://docs.whop.com/api-reference/accounts/retrieve-account-preferences.md)
-- [Affiliates](https://docs.whop.com/developer/guides/affiliates.md)
+- [Retrieve Membership](https://docs.whop.com/api-reference/memberships/retrieve-membership.md)

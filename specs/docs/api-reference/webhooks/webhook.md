@@ -156,4 +156,4 @@ API keys and OAuth apps.
 
 - [Webhooks](https://docs.whop.com/developer/guides/webhooks.md)
 - [Webhook (Legacy API)](https://docs.whop.com/api-reference/legacy/webhooks/webhook.md)
-- [API Versions](https://docs.whop.com/developer/api/versioning.md)
+- [Verification Succeeded (Legacy API)](https://docs.whop.com/api-reference/legacy/verifications/verification-succeeded.md)

@@ -283,6 +283,6 @@ Use OAuth when your app wants users to sign in to Whop themselves through a sign
 
 ## Related topics
 
-- [Support Chats](https://docs.whop.com/developer/guides/chat/support-chats.md)
 - [Chat Quickstart](https://docs.whop.com/developer/guides/chat/quickstart.md)
-- [Embedded Chat Channels](https://docs.whop.com/developer/guides/chat/channels.md)
+- [Add Support Chats](https://docs.whop.com/developer/guides/chat/support-chats.md)
+- [Create Chat Channels](https://docs.whop.com/developer/guides/chat/channels.md)

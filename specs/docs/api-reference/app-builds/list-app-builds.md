@@ -25,6 +25,6 @@
 
 ## Related topics
 
-- [List App Builds (Legacy API)](https://docs.whop.com/api-reference/legacy/app-builds/list-app-builds.md)
 - [App Builds API](https://docs.whop.com/api-reference/app-builds/app-build.md)
+- [List Your App on the App Store](https://docs.whop.com/developer/apps/listing-requirements.md)
 - [List Apps](https://docs.whop.com/api-reference/apps/list-apps.md)

@@ -27,4 +27,4 @@
 
 - [Payments API](https://docs.whop.com/api-reference/payments/payment.md)
 - [Resume Membership](https://docs.whop.com/api-reference/memberships/resume-membership.md)
-- [Memberships](https://docs.whop.com/developer/guides/memberships.md)
+- [Pause, Cancel, or Change a Subscription](https://docs.whop.com/developer/guides/memberships.md)

@@ -13,7 +13,7 @@
 > API: send `Authorization: Bearer <API_KEY>` from your server only, and pin a dated version with the `Api-Version-Date` header. OpenAPI spec: https://api.whop.com/api/v1/openapi.json
 > Which API: build on the Current API, whose pages live under https://docs.whop.com/api-reference/ (start at https://docs.whop.com/api-reference/overview.md). Pages under /api-reference/legacy/ are the Legacy API. Use one only when https://docs.whop.com/api-reference/stability.md lists the resource as Legacy-only.
 
-# Scheduled Runs
+# Run Code on a Schedule
 
 > Run your hosted app's code on a cron, either once per slot or once for every installation.
 
@@ -108,6 +108,6 @@ A run's `console` output and uncaught errors appear in your app's [logs](https:/
 
 ## Related topics
 
-- [Website Hosting on Whop](https://docs.whop.com/developer/websites/hosting.md)
+- [How Website Hosting Works](https://docs.whop.com/developer/websites/hosting.md)
 - [Run a Bounty Program](https://docs.whop.com/developer/bounties/run-a-bounty-program.md)
-- [Cancel Scheduled Send](https://docs.whop.com/api-reference/invoices/cancel-scheduled-send.md)
+- [Update an Ad Group](https://docs.whop.com/api-reference/ad-groups/update-an-ad-group.md)

@@ -136,4 +136,4 @@ Call it synchronously in your PayPal button's click handler: on desktop it opens
 
 - [Checkout](https://docs.whop.com/elements/latest/checkout/overview.md)
 - [Migrate from Previous Versions](https://docs.whop.com/developer/api/migrate-from-previous-versions.md)
-- [Embed a Checkout](https://docs.whop.com/developer/guides/embed-checkout.md)
+- [ExpressCheckoutElement](https://docs.whop.com/elements/latest/checkout/expressCheckout.md)

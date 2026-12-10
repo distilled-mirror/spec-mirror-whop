@@ -39,5 +39,5 @@ Required permissions:
 ## Related topics
 
 - [Payment Authorized (Legacy API)](https://docs.whop.com/api-reference/legacy/payments/payment-authorized.md)
-- [Manage Fraud](https://docs.whop.com/developer/guides/manage-fraud.md)
+- [Block Risky Payments](https://docs.whop.com/developer/guides/manage-fraud.md)
 - [Capture Payment](https://docs.whop.com/api-reference/payments/capture-payment.md)

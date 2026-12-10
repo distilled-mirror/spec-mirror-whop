@@ -17,7 +17,7 @@
 
 > Spend your pending Whop balance instantly with a Visa card, earn 5% cashback at select merchants, add it to a mobile wallet, and issue cards to employees.
 
-Spend your balance instantly and earn 5% cashback on select merchants. No extra fees, no waiting.
+Spend your balance instantly and earn 5% cashback on select merchants. International [fees](https://whop.com/us-card-business-terms) apply.
 
 ## How it works
 

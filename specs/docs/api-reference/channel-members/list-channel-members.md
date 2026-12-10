@@ -26,5 +26,5 @@
 ## Related topics
 
 - [Channel Members API](https://docs.whop.com/api-reference/channel-members/channel-member.md)
-- [Embedded Chat Direct Messages](https://docs.whop.com/developer/guides/chat/direct-messages.md)
+- [Add Direct Messages](https://docs.whop.com/developer/guides/chat/direct-messages.md)
 - [List Channels](https://docs.whop.com/api-reference/channels/list-channels.md)

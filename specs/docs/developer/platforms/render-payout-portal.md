@@ -13,7 +13,7 @@
 > API: send `Authorization: Bearer <API_KEY>` from your server only, and pin a dated version with the `Api-Version-Date` header. OpenAPI spec: https://api.whop.com/api/v1/openapi.json
 > Which API: build on the Current API, whose pages live under https://docs.whop.com/api-reference/ (start at https://docs.whop.com/api-reference/overview.md). Pages under /api-reference/legacy/ are the Legacy API. Use one only when https://docs.whop.com/api-reference/stability.md lists the resource as Legacy-only.
 
-# Enable Subaccount Payouts
+# Let Sellers Manage Their Own Payouts
 
 > Let your subaccounts manage their own payouts with Whop Elements or a hosted portal
 
@@ -374,6 +374,6 @@ After creating the account link, redirect the user to the `url` returned in the 
 
 ## Related topics
 
-- [Manual Payouts to Subaccounts](https://docs.whop.com/developer/platforms/manual-payouts.md)
-- [Example Integration](https://docs.whop.com/developer/guides/example-integration.md)
-- [Enroll Subaccounts](https://docs.whop.com/developer/platforms/enroll-subaccounts.md)
+- [How Payouts Work on Whop](https://docs.whop.com/developer/payouts/overview.md)
+- [Pay Out Sellers](https://docs.whop.com/developer/platforms/manual-payouts.md)
+- [Onboard Sellers as Subaccounts](https://docs.whop.com/developer/platforms/enroll-subaccounts.md)

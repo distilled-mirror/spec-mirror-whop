@@ -27,4 +27,4 @@
 
 - [Confirmation Tokens API](https://docs.whop.com/api-reference/confirmation-tokens/confirmation-token.md)
 - [Retrieve Company Token Transaction (Legacy API)](https://docs.whop.com/api-reference/legacy/company-token-transactions/retrieve-company-token-transaction.md)
-- [Build a Checkout with Payment Elements](https://docs.whop.com/developer/guides/payment-elements.md)
+- [Build Your Own Checkout](https://docs.whop.com/developer/guides/payment-elements.md)

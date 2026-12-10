@@ -27,4 +27,4 @@
 
 - [Domains API](https://docs.whop.com/api-reference/domains/domain.md)
 - [Migrate from Previous Versions](https://docs.whop.com/developer/api/migrate-from-previous-versions.md)
-- [API Versions](https://docs.whop.com/developer/api/versioning.md)
+- [Versioning](https://docs.whop.com/developer/api/versioning.md)

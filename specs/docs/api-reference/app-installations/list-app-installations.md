@@ -26,5 +26,5 @@
 ## Related topics
 
 - [App Installations API](https://docs.whop.com/api-reference/app-installations/app-installation.md)
-- [App Installations](https://docs.whop.com/developer/guides/app-installations.md)
 - [List Apps](https://docs.whop.com/api-reference/apps/list-apps.md)
+- [Retrieve App Installation](https://docs.whop.com/api-reference/app-installations/retrieve-app-installation.md)

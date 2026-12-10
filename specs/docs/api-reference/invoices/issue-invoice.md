@@ -25,6 +25,6 @@
 
 ## Related topics
 
-- [Invoices](https://docs.whop.com/developer/guides/invoices.md)
+- [Send an Invoice](https://docs.whop.com/developer/guides/invoices.md)
 - [Invoices API](https://docs.whop.com/api-reference/invoices/invoice.md)
 - [Migrate from Legacy Invoices](https://docs.whop.com/developer/guides/migrate-from-legacy-invoices.md)

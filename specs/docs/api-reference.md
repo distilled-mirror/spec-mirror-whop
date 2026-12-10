@@ -243,4 +243,4 @@ Credentials, webhooks, and logs for integrating with the Whop API.
 
 - [Ads API Overview](https://docs.whop.com/api-reference/ads/overview.md)
 - [Whop API Quickstart](https://docs.whop.com/developer/quickstart.md)
-- [Whop API Core Concepts](https://docs.whop.com/developer/concepts.md)
+- [Connect the Whop MCP Server](https://docs.whop.com/developer/guides/ai_and_mcp.md)

@@ -26,5 +26,5 @@
 ## Related topics
 
 - [Cashback Rules API](https://docs.whop.com/api-reference/cashback-rules/cashback-rule.md)
+- [Pay Out Sellers](https://docs.whop.com/developer/platforms/manual-payouts.md)
 - [Create Cashback Rule](https://docs.whop.com/api-reference/cashback-rules/create-cashback-rule.md)
-- [Handle Tap to Pay Errors](https://docs.whop.com/tap-to-pay/errors.md)

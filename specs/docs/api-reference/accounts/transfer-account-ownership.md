@@ -26,5 +26,5 @@
 ## Related topics
 
 - [Accounts API](https://docs.whop.com/api-reference/accounts/account.md)
-- [Collect Payments for Subaccounts](https://docs.whop.com/developer/platforms/collect-payments-for-subaccounts.md)
+- [Collect Payments for Sellers](https://docs.whop.com/developer/platforms/collect-payments-for-subaccounts.md)
 - [Transfer Membership](https://docs.whop.com/api-reference/memberships/transfer-membership.md)

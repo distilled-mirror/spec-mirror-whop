@@ -152,4 +152,4 @@ The elements this group mounts. Each has its own page:
 
 - [TrackingElement](https://docs.whop.com/elements/latest/delivery/tracking.md)
 - [Retrieve Account Customer Tracking](https://docs.whop.com/api-reference/accounts/retrieve-account-customer-tracking.md)
-- [Affiliates](https://docs.whop.com/developer/guides/affiliates.md)
+- [Run Affiliate Commissions](https://docs.whop.com/developer/guides/affiliates.md)

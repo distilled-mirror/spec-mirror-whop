@@ -13,7 +13,7 @@
 > API: send `Authorization: Bearer <API_KEY>` from your server only, and pin a dated version with the `Api-Version-Date` header. OpenAPI spec: https://api.whop.com/api/v1/openapi.json
 > Which API: build on the Current API, whose pages live under https://docs.whop.com/api-reference/ (start at https://docs.whop.com/api-reference/overview.md). Pages under /api-reference/legacy/ are the Legacy API. Use one only when https://docs.whop.com/api-reference/stability.md lists the resource as Legacy-only.
 
-# Embedded Chat Direct Messages
+# Add Direct Messages
 
 > Set up private one-on-one or group direct messages for your app's users, kept separate from their other Whop conversations.
 
@@ -135,6 +135,6 @@ Use [List Channel Members](https://docs.whop.com/api-reference/channel-members/l
 
 ## Related topics
 
-- [Embedded Chat Channels](https://docs.whop.com/developer/guides/chat/channels.md)
-- [Chat Quickstart](https://docs.whop.com/developer/guides/chat/quickstart.md)
-- [Theme and Style Embedded Chat](https://docs.whop.com/developer/guides/chat/theming-and-styles.md)
+- [Add Support Chats](https://docs.whop.com/developer/guides/chat/support-chats.md)
+- [Messages API](https://docs.whop.com/api-reference/messages/message.md)
+- [Versioning](https://docs.whop.com/developer/api/versioning.md)

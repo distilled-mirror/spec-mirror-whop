@@ -32,5 +32,5 @@ Required permissions:
 ## Related topics
 
 - [Setup Intent Requires Action (Legacy API)](https://docs.whop.com/api-reference/legacy/setup-intents/setup-intent-requires-action.md)
-- [API Versions](https://docs.whop.com/developer/api/versioning.md)
+- [Versioning](https://docs.whop.com/developer/api/versioning.md)
 - [Webhooks](https://docs.whop.com/developer/guides/webhooks.md)

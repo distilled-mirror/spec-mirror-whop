@@ -74,6 +74,6 @@ Call this whenever a user's profile changes on your platform so Whop stays in sy
 
 ## Related topics
 
-- [Embedded Chat Direct Messages](https://docs.whop.com/developer/guides/chat/direct-messages.md)
 - [Chat Quickstart](https://docs.whop.com/developer/guides/chat/quickstart.md)
-- [Embedded Chat Channels](https://docs.whop.com/developer/guides/chat/channels.md)
+- [Chat Authentication](https://docs.whop.com/developer/guides/chat/authentication.md)
+- [Add Support Chats](https://docs.whop.com/developer/guides/chat/support-chats.md)

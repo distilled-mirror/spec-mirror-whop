@@ -160,4 +160,4 @@ The elements this sub-controller mounts. Each has its own page:
 
 - [ChartElement](https://docs.whop.com/elements/latest/ads/reporting-chart.md)
 - [TableElement](https://docs.whop.com/elements/latest/ads/reporting-table.md)
-- [Payouts & Money Movement](https://docs.whop.com/developer/payouts/overview.md)
+- [How Payouts Work on Whop](https://docs.whop.com/developer/payouts/overview.md)

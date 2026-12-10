@@ -419,6 +419,6 @@ Example: `marcuswebb`
 
 ## Related topics
 
-- [Invoices](https://docs.whop.com/developer/guides/invoices.md)
 - [Migrate from Legacy Invoices](https://docs.whop.com/developer/guides/migrate-from-legacy-invoices.md)
+- [Send an Invoice](https://docs.whop.com/developer/guides/invoices.md)
 - [List Invoices](https://docs.whop.com/api-reference/invoices/list-invoices.md)

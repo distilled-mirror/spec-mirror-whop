@@ -13,7 +13,7 @@
 > API: send `Authorization: Bearer <API_KEY>` from your server only, and pin a dated version with the `Api-Version-Date` header. OpenAPI spec: https://api.whop.com/api/v1/openapi.json
 > Which API: build on the Current API, whose pages live under https://docs.whop.com/api-reference/ (start at https://docs.whop.com/api-reference/overview.md). Pages under /api-reference/legacy/ are the Legacy API. Use one only when https://docs.whop.com/api-reference/stability.md lists the resource as Legacy-only.
 
-# Manage Fraud
+# Block Risky Payments
 
 > Add your own payment rules on top of Whop's fraud controls to block or review risky checkouts, including ones that fail the bank's CVV or address check.
 
@@ -1073,6 +1073,6 @@ Disputes arriving on payments with no matches mean a rule is too narrow. A rule 
 
 ## Related topics
 
-- [Payments Overview](https://docs.whop.com/developer/payments/overview.md)
-- [Invoices](https://docs.whop.com/developer/guides/invoices.md)
 - [Payment Rules API](https://docs.whop.com/api-reference/payment-rules/payment-rule.md)
+- [Replace a Payment Rule](https://docs.whop.com/api-reference/payment-rules/replace-a-payment-rule.md)
+- [PaymentElement](https://docs.whop.com/elements/latest/payments/payment.md)

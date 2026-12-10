@@ -813,5 +813,5 @@ build/
 ## Related topics
 
 - [Build Whop Apps](https://docs.whop.com/developer/apps/overview.md)
-- [App Build (Legacy API)](https://docs.whop.com/api-reference/legacy/app-builds/app-build.md)
-- [App Views](https://docs.whop.com/developer/guides/app-views.md)
+- [Build a Website with the CLI](https://docs.whop.com/developer/websites/quickstart.md)
+- [CardFields](https://docs.whop.com/elements/latest/payments/cardFields.md)

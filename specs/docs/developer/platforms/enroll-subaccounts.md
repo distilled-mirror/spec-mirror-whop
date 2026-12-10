@@ -13,7 +13,7 @@
 > API: send `Authorization: Bearer <API_KEY>` from your server only, and pin a dated version with the `Api-Version-Date` header. OpenAPI spec: https://api.whop.com/api/v1/openapi.json
 > Which API: build on the Current API, whose pages live under https://docs.whop.com/api-reference/ (start at https://docs.whop.com/api-reference/overview.md). Pages under /api-reference/legacy/ are the Legacy API. Use one only when https://docs.whop.com/api-reference/stability.md lists the resource as Legacy-only.
 
-# Enroll Subaccounts
+# Onboard Sellers as Subaccounts
 
 > Create subaccounts for the businesses or people on your platform, and send them a link to finish onboarding.
 
@@ -286,6 +286,6 @@ After creating an Account for a subaccount:
 
 ## Related topics
 
-- [Collect Payments for Subaccounts](https://docs.whop.com/developer/platforms/collect-payments-for-subaccounts.md)
-- [Sync Users to Embedded Chat](https://docs.whop.com/developer/guides/chat/sync-users.md)
-- [Platform Quickstart](https://docs.whop.com/developer/platforms/quickstart.md)
+- [Pay Out Sellers](https://docs.whop.com/developer/platforms/manual-payouts.md)
+- [Collect Payments for Sellers](https://docs.whop.com/developer/platforms/collect-payments-for-subaccounts.md)
+- [How Marketplaces Work on Whop](https://docs.whop.com/developer/marketplaces/overview.md)

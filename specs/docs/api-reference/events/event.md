@@ -37,4 +37,4 @@ Events are only as good as the pixel sending them, so [Validate Pixel](https://d
 
 - [Send Server-Side Events](https://docs.whop.com/developer/ads/events-api.md)
 - [Send Test Event (Legacy API)](https://docs.whop.com/api-reference/legacy/webhooks/send-test-event.md)
-- [Events created](https://docs.whop.com/api-reference/events/events-created.md)
+- [Create Event](https://docs.whop.com/api-reference/events/create-event.md)

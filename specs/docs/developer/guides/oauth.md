@@ -13,7 +13,7 @@
 > API: send `Authorization: Bearer <API_KEY>` from your server only, and pin a dated version with the `Api-Version-Date` header. OpenAPI spec: https://api.whop.com/api/v1/openapi.json
 > Which API: build on the Current API, whose pages live under https://docs.whop.com/api-reference/ (start at https://docs.whop.com/api-reference/overview.md). Pages under /api-reference/legacy/ are the Legacy API. Use one only when https://docs.whop.com/api-reference/stability.md lists the resource as Legacy-only.
 
-# OAuth
+# Add Sign In with Whop
 
 > Add "Sign in with Whop" to your site with OAuth 2.1 and Proof Key for Code Exchange (PKCE).
 
@@ -409,6 +409,6 @@ Common error codes:
 
 ## Related topics
 
-- [Chat Authentication](https://docs.whop.com/developer/guides/chat/authentication.md)
-- [Chat OAuth](https://docs.whop.com/developer/guides/chat/oauth.md)
-- [List OAuth Grants](https://docs.whop.com/api-reference/users/list-oauth-grants.md)
+- [Build Whop Apps](https://docs.whop.com/developer/apps/overview.md)
+- [Connect the Whop MCP Server](https://docs.whop.com/developer/guides/ai_and_mcp.md)
+- [Whop CLI Agent Mode](https://docs.whop.com/cli/agent-mode.md)

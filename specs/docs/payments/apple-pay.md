@@ -185,6 +185,6 @@ Register the domain from the dashboard or through the API. Either way, Whop chec
 
 ## Related topics
 
-- [Add Express Checkout](https://docs.whop.com/developer/guides/express-checkout.md)
+- [Add Apple Pay and Google Pay Buttons](https://docs.whop.com/developer/guides/express-checkout.md)
 - [Open a Wallet Sheet from Your Own Button](https://docs.whop.com/developer/guides/payment-request.md)
 - [Migrate from Previous Versions](https://docs.whop.com/developer/api/migrate-from-previous-versions.md)

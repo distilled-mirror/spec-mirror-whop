@@ -3,7 +3,7 @@
     "https://docs.whop.com/llms.txt",
     "https://docs.whop.com/sitemap.xml"
   ],
-  "count": 1165,
+  "count": 1159,
   "pages": [
     {
       "page": "https://docs.whop.com/account-settings/account-security/delete-your-account",
@@ -545,14 +545,6 @@
       "page": "https://docs.whop.com/api-reference/ads/update-an-ad",
       "markdown": "https://docs.whop.com/api-reference/ads/update-an-ad.md",
       "file": "api-reference/ads/update-an-ad.md",
-      "indexes": [
-        "sitemap"
-      ]
-    },
-    {
-      "page": "https://docs.whop.com/api-reference/ai-chats/list-ai-chats",
-      "markdown": "https://docs.whop.com/api-reference/ai-chats/list-ai-chats.md",
-      "file": "api-reference/ai-chats/list-ai-chats.md",
       "indexes": [
         "sitemap"
       ]
@@ -2585,46 +2577,6 @@
       "page": "https://docs.whop.com/api-reference/legacy/ai-chats/update-ai-chat",
       "markdown": "https://docs.whop.com/api-reference/legacy/ai-chats/update-ai-chat.md",
       "file": "api-reference/legacy/ai-chats/update-ai-chat.md",
-      "indexes": [
-        "sitemap"
-      ]
-    },
-    {
-      "page": "https://docs.whop.com/api-reference/legacy/app-builds/app-build",
-      "markdown": "https://docs.whop.com/api-reference/legacy/app-builds/app-build.md",
-      "file": "api-reference/legacy/app-builds/app-build.md",
-      "indexes": [
-        "sitemap"
-      ]
-    },
-    {
-      "page": "https://docs.whop.com/api-reference/legacy/app-builds/create-app-build",
-      "markdown": "https://docs.whop.com/api-reference/legacy/app-builds/create-app-build.md",
-      "file": "api-reference/legacy/app-builds/create-app-build.md",
-      "indexes": [
-        "sitemap"
-      ]
-    },
-    {
-      "page": "https://docs.whop.com/api-reference/legacy/app-builds/list-app-builds",
-      "markdown": "https://docs.whop.com/api-reference/legacy/app-builds/list-app-builds.md",
-      "file": "api-reference/legacy/app-builds/list-app-builds.md",
-      "indexes": [
-        "sitemap"
-      ]
-    },
-    {
-      "page": "https://docs.whop.com/api-reference/legacy/app-builds/promote-app-build",
-      "markdown": "https://docs.whop.com/api-reference/legacy/app-builds/promote-app-build.md",
-      "file": "api-reference/legacy/app-builds/promote-app-build.md",
-      "indexes": [
-        "sitemap"
-      ]
-    },
-    {
-      "page": "https://docs.whop.com/api-reference/legacy/app-builds/retrieve-app-build",
-      "markdown": "https://docs.whop.com/api-reference/legacy/app-builds/retrieve-app-build.md",
-      "file": "api-reference/legacy/app-builds/retrieve-app-build.md",
       "indexes": [
         "sitemap"
       ]

@@ -370,5 +370,5 @@ The SDK sends the version it was built against. If you call the API directly, se
 ## Related topics
 
 - [Whop API Overview](https://docs.whop.com/api-reference/overview.md)
-- [Whop API Core Concepts](https://docs.whop.com/developer/concepts.md)
-- [Whop Partners API](https://docs.whop.com/developer/partners/overview.md)
+- [Chat Quickstart](https://docs.whop.com/developer/guides/chat/quickstart.md)
+- [Connect the Whop MCP Server](https://docs.whop.com/developer/guides/ai_and_mcp.md)

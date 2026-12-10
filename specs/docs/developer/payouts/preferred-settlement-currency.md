@@ -13,7 +13,7 @@
 > API: send `Authorization: Bearer <API_KEY>` from your server only, and pin a dated version with the `Api-Version-Date` header. OpenAPI spec: https://api.whop.com/api/v1/openapi.json
 > Which API: build on the Current API, whose pages live under https://docs.whop.com/api-reference/ (start at https://docs.whop.com/api-reference/overview.md). Pages under /api-reference/legacy/ are the Legacy API. Use one only when https://docs.whop.com/api-reference/stability.md lists the resource as Legacy-only.
 
-# Preferred Settlement Currency
+# Settle in One Currency
 
 > Convert each new sale into USD, EUR, GBP, CAD, or AUD. See which sales convert and how refunds, disputes, and platform fees settle.
 
@@ -163,6 +163,6 @@ To match a payment to an order in your system, compare `presentment_total`. The 
 
 ## Related topics
 
+- [How Payouts Work on Whop](https://docs.whop.com/developer/payouts/overview.md)
+- [Accept One-time Payments](https://docs.whop.com/developer/guides/ios/accept-one-time-payments.md)
 - [SettlementElement](https://docs.whop.com/elements/latest/wallet/balances-settlement.md)
-- [List Payment Fees](https://docs.whop.com/api-reference/payments/list-payment-fees.md)
-- [API Versions](https://docs.whop.com/developer/api/versioning.md)

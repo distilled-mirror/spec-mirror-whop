@@ -151,5 +151,5 @@ The elements this group mounts. Each has its own page:
 ## Related topics
 
 - [WebsitesElement](https://docs.whop.com/elements/latest/websites/websites.md)
-- [Website Hosting on Whop](https://docs.whop.com/developer/websites/hosting.md)
 - [Host a Website on Whop](https://docs.whop.com/developer/websites/overview.md)
+- [Build a Website with the CLI](https://docs.whop.com/developer/websites/quickstart.md)

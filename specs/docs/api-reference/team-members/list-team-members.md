@@ -26,5 +26,5 @@
 ## Related topics
 
 - [Team Members API](https://docs.whop.com/api-reference/team-members/team-member.md)
-- [Support Chats](https://docs.whop.com/developer/guides/chat/support-chats.md)
+- [Add Support Chats](https://docs.whop.com/developer/guides/chat/support-chats.md)
 - [List Member Notes](https://docs.whop.com/api-reference/members/list-member-notes.md)

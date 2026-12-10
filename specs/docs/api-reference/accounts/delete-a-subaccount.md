@@ -26,5 +26,5 @@
 ## Related topics
 
 - [Accounts API](https://docs.whop.com/api-reference/accounts/account.md)
-- [Enroll Subaccounts](https://docs.whop.com/developer/platforms/enroll-subaccounts.md)
+- [Onboard Sellers as Subaccounts](https://docs.whop.com/developer/platforms/enroll-subaccounts.md)
 - [Delete Channel](https://docs.whop.com/api-reference/channels/delete-channel.md)

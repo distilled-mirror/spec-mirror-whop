@@ -26,5 +26,5 @@
 ## Related topics
 
 - [Reviews API](https://docs.whop.com/api-reference/reviews/review.md)
-- [API Versions](https://docs.whop.com/developer/api/versioning.md)
+- [Versioning](https://docs.whop.com/developer/api/versioning.md)
 - [Delete Product](https://docs.whop.com/api-reference/products/delete-product.md)

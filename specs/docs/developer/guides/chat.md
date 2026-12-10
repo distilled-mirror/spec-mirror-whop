@@ -13,7 +13,7 @@
 > API: send `Authorization: Bearer <API_KEY>` from your server only, and pin a dated version with the `Api-Version-Date` header. OpenAPI spec: https://api.whop.com/api/v1/openapi.json
 > Which API: build on the Current API, whose pages live under https://docs.whop.com/api-reference/ (start at https://docs.whop.com/api-reference/overview.md). Pages under /api-reference/legacy/ are the Legacy API. Use one only when https://docs.whop.com/api-reference/stability.md lists the resource as Legacy-only.
 
-# Chat API
+# Send and Read Messages from Your Server
 
 > Send and read chat messages in a Whop community from your server, and manage its channels.
 
@@ -499,6 +499,6 @@ Add these from the [Permissions guide](https://docs.whop.com/developer/guides/pe
 
 ## Related topics
 
-- [API Versions](https://docs.whop.com/developer/api/versioning.md)
-- [AI Chat (Legacy API)](https://docs.whop.com/api-reference/legacy/ai-chats/ai-chat.md)
-- [Delete AI Chat (Legacy API)](https://docs.whop.com/api-reference/legacy/ai-chats/delete-ai-chat.md)
+- [Open a Wallet Sheet from Your Own Button](https://docs.whop.com/developer/guides/payment-request.md)
+- [Send Server-Side Events](https://docs.whop.com/developer/ads/events-api.md)
+- [Send Message](https://docs.whop.com/api-reference/messages/send-message.md)

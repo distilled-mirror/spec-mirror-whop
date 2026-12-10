@@ -27,4 +27,4 @@
 
 - [External Accounts API](https://docs.whop.com/api-reference/external-accounts/external-account.md)
 - [Connect a Social Account](https://docs.whop.com/api-reference/social-accounts/connect-a-social-account.md)
-- [API Versions](https://docs.whop.com/developer/api/versioning.md)
+- [Versioning](https://docs.whop.com/developer/api/versioning.md)

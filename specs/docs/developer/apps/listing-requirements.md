@@ -13,7 +13,7 @@
 > API: send `Authorization: Bearer <API_KEY>` from your server only, and pin a dated version with the `Api-Version-Date` header. OpenAPI spec: https://api.whop.com/api/v1/openapi.json
 > Which API: build on the Current API, whose pages live under https://docs.whop.com/api-reference/ (start at https://docs.whop.com/api-reference/overview.md). Pages under /api-reference/legacy/ are the Legacy API. Use one only when https://docs.whop.com/api-reference/stability.md lists the resource as Legacy-only.
 
-# App Store Listing Requirements
+# List Your App on the App Store
 
 > What an app needs to be listed in the Whop App Store, and how to relist one that Whop removed.
 
@@ -55,6 +55,6 @@ To relist the app after fixing the issue, open it in the [Developer dashboard](h
 
 ## Related topics
 
-- [Request App Permissions](https://docs.whop.com/developer/guides/permissions.md)
-- [Build Whop Apps](https://docs.whop.com/developer/apps/overview.md)
+- [List Apps](https://docs.whop.com/api-reference/apps/list-apps.md)
 - [List App Categories](https://docs.whop.com/api-reference/apps/list-app-categories.md)
+- [List App Installations](https://docs.whop.com/api-reference/app-installations/list-app-installations.md)

@@ -15,7 +15,7 @@
 
 # Create Event
 
-> Tracks a conversion or engagement event for an account, such as a lead or a sign-up, so it can be attributed to the ads and links that drove it. Send server-side events with an API key that has `event:create`; the browser pixel calls this without authentication.
+> Records what an actor did, such as a page view, a lead or a purchase. Whop attributes it to the ads and links that drove it. Send one event, or up to 100 events in `events`. Whop accepts all of them or none. A server sends events with an API key. A browser sends them with no credential, as the Whop Pixel does. Whop sets the event time, the IP address and the location.
 
 
 
@@ -27,4 +27,4 @@
 
 - [Events API](https://docs.whop.com/api-reference/events/event.md)
 - [Send Server-Side Events](https://docs.whop.com/developer/ads/events-api.md)
-- [Events created](https://docs.whop.com/api-reference/events/events-created.md)
+- [Versioning](https://docs.whop.com/developer/api/versioning.md)

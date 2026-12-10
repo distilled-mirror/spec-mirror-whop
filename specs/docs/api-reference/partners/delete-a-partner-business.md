@@ -26,5 +26,5 @@
 ## Related topics
 
 - [Partners API](https://docs.whop.com/api-reference/partners/partner.md)
+- [Refer Businesses as a Partner](https://docs.whop.com/developer/partners/overview.md)
 - [Retrieve a Partner](https://docs.whop.com/api-reference/partners/retrieve-a-partner.md)
-- [Whop Partners API](https://docs.whop.com/developer/partners/overview.md)

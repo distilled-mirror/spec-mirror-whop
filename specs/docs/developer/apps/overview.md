@@ -57,5 +57,5 @@ App, OAuth grant, permission, app view. Each is defined in [Core Concepts](https
 ## Related topics
 
 - [Build Whop Apps with React Native](https://docs.whop.com/developer/guides/react-native.md)
-- [App Store Listing Requirements](https://docs.whop.com/developer/apps/listing-requirements.md)
-- [Authenticate Users in Whop Apps](https://docs.whop.com/developer/guides/authentication.md)
+- [List Your App on the App Store](https://docs.whop.com/developer/apps/listing-requirements.md)
+- [What You Can Build with Whop](https://docs.whop.com/developer/start.md)

@@ -254,4 +254,4 @@ Available options: `pending`, `consumed`, `expired`
 
 - [Retrieve Confirmation Token](https://docs.whop.com/api-reference/confirmation-tokens/retrieve-confirmation-token.md)
 - [Identity Tokens API](https://docs.whop.com/api-reference/identity-tokens/identity-token.md)
-- [Build a Checkout with Payment Elements](https://docs.whop.com/developer/guides/payment-elements.md)
+- [Build Your Own Checkout](https://docs.whop.com/developer/guides/payment-elements.md)

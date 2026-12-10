@@ -13,7 +13,7 @@
 > API: send `Authorization: Bearer <API_KEY>` from your server only, and pin a dated version with the `Api-Version-Date` header. OpenAPI spec: https://api.whop.com/api/v1/openapi.json
 > Which API: build on the Current API, whose pages live under https://docs.whop.com/api-reference/ (start at https://docs.whop.com/api-reference/overview.md). Pages under /api-reference/legacy/ are the Legacy API. Use one only when https://docs.whop.com/api-reference/stability.md lists the resource as Legacy-only.
 
-# Platform Quickstart
+# Run a Marketplace That Takes a Cut
 
 > Embed a payout portal for your subaccounts with Whop Elements in minutes
 
@@ -48,6 +48,6 @@ You've embedded a payout portal in your application.
 
 ## Related topics
 
-- [Marketplaces & Platforms](https://docs.whop.com/developer/marketplaces/overview.md)
-- [Whop API Core Concepts](https://docs.whop.com/developer/concepts.md)
-- [Platform Map](https://docs.whop.com/developer/platform-map.md)
+- [Run a Bounty Program](https://docs.whop.com/developer/bounties/run-a-bounty-program.md)
+- [Run Code on a Schedule](https://docs.whop.com/developer/guides/scheduled-runs.md)
+- [Take a Platform Fee](https://docs.whop.com/developer/platforms/fee-markups.md)

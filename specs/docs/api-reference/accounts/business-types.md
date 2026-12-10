@@ -820,5 +820,5 @@ Set them on [Create Account](https://docs.whop.com/api-reference/accounts/create
 ## Related topics
 
 - [Accounts API](https://docs.whop.com/api-reference/accounts/account.md)
-- [API Versions](https://docs.whop.com/developer/api/versioning.md)
+- [Versioning](https://docs.whop.com/developer/api/versioning.md)
 - [Retrieve Platform Trends](https://docs.whop.com/api-reference/stats/retrieve-platform-trends.md)

@@ -25,6 +25,6 @@
 
 ## Related topics
 
+- [Send and Read Messages from Your Server](https://docs.whop.com/developer/guides/chat.md)
 - [Messages API](https://docs.whop.com/api-reference/messages/message.md)
 - [Create Message (Legacy API)](https://docs.whop.com/api-reference/legacy/messages/create-message.md)
-- [Migrate from Previous Versions](https://docs.whop.com/developer/api/migrate-from-previous-versions.md)

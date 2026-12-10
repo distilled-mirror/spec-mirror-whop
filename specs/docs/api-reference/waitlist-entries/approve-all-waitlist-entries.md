@@ -26,5 +26,5 @@
 ## Related topics
 
 - [Waitlist Entries API](https://docs.whop.com/api-reference/waitlist-entries/waitlist-entry.md)
-- [API Versions](https://docs.whop.com/developer/api/versioning.md)
+- [Versioning](https://docs.whop.com/developer/api/versioning.md)
 - [Approve Waitlist Entry](https://docs.whop.com/api-reference/waitlist-entries/approve-waitlist-entry.md)

@@ -27,4 +27,4 @@
 
 - [Payments API](https://docs.whop.com/api-reference/payments/payment.md)
 - [Generate Invoice PDF](https://docs.whop.com/api-reference/invoices/generate-invoice-pdf.md)
-- [API Versions](https://docs.whop.com/developer/api/versioning.md)
+- [Versioning](https://docs.whop.com/developer/api/versioning.md)

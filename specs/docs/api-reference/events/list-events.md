@@ -26,5 +26,5 @@
 ## Related topics
 
 - [Events API](https://docs.whop.com/api-reference/events/event.md)
-- [Retrieve Metric Time Series](https://docs.whop.com/api-reference/stats/retrieve-metric-time-series.md)
 - [Send Server-Side Events](https://docs.whop.com/developer/ads/events-api.md)
+- [Retrieve Metric Time Series](https://docs.whop.com/api-reference/stats/retrieve-metric-time-series.md)

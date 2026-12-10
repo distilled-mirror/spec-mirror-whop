@@ -27,4 +27,4 @@
 
 - [List Promo Codes (Legacy API)](https://docs.whop.com/api-reference/legacy/promo-codes/list-promo-codes.md)
 - [Promo Codes API](https://docs.whop.com/api-reference/promo-codes/promo-code.md)
-- [API Versions](https://docs.whop.com/developer/api/versioning.md)
+- [Versioning](https://docs.whop.com/developer/api/versioning.md)

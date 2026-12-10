@@ -41,4 +41,4 @@ Required permissions:
 
 - [Update Evidence (Legacy API)](https://docs.whop.com/api-reference/legacy/disputes/update-evidence.md)
 - [Submit Assessment Course Lesson (Legacy API)](https://docs.whop.com/api-reference/legacy/course-lessons/submit-assessment-course-lesson.md)
-- [API Versions](https://docs.whop.com/developer/api/versioning.md)
+- [Dispute (Legacy API)](https://docs.whop.com/api-reference/legacy/disputes/dispute.md)

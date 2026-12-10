@@ -590,6 +590,6 @@ The checkout elements:
 
 ## Related topics
 
-- [Enable Subaccount Payouts](https://docs.whop.com/developer/platforms/render-payout-portal.md)
+- [Let Sellers Manage Their Own Payouts](https://docs.whop.com/developer/platforms/render-payout-portal.md)
 - [Getting Started with Tap to Pay](https://docs.whop.com/tap-to-pay/getting-started.md)
-- [Enroll Subaccounts](https://docs.whop.com/developer/platforms/enroll-subaccounts.md)
+- [Sell In-App Purchases on iOS](https://docs.whop.com/developer/guides/ios/overview.md)

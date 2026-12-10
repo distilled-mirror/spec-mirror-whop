@@ -26,5 +26,5 @@
 ## Related topics
 
 - [API Keys Reference](https://docs.whop.com/api-reference/api-keys/api-key.md)
-- [Auth & API Keys](https://docs.whop.com/developer/guides/auth-scoping.md)
+- [API Keys and Permissions](https://docs.whop.com/developer/guides/auth-scoping.md)
 - [Create App (Legacy API)](https://docs.whop.com/api-reference/legacy/apps/create-app.md)

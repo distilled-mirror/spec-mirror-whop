@@ -15,7 +15,7 @@
 
 # Create a Partner Referral Request
 
-> Creates a referral link, or sends an attribution request to an existing business for approval. Links require an enrolled partner who is not suspended. Attribution requests require an enrolled, verified partner. Recipients do not need to join the partner program.
+> Creates a referral link, or sends an attribution request to an existing business for approval. Both require an enrolled partner who is not suspended. Recipients do not need to join the partner program.
 
 
 
@@ -26,5 +26,5 @@
 ## Related topics
 
 - [Partner Referral Requests API](https://docs.whop.com/api-reference/partner-referral-requests/partner-referral-request.md)
-- [API Versions](https://docs.whop.com/developer/api/versioning.md)
+- [Versioning](https://docs.whop.com/developer/api/versioning.md)
 - [Check Permissions](https://docs.whop.com/api-reference/permissions/check-permissions.md)

@@ -505,5 +505,5 @@ for membership in client.memberships.list(product_id="prod_xxxxxxxxxxxxx"):
 ## Related topics
 
 - [Whop API Overview](https://docs.whop.com/api-reference/overview.md)
-- [API Versions](https://docs.whop.com/developer/api/versioning.md)
 - [Migrate from Legacy Invoices](https://docs.whop.com/developer/guides/migrate-from-legacy-invoices.md)
+- [Versioning](https://docs.whop.com/developer/api/versioning.md)

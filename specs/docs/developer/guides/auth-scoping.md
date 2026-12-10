@@ -13,7 +13,7 @@
 > API: send `Authorization: Bearer <API_KEY>` from your server only, and pin a dated version with the `Api-Version-Date` header. OpenAPI spec: https://api.whop.com/api/v1/openapi.json
 > Which API: build on the Current API, whose pages live under https://docs.whop.com/api-reference/ (start at https://docs.whop.com/api-reference/overview.md). Pages under /api-reference/legacy/ are the Legacy API. Use one only when https://docs.whop.com/api-reference/stability.md lists the resource as Legacy-only.
 
-# Auth & API Keys
+# API Keys and Permissions
 
 > The five Whop credential types, when to use each, and how to scope a credential down to the actions it actually needs.
 
@@ -142,6 +142,6 @@ Before a credential reaches production:
 
 ## Related topics
 
-- [Whop API Quickstart](https://docs.whop.com/developer/quickstart.md)
-- [Whop API Core Concepts](https://docs.whop.com/developer/concepts.md)
-- [Chat Authentication](https://docs.whop.com/developer/guides/chat/authentication.md)
+- [Update API Key](https://docs.whop.com/api-reference/api-keys/update-api-key.md)
+- [Create API Key](https://docs.whop.com/api-reference/api-keys/create-api-key.md)
+- [Update App Permissions](https://docs.whop.com/api-reference/apps/update-app-permissions.md)

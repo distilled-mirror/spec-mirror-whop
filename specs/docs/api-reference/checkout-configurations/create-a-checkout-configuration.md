@@ -27,4 +27,4 @@
 
 - [Create Checkout Configuration (Legacy API)](https://docs.whop.com/api-reference/legacy/checkout-configurations/create-checkout-configuration.md)
 - [Checkout Configurations API](https://docs.whop.com/api-reference/checkout-configurations/checkout-configuration.md)
-- [Collect Payments for Subaccounts](https://docs.whop.com/developer/platforms/collect-payments-for-subaccounts.md)
+- [Collect Payments for Sellers](https://docs.whop.com/developer/platforms/collect-payments-for-subaccounts.md)

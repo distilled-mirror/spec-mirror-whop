@@ -26,5 +26,5 @@
 ## Related topics
 
 - [Memberships API](https://docs.whop.com/api-reference/memberships/membership.md)
-- [Memberships](https://docs.whop.com/developer/guides/memberships.md)
 - [Add Free Days Membership (Legacy API)](https://docs.whop.com/api-reference/legacy/memberships/add-free-days-membership.md)
+- [Pause, Cancel, or Change a Subscription](https://docs.whop.com/developer/guides/memberships.md)

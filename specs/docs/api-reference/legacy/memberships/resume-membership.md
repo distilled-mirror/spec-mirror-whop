@@ -36,4 +36,4 @@ Required permissions:
 
 - [Membership (Legacy API)](https://docs.whop.com/api-reference/legacy/memberships/membership.md)
 - [Pause Membership (Legacy API)](https://docs.whop.com/api-reference/legacy/memberships/pause-membership.md)
-- [Membership Activated (Legacy API)](https://docs.whop.com/api-reference/legacy/memberships/membership-activated.md)
+- [Retrieve Membership (Legacy API)](https://docs.whop.com/api-reference/legacy/memberships/retrieve-membership.md)

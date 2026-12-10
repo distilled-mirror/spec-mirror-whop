@@ -13,7 +13,7 @@
 > API: send `Authorization: Bearer <API_KEY>` from your server only, and pin a dated version with the `Api-Version-Date` header. OpenAPI spec: https://api.whop.com/api/v1/openapi.json
 > Which API: build on the Current API, whose pages live under https://docs.whop.com/api-reference/ (start at https://docs.whop.com/api-reference/overview.md). Pages under /api-reference/legacy/ are the Legacy API. Use one only when https://docs.whop.com/api-reference/stability.md lists the resource as Legacy-only.
 
-# iOS Checkout SDK
+# Sell In-App Purchases on iOS
 
 > Sell in-app purchases and subscriptions in your iOS app, with Whop payments in the US and StoreKit everywhere else.
 
@@ -134,6 +134,6 @@ Display variants and handle purchases. The SDK automatically uses Whop checkout 
 
 ## Related topics
 
-- [iOS Checkout SDK Reference](https://docs.whop.com/developer/guides/ios/checkout-reference.md)
-- [Accept Payments](https://docs.whop.com/developer/guides/accept-payments.md)
 - [Install the Whop iOS SDKs](https://docs.whop.com/developer/guides/ios/installation.md)
+- [Iframe SDK](https://docs.whop.com/developer/guides/iframe.md)
+- [Build Whop Apps with React Native](https://docs.whop.com/developer/guides/react-native.md)

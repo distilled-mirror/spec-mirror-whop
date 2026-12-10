@@ -102,4 +102,4 @@ The same data, keyed by `business_structure` value.
 
 - [Check Verification Status](https://docs.whop.com/developer/verification/retrieve.md)
 - [Update or Delete a Verification](https://docs.whop.com/developer/verification/manage.md)
-- [Handle Verification RFIs](https://docs.whop.com/developer/verification/rfis.md)
+- [Answer a Verification Request](https://docs.whop.com/developer/verification/rfis.md)

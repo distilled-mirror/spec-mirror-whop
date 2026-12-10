@@ -142,5 +142,5 @@ Creators can manage granted permissions any time at `Dashboard → Settings → 
 ## Related topics
 
 - [Update App Permissions](https://docs.whop.com/api-reference/apps/update-app-permissions.md)
-- [App Installations](https://docs.whop.com/developer/guides/app-installations.md)
+- [List Your App on the App Store](https://docs.whop.com/developer/apps/listing-requirements.md)
 - [Apps API](https://docs.whop.com/api-reference/apps/app.md)

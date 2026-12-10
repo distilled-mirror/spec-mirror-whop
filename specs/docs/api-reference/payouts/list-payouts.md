@@ -27,4 +27,4 @@
 
 - [Payouts API](https://docs.whop.com/api-reference/payouts/payout.md)
 - [List Payout Methods (Legacy API)](https://docs.whop.com/api-reference/legacy/payout-methods/list-payout-methods.md)
-- [API Versions](https://docs.whop.com/developer/api/versioning.md)
+- [Versioning](https://docs.whop.com/developer/api/versioning.md)

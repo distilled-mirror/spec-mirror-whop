@@ -166,5 +166,5 @@ moderation.
 ## Related topics
 
 - [File (Legacy API)](https://docs.whop.com/api-reference/legacy/files/file.md)
-- [API Versions](https://docs.whop.com/developer/api/versioning.md)
-- [Chat API](https://docs.whop.com/developer/guides/chat.md)
+- [Update Account](https://docs.whop.com/api-reference/accounts/update-account.md)
+- [Update Financing Application](https://docs.whop.com/api-reference/financing-applications/update-financing-application.md)

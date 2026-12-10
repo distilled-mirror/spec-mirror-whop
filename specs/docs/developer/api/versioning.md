@@ -13,7 +13,7 @@
 > API: send `Authorization: Bearer <API_KEY>` from your server only, and pin a dated version with the `Api-Version-Date` header. OpenAPI spec: https://api.whop.com/api/v1/openapi.json
 > Which API: build on the Current API, whose pages live under https://docs.whop.com/api-reference/ (start at https://docs.whop.com/api-reference/overview.md). Pages under /api-reference/legacy/ are the Legacy API. Use one only when https://docs.whop.com/api-reference/stability.md lists the resource as Legacy-only.
 
-# API Versions
+# Versioning
 
 > Pin your requests to a dated API version so changes to the API never break your integration.
 
@@ -49,6 +49,18 @@ When upgrading, review every entry after your current pin through your target ve
 ## Changelog
 
 The TypeScript SDK releases listed below use the API version in that entry by default. Overriding `apiVersionDate` changes the response version, but not the SDK types.
+
+**2026-12-09-1**
+
+Create event takes the Whop event format
+
+[Create event](https://docs.whop.com/api-reference/events/create-event.md) (`POST /events`) takes the Whop event format. Each event has a required `type`, which says what the actor did, and an optional `name`, which says what the event means. The actor, the subject, the page, and the device are objects of their own. Send one event, or up to 100 events in `events`. Whop sets the event time from `occurred_at` and `sent_at`, and sets the IP address and the location from the request. The `user` and `context` objects are gone. UTM parameters and the IDs that ad networks add to links come from `page.url`.
+
+**2026-12-09**
+
+A member's last activity can be an event
+
+On [members](https://docs.whop.com/api-reference/members/member), `last_activity` can be an `event` with its `id` and `event_name`, such as a successful payment, as well as a support chat `message`. Earlier versions return `null` for `last_activity` when it's an event.
 
 **2026-12-08-5**
 

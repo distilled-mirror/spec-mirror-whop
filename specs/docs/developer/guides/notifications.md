@@ -13,7 +13,7 @@
 > API: send `Authorization: Bearer <API_KEY>` from your server only, and pin a dated version with the `Api-Version-Date` header. OpenAPI spec: https://api.whop.com/api/v1/openapi.json
 > Which API: build on the Current API, whose pages live under https://docs.whop.com/api-reference/ (start at https://docs.whop.com/api-reference/overview.md). Pages under /api-reference/legacy/ are the Legacy API. Use one only when https://docs.whop.com/api-reference/stability.md lists the resource as Legacy-only.
 
-# Push Notifications
+# Send Push Notifications
 
 > Send push notifications to users in your app, scoped by experience or account.
 
@@ -558,6 +558,6 @@ This is useful for social features where you want to show who performed an actio
 
 ## Related topics
 
-- [Create Notification (Legacy API)](https://docs.whop.com/api-reference/legacy/notifications/create-notification.md)
 - [Migrate from Previous Versions](https://docs.whop.com/developer/api/migrate-from-previous-versions.md)
-- [Chat API](https://docs.whop.com/developer/guides/chat.md)
+- [Send Notification](https://docs.whop.com/api-reference/notifications/send-notification.md)
+- [Create Notification (Legacy API)](https://docs.whop.com/api-reference/legacy/notifications/create-notification.md)

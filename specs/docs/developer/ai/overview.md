@@ -13,7 +13,7 @@
 > API: send `Authorization: Bearer <API_KEY>` from your server only, and pin a dated version with the `Api-Version-Date` header. OpenAPI spec: https://api.whop.com/api/v1/openapi.json
 > Which API: build on the Current API, whose pages live under https://docs.whop.com/api-reference/ (start at https://docs.whop.com/api-reference/overview.md). Pages under /api-reference/legacy/ are the Legacy API. Use one only when https://docs.whop.com/api-reference/stability.md lists the resource as Legacy-only.
 
-# AI Tools for Building on Whop
+# Build with Your Coding Agent
 
 > An MCP server, an installable skill, an LLM page index, and raw Markdown for every page: what Whop gives a coding agent.
 
@@ -93,6 +93,6 @@ The Whop CLI emits machine-readable output on every command, so an agent can cal
 
 ## Related topics
 
-- [AI and MCP](https://docs.whop.com/developer/guides/ai_and_mcp.md)
 - [What You Can Build with Whop](https://docs.whop.com/developer/start.md)
-- [Whop Plugin for Grok Build](https://docs.whop.com/developer/guides/plugins/grok.md)
+- [Build with the CLI and Claude](https://docs.whop.com/developer/guides/cli-with-claude.md)
+- [Connect the Whop MCP Server](https://docs.whop.com/developer/guides/ai_and_mcp.md)

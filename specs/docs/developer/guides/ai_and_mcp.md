@@ -13,7 +13,7 @@
 > API: send `Authorization: Bearer <API_KEY>` from your server only, and pin a dated version with the `Api-Version-Date` header. OpenAPI spec: https://api.whop.com/api/v1/openapi.json
 > Which API: build on the Current API, whose pages live under https://docs.whop.com/api-reference/ (start at https://docs.whop.com/api-reference/overview.md). Pages under /api-reference/legacy/ are the Legacy API. Use one only when https://docs.whop.com/api-reference/stability.md lists the resource as Legacy-only.
 
-# AI and MCP
+# Connect the Whop MCP Server
 
 > Connect AI agents to the Whop MCP server to call the API and search the docs, with browser sign-in and idempotent retries.
 
@@ -110,6 +110,6 @@ If you have no MCP client, [docs.whop.com/llms.txt](https://docs.whop.com/llms.t
 
 ## Related topics
 
-- [AI Tools for Building on Whop](https://docs.whop.com/developer/ai/overview.md)
-- [Whop Trends: Revenue & Growth Data on What Sells Online](https://docs.whop.com/developer/guides/trends.md)
-- [Build with the CLI and Claude](https://docs.whop.com/developer/guides/cli-with-claude.md)
+- [Whop CLI Agent Mode](https://docs.whop.com/cli/agent-mode.md)
+- [Whop Plugin for Claude Code](https://docs.whop.com/developer/guides/plugins/claude-code.md)
+- [Whop Plugin for Grok Build](https://docs.whop.com/developer/guides/plugins/grok.md)

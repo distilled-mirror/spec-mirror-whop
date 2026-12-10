@@ -311,5 +311,5 @@ Renders immediately. `onChange` reports `complete` once the address parses, and 
 ## Related topics
 
 - [Getting Started with Elements](https://docs.whop.com/elements/latest/getting-started.md)
-- [Build a Checkout with Payment Elements](https://docs.whop.com/developer/guides/payment-elements.md)
 - [BrandingElement](https://docs.whop.com/elements/latest/payments/branding.md)
+- [Payments](https://docs.whop.com/elements/latest/payments/overview.md)

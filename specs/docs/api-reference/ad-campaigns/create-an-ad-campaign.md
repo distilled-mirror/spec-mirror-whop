@@ -26,5 +26,5 @@
 ## Related topics
 
 - [Ad Campaigns API](https://docs.whop.com/api-reference/ad-campaigns/ad-campaign.md)
-- [API Versions](https://docs.whop.com/developer/api/versioning.md)
+- [Versioning](https://docs.whop.com/developer/api/versioning.md)
 - [Ads API Overview](https://docs.whop.com/api-reference/ads/overview.md)

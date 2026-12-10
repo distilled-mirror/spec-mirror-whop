@@ -215,4 +215,4 @@ Example: `marcuswebb`
 
 - [Retrieve Review (Legacy API)](https://docs.whop.com/api-reference/legacy/reviews/retrieve-review.md)
 - [List Reviews (Legacy API)](https://docs.whop.com/api-reference/legacy/reviews/list-reviews.md)
-- [App Build (Legacy API)](https://docs.whop.com/api-reference/legacy/app-builds/app-build.md)
+- [Submit Evidence (Legacy API)](https://docs.whop.com/api-reference/legacy/disputes/submit-evidence.md)

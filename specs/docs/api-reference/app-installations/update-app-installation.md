@@ -26,5 +26,5 @@
 ## Related topics
 
 - [App Installations API](https://docs.whop.com/api-reference/app-installations/app-installation.md)
-- [App Installations](https://docs.whop.com/developer/guides/app-installations.md)
 - [Update App](https://docs.whop.com/api-reference/apps/update-app.md)
+- [App installation deleted](https://docs.whop.com/api-reference/app-installations/app-installation-deleted.md)

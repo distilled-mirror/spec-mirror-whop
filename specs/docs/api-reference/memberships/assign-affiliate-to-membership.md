@@ -26,5 +26,5 @@
 ## Related topics
 
 - [Memberships API](https://docs.whop.com/api-reference/memberships/membership.md)
-- [Affiliates](https://docs.whop.com/developer/guides/affiliates.md)
 - [Whop CLI Commands](https://docs.whop.com/cli/commands.md)
+- [Retrieve Membership](https://docs.whop.com/api-reference/memberships/retrieve-membership.md)

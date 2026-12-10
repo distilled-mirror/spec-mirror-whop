@@ -49,6 +49,6 @@ Payments, checkout, and webhooks run in the [sandbox](https://docs.whop.com/deve
 
 ## Related topics
 
-- [Enroll Subaccounts](https://docs.whop.com/developer/platforms/enroll-subaccounts.md)
-- [Marketplaces & Platforms](https://docs.whop.com/developer/marketplaces/overview.md)
-- [Platform Quickstart](https://docs.whop.com/developer/platforms/quickstart.md)
+- [Onboard Sellers as Subaccounts](https://docs.whop.com/developer/platforms/enroll-subaccounts.md)
+- [Take a Platform Fee](https://docs.whop.com/developer/platforms/fee-markups.md)
+- [AddressElement](https://docs.whop.com/elements/latest/payments/address.md)

@@ -433,5 +433,5 @@ Available options: `visible`, `hidden`, `archived`, `quick_link`
 ## Related topics
 
 - [Variants](https://docs.whop.com/api-reference/legacy/variants/variant.md)
-- [API Versions](https://docs.whop.com/developer/api/versioning.md)
 - [Delete Variant](https://docs.whop.com/api-reference/variants/delete-variant.md)
+- [Variant created](https://docs.whop.com/api-reference/variants/variant-created.md)

@@ -67,6 +67,6 @@ This section covers everything except the AI path. For that one, open **Websites
 
 ## Related topics
 
-- [Website Hosting on Whop](https://docs.whop.com/developer/websites/hosting.md)
+- [How Website Hosting Works](https://docs.whop.com/developer/websites/hosting.md)
 - [Websites](https://docs.whop.com/elements/latest/websites/overview.md)
 - [WebsitesElement](https://docs.whop.com/elements/latest/websites/websites.md)

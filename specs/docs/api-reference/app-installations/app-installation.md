@@ -151,6 +151,6 @@ changing the app's permissions, as an ISO 8601 timestamp.
 
 ## Related topics
 
-- [App Installations](https://docs.whop.com/developer/guides/app-installations.md)
+- [Know When Your App Is Installed](https://docs.whop.com/developer/guides/app-installations.md)
 - [List App Installations](https://docs.whop.com/api-reference/app-installations/list-app-installations.md)
 - [App installation deleted](https://docs.whop.com/api-reference/app-installations/app-installation-deleted.md)

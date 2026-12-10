@@ -28,6 +28,6 @@ Required permissions:
 
 ## Related topics
 
-- [App Installations](https://docs.whop.com/developer/guides/app-installations.md)
+- [Know When Your App Is Installed](https://docs.whop.com/developer/guides/app-installations.md)
 - [Retrieve Webhook](https://docs.whop.com/api-reference/webhooks/retrieve-webhook.md)
 - [Update Webhook](https://docs.whop.com/api-reference/webhooks/update-webhook.md)

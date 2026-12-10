@@ -165,5 +165,5 @@ The elements this group mounts. Each has its own page:
 ## Related topics
 
 - [Open a Wallet Sheet from Your Own Button](https://docs.whop.com/developer/guides/payment-request.md)
-- [Add Express Checkout](https://docs.whop.com/developer/guides/express-checkout.md)
+- [Add Apple Pay and Google Pay Buttons](https://docs.whop.com/developer/guides/express-checkout.md)
 - [ActivityElement](https://docs.whop.com/elements/latest/wallet/activity.md)

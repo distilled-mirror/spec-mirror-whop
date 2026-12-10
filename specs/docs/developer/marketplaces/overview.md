@@ -13,7 +13,7 @@
 > API: send `Authorization: Bearer <API_KEY>` from your server only, and pin a dated version with the `Api-Version-Date` header. OpenAPI spec: https://api.whop.com/api/v1/openapi.json
 > Which API: build on the Current API, whose pages live under https://docs.whop.com/api-reference/ (start at https://docs.whop.com/api-reference/overview.md). Pages under /api-reference/legacy/ are the Legacy API. Use one only when https://docs.whop.com/api-reference/stability.md lists the resource as Legacy-only.
 
-# Marketplaces & Platforms
+# How Marketplaces Work on Whop
 
 > Build on Whop's payment and payout rails: subaccounts, affiliates, and identity verification.
 
@@ -51,6 +51,6 @@ Subaccount, affiliate, verification. Each is defined in [Core Concepts](https://
 
 ## Related topics
 
-- [Platform Quickstart](https://docs.whop.com/developer/platforms/quickstart.md)
-- [Platform Map](https://docs.whop.com/developer/platform-map.md)
-- [Business Types and Industries](https://docs.whop.com/api-reference/accounts/business-types.md)
+- [How Payouts Work on Whop](https://docs.whop.com/developer/payouts/overview.md)
+- [Connect a PayPal Payout Method](https://docs.whop.com/developer/guides/connect-paypal-payout-method.md)
+- [How Whop Is Organized](https://docs.whop.com/developer/concepts.md)

@@ -743,6 +743,6 @@ Serving a Whop website on the domain. `null` when not wanted.
 
 ## Related topics
 
-- [API Versions](https://docs.whop.com/developer/api/versioning.md)
 - [Whop API Overview](https://docs.whop.com/api-reference/overview.md)
 - [Migrate from Previous Versions](https://docs.whop.com/developer/api/migrate-from-previous-versions.md)
+- [Enable Apple Pay and Google Pay](https://docs.whop.com/payments/apple-pay.md)

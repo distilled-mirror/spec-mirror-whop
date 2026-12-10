@@ -27,4 +27,4 @@
 
 - [Retrieve Account Fees](https://docs.whop.com/api-reference/accounts/retrieve-account-fees.md)
 - [Accounts API](https://docs.whop.com/api-reference/accounts/account.md)
-- [Fee Markups & Subsidies](https://docs.whop.com/developer/platforms/fee-markups.md)
+- [Take a Platform Fee](https://docs.whop.com/developer/platforms/fee-markups.md)

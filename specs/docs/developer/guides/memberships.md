@@ -13,7 +13,7 @@
 > API: send `Authorization: Bearer <API_KEY>` from your server only, and pin a dated version with the `Api-Version-Date` header. OpenAPI spec: https://api.whop.com/api/v1/openapi.json
 > Which API: build on the Current API, whose pages live under https://docs.whop.com/api-reference/ (start at https://docs.whop.com/api-reference/overview.md). Pages under /api-reference/legacy/ are the Legacy API. Use one only when https://docs.whop.com/api-reference/stability.md lists the resource as Legacy-only.
 
-# Memberships
+# Pause, Cancel, or Change a Subscription
 
 > Read memberships and change their billing with the API, such as pausing a subscription or adding free days.
 
@@ -452,6 +452,6 @@ For `pause` / `resume` / `extend`, the membership status doesn't flip, so no act
 
 ## Related topics
 
-- [Memberships API](https://docs.whop.com/api-reference/memberships/membership.md)
-- [Transfer Membership](https://docs.whop.com/api-reference/memberships/transfer-membership.md)
-- [Reactivate Membership](https://docs.whop.com/api-reference/memberships/reactivate-membership.md)
+- [Choose How to Take Payments](https://docs.whop.com/developer/payments/overview.md)
+- [Migrate from Previous Versions](https://docs.whop.com/developer/api/migrate-from-previous-versions.md)
+- [Pause Membership](https://docs.whop.com/api-reference/memberships/pause-membership.md)

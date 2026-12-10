@@ -27,4 +27,4 @@
 
 - [Channels API](https://docs.whop.com/api-reference/channels/channel.md)
 - [Unpin Message](https://docs.whop.com/api-reference/messages/unpin-message.md)
-- [API Versions](https://docs.whop.com/developer/api/versioning.md)
+- [Versioning](https://docs.whop.com/developer/api/versioning.md)

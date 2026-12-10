@@ -40,4 +40,4 @@ Required permissions:
 
 - [Payment Canceled (Legacy API)](https://docs.whop.com/api-reference/legacy/payments/payment-canceled.md)
 - [Void Payment](https://docs.whop.com/api-reference/payments/void-payment.md)
-- [Manage Fraud](https://docs.whop.com/developer/guides/manage-fraud.md)
+- [Block Risky Payments](https://docs.whop.com/developer/guides/manage-fraud.md)

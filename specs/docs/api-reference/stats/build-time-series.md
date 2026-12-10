@@ -25,6 +25,6 @@
 
 ## Related topics
 
-- [API Versions](https://docs.whop.com/developer/api/versioning.md)
+- [Versioning](https://docs.whop.com/developer/api/versioning.md)
 - [Stats API Reference](https://docs.whop.com/api-reference/stats/stats.md)
-- [Stats API](https://docs.whop.com/developer/guides/stats.md)
+- [Track Sales and Traffic](https://docs.whop.com/developer/guides/stats.md)

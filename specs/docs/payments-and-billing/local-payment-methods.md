@@ -76,7 +76,6 @@ ACH, SEPA Debit, iDEAL, Cash App, and PayPal support one-time payments and recur
 | **SEPA Debit** | EU | EUR | €0.50–€100k | 1% + \$0.30 |
 | **iDEAL** | EU | EUR | €0–€1M | 1.5% + \$0.80 |
 | **Bancontact** | EU | EUR | €0.50–€1M | 2.7% + \$0.30 |
-| **Blik** ¹ | PL | PLN | zł0.01–zł50k | 15% + \$0.30 |
 | **PayTo** | AU | AUD | A$5–A$10M | 2.9% + \$0.30 |
 | **Pix** | BR | BRL | R$1–R$1M | 2.7% + \$0.30 |
 | **SPEI** | MX | MXN | MX$1–MX$100M | 2.9% + \$0.30 |
@@ -94,9 +93,6 @@ ACH, SEPA Debit, iDEAL, Cash App, and PayPal support one-time payments and recur
 | **Cash App** | US | USD | $0.50–$1M | 2.7% + \$0.30 |
 | **Klarna Pay Now** ¹ | AT, BE, CH, DE, FI, NL, SE | EUR, SEK, CHF | €1–€10k / kr 10–150k / CHF 1–10k | 2.7% + \$0.30 |
 | **MobilePay** | DK, FI | DKK, EUR | kr 0.50–40k / €0.50–€5k | 2.7% + \$0.30 |
-| **Vipps** ¹ | NO | NOK | kr 0.50–kr 50k | 2.7% + \$0.30 |
-| **Satispay** | BE, DE, FR, IT, LU | EUR | From €0.01 | 4.5% + \$0.30 |
-| **MB WAY** | PT | EUR | No set limits | 2.9% + \$0.30 + 2.5% FX |
 | **UPI** | IN | INR | ₹1–₹100k | 2.9% + \$0.30 |
 | **AlipayHK** | HK | HKD, USD, EUR, AUD | From 0.10 | 3.9% + \$0.30 |
 | **WeChat Pay** | CN, HK | CNY, GBP, AUD | From 0.01 (CNY up to ¥300k) | 3.9% + \$0.30 |
@@ -145,7 +141,6 @@ Buy now, pay later methods have no fixed fee unless one is listed. See [Financin
 | **Flex Pay** ¹ | US | USD | $50–$25k | 15% |
 | **ClarityPay** ¹ | US, PR | USD | $500–$30k | 15% (20% for no-interest plans) |
 | **Splitit** ¹ | US, UK, AU, CA, CH, HK, NO, EU | USD, GBP | Varies by country | 15% + \$0.30 |
-| **Scalapay** ¹ | ES, FR, IT, PT | EUR | €50–€5k | 15% |
 | **SeQura** ¹ | ES | EUR | €50–€5k | 3% |
 | **Oney (Pay in 3, Pay in 4)** ¹ | FR | EUR | €100–€3k | 15% + \$0.30 |
 | **Tabby** ¹ | AE | AED | AED 2–20k | 15% |
@@ -238,20 +233,6 @@ MobilePay is a leading mobile wallet in Denmark and Finland. Payments go through
 * **Settlement:** Standard payout for Denmark and Finland (e.g. 3 business days).
 * **Refunds:** Yes. Full and partial refunds supported.
 * **Disputes:** Yes. Consumers can raise complaints about unauthorized or problematic payments. Consumer protection and complaint handling apply.
-
-#### 7. Vipps
-
-Vipps is Norway's most popular mobile payment app. Customers pay from their bank account or mobile number.
-
-* **Country:** Norway (NO)
-* **Availability:** Needs Whop to enable it for your account
-* **Currency:** NOK
-* **Minimum–maximum amount:** kr 0.50 – kr 50k
-* **Fees:** 2.7% + \$0.30 (the \$0.30 is charged in NOK at the current exchange rate)
-* **Payment support:** One-time payments only
-* **Settlement:** Standard payout for Norway (e.g. 3 business days).
-* **Refunds:** Yes. Full and partial refunds typically reach the customer in 2–3 business days (up to \~10 depending on bank). Merchants can often issue refunds for a long window (e.g. 365 days).
-* **Disputes:** Yes. Complaint and payment-regret mechanisms apply. Consumer protection and complaint handling also apply.
 
 ## Crypto and wallets
 

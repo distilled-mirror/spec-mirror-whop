@@ -273,4 +273,4 @@ This element doesn't expose class names for styling. Use `appearance` (theme, ac
 
 - [Chat Element](https://docs.whop.com/developer/guides/chat/chat-element.md)
 - [Chat](https://docs.whop.com/elements/latest/chat/overview.md)
-- [Chat Authentication](https://docs.whop.com/developer/guides/chat/authentication.md)
+- [Chat Quickstart](https://docs.whop.com/developer/guides/chat/quickstart.md)

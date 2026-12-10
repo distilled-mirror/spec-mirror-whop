@@ -208,6 +208,6 @@ Run a test charge in the sandbox and watch it reach your server and dashboard. T
 
 ## Related topics
 
-- [Payments Overview](https://docs.whop.com/developer/payments/overview.md)
-- [Collect Payments for Subaccounts](https://docs.whop.com/developer/platforms/collect-payments-for-subaccounts.md)
-- [Save Payment Methods](https://docs.whop.com/developer/guides/save-payment-methods.md)
+- [Collect Payments for Sellers](https://docs.whop.com/developer/platforms/collect-payments-for-subaccounts.md)
+- [Choose How to Take Payments](https://docs.whop.com/developer/payments/overview.md)
+- [Onboard Accounts to Tap to Pay](https://docs.whop.com/tap-to-pay/onboarding.md)

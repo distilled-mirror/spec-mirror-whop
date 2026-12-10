@@ -13,7 +13,7 @@
 > API: send `Authorization: Bearer <API_KEY>` from your server only, and pin a dated version with the `Api-Version-Date` header. OpenAPI spec: https://api.whop.com/api/v1/openapi.json
 > Which API: build on the Current API, whose pages live under https://docs.whop.com/api-reference/ (start at https://docs.whop.com/api-reference/overview.md). Pages under /api-reference/legacy/ are the Legacy API. Use one only when https://docs.whop.com/api-reference/stability.md lists the resource as Legacy-only.
 
-# Authenticate Users in Whop Apps
+# Check What a User Can Access
 
 > Verify the current user and check their access level inside your Whop app.
 
@@ -286,6 +286,6 @@ Same pattern in an API route. Swap `headers()` for `request.headers` and return 
 
 ## Related topics
 
-- [Build Whop Apps](https://docs.whop.com/developer/apps/overview.md)
-- [Chat Authentication](https://docs.whop.com/developer/guides/chat/authentication.md)
-- [Chat OAuth](https://docs.whop.com/developer/guides/chat/oauth.md)
+- [Check User Access](https://docs.whop.com/api-reference/users/check-user-access.md)
+- [Check Entitlements](https://docs.whop.com/developer/guides/ios/check-entitlements.md)
+- [Check Verification Status](https://docs.whop.com/developer/verification/retrieve.md)

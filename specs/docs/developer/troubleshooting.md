@@ -13,7 +13,7 @@
 > API: send `Authorization: Bearer <API_KEY>` from your server only, and pin a dated version with the `Api-Version-Date` header. OpenAPI spec: https://api.whop.com/api/v1/openapi.json
 > Which API: build on the Current API, whose pages live under https://docs.whop.com/api-reference/ (start at https://docs.whop.com/api-reference/overview.md). Pages under /api-reference/legacy/ are the Legacy API. Use one only when https://docs.whop.com/api-reference/stability.md lists the resource as Legacy-only.
 
-# Troubleshoot Whop Integrations
+# Fix Common Integration Errors
 
 > Diagnose and fix common errors in a Whop integration, from failed API requests to missing webhooks.
 
@@ -251,6 +251,6 @@ Include as much of the following as you can:
 
 ## Related topics
 
-- [GoHighLevel](https://docs.whop.com/third-party-integrations/gohighlevel.md)
-- [Example Integration](https://docs.whop.com/developer/guides/example-integration.md)
-- [Whop API Overview](https://docs.whop.com/api-reference/overview.md)
+- [Add Sign In with Whop](https://docs.whop.com/developer/guides/oauth.md)
+- [Advertise with Whop Ads](https://docs.whop.com/developer/ads/overview.md)
+- [QuickBooks](https://docs.whop.com/third-party-integrations/quickbooks.md)

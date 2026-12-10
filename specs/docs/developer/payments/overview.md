@@ -13,7 +13,7 @@
 > API: send `Authorization: Bearer <API_KEY>` from your server only, and pin a dated version with the `Api-Version-Date` header. OpenAPI spec: https://api.whop.com/api/v1/openapi.json
 > Which API: build on the Current API, whose pages live under https://docs.whop.com/api-reference/ (start at https://docs.whop.com/api-reference/overview.md). Pages under /api-reference/legacy/ are the Legacy API. Use one only when https://docs.whop.com/api-reference/stability.md lists the resource as Legacy-only.
 
-# Payments Overview
+# Choose How to Take Payments
 
 > Accept one-time and recurring payments, manage subscriptions, and handle refunds and disputes.
 
@@ -64,6 +64,6 @@ Checkout configuration, variant, product, membership, payment. Each is defined i
 
 ## Related topics
 
-- [Whop API Core Concepts](https://docs.whop.com/developer/concepts.md)
-- [Whop API Overview](https://docs.whop.com/api-reference/overview.md)
-- [Ads API Overview](https://docs.whop.com/api-reference/ads/overview.md)
+- [Accept Payments](https://docs.whop.com/developer/guides/accept-payments.md)
+- [Take a Platform Fee](https://docs.whop.com/developer/platforms/fee-markups.md)
+- [In Person Payments API](https://docs.whop.com/api-reference/in-person-payments/in-person-payment.md)

@@ -36,4 +36,4 @@ Required permissions:
 
 - [Extend Membership](https://docs.whop.com/api-reference/memberships/extend-membership.md)
 - [Memberships API](https://docs.whop.com/api-reference/memberships/membership.md)
-- [Memberships](https://docs.whop.com/developer/guides/memberships.md)
+- [Membership (Legacy API)](https://docs.whop.com/api-reference/legacy/memberships/membership.md)

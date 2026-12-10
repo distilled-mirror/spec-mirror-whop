@@ -288,6 +288,6 @@ struct ProductDetailView: View {
 
 ## Related topics
 
-- [iOS Checkout SDK](https://docs.whop.com/developer/guides/ios/overview.md)
+- [Sell In-App Purchases on iOS](https://docs.whop.com/developer/guides/ios/overview.md)
 - [Accept Payments](https://docs.whop.com/developer/guides/accept-payments.md)
 - [Accept Tap to Pay Payments](https://docs.whop.com/tap-to-pay/accept-payments.md)

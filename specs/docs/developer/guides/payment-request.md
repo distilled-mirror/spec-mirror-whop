@@ -614,6 +614,6 @@ def fulfill_order(payment):
 
 ## Related topics
 
-- [Add Express Checkout](https://docs.whop.com/developer/guides/express-checkout.md)
+- [Add Apple Pay and Google Pay Buttons](https://docs.whop.com/developer/guides/express-checkout.md)
 - [Accept Payments](https://docs.whop.com/developer/guides/accept-payments.md)
 - [ExpressCheckoutElement](https://docs.whop.com/elements/latest/checkout/expressCheckout.md)

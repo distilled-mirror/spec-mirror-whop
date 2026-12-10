@@ -51,7 +51,7 @@ info:
   termsOfService: https://whop.com/tos-developer-api/
   title: Whop API
   version: 1.0.0
-  x-api-version-date: 2026-12-08-5
+  x-api-version-date: 2026-12-09-1
 servers:
   - description: Production Whop API
     url: https://api.whop.com/api/v1
@@ -1311,7 +1311,7 @@ components:
       name: Api-Version-Date
       required: false
       schema:
-        example: 2026-12-08-5
+        example: 2026-12-09-1
         type: string
     IdempotencyKey:
       description: >-
@@ -1539,5 +1539,5 @@ components:
 ## Related topics
 
 - [Audiences API](https://docs.whop.com/api-reference/audiences/audience.md)
-- [API Versions](https://docs.whop.com/developer/api/versioning.md)
+- [Versioning](https://docs.whop.com/developer/api/versioning.md)
 - [Create Identity Token](https://docs.whop.com/api-reference/identity-tokens/create-identity-token.md)

@@ -13,7 +13,7 @@
 > API: send `Authorization: Bearer <API_KEY>` from your server only, and pin a dated version with the `Api-Version-Date` header. OpenAPI spec: https://api.whop.com/api/v1/openapi.json
 > Which API: build on the Current API, whose pages live under https://docs.whop.com/api-reference/ (start at https://docs.whop.com/api-reference/overview.md). Pages under /api-reference/legacy/ are the Legacy API. Use one only when https://docs.whop.com/api-reference/stability.md lists the resource as Legacy-only.
 
-# Test in the Sandbox
+# Sandbox and Production
 
 > Point the Whop SDK and Elements at the sandbox, create test API keys and webhooks, simulate payments with test cards, and review sandbox limitations.
 
@@ -184,6 +184,6 @@ These methods aren't supported in the sandbox yet:
 
 ## Related topics
 
+- [Fix Common Integration Errors](https://docs.whop.com/developer/troubleshooting.md)
+- [Whop API Quickstart](https://docs.whop.com/developer/quickstart.md)
 - [Test Tap to Pay in Sandbox](https://docs.whop.com/tap-to-pay/testing.md)
-- [Auth & API Keys](https://docs.whop.com/developer/guides/auth-scoping.md)
-- [Whop API Core Concepts](https://docs.whop.com/developer/concepts.md)

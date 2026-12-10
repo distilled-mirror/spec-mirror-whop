@@ -35,5 +35,5 @@ Required permissions:
 ## Related topics
 
 - [Dispute Alert Created (Legacy API)](https://docs.whop.com/api-reference/legacy/dispute-alerts/dispute-alert-created.md)
-- [Refunds and Disputes](https://docs.whop.com/developer/guides/refunds-and-disputes.md)
-- [API Versions](https://docs.whop.com/developer/api/versioning.md)
+- [Handle Refunds and Disputes](https://docs.whop.com/developer/guides/refunds-and-disputes.md)
+- [Versioning](https://docs.whop.com/developer/api/versioning.md)

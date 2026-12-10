@@ -264,5 +264,5 @@ paymentButton.addEventListener(
 ## Related topics
 
 - [Frosted UI](https://docs.whop.com/developer/guides/frosted_ui.md)
-- [Authenticate Users in Whop Apps](https://docs.whop.com/developer/guides/authentication.md)
-- [Auth & API Keys](https://docs.whop.com/developer/guides/auth-scoping.md)
+- [Check What a User Can Access](https://docs.whop.com/developer/guides/authentication.md)
+- [API Keys and Permissions](https://docs.whop.com/developer/guides/auth-scoping.md)

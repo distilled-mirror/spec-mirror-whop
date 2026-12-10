@@ -13,7 +13,7 @@
 > API: send `Authorization: Bearer <API_KEY>` from your server only, and pin a dated version with the `Api-Version-Date` header. OpenAPI spec: https://api.whop.com/api/v1/openapi.json
 > Which API: build on the Current API, whose pages live under https://docs.whop.com/api-reference/ (start at https://docs.whop.com/api-reference/overview.md). Pages under /api-reference/legacy/ are the Legacy API. Use one only when https://docs.whop.com/api-reference/stability.md lists the resource as Legacy-only.
 
-# Embedded Chat Channels
+# Create Chat Channels
 
 > Use channels for shared chat rooms connected to products and memberships
 
@@ -136,6 +136,6 @@ See the `moderation` field of [Update Channel](https://docs.whop.com/api-referen
 
 ## Related topics
 
-- [Embedded Chat Direct Messages](https://docs.whop.com/developer/guides/chat/direct-messages.md)
-- [Theme and Style Embedded Chat](https://docs.whop.com/developer/guides/chat/theming-and-styles.md)
-- [Embedded Chat Playground](https://docs.whop.com/developer/guides/chat/playground.md)
+- [Create Channel](https://docs.whop.com/api-reference/channels/create-channel.md)
+- [Create AI Chat (Legacy API)](https://docs.whop.com/api-reference/legacy/ai-chats/create-ai-chat.md)
+- [Chat Quickstart](https://docs.whop.com/developer/guides/chat/quickstart.md)

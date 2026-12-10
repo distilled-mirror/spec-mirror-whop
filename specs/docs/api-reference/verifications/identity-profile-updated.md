@@ -30,5 +30,5 @@ Required permissions:
 ## Related topics
 
 - [Identity Profile Updated (Legacy API)](https://docs.whop.com/api-reference/legacy/identity-profiles/identity-profile-updated.md)
-- [Verify User Identities with KYC](https://docs.whop.com/developer/verification/overview.md)
-- [Handle Verification RFIs](https://docs.whop.com/developer/verification/rfis.md)
+- [Verify Identities (KYC)](https://docs.whop.com/developer/verification/overview.md)
+- [Answer a Verification Request](https://docs.whop.com/developer/verification/rfis.md)

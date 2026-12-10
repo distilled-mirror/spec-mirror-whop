@@ -34,6 +34,6 @@ Required permissions:
 
 ## Related topics
 
-- [Retrieve App Build (Legacy API)](https://docs.whop.com/api-reference/legacy/app-builds/retrieve-app-build.md)
 - [Retrieve Experience (Legacy API)](https://docs.whop.com/api-reference/legacy/experiences/retrieve-experience.md)
 - [Retrieve Webhook (Legacy API)](https://docs.whop.com/api-reference/legacy/webhooks/retrieve-webhook.md)
+- [App (Legacy API)](https://docs.whop.com/api-reference/legacy/apps/app.md)

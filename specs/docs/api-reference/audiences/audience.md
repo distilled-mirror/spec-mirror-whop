@@ -152,5 +152,5 @@ When the audience was last updated, as an ISO 8601 timestamp.
 ## Related topics
 
 - [Delete Audience](https://docs.whop.com/api-reference/audiences/delete-audience.md)
-- [API Versions](https://docs.whop.com/developer/api/versioning.md)
 - [Update Audience](https://docs.whop.com/api-reference/audiences/update-audience.md)
+- [List Audiences](https://docs.whop.com/api-reference/audiences/list-audiences.md)

@@ -84,4 +84,4 @@ For unattended use, pass `--api-key` or set `WHOP_API_KEY`. For OAuth, follow th
 
 - [Whop CLI](https://docs.whop.com/cli/overview.md)
 - [Whop CLI Commands](https://docs.whop.com/cli/commands.md)
-- [AI Tools for Building on Whop](https://docs.whop.com/developer/ai/overview.md)
+- [Build with Your Coding Agent](https://docs.whop.com/developer/ai/overview.md)

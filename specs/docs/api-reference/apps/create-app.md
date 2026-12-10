@@ -27,4 +27,4 @@
 
 - [Create App Build](https://docs.whop.com/api-reference/app-builds/create-app-build.md)
 - [Create App (Legacy API)](https://docs.whop.com/api-reference/legacy/apps/create-app.md)
-- [Create App Build (Legacy API)](https://docs.whop.com/api-reference/legacy/app-builds/create-app-build.md)
+- [Apps API](https://docs.whop.com/api-reference/apps/app.md)

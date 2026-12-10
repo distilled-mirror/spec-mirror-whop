@@ -28,6 +28,6 @@
 
 ## Related topics
 
-- [List App Builds (Legacy API)](https://docs.whop.com/api-reference/legacy/app-builds/list-app-builds.md)
 - [List Experiences (Legacy API)](https://docs.whop.com/api-reference/legacy/experiences/list-experiences.md)
 - [List Webhooks (Legacy API)](https://docs.whop.com/api-reference/legacy/webhooks/list-webhooks.md)
+- [App (Legacy API)](https://docs.whop.com/api-reference/legacy/apps/app.md)

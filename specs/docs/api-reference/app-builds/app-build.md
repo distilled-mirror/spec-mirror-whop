@@ -39,6 +39,6 @@ Use the App Builds API to upload a build for an app, list an app's builds with p
 
 ## Related topics
 
-- [App Build (Legacy API)](https://docs.whop.com/api-reference/legacy/app-builds/app-build.md)
 - [Apps API](https://docs.whop.com/api-reference/apps/app.md)
-- [Create App Build (Legacy API)](https://docs.whop.com/api-reference/legacy/app-builds/create-app-build.md)
+- [Retrieve App Build](https://docs.whop.com/api-reference/app-builds/retrieve-app-build.md)
+- [Promote App Build](https://docs.whop.com/api-reference/app-builds/promote-app-build.md)

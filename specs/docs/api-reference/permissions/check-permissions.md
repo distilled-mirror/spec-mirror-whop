@@ -26,5 +26,5 @@
 ## Related topics
 
 - [Permissions API](https://docs.whop.com/api-reference/permissions/permission.md)
+- [API Keys and Permissions](https://docs.whop.com/developer/guides/auth-scoping.md)
 - [Request App Permissions](https://docs.whop.com/developer/guides/permissions.md)
-- [Update Requested Permissions (Legacy API)](https://docs.whop.com/api-reference/legacy/apps/update-requested-permissions.md)

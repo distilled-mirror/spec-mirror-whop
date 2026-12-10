@@ -299,6 +299,6 @@ You don't need to refresh manually.
 
 ## Related topics
 
-- [iOS Checkout SDK](https://docs.whop.com/developer/guides/ios/overview.md)
 - [iOS Checkout SDK Reference](https://docs.whop.com/developer/guides/ios/checkout-reference.md)
 - [Build an iOS Paywall](https://docs.whop.com/developer/guides/ios/build-a-paywall.md)
+- [Sell In-App Purchases on iOS](https://docs.whop.com/developer/guides/ios/overview.md)

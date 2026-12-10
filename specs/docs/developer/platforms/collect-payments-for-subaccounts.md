@@ -13,7 +13,7 @@
 > API: send `Authorization: Bearer <API_KEY>` from your server only, and pin a dated version with the `Api-Version-Date` header. OpenAPI spec: https://api.whop.com/api/v1/openapi.json
 > Which API: build on the Current API, whose pages live under https://docs.whop.com/api-reference/ (start at https://docs.whop.com/api-reference/overview.md). Pages under /api-reference/legacy/ are the Legacy API. Use one only when https://docs.whop.com/api-reference/stability.md lists the resource as Legacy-only.
 
-# Collect Payments for Subaccounts
+# Collect Payments for Sellers
 
 > Collect payments for subaccounts with direct charges and an application fee, or transfers from your platform account, plus limitations and failures.
 
@@ -311,6 +311,6 @@ Use transfers when your backend controls payout timing and amount. Use direct ch
 
 ## Related topics
 
-- [Add Funds to Your Balance](https://docs.whop.com/developer/platforms/add-funds-to-your-balance.md)
-- [Enroll Subaccounts](https://docs.whop.com/developer/platforms/enroll-subaccounts.md)
+- [Onboard Sellers as Subaccounts](https://docs.whop.com/developer/platforms/enroll-subaccounts.md)
 - [Payments](https://docs.whop.com/elements/latest/payments/overview.md)
+- [Create Payment Quote](https://docs.whop.com/api-reference/payment-quotes/create-payment-quote.md)

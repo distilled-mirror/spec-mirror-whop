@@ -13,7 +13,7 @@
 > API: send `Authorization: Bearer <API_KEY>` from your server only, and pin a dated version with the `Api-Version-Date` header. OpenAPI spec: https://api.whop.com/api/v1/openapi.json
 > Which API: build on the Current API, whose pages live under https://docs.whop.com/api-reference/ (start at https://docs.whop.com/api-reference/overview.md). Pages under /api-reference/legacy/ are the Legacy API. Use one only when https://docs.whop.com/api-reference/stability.md lists the resource as Legacy-only.
 
-# Theme and Style Embedded Chat
+# Match Chat to Your Design
 
 > Match the chat elements to your app with a theme on web or in Swift, and pick a Discord or iMessage chat style.
 
@@ -159,6 +159,6 @@ Choose between Discord-style or iMessage-style chat. iMessage style (bubble chat
 
 ## Related topics
 
-- [Embedded Chat Channels](https://docs.whop.com/developer/guides/chat/channels.md)
-- [Embedded Chat Direct Messages](https://docs.whop.com/developer/guides/chat/direct-messages.md)
-- [Chat Element](https://docs.whop.com/developer/guides/chat/chat-element.md)
+- [Chat OAuth](https://docs.whop.com/developer/guides/chat/oauth.md)
+- [Chat Quickstart](https://docs.whop.com/developer/guides/chat/quickstart.md)
+- [Chat Authentication](https://docs.whop.com/developer/guides/chat/authentication.md)

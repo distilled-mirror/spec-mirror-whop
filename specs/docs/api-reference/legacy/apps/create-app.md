@@ -35,6 +35,6 @@ Required permissions:
 
 ## Related topics
 
-- [Create App Build (Legacy API)](https://docs.whop.com/api-reference/legacy/app-builds/create-app-build.md)
 - [Create Experience (Legacy API)](https://docs.whop.com/api-reference/legacy/experiences/create-experience.md)
 - [Create Notification (Legacy API)](https://docs.whop.com/api-reference/legacy/notifications/create-notification.md)
+- [Create Webhook (Legacy API)](https://docs.whop.com/api-reference/legacy/webhooks/create-webhook.md)

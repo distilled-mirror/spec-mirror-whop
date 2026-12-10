@@ -51,9 +51,10 @@ there is none.
 
 **preview** `object | null` *required*
 
-The change the action makes when it runs, to show before running it. `type`
-picks the shape. New types can be added, so skip a preview whose `type` you do
-not know. `null` while the action is `preparing`, or when the action has
+The change the action makes when it runs, to show before running it. A website
+change has `app_id`, a checkout change `plan_id`, an email `html` and a video
+ad `video_url`. New shapes can be added, so skip a preview you do not
+recognize. `null` while the action is `preparing`, or when the action has
 nothing to show.
 
 **reasoning** `string` *required*
@@ -111,7 +112,7 @@ What the action does, written for the account owner.
 
 What kind of change the action makes. New values can be added, so skip an action whose type you do not know.
 
-Available options: `create_message_automation`, `create_email_automation`, `improve_landing_page`, `fix_broken_website`, `create_website`, `optimize_checkout`
+Available options: `create_message_automation`, `create_email_automation`, `improve_landing_page`, `fix_broken_website`, `create_website`, `optimize_checkout`, `add_payment_method`, `make_checkout_onbrand`, `create_and_launch_ad_campaign`
 
 **updated\_at** `string` *required*
 

@@ -26,5 +26,5 @@
 ## Related topics
 
 - [API Keys Reference](https://docs.whop.com/api-reference/api-keys/api-key.md)
-- [API Versions](https://docs.whop.com/developer/api/versioning.md)
 - [Create API Key](https://docs.whop.com/api-reference/api-keys/create-api-key.md)
+- [Update API Key](https://docs.whop.com/api-reference/api-keys/update-api-key.md)

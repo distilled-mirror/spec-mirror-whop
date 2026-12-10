@@ -26,5 +26,5 @@
 ## Related topics
 
 - [Users API](https://docs.whop.com/api-reference/users/user.md)
-- [Authenticate Users in Whop Apps](https://docs.whop.com/developer/guides/authentication.md)
+- [Check What a User Can Access](https://docs.whop.com/developer/guides/authentication.md)
 - [Migrate from Previous Versions](https://docs.whop.com/developer/api/migrate-from-previous-versions.md)

@@ -27,4 +27,4 @@
 
 - [Retrieve Membership (Legacy API)](https://docs.whop.com/api-reference/legacy/memberships/retrieve-membership.md)
 - [Memberships API](https://docs.whop.com/api-reference/memberships/membership.md)
-- [Memberships](https://docs.whop.com/developer/guides/memberships.md)
+- [Retrieve Channel](https://docs.whop.com/api-reference/channels/retrieve-channel.md)

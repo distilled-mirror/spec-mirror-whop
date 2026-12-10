@@ -13,7 +13,7 @@
 > API: send `Authorization: Bearer <API_KEY>` from your server only, and pin a dated version with the `Api-Version-Date` header. OpenAPI spec: https://api.whop.com/api/v1/openapi.json
 > Which API: build on the Current API, whose pages live under https://docs.whop.com/api-reference/ (start at https://docs.whop.com/api-reference/overview.md). Pages under /api-reference/legacy/ are the Legacy API. Use one only when https://docs.whop.com/api-reference/stability.md lists the resource as Legacy-only.
 
-# Fee Markups & Subsidies
+# Take a Platform Fee
 
 > Configure platform fee markups and payout subsidies for subaccounts, with examples, supported limits, and available balance requirements.
 
@@ -164,6 +164,6 @@ Review a [payout quote](https://docs.whop.com/api-reference/payouts/create-payou
 
 ## Related topics
 
-- [Accounts API](https://docs.whop.com/api-reference/accounts/account.md)
-- [Fee Markup (Legacy API)](https://docs.whop.com/api-reference/legacy/fee-markups/fee-markup.md)
-- [Create Fee Markup (Legacy API)](https://docs.whop.com/api-reference/legacy/fee-markups/create-fee-markup.md)
+- [Retrieve Account Fees](https://docs.whop.com/api-reference/accounts/retrieve-account-fees.md)
+- [Platform Map](https://docs.whop.com/developer/platform-map.md)
+- [List Fee Markups (Legacy API)](https://docs.whop.com/api-reference/legacy/fee-markups/list-fee-markups.md)

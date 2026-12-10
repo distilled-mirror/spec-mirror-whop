@@ -1263,4 +1263,4 @@ Shows a skeleton list while the first page loads, `No activity found` when the l
 
 - [Getting Started with Elements](https://docs.whop.com/elements/latest/getting-started.md)
 - [Balances](https://docs.whop.com/elements/latest/wallet/balances.md)
-- [Enable Subaccount Payouts](https://docs.whop.com/developer/platforms/render-payout-portal.md)
+- [Let Sellers Manage Their Own Payouts](https://docs.whop.com/developer/platforms/render-payout-portal.md)

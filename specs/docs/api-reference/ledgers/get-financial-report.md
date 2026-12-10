@@ -27,4 +27,4 @@
 
 - [Get Financial Report Breakdown](https://docs.whop.com/api-reference/ledgers/get-financial-report-breakdown.md)
 - [Financial Activity API](https://docs.whop.com/api-reference/ledgers/ledger-activity.md)
-- [API Versions](https://docs.whop.com/developer/api/versioning.md)
+- [Versioning](https://docs.whop.com/developer/api/versioning.md)

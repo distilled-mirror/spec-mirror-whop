@@ -32,4 +32,4 @@ Use the Permissions API to check an account, product, experience, or app, narrow
 
 - [Update App Permissions](https://docs.whop.com/api-reference/apps/update-app-permissions.md)
 - [Update API Key](https://docs.whop.com/api-reference/api-keys/update-api-key.md)
-- [Update Requested Permissions (Legacy API)](https://docs.whop.com/api-reference/legacy/apps/update-requested-permissions.md)
+- [API Keys and Permissions](https://docs.whop.com/developer/guides/auth-scoping.md)

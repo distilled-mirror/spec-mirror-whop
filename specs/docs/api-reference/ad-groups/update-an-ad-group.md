@@ -26,5 +26,5 @@
 ## Related topics
 
 - [Ad Groups API](https://docs.whop.com/api-reference/ad-groups/ad-group.md)
-- [API Versions](https://docs.whop.com/developer/api/versioning.md)
+- [Versioning](https://docs.whop.com/developer/api/versioning.md)
 - [Ad group updated](https://docs.whop.com/api-reference/ad-groups/ad-group-updated.md)

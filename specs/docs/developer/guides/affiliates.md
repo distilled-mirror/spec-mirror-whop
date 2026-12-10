@@ -13,7 +13,7 @@
 > API: send `Authorization: Bearer <API_KEY>` from your server only, and pin a dated version with the `Api-Version-Date` header. OpenAPI spec: https://api.whop.com/api/v1/openapi.json
 > Which API: build on the Current API, whose pages live under https://docs.whop.com/api-reference/ (start at https://docs.whop.com/api-reference/overview.md). Pages under /api-reference/legacy/ are the Legacy API. Use one only when https://docs.whop.com/api-reference/stability.md lists the resource as Legacy-only.
 
-# Affiliates
+# Run Affiliate Commissions
 
 > Create affiliate records, assign per-variant or rev-share commission overrides, and track referral earnings.
 
@@ -699,6 +699,6 @@ Each override includes a `total_referral_earnings_usd` field that reflects cumul
 
 ## Related topics
 
-- [List Product Affiliates](https://docs.whop.com/api-reference/product-affiliates/list-product-affiliates.md)
-- [Product Affiliates API](https://docs.whop.com/api-reference/product-affiliates/product-affiliate.md)
 - [Assign Affiliate to Membership](https://docs.whop.com/api-reference/memberships/assign-affiliate-to-membership.md)
+- [How Marketplaces Work on Whop](https://docs.whop.com/developer/marketplaces/overview.md)
+- [Affiliate (Legacy API)](https://docs.whop.com/api-reference/legacy/affiliates/affiliate.md)

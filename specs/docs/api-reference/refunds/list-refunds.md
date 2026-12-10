@@ -26,5 +26,5 @@
 ## Related topics
 
 - [List Refunds (Legacy API)](https://docs.whop.com/api-reference/legacy/refunds/list-refunds.md)
-- [Refunds and Disputes](https://docs.whop.com/developer/guides/refunds-and-disputes.md)
 - [Refunds API](https://docs.whop.com/api-reference/refunds/refund.md)
+- [Handle Refunds and Disputes](https://docs.whop.com/developer/guides/refunds-and-disputes.md)

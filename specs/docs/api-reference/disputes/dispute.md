@@ -415,9 +415,9 @@ The dispute fee charged to the account, in the currency it was collected in. `nu
 
 **fee\_charged** `boolean` *required*
 
-Whether Whop charged the account a dispute fee for this one. `false` when the
-payment was fully refunded before the dispute was opened, for a Visa RDR
-resolution, and for an inquiry.
+Whether Whop charged the account a dispute fee for this one. `false` for a
+Visa RDR resolution, for an inquiry, and for a dispute opened before December
+10, 2026 on a payment fully refunded before it.
 
 **inquiry** `boolean` *required*
 
@@ -1003,5 +1003,5 @@ The variant the disputed payment was made on, prefixed `plan_`.
 ## Related topics
 
 - [Dispute (Legacy API)](https://docs.whop.com/api-reference/legacy/disputes/dispute.md)
-- [Refunds and Disputes](https://docs.whop.com/developer/guides/refunds-and-disputes.md)
+- [Handle Refunds and Disputes](https://docs.whop.com/developer/guides/refunds-and-disputes.md)
 - [Dispute Alerts API](https://docs.whop.com/api-reference/dispute-alerts/dispute-alert.md)

@@ -285,6 +285,6 @@ if not verified.
 
 ## Related topics
 
-- [Whop Partners API](https://docs.whop.com/developer/partners/overview.md)
 - [Partner Referral Requests API](https://docs.whop.com/api-reference/partner-referral-requests/partner-referral-request.md)
 - [Retrieve a Partner](https://docs.whop.com/api-reference/partners/retrieve-a-partner.md)
+- [API Stability](https://docs.whop.com/api-reference/stability.md)

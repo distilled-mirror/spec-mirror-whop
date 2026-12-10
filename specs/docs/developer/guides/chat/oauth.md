@@ -200,4 +200,4 @@ The SDK extracts the token expiration from the JSON Web Token (JWT) and handles 
 
 - [Sync Users to Embedded Chat](https://docs.whop.com/developer/guides/chat/sync-users.md)
 - [Chat Authentication](https://docs.whop.com/developer/guides/chat/authentication.md)
-- [OAuth](https://docs.whop.com/developer/guides/oauth.md)
+- [List OAuth Grants](https://docs.whop.com/api-reference/users/list-oauth-grants.md)

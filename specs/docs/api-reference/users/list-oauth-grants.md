@@ -26,5 +26,5 @@
 ## Related topics
 
 - [Users API](https://docs.whop.com/api-reference/users/user.md)
-- [OAuth](https://docs.whop.com/developer/guides/oauth.md)
 - [List Passkeys](https://docs.whop.com/api-reference/users/list.md)
+- [Authorize an App](https://docs.whop.com/api-reference/users/authorize-an-app.md)

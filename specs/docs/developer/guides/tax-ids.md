@@ -13,7 +13,7 @@
 > API: send `Authorization: Bearer <API_KEY>` from your server only, and pin a dated version with the `Api-Version-Date` header. OpenAPI spec: https://api.whop.com/api/v1/openapi.json
 > Which API: build on the Current API, whose pages live under https://docs.whop.com/api-reference/ (start at https://docs.whop.com/api-reference/overview.md). Pages under /api-reference/legacy/ are the Legacy API. Use one only when https://docs.whop.com/api-reference/stability.md lists the resource as Legacy-only.
 
-# Tax IDs
+# Format Tax IDs
 
 > Format VAT, GST, and other tax registration numbers so Whop accepts them and applies them to tax.
 
@@ -251,6 +251,6 @@ These match the examples shown in the Whop dashboard, which uses `eu_vat` for Po
 
 ## Related topics
 
-- [Update Verification](https://docs.whop.com/api-reference/verifications/update-verification.md)
-- [Create Payment Quote](https://docs.whop.com/api-reference/payment-quotes/create-payment-quote.md)
-- [Authenticate Users in Whop Apps](https://docs.whop.com/developer/guides/authentication.md)
+- [Variants API](https://docs.whop.com/api-reference/variants/variant.md)
+- [Versioning](https://docs.whop.com/developer/api/versioning.md)
+- [TaxIdElement](https://docs.whop.com/elements/latest/payments/taxId.md)

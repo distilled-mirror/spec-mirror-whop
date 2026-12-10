@@ -26,5 +26,5 @@
 ## Related topics
 
 - [Accounts API](https://docs.whop.com/api-reference/accounts/account.md)
-- [API Versions](https://docs.whop.com/developer/api/versioning.md)
+- [Versioning](https://docs.whop.com/developer/api/versioning.md)
 - [List Accounts](https://docs.whop.com/api-reference/accounts/list-accounts.md)

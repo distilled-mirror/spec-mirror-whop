@@ -13,7 +13,7 @@
 > API: send `Authorization: Bearer <API_KEY>` from your server only, and pin a dated version with the `Api-Version-Date` header. OpenAPI spec: https://api.whop.com/api/v1/openapi.json
 > Which API: build on the Current API, whose pages live under https://docs.whop.com/api-reference/ (start at https://docs.whop.com/api-reference/overview.md). Pages under /api-reference/legacy/ are the Legacy API. Use one only when https://docs.whop.com/api-reference/stability.md lists the resource as Legacy-only.
 
-# Website Hosting on Whop
+# How Website Hosting Works
 
 > How Whop runs your website from your uploaded build, so there's no server to configure.
 
@@ -31,7 +31,46 @@ whop apps builds promote abld_xxxxxxxx      # make a build live
 
 Promoting an older build is the rollback — there's no separate revert command. In the dashboard, use the **Versions** tab.
 
-The Vite plugin packs your build into the uploaded archive: assets from `dist/client` are served directly, and `dist/server` runs your server code.
+### Promotion and review
+
+A build is a `draft`, `pending`, `approved`, or `rejected`. Builds start as drafts and go through review, and the one approved build you promote is what visitors get.
+
+`whop apps deploy` promotes the build it uploads, then waits for the result. It ends with one of two lines:
+
+* `Promoted to production`: the build is live.
+* `Promotion pending (status: pending)`: the build is uploaded and still in review.
+
+Check where a build stands with `whop apps builds list`, or in the **Versions** tab.
+
+## Build format
+
+`whop apps deploy` uploads one archive, `dist/whop-build.zip`. The `whop()` plugin from `@whop/cli/vite` writes it at the end of `vite build`, from the standard Cloudflare Workers output: `dist/client` for static assets and `dist/server` for server code.
+
+```text dist/whop-build.zip theme={null}
+manifest.json   { "version": 1, "entry": "index.js", "server": [...], "client": [...] }
+client/**       static assets, served directly
+server/**       ES modules that run your server code
+```
+
+* **`manifest.json` is required.** It lists every file under `client/` and `server/`. Whop serves only the files it lists.
+* **`entry` is `index.js`**, the module in `server/` that handles requests. It's `null` for a site with no server code. A server build with no `index.js` fails at build time.
+* **Each file can be up to 25 MB**, and the archive up to 64 MB.
+* **Dotfiles are never packed**, so `.env` and `.dev.vars` can't ship in a build.
+
+If you build without Vite, produce the same archive at `dist/whop-build.zip` and deploy with `whop apps deploy --skip_build`. Without the archive, the deploy stops with `NO_BUILD_ARCHIVE`.
+
+### When a site returns 502
+
+| Page says | Cause | Fix |
+| - | - | - |
+| **This site's build can't be served** | A file in the build is over 25 MB. The page names the file. | Shrink or remove the file, then deploy again. |
+| **This app hit an error** | The build couldn't be loaded or your server code threw. An archive with no `manifest.json` ends up here. | Check `whop apps logs`, confirm the archive matches the format above, then deploy again. |
+
+## Page title, description, and icon
+
+On your home page, Whop replaces the `<title>` and the `<meta name="description">` with your app's name and description, and keeps them in place if your client code changes them. Set them in your app's settings, not in your HTML. Every other page keeps the title and description you render.
+
+If your app has an uploaded icon, Whop uses it as the favicon on every page.
 
 ## Secrets
 
@@ -116,5 +155,5 @@ Use `--created_after` and `--created_before` with ISO 8601 timestamps to select 
 ## Related topics
 
 - [Host a Website on Whop](https://docs.whop.com/developer/websites/overview.md)
-- [Websites](https://docs.whop.com/elements/latest/websites/overview.md)
-- [WebsitesElement](https://docs.whop.com/elements/latest/websites/websites.md)
+- [Build a Website with the CLI](https://docs.whop.com/developer/websites/quickstart.md)
+- [Deploy a Blueprint Business](https://docs.whop.com/developer/websites/blueprints.md)

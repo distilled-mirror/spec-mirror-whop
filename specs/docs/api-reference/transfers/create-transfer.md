@@ -26,5 +26,5 @@
 ## Related topics
 
 - [Transfers API](https://docs.whop.com/api-reference/transfers/transfer.md)
-- [Collect Payments for Subaccounts](https://docs.whop.com/developer/platforms/collect-payments-for-subaccounts.md)
+- [Collect Payments for Sellers](https://docs.whop.com/developer/platforms/collect-payments-for-subaccounts.md)
 - [Transfer created](https://docs.whop.com/api-reference/transfers/transfer-created.md)

@@ -27,4 +27,4 @@
 
 - [Retry Payment (Legacy API)](https://docs.whop.com/api-reference/legacy/payments/retry-payment.md)
 - [Payments API](https://docs.whop.com/api-reference/payments/payment.md)
-- [API Versions](https://docs.whop.com/developer/api/versioning.md)
+- [Versioning](https://docs.whop.com/developer/api/versioning.md)

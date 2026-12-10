@@ -13,7 +13,7 @@
 > API: send `Authorization: Bearer <API_KEY>` from your server only, and pin a dated version with the `Api-Version-Date` header. OpenAPI spec: https://api.whop.com/api/v1/openapi.json
 > Which API: build on the Current API, whose pages live under https://docs.whop.com/api-reference/ (start at https://docs.whop.com/api-reference/overview.md). Pages under /api-reference/legacy/ are the Legacy API. Use one only when https://docs.whop.com/api-reference/stability.md lists the resource as Legacy-only.
 
-# Support Chats
+# Add Support Chats
 
 > Use support chats for one-on-one customer support conversations with your account
 
@@ -131,6 +131,6 @@ Support chats also support inbox-style workflows. You can build views for open c
 
 ## Related topics
 
-- [Chat API](https://docs.whop.com/developer/guides/chat.md)
-- [Chat Authentication](https://docs.whop.com/developer/guides/chat/authentication.md)
+- [Add Chat and Community to Your Product](https://docs.whop.com/developer/communities/overview.md)
 - [Chat Quickstart](https://docs.whop.com/developer/guides/chat/quickstart.md)
+- [Add Direct Messages](https://docs.whop.com/developer/guides/chat/direct-messages.md)

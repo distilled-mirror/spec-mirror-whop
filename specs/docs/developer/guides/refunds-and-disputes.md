@@ -13,7 +13,7 @@
 > API: send `Authorization: Bearer <API_KEY>` from your server only, and pin a dated version with the `Api-Version-Date` header. OpenAPI spec: https://api.whop.com/api/v1/openapi.json
 > Which API: build on the Current API, whose pages live under https://docs.whop.com/api-reference/ (start at https://docs.whop.com/api-reference/overview.md). Pages under /api-reference/legacy/ are the Legacy API. Use one only when https://docs.whop.com/api-reference/stability.md lists the resource as Legacy-only.
 
-# Refunds and Disputes
+# Handle Refunds and Disputes
 
 > Issue refunds, respond to disputes with evidence, and listen for chargeback events.
 
@@ -495,6 +495,6 @@ Add these from the [Permissions guide](https://docs.whop.com/developer/guides/pe
 
 ## Related topics
 
-- [Preferred Settlement Currency](https://docs.whop.com/developer/payouts/preferred-settlement-currency.md)
-- [Collect Payments for Subaccounts](https://docs.whop.com/developer/platforms/collect-payments-for-subaccounts.md)
-- [Tap to Pay Troubleshooting and FAQ](https://docs.whop.com/tap-to-pay/troubleshooting.md)
+- [Choose How to Take Payments](https://docs.whop.com/developer/payments/overview.md)
+- [Settle in One Currency](https://docs.whop.com/developer/payouts/preferred-settlement-currency.md)
+- [Stats API Reference](https://docs.whop.com/api-reference/stats/stats.md)

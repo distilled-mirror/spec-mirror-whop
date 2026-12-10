@@ -26,5 +26,5 @@
 ## Related topics
 
 - [Variants API](https://docs.whop.com/api-reference/variants/variant.md)
-- [API Versions](https://docs.whop.com/developer/api/versioning.md)
+- [Versioning](https://docs.whop.com/developer/api/versioning.md)
 - [Accept Payments](https://docs.whop.com/developer/guides/accept-payments.md)

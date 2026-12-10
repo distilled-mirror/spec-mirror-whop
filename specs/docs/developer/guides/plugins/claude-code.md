@@ -102,5 +102,5 @@ reversible — then it stops and waits.
 ## Related topics
 
 - [Whop Plugin for Grok Build](https://docs.whop.com/developer/guides/plugins/grok.md)
-- [AI Tools for Building on Whop](https://docs.whop.com/developer/ai/overview.md)
-- [AI and MCP](https://docs.whop.com/developer/guides/ai_and_mcp.md)
+- [Connect the Whop MCP Server](https://docs.whop.com/developer/guides/ai_and_mcp.md)
+- [Build with Your Coding Agent](https://docs.whop.com/developer/ai/overview.md)

@@ -26,5 +26,5 @@
 ## Related topics
 
 - [Memberships API](https://docs.whop.com/api-reference/memberships/membership.md)
-- [Memberships](https://docs.whop.com/developer/guides/memberships.md)
 - [Transfers](https://docs.whop.com/api-reference/legacy/transfers/transfer.md)
+- [Transfer Account Ownership](https://docs.whop.com/api-reference/accounts/transfer-account-ownership.md)

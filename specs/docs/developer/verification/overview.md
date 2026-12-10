@@ -13,7 +13,7 @@
 > API: send `Authorization: Bearer <API_KEY>` from your server only, and pin a dated version with the `Api-Version-Date` header. OpenAPI spec: https://api.whop.com/api/v1/openapi.json
 > Which API: build on the Current API, whose pages live under https://docs.whop.com/api-reference/ (start at https://docs.whop.com/api-reference/overview.md). Pages under /api-reference/legacy/ are the Legacy API. Use one only when https://docs.whop.com/api-reference/stability.md lists the resource as Legacy-only.
 
-# Verify User Identities with KYC
+# Verify Identities (KYC)
 
 > Verify your users' identities before they can receive payouts. One API call starts Know Your Customer (KYC) verification, and Whop handles everything else.
 
@@ -170,6 +170,6 @@ An account can have one of each — an individual KYC and a business KYB.
 
 ## Related topics
 
-- [Enable Subaccount Payouts](https://docs.whop.com/developer/platforms/render-payout-portal.md)
-- [Users](https://docs.whop.com/api-reference/legacy/users/user.md)
-- [Verification (Legacy API)](https://docs.whop.com/api-reference/legacy/verifications/verification.md)
+- [Verifications](https://docs.whop.com/elements/latest/verifications/overview.md)
+- [Let Sellers Manage Their Own Payouts](https://docs.whop.com/developer/platforms/render-payout-portal.md)
+- [Identity Documents](https://docs.whop.com/developer/verification/identity-documents.md)

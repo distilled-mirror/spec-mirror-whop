@@ -13,7 +13,7 @@
 > API: send `Authorization: Bearer <API_KEY>` from your server only, and pin a dated version with the `Api-Version-Date` header. OpenAPI spec: https://api.whop.com/api/v1/openapi.json
 > Which API: build on the Current API, whose pages live under https://docs.whop.com/api-reference/ (start at https://docs.whop.com/api-reference/overview.md). Pages under /api-reference/legacy/ are the Legacy API. Use one only when https://docs.whop.com/api-reference/stability.md lists the resource as Legacy-only.
 
-# Handle Verification RFIs
+# Answer a Verification Request
 
 > Respond when Whop needs more information — a document, tax ID, or business detail.
 
@@ -397,6 +397,6 @@ A document requested to verify a payout destination names the document itself. U
 
 ## Related topics
 
-- [Verifications](https://docs.whop.com/elements/latest/verifications/overview.md)
-- [Check Verification Status](https://docs.whop.com/developer/verification/retrieve.md)
-- [Verify User Identities with KYC](https://docs.whop.com/developer/verification/overview.md)
+- [VerificationElement](https://docs.whop.com/elements/latest/dashboard/verification.md)
+- [CapabilitiesElement](https://docs.whop.com/elements/latest/verifications/capabilities.md)
+- [DepositElement](https://docs.whop.com/elements/latest/wallet/deposit.md)

@@ -130,6 +130,6 @@ if (webhookData.type === "payment.failed") {
 
 ## Related topics
 
-- [Collect Payments for Subaccounts](https://docs.whop.com/developer/platforms/collect-payments-for-subaccounts.md)
+- [Collect Payments for Sellers](https://docs.whop.com/developer/platforms/collect-payments-for-subaccounts.md)
 - [Balances](https://docs.whop.com/elements/latest/wallet/balances.md)
-- [Payouts & Money Movement](https://docs.whop.com/developer/payouts/overview.md)
+- [How Payouts Work on Whop](https://docs.whop.com/developer/payouts/overview.md)

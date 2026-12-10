@@ -33,4 +33,4 @@ Required permissions:
 
 - [Setup Intent Succeeded (Legacy API)](https://docs.whop.com/api-reference/legacy/setup-intents/setup-intent-succeeded.md)
 - [Setup Intent (Legacy API)](https://docs.whop.com/api-reference/legacy/setup-intents/setup-intent.md)
-- [Save Payment Methods](https://docs.whop.com/developer/guides/save-payment-methods.md)
+- [Save a Card and Charge It Later](https://docs.whop.com/developer/guides/save-payment-methods.md)

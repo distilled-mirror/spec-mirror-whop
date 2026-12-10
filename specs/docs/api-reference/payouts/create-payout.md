@@ -27,4 +27,4 @@
 
 - [Create Payout Quote](https://docs.whop.com/api-reference/payouts/create-payout-quote.md)
 - [Payouts API](https://docs.whop.com/api-reference/payouts/payout.md)
-- [Manual Payouts to Subaccounts](https://docs.whop.com/developer/platforms/manual-payouts.md)
+- [Pay Out Sellers](https://docs.whop.com/developer/platforms/manual-payouts.md)

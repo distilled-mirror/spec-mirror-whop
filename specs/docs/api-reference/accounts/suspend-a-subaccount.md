@@ -27,4 +27,4 @@
 
 - [Accounts API](https://docs.whop.com/api-reference/accounts/account.md)
 - [Get Appeal Eligibility](https://docs.whop.com/api-reference/accounts/get-appeal-eligibility.md)
-- [Enroll Subaccounts](https://docs.whop.com/developer/platforms/enroll-subaccounts.md)
+- [Delete a Subaccount](https://docs.whop.com/api-reference/accounts/delete-a-subaccount.md)

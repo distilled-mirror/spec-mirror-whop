@@ -13,7 +13,7 @@
 > API: send `Authorization: Bearer <API_KEY>` from your server only, and pin a dated version with the `Api-Version-Date` header. OpenAPI spec: https://api.whop.com/api/v1/openapi.json
 > Which API: build on the Current API, whose pages live under https://docs.whop.com/api-reference/ (start at https://docs.whop.com/api-reference/overview.md). Pages under /api-reference/legacy/ are the Legacy API. Use one only when https://docs.whop.com/api-reference/stability.md lists the resource as Legacy-only.
 
-# Build a Checkout with Payment Elements
+# Build Your Own Checkout
 
 > Design your own checkout around the payment elements: collect a confirmation token in the browser, charge it from your server, and fulfill from a webhook
 
@@ -587,6 +587,6 @@ def fulfill_order(payment):
 
 ## Related topics
 
-- [Embed a Checkout](https://docs.whop.com/developer/guides/embed-checkout.md)
-- [Accept Payments](https://docs.whop.com/developer/guides/accept-payments.md)
-- [Save Payment Methods](https://docs.whop.com/developer/guides/save-payment-methods.md)
+- [Install the Whop Pixel](https://docs.whop.com/developer/ads/pixel.md)
+- [Add Checkout to Your Site](https://docs.whop.com/developer/guides/embed-checkout.md)
+- [Choose How to Take Payments](https://docs.whop.com/developer/payments/overview.md)

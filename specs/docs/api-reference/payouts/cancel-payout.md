@@ -26,5 +26,5 @@
 ## Related topics
 
 - [Payouts API](https://docs.whop.com/api-reference/payouts/payout.md)
+- [Run a Bounty Program](https://docs.whop.com/developer/bounties/run-a-bounty-program.md)
 - [Payout created](https://docs.whop.com/api-reference/payouts/payout-created.md)
-- [Payout updated](https://docs.whop.com/api-reference/payouts/payout-updated.md)

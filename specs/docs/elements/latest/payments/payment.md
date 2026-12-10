@@ -644,5 +644,5 @@ Three skeleton rows until the method matrix lands, then the tiles. Selecting a t
 ## Related topics
 
 - [Payments](https://docs.whop.com/elements/latest/payments/overview.md)
-- [Build a Checkout with Payment Elements](https://docs.whop.com/developer/guides/payment-elements.md)
 - [CardElement](https://docs.whop.com/elements/latest/payments/card.md)
+- [Getting Started with Elements](https://docs.whop.com/elements/latest/getting-started.md)

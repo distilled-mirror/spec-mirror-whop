@@ -21,6 +21,6 @@
 
 ## Related topics
 
-- [Embedded Chat Channels](https://docs.whop.com/developer/guides/chat/channels.md)
-- [Theme and Style Embedded Chat](https://docs.whop.com/developer/guides/chat/theming-and-styles.md)
 - [Sync Users to Embedded Chat](https://docs.whop.com/developer/guides/chat/sync-users.md)
+- [Install the Whop iOS SDKs](https://docs.whop.com/developer/guides/ios/installation.md)
+- [Chat Authentication](https://docs.whop.com/developer/guides/chat/authentication.md)

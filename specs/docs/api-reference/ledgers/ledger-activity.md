@@ -713,4 +713,4 @@ In place of listing individual line types, you can pass a category shorthand. A 
 
 - [List Financial Activity](https://docs.whop.com/api-reference/ledgers/list-financial-activity.md)
 - [Financial activity funds available](https://docs.whop.com/api-reference/ledgers/financial-activity-funds-available.md)
-- [API Versions](https://docs.whop.com/developer/api/versioning.md)
+- [Get Financial Report](https://docs.whop.com/api-reference/ledgers/get-financial-report.md)

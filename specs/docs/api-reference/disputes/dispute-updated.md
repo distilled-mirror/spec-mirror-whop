@@ -38,4 +38,4 @@ Required permissions:
 
 - [Dispute Updated (Legacy API)](https://docs.whop.com/api-reference/legacy/disputes/dispute-updated.md)
 - [Update Dispute](https://docs.whop.com/api-reference/disputes/update-dispute.md)
-- [Refunds and Disputes](https://docs.whop.com/developer/guides/refunds-and-disputes.md)
+- [Handle Refunds and Disputes](https://docs.whop.com/developer/guides/refunds-and-disputes.md)

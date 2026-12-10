@@ -27,4 +27,4 @@
 
 - [Retrieve Verification (Legacy API)](https://docs.whop.com/api-reference/legacy/verifications/retrieve-verification.md)
 - [Verifications API](https://docs.whop.com/api-reference/verifications/verification.md)
-- [Identity Documents](https://docs.whop.com/developer/verification/identity-documents.md)
+- [Check Verification Status](https://docs.whop.com/developer/verification/retrieve.md)

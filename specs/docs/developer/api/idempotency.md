@@ -13,7 +13,7 @@
 > API: send `Authorization: Bearer <API_KEY>` from your server only, and pin a dated version with the `Api-Version-Date` header. OpenAPI spec: https://api.whop.com/api/v1/openapi.json
 > Which API: build on the Current API, whose pages live under https://docs.whop.com/api-reference/ (start at https://docs.whop.com/api-reference/overview.md). Pages under /api-reference/legacy/ are the Legacy API. Use one only when https://docs.whop.com/api-reference/stability.md lists the resource as Legacy-only.
 
-# Idempotent Requests
+# Idempotency
 
 > Retry POST requests with an idempotency key, so a request is never executed twice.
 
@@ -52,6 +52,6 @@ A few details worth knowing:
 
 ## Related topics
 
-- [Troubleshoot Whop Integrations](https://docs.whop.com/developer/troubleshooting.md)
-- [Decline DM Request](https://docs.whop.com/api-reference/channels/decline-dm-request.md)
-- [Accept DM Request](https://docs.whop.com/api-reference/channels/accept-dm-request.md)
+- [Connect the Whop MCP Server](https://docs.whop.com/developer/guides/ai_and_mcp.md)
+- [Versioning](https://docs.whop.com/developer/api/versioning.md)
+- [Cashback Rules API](https://docs.whop.com/api-reference/cashback-rules/cashback-rule.md)

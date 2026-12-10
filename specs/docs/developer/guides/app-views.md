@@ -13,7 +13,7 @@
 > API: send `Authorization: Bearer <API_KEY>` from your server only, and pin a dated version with the `Api-Version-Date` header. OpenAPI spec: https://api.whop.com/api/v1/openapi.json
 > Which API: build on the Current API, whose pages live under https://docs.whop.com/api-reference/ (start at https://docs.whop.com/api-reference/overview.md). Pages under /api-reference/legacy/ are the Legacy API. Use one only when https://docs.whop.com/api-reference/stability.md lists the resource as Legacy-only.
 
-# App Views
+# Choose Where Your App Appears
 
 > Configure where your app appears on Whop: an experience view for members, a dashboard view for creators, or both.
 
@@ -228,6 +228,6 @@ Configure your views in the Hosting section of your app dashboard to get started
 
 ## Related topics
 
-- [Request App Permissions](https://docs.whop.com/developer/guides/permissions.md)
-- [Authenticate Users in Whop Apps](https://docs.whop.com/developer/guides/authentication.md)
+- [List Your App on the App Store](https://docs.whop.com/developer/apps/listing-requirements.md)
 - [Build Whop Apps](https://docs.whop.com/developer/apps/overview.md)
+- [Xero](https://docs.whop.com/third-party-integrations/xero.md)

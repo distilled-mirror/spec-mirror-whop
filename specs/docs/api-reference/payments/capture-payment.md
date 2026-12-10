@@ -26,5 +26,5 @@
 ## Related topics
 
 - [Payments API](https://docs.whop.com/api-reference/payments/payment.md)
+- [Block Risky Payments](https://docs.whop.com/developer/guides/manage-fraud.md)
 - [Replace a Payment Rule](https://docs.whop.com/api-reference/payment-rules/replace-a-payment-rule.md)
-- [Retrieve a Payment Rule](https://docs.whop.com/api-reference/payment-rules/retrieve-a-payment-rule.md)

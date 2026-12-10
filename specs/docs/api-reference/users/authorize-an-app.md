@@ -25,6 +25,6 @@
 
 ## Related topics
 
+- [Add Sign In with Whop](https://docs.whop.com/developer/guides/oauth.md)
 - [Retrieve App](https://docs.whop.com/api-reference/apps/retrieve-app.md)
 - [Create App](https://docs.whop.com/api-reference/apps/create-app.md)
-- [OAuth](https://docs.whop.com/developer/guides/oauth.md)

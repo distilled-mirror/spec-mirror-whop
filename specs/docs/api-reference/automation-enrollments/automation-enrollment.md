@@ -80,7 +80,7 @@ Available options: `active`, `completed`, `canceled`
 
 The webhook event that enrolled the member. `null` when `POST /automations/\{id}/trigger` enrolled them.
 
-Available options: `payment.succeeded`, `payment.failed`, `membership.activated`, `membership.trial_ending_soon`, `membership.cancel_at_period_end_changed`, `member.created`, `invoice.created`, `invoice.paid`, `invoice.past_due`, `refund.created`, `dispute.created`, `resolution_center_case.created`, `resolution_center_case.decided`, `course_lesson_interaction.completed`, `events.created`
+Available options: `payment.succeeded`, `payment.failed`, `membership.activated`, `membership.trial_ending_soon`, `membership.cancel_at_period_end_changed`, `member.created`, `invoice.created`, `invoice.paid`, `invoice.past_due`, `refund.created`, `dispute.created`, `resolution_center_case.created`, `resolution_center_case.decided`, `course_lesson_interaction.completed`, `events.created`, `shipment.created`, `shipment.updated`
 
 **trigger\_resource\_id** `string | null` *required*
 

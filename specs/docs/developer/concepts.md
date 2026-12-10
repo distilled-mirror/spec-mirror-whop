@@ -13,7 +13,7 @@
 > API: send `Authorization: Bearer <API_KEY>` from your server only, and pin a dated version with the `Api-Version-Date` header. OpenAPI spec: https://api.whop.com/api/v1/openapi.json
 > Which API: build on the Current API, whose pages live under https://docs.whop.com/api-reference/ (start at https://docs.whop.com/api-reference/overview.md). Pages under /api-reference/legacy/ are the Legacy API. Use one only when https://docs.whop.com/api-reference/stability.md lists the resource as Legacy-only.
 
-# Whop API Core Concepts
+# How Whop Is Organized
 
 > The objects Whop's API is built from: what each one is, what it's called, and how they connect.
 
@@ -343,6 +343,6 @@ Every object carries a prefixed ID. When you are staring at a payload, this tabl
 
 ## Related topics
 
-- [Whop Partners API](https://docs.whop.com/developer/partners/overview.md)
-- [Whop API Overview](https://docs.whop.com/api-reference/overview.md)
-- [Users API](https://docs.whop.com/api-reference/users/user.md)
+- [How Marketplaces Work on Whop](https://docs.whop.com/developer/marketplaces/overview.md)
+- [How Payouts Work on Whop](https://docs.whop.com/developer/payouts/overview.md)
+- [Whop CLI](https://docs.whop.com/cli/overview.md)

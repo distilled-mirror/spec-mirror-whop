@@ -1585,4 +1585,4 @@ present at checkout, or without the member:basic:read permission.
 
 - [Payment (Legacy API)](https://docs.whop.com/api-reference/legacy/payments/payment.md)
 - [In Person Payments API](https://docs.whop.com/api-reference/in-person-payments/in-person-payment.md)
-- [API Versions](https://docs.whop.com/developer/api/versioning.md)
+- [Payment Rules API](https://docs.whop.com/api-reference/payment-rules/payment-rule.md)

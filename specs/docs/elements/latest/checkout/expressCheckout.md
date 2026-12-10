@@ -374,5 +374,5 @@ One skeleton pill while the session opens and the device is asked whether it can
 ## Related topics
 
 - [CheckoutElement](https://docs.whop.com/elements/latest/checkout/checkout.md)
-- [Add Express Checkout](https://docs.whop.com/developer/guides/express-checkout.md)
 - [Checkout](https://docs.whop.com/elements/latest/checkout/overview.md)
+- [Getting Started with Elements](https://docs.whop.com/elements/latest/getting-started.md)

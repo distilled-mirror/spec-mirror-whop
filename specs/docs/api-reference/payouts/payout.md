@@ -303,6 +303,6 @@ reference is available, and on payouts that have none.
 
 ## Related topics
 
-- [API Versions](https://docs.whop.com/developer/api/versioning.md)
 - [Payout Account (Legacy API)](https://docs.whop.com/api-reference/legacy/payout-accounts/payout-account.md)
 - [Payout Method (Legacy API)](https://docs.whop.com/api-reference/legacy/payout-methods/payout-method.md)
+- [Payout Method Created (Legacy API)](https://docs.whop.com/api-reference/legacy/payout-methods/payout-method-created.md)

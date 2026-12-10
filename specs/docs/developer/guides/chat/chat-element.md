@@ -269,4 +269,4 @@ Pass event callbacks to listen for profile selections, link selections, and sent
 
 - [Chat](https://docs.whop.com/elements/latest/chat/overview.md)
 - [ChatElement](https://docs.whop.com/elements/latest/chat/chat.md)
-- [Support Chats](https://docs.whop.com/developer/guides/chat/support-chats.md)
+- [Chat Quickstart](https://docs.whop.com/developer/guides/chat/quickstart.md)

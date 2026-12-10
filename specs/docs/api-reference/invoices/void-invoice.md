@@ -25,6 +25,6 @@
 
 ## Related topics
 
-- [Invoices](https://docs.whop.com/developer/guides/invoices.md)
 - [Void Invoice (Legacy API)](https://docs.whop.com/api-reference/legacy/invoices/void-invoice.md)
+- [Send an Invoice](https://docs.whop.com/developer/guides/invoices.md)
 - [Delete Invoice](https://docs.whop.com/api-reference/invoices/delete-invoice.md)

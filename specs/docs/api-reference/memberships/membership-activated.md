@@ -30,6 +30,6 @@ Required permissions:
 
 ## Related topics
 
-- [Memberships](https://docs.whop.com/developer/guides/memberships.md)
 - [Membership Activated (Legacy API)](https://docs.whop.com/api-reference/legacy/memberships/membership-activated.md)
 - [Membership updated](https://docs.whop.com/api-reference/memberships/membership-updated.md)
+- [Membership Updated (Legacy API)](https://docs.whop.com/api-reference/legacy/memberships/membership-updated.md)

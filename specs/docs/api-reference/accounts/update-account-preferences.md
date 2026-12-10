@@ -40,4 +40,4 @@ To update keys under more than one scope, the API key needs all of those scopes.
 
 - [Accounts API](https://docs.whop.com/api-reference/accounts/account.md)
 - [Onboard Accounts to Tap to Pay](https://docs.whop.com/tap-to-pay/onboarding.md)
-- [Preferred Settlement Currency](https://docs.whop.com/developer/payouts/preferred-settlement-currency.md)
+- [Settle in One Currency](https://docs.whop.com/developer/payouts/preferred-settlement-currency.md)

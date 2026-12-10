@@ -222,6 +222,6 @@ The elements this group mounts. Each has its own page:
 
 ## Related topics
 
-- [Embed a Checkout](https://docs.whop.com/developer/guides/embed-checkout.md)
 - [Checkout Configurations API](https://docs.whop.com/api-reference/checkout-configurations/checkout-configuration.md)
 - [CheckoutSession](https://docs.whop.com/elements/latest/checkout/checkoutSession.md)
+- [CheckoutElement](https://docs.whop.com/elements/latest/checkout/checkout.md)

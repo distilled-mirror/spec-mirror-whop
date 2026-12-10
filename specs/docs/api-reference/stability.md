@@ -23,7 +23,7 @@ Whop serves two API surfaces. The **Current API** is the versioned surface that 
 
 Build on these directly. They have no Legacy counterpart.
 
-API Keys · API Logs · Ad Campaigns · Ad Groups · Ad Pixels · Ads · App Installations · Audiences · Automations · Bounty Submissions · Cashback Rules · Channel Members · Channels · Confirmation Tokens · Domains · Economic Intelligence · Email Addresses · Events · Experiments · Exports · External Accounts · Feedback · Financial Activity · Financing Applications · Identity Tokens · Livestreams · Media · Partner Referral Requests · Partners · Payment Quotes · Payment Rules · People · Permissions · Product Affiliates · Review Reports · Search · Social Accounts · Swaps · Trades · Transfers · Users · Variants · Waitlist Entries
+API Keys · API Logs · Ad Campaigns · Ad Groups · Ad Pixels · Ads · App Builds · App Installations · Audiences · Automations · Bounty Submissions · Cashback Rules · Channel Members · Channels · Confirmation Tokens · Domains · Economic Intelligence · Email Addresses · Events · Experiments · Exports · External Accounts · Feedback · Financial Activity · Financing Applications · Identity Tokens · Livestreams · Media · Partner Referral Requests · Partners · Payment Quotes · Payment Rules · People · Permissions · Product Affiliates · Review Reports · Search · Social Accounts · Swaps · Trades · Transfers · Users · Variants · Waitlist Entries
 
 ## Available on both surfaces
 
@@ -31,7 +31,6 @@ These exist on the Legacy API and the Current API. Build new integrations agains
 
 | Legacy resource | Current API resource |
 | - | - |
-| [App builds](https://docs.whop.com/api-reference/legacy/app-builds/app-build.md) | [App builds](https://docs.whop.com/api-reference/app-builds/app-build) |
 | [Apps](https://docs.whop.com/api-reference/legacy/apps/app.md) | [Apps](https://docs.whop.com/api-reference/apps/app) |
 | [Authorized users](https://docs.whop.com/api-reference/legacy/authorized-users/authorized-user.md) | [Team members](https://docs.whop.com/api-reference/team-members/team-member) |
 | [Bounties](https://docs.whop.com/api-reference/legacy/bounties/workforce-bounty.md) | [Bounties](https://docs.whop.com/api-reference/bounties/bounty) |
@@ -85,6 +84,6 @@ These have no Current API successor. Using them is fine, and they stay supported
 
 ## Related topics
 
-- [Affiliate (Legacy API)](https://docs.whop.com/api-reference/legacy/affiliates/affiliate.md)
 - [Course (Legacy API)](https://docs.whop.com/api-reference/legacy/courses/course.md)
 - [Entry (Legacy API)](https://docs.whop.com/api-reference/legacy/entries/entry.md)
+- [Experience (Legacy API)](https://docs.whop.com/api-reference/legacy/experiences/experience.md)

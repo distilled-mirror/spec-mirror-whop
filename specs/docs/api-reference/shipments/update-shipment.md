@@ -26,5 +26,5 @@
 ## Related topics
 
 - [Shipments API](https://docs.whop.com/api-reference/shipments/shipment.md)
-- [API Versions](https://docs.whop.com/developer/api/versioning.md)
+- [Versioning](https://docs.whop.com/developer/api/versioning.md)
 - [Shipment updated](https://docs.whop.com/api-reference/shipments/shipment-updated.md)

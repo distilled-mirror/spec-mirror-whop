@@ -261,6 +261,6 @@ Each captured point uses the latest sales cohort whose complete attribution wind
 
 ## Related topics
 
-- [Stats API](https://docs.whop.com/developer/guides/stats.md)
 - [API Logs Reference](https://docs.whop.com/api-reference/api-logs/api-log.md)
 - [API Keys Reference](https://docs.whop.com/api-reference/api-keys/api-key.md)
+- [API Stability](https://docs.whop.com/api-reference/stability.md)

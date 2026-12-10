@@ -27,4 +27,4 @@
 
 - [Resync Access Membership (Legacy API)](https://docs.whop.com/api-reference/legacy/memberships/resync-access-membership.md)
 - [Memberships API](https://docs.whop.com/api-reference/memberships/membership.md)
-- [Memberships](https://docs.whop.com/developer/guides/memberships.md)
+- [Reactivate Membership](https://docs.whop.com/api-reference/memberships/reactivate-membership.md)

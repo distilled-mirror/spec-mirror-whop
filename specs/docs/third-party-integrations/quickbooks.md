@@ -110,5 +110,5 @@ Go to **Connection** and select **Disconnect QuickBooks**. The app keeps your sy
 ## Related topics
 
 - [Xero](https://docs.whop.com/third-party-integrations/xero.md)
-- [Connect a Social Account](https://docs.whop.com/api-reference/social-accounts/connect-a-social-account.md)
-- [Connect an External Account](https://docs.whop.com/api-reference/external-accounts/connect-an-external-account.md)
+- [Chat Quickstart](https://docs.whop.com/developer/guides/chat/quickstart.md)
+- [Whop API Quickstart](https://docs.whop.com/developer/quickstart.md)

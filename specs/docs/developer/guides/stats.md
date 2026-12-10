@@ -13,7 +13,7 @@
 > API: send `Authorization: Bearer <API_KEY>` from your server only, and pin a dated version with the `Api-Version-Date` header. OpenAPI spec: https://api.whop.com/api/v1/openapi.json
 > Which API: build on the Current API, whose pages live under https://docs.whop.com/api-reference/ (start at https://docs.whop.com/api-reference/overview.md). Pages under /api-reference/legacy/ are the Legacy API. Use one only when https://docs.whop.com/api-reference/stability.md lists the resource as Legacy-only.
 
-# Stats API
+# Track Sales and Traffic
 
 > Find a metric key and query an account's metrics over time, with filters and breakdowns.
 
@@ -69,6 +69,6 @@ Only use properties listed for the metric. An unsupported property returns `400`
 
 ## Related topics
 
+- [Install the Whop Pixel](https://docs.whop.com/developer/ads/pixel.md)
+- [Track Visitors](https://docs.whop.com/developer/websites/tracking.md)
 - [Stats API Reference](https://docs.whop.com/api-reference/stats/stats.md)
-- [Get Experiment Results](https://docs.whop.com/api-reference/experiments/get-experiment-results.md)
-- [Retrieve Experiment](https://docs.whop.com/api-reference/experiments/retrieve-experiment.md)

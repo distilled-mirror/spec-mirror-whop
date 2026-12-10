@@ -26,5 +26,5 @@
 ## Related topics
 
 - [Payment Quotes API](https://docs.whop.com/api-reference/payment-quotes/payment-quote.md)
-- [API Versions](https://docs.whop.com/developer/api/versioning.md)
+- [Versioning](https://docs.whop.com/developer/api/versioning.md)
 - [Create Payment](https://docs.whop.com/api-reference/payments/create-payment.md)

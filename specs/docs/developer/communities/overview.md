@@ -13,7 +13,7 @@
 > API: send `Authorization: Bearer <API_KEY>` from your server only, and pin a dated version with the `Api-Version-Date` header. OpenAPI spec: https://api.whop.com/api/v1/openapi.json
 > Which API: build on the Current API, whose pages live under https://docs.whop.com/api-reference/ (start at https://docs.whop.com/api-reference/overview.md). Pages under /api-reference/legacy/ are the Legacy API. Use one only when https://docs.whop.com/api-reference/stability.md lists the resource as Legacy-only.
 
-# Communities & Chat
+# Add Chat and Community to Your Product
 
 > Send messages, run channels and forums, and push notifications inside any Whop community.
 
@@ -51,6 +51,6 @@ Chat channel, message, forum, forum post, notification. Each is defined in [Core
 
 ## Related topics
 
-- [Embedded Chat Channels](https://docs.whop.com/developer/guides/chat/channels.md)
-- [Chat API](https://docs.whop.com/developer/guides/chat.md)
-- [Chat Authentication](https://docs.whop.com/developer/guides/chat/authentication.md)
+- [Add Direct Messages](https://docs.whop.com/developer/guides/chat/direct-messages.md)
+- [Add Support Chats](https://docs.whop.com/developer/guides/chat/support-chats.md)
+- [Chat Quickstart](https://docs.whop.com/developer/guides/chat/quickstart.md)

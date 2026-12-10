@@ -13,7 +13,7 @@
 > API: send `Authorization: Bearer <API_KEY>` from your server only, and pin a dated version with the `Api-Version-Date` header. OpenAPI spec: https://api.whop.com/api/v1/openapi.json
 > Which API: build on the Current API, whose pages live under https://docs.whop.com/api-reference/ (start at https://docs.whop.com/api-reference/overview.md). Pages under /api-reference/legacy/ are the Legacy API. Use one only when https://docs.whop.com/api-reference/stability.md lists the resource as Legacy-only.
 
-# Add Express Checkout
+# Add Apple Pay and Google Pay Buttons
 
 > Put one-press Apple Pay and Google Pay buttons on your page with the Express Checkout element, straight from the browser, and fulfill from a webhook
 
@@ -385,6 +385,6 @@ def fulfill_order(payment):
 
 ## Related topics
 
-- [Open a Wallet Sheet from Your Own Button](https://docs.whop.com/developer/guides/payment-request.md)
-- [Accept Payments](https://docs.whop.com/developer/guides/accept-payments.md)
-- [ExpressCheckoutElement](https://docs.whop.com/elements/latest/checkout/expressCheckout.md)
+- [Enable Apple Pay and Google Pay](https://docs.whop.com/payments/apple-pay.md)
+- [Accept One-time Payments](https://docs.whop.com/developer/guides/ios/accept-one-time-payments.md)
+- [Migrate from Previous Versions](https://docs.whop.com/developer/api/migrate-from-previous-versions.md)

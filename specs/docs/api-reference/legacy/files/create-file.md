@@ -28,6 +28,6 @@
 
 ## Related topics
 
-- [Create App Build (Legacy API)](https://docs.whop.com/api-reference/legacy/app-builds/create-app-build.md)
 - [Create App (Legacy API)](https://docs.whop.com/api-reference/legacy/apps/create-app.md)
 - [Create Message (Legacy API)](https://docs.whop.com/api-reference/legacy/messages/create-message.md)
+- [Create Course (Legacy API)](https://docs.whop.com/api-reference/legacy/courses/create-course.md)

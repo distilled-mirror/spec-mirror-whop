@@ -13,7 +13,7 @@
 > API: send `Authorization: Bearer <API_KEY>` from your server only, and pin a dated version with the `Api-Version-Date` header. OpenAPI spec: https://api.whop.com/api/v1/openapi.json
 > Which API: build on the Current API, whose pages live under https://docs.whop.com/api-reference/ (start at https://docs.whop.com/api-reference/overview.md). Pages under /api-reference/legacy/ are the Legacy API. Use one only when https://docs.whop.com/api-reference/stability.md lists the resource as Legacy-only.
 
-# Save Payment Methods
+# Save a Card and Charge It Later
 
 > Save a customer's card in setup mode with payment elements or a hosted checkout, or during checkout, then charge the saved method later off session.
 
@@ -705,6 +705,6 @@ puts "Payment: #{payment.id} #{payment.status}"
 
 ## Related topics
 
-- [Accept Payments](https://docs.whop.com/developer/guides/accept-payments.md)
-- [Build a Checkout with Payment Elements](https://docs.whop.com/developer/guides/payment-elements.md)
-- [Payments Overview](https://docs.whop.com/developer/payments/overview.md)
+- [Sandbox and Production](https://docs.whop.com/developer/guides/sandbox.md)
+- [Add Funds to Your Balance](https://docs.whop.com/developer/platforms/add-funds-to-your-balance.md)
+- [Save CPA Projections](https://docs.whop.com/api-reference/partners/save-cpa-projections.md)

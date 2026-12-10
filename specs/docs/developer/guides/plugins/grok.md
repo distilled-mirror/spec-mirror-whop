@@ -97,5 +97,5 @@ reversible — then it stops and waits.
 ## Related topics
 
 - [Whop Plugin for Claude Code](https://docs.whop.com/developer/guides/plugins/claude-code.md)
-- [AI Tools for Building on Whop](https://docs.whop.com/developer/ai/overview.md)
-- [Build a Website with the CLI](https://docs.whop.com/developer/websites/quickstart.md)
+- [Build with Your Coding Agent](https://docs.whop.com/developer/ai/overview.md)
+- [Connect the Whop MCP Server](https://docs.whop.com/developer/guides/ai_and_mcp.md)

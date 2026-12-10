@@ -26,5 +26,5 @@
 ## Related topics
 
 - [Partner Referral Requests API](https://docs.whop.com/api-reference/partner-referral-requests/partner-referral-request.md)
-- [API Versions](https://docs.whop.com/developer/api/versioning.md)
-- [Create a Partner Referral Request](https://docs.whop.com/api-reference/partner-referral-requests/create-a-partner-referral-request.md)
+- [Versioning](https://docs.whop.com/developer/api/versioning.md)
+- [Retrieve a Partner Referral Request](https://docs.whop.com/api-reference/partner-referral-requests/retrieve-a-partner-referral-request.md)

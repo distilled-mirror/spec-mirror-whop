@@ -26,5 +26,5 @@
 ## Related topics
 
 - [Disputes API](https://docs.whop.com/api-reference/disputes/dispute.md)
-- [Refunds and Disputes](https://docs.whop.com/developer/guides/refunds-and-disputes.md)
 - [Update Dispute](https://docs.whop.com/api-reference/disputes/update-dispute.md)
+- [Handle Refunds and Disputes](https://docs.whop.com/developer/guides/refunds-and-disputes.md)

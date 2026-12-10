@@ -40,4 +40,4 @@ Required permissions:
 
 - [Payment Succeeded (Legacy API)](https://docs.whop.com/api-reference/legacy/payments/payment-succeeded.md)
 - [Accept Payments](https://docs.whop.com/developer/guides/accept-payments.md)
-- [Save Payment Methods](https://docs.whop.com/developer/guides/save-payment-methods.md)
+- [Accept Tap to Pay Payments](https://docs.whop.com/tap-to-pay/accept-payments.md)
