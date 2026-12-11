@@ -1,3 +1,11 @@
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.whop.com/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
 > ## Documentation Index
 > Fetch the complete documentation index at: https://docs.whop.com/llms.txt
 > Use this file to discover all available pages before exploring further.
@@ -471,4 +479,4 @@ The user an attribution request was sent to. Deprecated: requests to a user have
 
 - [Retrieve a Partner Referral Request](https://docs.whop.com/api-reference/partner-referral-requests/retrieve-a-partner-referral-request.md)
 - [List Partner Referral Requests](https://docs.whop.com/api-reference/partner-referral-requests/list-partner-referral-requests.md)
-- [Create a Partner Referral Request](https://docs.whop.com/api-reference/partner-referral-requests/create-a-partner-referral-request.md)
+- [Update a Partner Referral Request](https://docs.whop.com/api-reference/partner-referral-requests/update-a-partner-referral-request.md)

@@ -1,3 +1,11 @@
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.whop.com/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
 > ## Documentation Index
 > Fetch the complete documentation index at: https://docs.whop.com/llms.txt
 > Use this file to discover all available pages before exploring further.
@@ -48,6 +56,7 @@
 
 * After `readiness()` is `.active`, you call `prepare()` when the app starts. You also call it each time that the app comes back to the foreground.
 * On each device, an administrator accepts the Apple terms during `prepare()`, before the first sale.
+* Immediately after an administrator accepts the terms, you show the Apple guide with `TapToPay.presentContent()`. Sellers can also open it later, for example from your settings.
 * You disable the charge button while `isBusy` is `true`.
 * The seller can cancel while `phase` is `.waitingForCard`.
 * You show a clear message for each `TapToPayError` code. You record `code`, `underlyingCode`, and `paymentID`.

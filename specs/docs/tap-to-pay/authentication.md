@@ -1,3 +1,11 @@
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.whop.com/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
 > ## Documentation Index
 > Fetch the complete documentation index at: https://docs.whop.com/llms.txt
 > Use this file to discover all available pages before exploring further.
@@ -207,4 +215,4 @@ Each environment rejects tokens from the other environment. `TapToPayEnvironment
 
 - [Tap to Pay SDK Reference](https://docs.whop.com/tap-to-pay/reference.md)
 - [Accept Tap to Pay Payments](https://docs.whop.com/tap-to-pay/accept-payments.md)
-- [Handle Tap to Pay Errors](https://docs.whop.com/tap-to-pay/errors.md)
+- [Tap to Pay Troubleshooting and FAQ](https://docs.whop.com/tap-to-pay/troubleshooting.md)

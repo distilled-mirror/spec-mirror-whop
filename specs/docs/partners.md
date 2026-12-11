@@ -1,3 +1,11 @@
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.whop.com/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
 > ## Documentation Index
 > Fetch the complete documentation index at: https://docs.whop.com/llms.txt
 > Use this file to discover all available pages before exploring further.
@@ -49,7 +57,7 @@ After signup, check the referred user, the business owner, and the referral rela
 
 If the business already has a Whop account, use post-onboarding attribution: add its business ID or link in your partners dashboard, and the owner accepts the request in their business settings. Creating another account or using a different link doesn't change who it's attributed to.
 
-Requests only work for businesses created in the last 120 days. You can't request a business older than that.
+Requests for a business that has made sales only work in its first 120 days. You can request a business with no sales yet at any age.
 
 For step-by-step referral links and invitations, see [Refer a business](https://docs.whop.com/refer-businesses-to-whop.md).
 

@@ -1,3 +1,11 @@
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.whop.com/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
 > ## Documentation Index
 > Fetch the complete documentation index at: https://docs.whop.com/llms.txt
 > Use this file to discover all available pages before exploring further.
@@ -51,6 +59,7 @@ struct PaymentScreen: View {
                     if case let .updatingReader(progress) = tapToPay.phase {
                         ProgressView(value: progress)
                     }
+                    Button("How to tap") { Task { try? await TapToPay.presentContent() } }
                 }
 
                 Section("Charge") {
@@ -144,7 +153,9 @@ struct PaymentScreen: View {
     private func prepare() async {
         guard readiness == .active, tapToPay.isSupported, !tapToPay.isBusy else { return }
         do throws(TapToPayError) {
+            let acceptedTerms = try await tapToPay.hasAcceptedTerms()
             try await tapToPay.prepare()
+            if !acceptedTerms { try await TapToPay.presentContent() }
         } catch {
             message = Self.text(for: error)
         }
@@ -218,7 +229,7 @@ The screen creates its `TapToPay` one time, in `@State`. Thus, the reader connec
 
 **3. Prepare at launch and on return**
 
-When the account is `.active`, `prepare()` connects the reader. It runs again each time that the app comes back to the foreground.
+When the account is `.active`, `prepare()` connects the reader. It runs again each time that the app comes back to the foreground. If `hasAcceptedTerms()` was `false` before, the merchant accepted the Apple terms during `prepare()`. Then the screen shows the Apple guide. The **How to tap** button shows it again.
 
 **4. Status from phase**
 

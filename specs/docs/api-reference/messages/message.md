@@ -1,3 +1,11 @@
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.whop.com/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
 > ## Documentation Index
 > Fetch the complete documentation index at: https://docs.whop.com/llms.txt
 > Use this file to discover all available pages before exploring further.
@@ -759,4 +767,4 @@ Experience view count. `null` for DM-backed channels.
 
 - [Message (Legacy API)](https://docs.whop.com/api-reference/legacy/messages/message.md)
 - [Delete Message (Legacy API)](https://docs.whop.com/api-reference/legacy/messages/delete-message.md)
-- [Create Message (Legacy API)](https://docs.whop.com/api-reference/legacy/messages/create-message.md)
+- [Update Message (Legacy API)](https://docs.whop.com/api-reference/legacy/messages/update-message.md)

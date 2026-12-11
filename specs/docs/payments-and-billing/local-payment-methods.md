@@ -1,3 +1,11 @@
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.whop.com/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
 > ## Documentation Index
 > Fetch the complete documentation index at: https://docs.whop.com/llms.txt
 > Use this file to discover all available pages before exploring further.
@@ -164,7 +172,7 @@ ACH (Automated Clearing House) is the main US bank-to-bank transfer network. Cus
 * **Minimum–maximum amount:** \$0.50-\$1M
 * **Fees:** 1.5% (capped at \$5)
 * **Payment support:** One-time and recurring subscriptions
-* **Settlement:** 4 business days from payment creation (Stripe). Eligible US merchants can get 2 business days. Then normal payout to your bank.
+* **Settlement:** 4 business days from payment creation. Eligible US merchants can get 2 business days. Then normal payout to your bank.
 * **Refunds:** Yes. Full and partial refunds supported. Whop processes refunds from your balance. Timing to the customer's account depends on their bank (often 5–10 business days).
 * **Disputes:** Yes, but decisions are final. NACHA permits only 3 reasons. The customer can claim they never authorized the payment or revoked authorization. They can also claim the payment occurred earlier than authorized or the amount differed from the authorized amount. You can't appeal. A successful dispute invalidates the mandate. A second dispute on the same account can trigger an account block.
 
@@ -193,7 +201,7 @@ iDEAL is the most widely used online banking payment method in the Netherlands a
 * **Where it shows:** Only in the checkout that opens from your Whop store page or product page. iDEAL doesn't appear on direct checkout links (`whop.com/checkout/...`) or in embedded checkouts, even when you've turned it on and priced in EUR.
 * **Settlement:** Instant bank-to-bank transfer. The standard country payout follows (e.g. Netherlands 3 business days after settlement).
 * **Refunds:** Yes. Full and partial. Often 5–10 business days to customer.
-* **Disputes:** Yes. Customers can dispute through their bank. The PSP supports iDEAL disputes. The customer's bank decides the outcome.
+* **Disputes:** Yes. Customers can dispute through their bank. The customer's bank decides the outcome.
 
 #### 4. Bancontact
 
@@ -217,7 +225,7 @@ SEPA Direct Debit lets EU customers pay from their bank account over European ba
 * **Minimum–maximum amount:** €0.50 – €100k
 * **Fees:** 1% + \$0.30
 * **Payment support:** One-time and recurring subscriptions
-* **Settlement:** 6 business days (Stripe: T+6 from payment creation). Longer than cards because of SEPA scheme and return risk.
+* **Settlement:** 6 business days from payment creation. Longer than cards because of SEPA scheme and return risk.
 * **Refunds:** Yes. Standard full and partial SEPA refunds often reach the customer in 3–4 business days.
 * **Disputes:** Yes. Strong consumer protection lets the customer get a refund "no questions asked" within 8 weeks. From 8 weeks to 13 months, they can get a refund only if they didn't authorize the transaction. You can reverse a debit within 5 business days.
 
@@ -258,7 +266,7 @@ Cash App Pay is a US mobile wallet that lets customers pay instantly from their 
 * **Minimum–maximum amount:** \$0.50 – \$1M
 * **Fees:** 2.7% + \$0.30
 * **Payment support:** One-time and recurring subscriptions
-* **Settlement:** Daily batch (ACH) to the PSP, with a configurable cutoff (e.g. 23:00 UTC). Net of refunds and disputes. Then normal payout to you.
+* **Settlement:** Daily. Net of refunds and disputes. Then normal payout to you.
 * **Refunds:** Yes. You can issue full and partial refunds for a long time (e.g. up to 7 years per Cash App). The refund returns to the customer's Cash App balance, linked card, or bank account.
 * **Disputes:** Yes. Customers can dispute (fraud, duplicate charge, refund not received, etc.). Settlement and reconciliation records reflect disputes as adjustments.
 

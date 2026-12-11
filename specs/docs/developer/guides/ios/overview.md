@@ -1,3 +1,11 @@
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.whop.com/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
 > ## Documentation Index
 > Fetch the complete documentation index at: https://docs.whop.com/llms.txt
 > Use this file to discover all available pages before exploring further.
@@ -134,6 +142,6 @@ Display variants and handle purchases. The SDK automatically uses Whop checkout 
 
 ## Related topics
 
-- [Install the Whop iOS SDKs](https://docs.whop.com/developer/guides/ios/installation.md)
 - [Iframe SDK](https://docs.whop.com/developer/guides/iframe.md)
 - [Build Whop Apps with React Native](https://docs.whop.com/developer/guides/react-native.md)
+- [iOS Checkout SDK Reference](https://docs.whop.com/developer/guides/ios/checkout-reference.md)

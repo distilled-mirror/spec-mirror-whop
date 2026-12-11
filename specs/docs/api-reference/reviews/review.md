@@ -1,3 +1,11 @@
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.whop.com/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
 > ## Documentation Index
 > Fetch the complete documentation index at: https://docs.whop.com/llms.txt
 > Use this file to discover all available pages before exploring further.
@@ -94,6 +102,10 @@ unknown.
 Whether the reviewer paid for the product. Null if the payment status is
 unknown.
 
+**pinned** `boolean` *required*
+
+Whether the account pinned this review to its store page.
+
 **product** `object` *required*
 
 The product that this review was written for.
@@ -167,6 +179,7 @@ The user account of the person who wrote this review.
 	"stars": 5,
 	"status": "published",
 	"paid_for_product": true,
+	"pinned": false,
 	"created_at": "2026-09-20T18:02:00.000Z",
 	"updated_at": "2026-09-20T18:02:00.000Z",
 	"published_at": "2026-09-20T18:02:00.000Z",

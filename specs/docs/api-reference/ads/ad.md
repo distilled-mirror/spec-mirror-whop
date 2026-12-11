@@ -1,3 +1,11 @@
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.whop.com/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
 > ## Documentation Index
 > Fetch the complete documentation index at: https://docs.whop.com/llms.txt
 > Use this file to discover all available pages before exploring further.
@@ -29,6 +37,8 @@ Use the Ads API to list ads for an account, create ads inside ad groups, retriev
 | [Retrieve an Ad](https://docs.whop.com/api-reference/ads/retrieve-an-ad.md) | GET `/ads/{id}` |
 | [Create an Ad](https://docs.whop.com/api-reference/ads/create-an-ad.md) | POST `/ads` |
 | [Appeal an Ad](https://docs.whop.com/api-reference/ads/appeal-an-ad.md) | POST `/ads/{id}/appeal` |
+| [Approve an Ad](https://docs.whop.com/api-reference/ads/approve-an-ad.md) | POST `/ads/{id}/approve` |
+| [Decline an Ad](https://docs.whop.com/api-reference/ads/decline-an-ad.md) | POST `/ads/{id}/decline` |
 | [Duplicate an Ad](https://docs.whop.com/api-reference/ads/duplicate-an-ad.md) | POST `/ads/{id}/duplicate` |
 | [Pause an Ad](https://docs.whop.com/api-reference/ads/pause-an-ad.md) | POST `/ads/{id}/pause` |
 | [Unpause an Ad](https://docs.whop.com/api-reference/ads/unpause-an-ad.md) | POST `/ads/{id}/unpause` |
@@ -285,11 +295,22 @@ Conversion value attributed to each custom event, keyed by event name like
 custom\_event\_counts. Sums the value passed to whop.track, normalized to USD;
 events fired without a value contribute 0.
 
+**decline\_note** `string | null` *required*
+
+The business's note on why it declined the ad. `null` unless `status` is
+`declined`, and when `decline_reason` is `expired`.
+
+**decline\_reason** `string | null` *required*
+
+Why the business declined the ad. `expired` means the business did not decide within 7 days. `null` unless `status` is `declined`.
+
+Available options: `off_brand`, `wrong_offer`, `misleading`, `low_quality`, `other`, `expired`
+
 **delivery\_status** `string` *required*
 
 Whether the ad is delivering right now, and if not, why. When several states apply at once, the highest-precedence one is returned.
 
-Available options: `rejected`, `in_review`, `draft`, `paused`, `processing`, `revise_content`, `issues`, `scheduled`, `completed`, `off_schedule`, `learning`, `active`
+Available options: `rejected`, `in_review`, `draft`, `paused`, `processing`, `revise_content`, `issues`, `scheduled`, `completed`, `off_schedule`, `learning`, `active`, `pending_approval`, `declined`
 
 **descriptions** `object[]` *required*
 
@@ -401,6 +422,120 @@ Whop pixel-attributed purchases, last-click.
 
 The number of unique people who saw this.
 
+**reference\_files** `object[]` *required*
+
+Files that give context for the ad, such as a brief, product photos, or brand guidelines, in the order they were sent. They are never shown in the ad.
+
+> [accordion] Properties
+>
+> **id** `string` *required*
+>
+> The file's ID, prefixed `file_`.
+>
+> **blurhash** `string | null` *required*
+>
+> BlurHash placeholder for an image or video. Null when unavailable or removed
+> by moderation.
+>
+> **content\_type** `string | null` *required*
+>
+> The original file's MIME type, for example `application/pdf`. It is kept when
+> moderation removes the file.
+>
+> **created\_at** `string` *required*
+>
+> When the file was created, as an ISO 8601 timestamp.
+>
+> **duration\_seconds** `number | null` *required*
+>
+> Audio or video duration in seconds. Null when unavailable or removed by
+> moderation.
+>
+> **filename** `string | null` *required*
+>
+> The original filename, including its extension.
+>
+> **height** `integer | null` *required*
+>
+> Image or video height in pixels. Null when unavailable or removed by
+> moderation.
+>
+> **multipart\_chunk\_size** `integer | null`
+>
+> The byte size each part (except the last) must be. Present only on create, and
+> only for multipart uploads.
+>
+> **multipart\_upload\_id** `string | null`
+>
+> The ID of the multipart upload, passed back to `complete`. Present only on
+> create, and only for multipart uploads.
+>
+> **multipart\_upload\_urls** `object[] | null`
+>
+> The presigned URL for each part. Present only on create, and only for multipart uploads.
+>
+> > [accordion] Properties
+> >
+> > **part\_number** `integer` *required*
+> >
+> > The 1-based index of this part within the multipart upload.
+> >
+> > **url** `string` *required*
+> >
+> > The presigned URL to PUT this part's bytes to.
+>
+> **object** `string` *required*
+>
+> The type of this object, always `file`.
+>
+> **optimized\_url** `string | null` *required*
+>
+> URL to the optimized file. `null` when no optimized version is available.
+>
+> **removed\_by\_moderation** `boolean` *required*
+>
+> Whether moderation removed the file. When `true`, `url` serves a replacement
+> image. `filename`, `size` and `content_type` still describe the original file.
+>
+> **size** `integer | null` *required*
+>
+> The file size in bytes. `null` until the upload has finished.
+>
+> **upload\_headers** `object`
+>
+> Headers to send with the upload PUT. Present only on create.
+>
+> **upload\_status** `string` *required*
+>
+> Where the file is in its upload lifecycle.
+>
+> Available options: `pending`, `processing`, `ready`, `failed`
+>
+> **upload\_url** `string | null`
+>
+> Presigned URL to PUT the file's bytes to. Present only on create, and only for
+> single-part uploads.
+>
+> **url** `string | null` *required*
+>
+> A URL to download the file. Public files get a permanent CDN URL, and private
+> files get a signed URL that expires. `null` until the upload has finished.
+> When moderation removes the file, a replacement image URL.
+>
+> **visibility** `string` *required*
+>
+> `public` files are served from an unsigned CDN URL. `private` files are served from a signed URL that expires.
+>
+> Available options: `public`, `private`
+>
+> **waveform\_url** `string | null` *required*
+>
+> Audio waveform URL. Null when unavailable or removed by moderation.
+>
+> **width** `integer | null` *required*
+>
+> Image or video width in pixels. Null when unavailable or removed by moderation.
+
 **result\_event** `string | null` *required*
 
 The Whop pixel event whose attributed count represents results. It's the optimization goal, or the highest-volume attributed event for a campaign that budgets per ad group. `impressions` counts reported impressions. `null` when the goal isn't a Whop-attributed event.
@@ -443,9 +578,9 @@ The ISO 4217 currency code of all monetary metrics.
 
 **status** `string` *required*
 
-Whether the ad is enabled. `active` and `paused` are set by you; `in_review` and `rejected` come from ad review.
+Whether the ad is enabled. `active` and `paused` are set by you. `in_review` and `rejected` come from ad review. An ad that another user adds to the campaign starts as `pending_approval`. It becomes `active` when the business approves it. It becomes `declined` when the business declines it.
 
-Available options: `active`, `paused`, `in_review`, `rejected`
+Available options: `active`, `paused`, `in_review`, `rejected`, `pending_approval`, `declined`
 
 **submitted\_application\_value** `number` *required*
 
@@ -559,6 +694,8 @@ Whop pixel-attributed view-content events, last-click.
 		"QualifiedCall": 1500,
 		"BookedDemo": 0
 	},
+	"decline_note": null,
+	"decline_reason": null,
 	"delivery_status": "issues",
 	"descriptions": [
 		{
@@ -596,6 +733,26 @@ Whop pixel-attributed view-content events, last-click.
 	"purchase_value": 1820,
 	"purchases": 6,
 	"reach": 5000,
+	"reference_files": [
+		{
+			"id": "file_xxxxxxxxxxxxxx",
+			"object": "file",
+			"filename": "brief.pdf",
+			"content_type": "application/pdf",
+			"size": 248310,
+			"width": null,
+			"height": null,
+			"blurhash": null,
+			"duration_seconds": null,
+			"waveform_url": null,
+			"visibility": "private",
+			"upload_status": "ready",
+			"url": "https://whop-assets-example.s3.amazonaws.com/uploads/2026-09-15/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx/brief.pdf",
+			"optimized_url": null,
+			"created_at": "2026-09-15T14:30:00.000Z",
+			"removed_by_moderation": false
+		}
+	],
 	"result_event": "purchase",
 	"result_event_name": null,
 	"results": 6,

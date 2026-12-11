@@ -1,3 +1,11 @@
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.whop.com/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
 > ## Documentation Index
 > Fetch the complete documentation index at: https://docs.whop.com/llms.txt
 > Use this file to discover all available pages before exploring further.
@@ -27,4 +35,4 @@
 
 - [Team Members API](https://docs.whop.com/api-reference/team-members/team-member.md)
 - [Retrieve Team Member](https://docs.whop.com/api-reference/team-members/retrieve-team-member.md)
-- [Update Team Member](https://docs.whop.com/api-reference/team-members/update-team-member.md)
+- [List Team Members](https://docs.whop.com/api-reference/team-members/list-team-members.md)

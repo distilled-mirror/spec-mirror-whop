@@ -1,3 +1,11 @@
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.whop.com/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
 > ## Documentation Index
 > Fetch the complete documentation index at: https://docs.whop.com/llms.txt
 > Use this file to discover all available pages before exploring further.
@@ -179,7 +187,7 @@ Who visits, what converts, and how an account is performing.
 | [Stats](https://docs.whop.com/api-reference/stats/stats) | Aggregated financial, audience, and traffic reporting. |
 | [People](https://docs.whop.com/api-reference/people/person) | Visitors and customers of an account, with identity, purchase, and traffic profiles. |
 | [Events](https://docs.whop.com/api-reference/events/event) | Conversion and engagement events tracked for attribution. |
-| [Exports](https://docs.whop.com/api-reference/exports/export) | Asynchronous CSV dumps of an account's dashboard data. |
+| [Exports](https://docs.whop.com/api-reference/exports/export) | Asynchronous CSV and PDF exports of an account's data. |
 | [Recommended Actions](https://docs.whop.com/api-reference/recommended-actions/recommended-action) | Changes Whop recommends for an account, which its owner runs or dismisses. |
 
 ### Communication
@@ -195,7 +203,7 @@ Channels, the messages exchanged within them, livestreams, the notifications use
 | [Notifications](https://docs.whop.com/api-reference/notifications/notification) | The user's notification feed: unread badges, mark-read, app sends, and the topic catalog. |
 | [Email Addresses](https://docs.whop.com/api-reference/email-addresses/email-address) | Mailboxes on an account's domains, for sending and receiving email. |
 | [Automations](https://docs.whop.com/api-reference/automations/automation) | Workflows that a webhook event or a trigger request starts for each member, running timed steps that message them. |
-| [Automation Steps](https://docs.whop.com/api-reference/automation-steps/automation-step) | The wait, email and message steps of an automation's versions. |
+| [Automation Steps](https://docs.whop.com/api-reference/automation-steps/automation-step) | The wait, email, message and branch steps of an automation's versions. |
 | [Automation Enrollments](https://docs.whop.com/api-reference/automation-enrollments/automation-enrollment) | The members going through an automation, and the step each one is waiting on. |
 
 ### Partners

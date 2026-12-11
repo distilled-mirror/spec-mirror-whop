@@ -1,3 +1,11 @@
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.whop.com/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
 > ## Documentation Index
 > Fetch the complete documentation index at: https://docs.whop.com/llms.txt
 > Use this file to discover all available pages before exploring further.
@@ -15,7 +23,7 @@
 
 # Preview Automation Step
 
-> Runs an `email` or `message` step's code for one member, as if they had reached it, and returns what it would send. Nothing is sent. The step's code reads the account with every account-level `:read` permission that both the admin role and Whop AI hold except `payout:account:read`, so previewing, like setting `source_code`, needs `automation:write` and every one of those permissions. OAuth apps can't be granted all of them, so they can't preview or set step code.
+> Runs an `email`, `message` or `logic_branch` step's code for one member, as if they had reached it. Returns what it would send, or the branch it would take. Nothing is sent. The step's code reads the account with every account-level `:read` permission that both the admin role and Whop AI hold, except `payout:account:read`. So previewing, like setting `source_code`, needs `automation:write` and every one of those permissions. OAuth apps can't be granted all of them, so they can't preview or set step code.
 
 
 
@@ -27,4 +35,4 @@
 
 - [Automation Steps API](https://docs.whop.com/api-reference/automation-steps/automation-step.md)
 - [List Automation Steps](https://docs.whop.com/api-reference/automation-steps/list-automation-steps.md)
-- [Create Automation Step](https://docs.whop.com/api-reference/automation-steps/create-automation-step.md)
+- [Delete Automation Step](https://docs.whop.com/api-reference/automation-steps/delete-automation-step.md)

@@ -1,3 +1,11 @@
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.whop.com/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
 > ## Documentation Index
 > Fetch the complete documentation index at: https://docs.whop.com/llms.txt
 > Use this file to discover all available pages before exploring further.
@@ -469,6 +477,14 @@ Manage authentication.
 `login` · `logout` · `status` for the active identity · `list` · `switch` · `account`, plus the top-level aliases `whop login` and `whop logout`
 
 The CLI saves credentials in `~/.config/whop/credentials.json`, encrypted with a key bound to the machine. MCP clients can't run these commands.
+
+An OAuth login asks for a default list of scopes. To ask for a different list, repeat `--add-scope` or `--remove-scope` on `whop login` or `whop auth login`:
+
+```bash theme={null}
+whop login --method oauth --add-scope referral:basic:read --remove-scope payout:withdraw_funds
+```
+
+The login fails with `invalid_scope` when Whop doesn't offer an added scope to OAuth apps. A profile keeps the scopes of its login until you log in again. An API key has its own fixed scopes, so the two flags don't apply to an API-key login.
 
 ## Integrations
 

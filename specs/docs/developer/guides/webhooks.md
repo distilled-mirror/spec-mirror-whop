@@ -1,3 +1,11 @@
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.whop.com/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
 > ## Documentation Index
 > Fetch the complete documentation index at: https://docs.whop.com/llms.txt
 > Use this file to discover all available pages before exploring further.
@@ -21,7 +29,7 @@ A webhook is a `POST` request that Whop sends to your server when an event occur
 
 > [!TIP]
 >
-> Whop webhooks use the [Standard Webhooks](https://github.com/standard-webhooks/standard-webhooks) specification. The Whop SDKs verify the signature and parse the event in one call. For Go, use **Verify without an SDK** at the bottom of this page.
+> Whop webhooks use the [Standard Webhooks](https://github.com/standard-webhooks/standard-webhooks) specification. The Whop SDKs verify the signature and parse the event in one call. For Go and other languages, follow [Verify without an SDK](#verify-without-an-sdk).
 
 ## What a webhook looks like
 
@@ -199,11 +207,23 @@ The helper returns the parsed body, not a typed event object: a plain object in 
 >
 > Do only the necessary work before you respond: verify the event, put the work in a queue, and return `200`. The TypeScript example uses `waitUntil` from `@vercel/functions`. On other runtimes, use the background-task function of your framework or a job queue.
 
-> [accordion] Verify without an SDK
+### Verify without an SDK
+
+Whop signs the string `{webhook-id}.{webhook-timestamp}.{raw body}` with HMAC-SHA256. The key is the UTF-8 bytes of your whole `ws_...` secret, prefix included. Don't base64-decode it. The `webhook-signature` header contains the result in base64: `v1,<signature>`.
+
+To verify a request: compute the HMAC over the raw request body, encode the result in base64, and compare it to the value after `v1,` with a constant-time comparison. Reject a request if its `webhook-timestamp` is more than 5 minutes from the current time. This prevents replay attacks. The SDK verifiers apply this limit automatically.
+
+> [!WARNING]
 >
-> Whop signs the string `{webhook-id}.{webhook-timestamp}.{raw body}` with HMAC-SHA256. The key is your `ws_...` secret. The `webhook-signature` header contains the result in base64: `v1,<signature>`.
->
-> To verify a request: compute the HMAC over the raw request body, encode the result in base64, and compare it to the header value with a constant-time comparison. Reject a request if its `webhook-timestamp` is more than 5 minutes from the current time. This prevents replay attacks. The SDK verifiers apply this limit automatically.
+> Standard Webhooks libraries expect a `whsec_` secret and base64-decode their key. Whop's `ws_` secret isn't encoded, so pass such a library the base64 encoding of the whole `ws_` string. Otherwise every signature check fails.
+
+Check your code with this example. With the secret `ws_0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef`, `webhook-id` `msg_bQPHmO2eBnHYtWWuxAN9K3Xd`, `webhook-timestamp` `1786381404` and this raw body:
+
+```json theme={null}
+{"id":"msg_bQPHmO2eBnHYtWWuxAN9K3Xd","type":"payment.succeeded","api_version":"v1"}
+```
+
+the `webhook-signature` header is `v1,046B11XXOpx7zrQSTM+XYW8FwYZ+NqHCuvMDAF5Wr/A=`. The timestamp is in the past, so turn off your 5-minute check while you test with it.
 
 ## Test your endpoint
 
@@ -241,7 +261,7 @@ Event names have the format `resource.action`. Each event in the table links to 
 
 | Resource | Events |
 | - | - |
-| Accounts | [`account.updated`](https://docs.whop.com/api-reference/accounts/account-updated) |
+| Accounts | [`account.deleted`](https://docs.whop.com/api-reference/accounts/account-deleted), [`account.updated`](https://docs.whop.com/api-reference/accounts/account-updated) |
 | Ad Campaigns | [`ad_campaign.payment_failed`](https://docs.whop.com/api-reference/ad-campaigns/ad-campaign-payment-failed), [`ad_campaign.updated`](https://docs.whop.com/api-reference/ad-campaigns/ad-campaign-updated) |
 | Ad Groups | [`ad_group.updated`](https://docs.whop.com/api-reference/ad-groups/ad-group-updated) |
 | Ads | [`ad.updated`](https://docs.whop.com/api-reference/ads/ad-updated) |

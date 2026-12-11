@@ -1,3 +1,11 @@
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.whop.com/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
 > ## Documentation Index
 > Fetch the complete documentation index at: https://docs.whop.com/llms.txt
 > Use this file to discover all available pages before exploring further.
@@ -112,7 +120,7 @@ What the action does, written for the account owner.
 
 What kind of change the action makes. New values can be added, so skip an action whose type you do not know.
 
-Available options: `create_message_automation`, `create_email_automation`, `improve_landing_page`, `fix_broken_website`, `create_website`, `optimize_checkout`, `add_payment_method`, `make_checkout_onbrand`, `create_and_launch_ad_campaign`
+Available options: `create_message_automation`, `create_email_automation`, `send_message_blast`, `send_email_blast`, `optimize_message_automation`, `optimize_email_automation`, `improve_landing_page`, `fix_broken_website`, `improve_seo`, `create_website`, `add_seasonal_campaign`, `add_order_bump`, `add_lead_capture`, `optimize_checkout`, `add_payment_method`, `make_checkout_onbrand`, `create_and_launch_ad_campaign`
 
 **updated\_at** `string` *required*
 

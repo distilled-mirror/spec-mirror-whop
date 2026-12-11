@@ -1,3 +1,11 @@
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.whop.com/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
 > ## Documentation Index
 > Fetch the complete documentation index at: https://docs.whop.com/llms.txt
 > Use this file to discover all available pages before exploring further.
@@ -153,6 +161,11 @@ Account ID, prefixed `biz_`.
 
 Lifetime charged ad spend for the account, in USD. Computed only on `list` for
 callers with `stats:read` on the account, and `null` otherwise.
+
+**average\_review\_rating** `number` *required*
+
+Average star rating across this account's published reviews, from `1.0` to
+`5.0`. Returns `0.0` when the account has no published reviews.
 
 **balances** `object[]` *required*
 
@@ -873,9 +886,9 @@ Account logo image URL.
 
 **merchant\_of\_record** `string | null` *required*
 
-The merchant of record for the account's payments. `whop` means Whop is the merchant of record and the account can switch. `null` means Whop is the merchant of record and the account cannot switch. `pending` means the account switched and waits for approval. Checkout takes no payments until then. `required_actions` lists what the account must answer, or says that it was not approved. `account` means the account is the merchant of record. Switch with `merchant_of_record` on `PATCH /accounts/\{id}/preferences`. Whop sends `account.updated` when this value changes.
+The merchant of record for the account's payments. `whop` means Whop is the merchant of record and the account can switch. `null` means Whop is the merchant of record and the account cannot switch. `pending` means the account switched and waits for approval. Checkout takes no payments until then. `required_actions` lists what the account must answer, or says that it was not approved. `rejected` means the payment provider declined the account. Checkout takes no payments. Contact support. `account` means the account is the merchant of record. Switch with `merchant_of_record` on `PATCH /accounts/\{id}/preferences`. Whop sends `account.updated` when this value changes.
 
-Available options: `whop`, `pending`, `account`
+Available options: `whop`, `pending`, `rejected`, `account`
 
 **metadata** `object` *required*
 
@@ -1360,6 +1373,10 @@ The account's privacy policy document, or `null` if they have not published one.
 
 Default tax code for the account's products. `null` when the account has no
 default tax code.
+
+**published\_reviews\_count** `integer` *required*
+
+Published customer reviews across this account's products.
 
 **recommended\_actions** `object[] | null` *required*
 
@@ -1916,7 +1933,20 @@ Account tax/VAT registrations. Empty when none are set.
 >
 > **tax\_id\_value** `string` *required*
 >
-> Tax ID value, for example `DE123456789`. See the [tax IDs guide](https://docs.whop.com/developer/guides/tax-ids.md).
+> Tax ID value, for example `DE123456789`. See the [tax IDs
+> guide](https://docs.whop.com/developer/guides/tax-ids.md).
+>
+> **validation** `object` *required*
+>
+> > [accordion] Properties
+> >
+> > **reason** `string | null` *required*
+> >
+> > Available options: `invalid_format`
+> >
+> > **status** `string` *required*
+> >
+> > Available options: `unverified`, `checking`, `verified`, `needs_correction`
 
 **tax\_remitted\_by** `string | null` *required*
 
@@ -3177,6 +3207,8 @@ turns Whop Partner mode on by sending `whop_partner_enabled: true` on update.
 		"profile_variant": "business",
 		"whop_affiliate_link": true
 	},
+	"published_reviews_count": 48,
+	"average_review_rating": 4.8,
 	"target_audience": "Owners of new and enthusiast vehicles in Austin, TX",
 	"tax_collection_enabled_states": ["CA", "NY"],
 	"tax_remitted_by": "whop",
@@ -3199,7 +3231,11 @@ turns Whop Partner mode on by sending `whop_partner_enabled: true` on update.
 		{
 			"id": "taxid_marcuswebb123",
 			"tax_id_type": "us_ein",
-			"tax_id_value": "12-3456789"
+			"tax_id_value": "12-3456789",
+			"validation": {
+				"status": "unverified",
+				"reason": null
+			}
 		}
 	],
 	"title": "Shine Time Auto Detailing",

@@ -1,3 +1,11 @@
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.whop.com/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
 > ## Documentation Index
 > Fetch the complete documentation index at: https://docs.whop.com/llms.txt
 > Use this file to discover all available pages before exploring further.
@@ -28,7 +36,7 @@ A tax ID is the registration number a tax authority issues to a business. You se
 | **Field** | `tax_identifiers` on [Update Account](https://docs.whop.com/api-reference/accounts/update-account.md) | `tax_ids` on [Create Payment Quote](https://docs.whop.com/api-reference/payment-quotes/create-payment-quote.md) |
 | **What it does** | Records where the business is registered for tax. When the business remits its own tax, Whop collects tax outside the US only in countries where the account has a tax ID. US collection follows `tax_collection_enabled_states`. | Prices the purchase as business-to-business where that applies, such as EU reverse charge. |
 | **How many** | One per `tax_id_type`. | One per quote. |
-| **Formatting** | `eu_vat`: spaces, dots, and dashes removed, letters uppercased, and a leading `GR` changed to `EL`. Other types: stored as you send them. | `eu_vat`: spaces, dots, and dashes removed. Whop keeps the letter case and prefix you send. Other types: spaces removed. |
+| **Formatting** | `eu_vat`: spaces, dots, and dashes removed, letters uppercased, and a leading `GR` changed to `EL`. Whop also normalizes Northern Ireland VAT numbers. Other types keep the submitted value after the format check. | `eu_vat`: spaces, dots, and dashes removed. Whop keeps the letter case and prefix you send. Other types: spaces removed. |
 
 ## Add a tax ID to an account
 
@@ -89,6 +97,8 @@ On a payment quote, the message is `tax_ids.value is not a valid eu_vat registra
 
 ## Other tax ID types
 
+When you add or change a seller registration, Whop also checks the structure of other types with a known format. For example, an Albanian TIN has a letter, eight digits, and a final letter. If an edit fails the check, the previous registration stays in place. A number with the expected structure can still fail registry verification.
+
 Every other type keeps the punctuation and letter case from its published format. A Swiss UID stays `CHE-123.456.789`, and a Brazilian CNPJ stays `12.345.678/0001-00`. Send the number the way the tax authority prints it. On a payment quote, spaces are still removed, so `CHE-123.456.789 MWST` becomes `CHE-123.456.789MWST`.
 
 In Canada, a `ca_gst_hst` number counts as registered in every province. A provincial number, such as `ca_qst` or `ca_pst_bc`, counts only in its province, and a `ca_bn` business number on its own doesn't count anywhere.
@@ -104,15 +114,15 @@ These match the examples shown in the Whop dashboard, which uses `eu_vat` for Po
 | Angola | `ao_tin` | `1234567890` |
 | Argentina | `ar_cuit` | `20-12345678-9` |
 | Armenia | `am_tin` | `12345678` |
-| Aruba | `aw_tin` | `1234567` |
+| Aruba | `aw_tin` | `12345678` |
 | Australia | `au_abn` | `12345678901` |
-| Australia | `au_arn` | `12345678901` |
+| Australia | `au_arn` | `123456789012` |
 | Austria | `eu_vat` | `ATU12345678` |
 | Azerbaijan | `az_tin` | `1234567890` |
 | Bahamas | `bs_tin` | `123456789` |
 | Bahrain | `bh_vat` | `123456789012345` |
 | Bangladesh | `bd_bin` | `123456789` |
-| Barbados | `bb_tin` | `1234567890` |
+| Barbados | `bb_tin` | `1000000000001` |
 | Belarus | `by_tin` | `123456789` |
 | Belgium | `eu_vat` | `BE0123456789` |
 | Benin | `bj_ifu` | `1234567890123` |
@@ -122,7 +132,7 @@ These match the examples shown in the Whop dashboard, which uses `eu_vat` for Po
 | Brazil | `br_cpf` | `123.456.789-00` |
 | Bulgaria | `bg_uic` | `123456789` |
 | Bulgaria | `eu_vat` | `BG123456789` |
-| Burkina Faso | `bf_ifu` | `12345678901234` |
+| Burkina Faso | `bf_ifu` | `12345678A` |
 | Cambodia | `kh_tin` | `K001-234567890` |
 | Cameroon | `cm_niu` | `M012345678901A` |
 | Canada | `ca_bn` | `123456789` |
@@ -166,13 +176,13 @@ These match the examples shown in the Whop dashboard, which uses `eu_vat` for Po
 | Ireland | `eu_vat` | `IE1234567A` |
 | Israel | `il_vat` | `123456789` |
 | Italy | `eu_vat` | `IT12345678901` |
-| Japan | `jp_cn` | `1234-56-7890` |
+| Japan | `jp_cn` | `1234567890123` |
 | Japan | `jp_rn` | `12345` |
 | Japan | `jp_trn` | `T1234567890123` |
 | Kazakhstan | `kz_bin` | `123456789012` |
 | Kenya | `ke_pin` | `P000123456A` |
-| Kyrgyzstan | `kg_tin` | `12345678` |
-| Laos | `la_tin` | `1234567890` |
+| Kyrgyzstan | `kg_tin` | `12345678901234` |
+| Laos | `la_tin` | `123456789-000` |
 | Latvia | `eu_vat` | `LV12345678901` |
 | Liechtenstein | `li_uid` | `CHE-123.456.789` |
 | Liechtenstein | `li_vat` | `12345` |
@@ -194,7 +204,7 @@ These match the examples shown in the Whop dashboard, which uses `eu_vat` for Po
 | North Macedonia | `mk_vat` | `MK1234567890123` |
 | Northern Ireland | `eu_vat` | `XI123456789` |
 | Norway | `no_vat` | `123456789MVA` |
-| Norway | `no_voec` | `1234567` |
+| Norway | `no_voec` | `2345678` |
 | Oman | `om_vat` | `OM1234567890` |
 | Peru | `pe_ruc` | `12345678901` |
 | Philippines | `ph_tin` | `123-456-789-000` |
@@ -205,7 +215,7 @@ These match the examples shown in the Whop dashboard, which uses `eu_vat` for Po
 | Russia | `ru_inn` | `1234567890` |
 | Russia | `ru_kpp` | `123456789` |
 | Saudi Arabia | `sa_vat` | `123456789012345` |
-| Senegal | `sn_ninea` | `12345678901` |
+| Senegal | `sn_ninea` | `123456789` |
 | Serbia | `rs_pib` | `123456789` |
 | Singapore | `sg_gst` | `M12345678X` |
 | Singapore | `sg_uen` | `123456789A` |

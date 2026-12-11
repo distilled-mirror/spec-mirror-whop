@@ -1,3 +1,11 @@
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.whop.com/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
 > ## Documentation Index
 > Fetch the complete documentation index at: https://docs.whop.com/llms.txt
 > Use this file to discover all available pages before exploring further.
@@ -49,6 +57,18 @@ When upgrading, review every entry after your current pin through your target ve
 ## Changelog
 
 The TypeScript SDK releases listed below use the API version in that entry by default. Overriding `apiVersionDate` changes the response version, but not the SDK types.
+
+**2026-12-09-3**
+
+Declining an ad requires a note
+
+[Decline an Ad](https://docs.whop.com/api-reference/ads/decline-an-ad.md) requires a `note` that says what to change in the ad. The user who added the ad sees it as `decline_note`. Earlier versions can decline an ad without a note.
+
+**2026-12-09-2**
+
+Ads report when they wait for the business's approval
+
+On [ads](https://docs.whop.com/api-reference/ads/ad), a new ad that another user adds to a campaign waits for the business. Its `status` and `delivery_status` are `pending_approval`. [Approve an Ad](https://docs.whop.com/api-reference/ads/approve-an-ad.md) makes it `active`. [Decline an Ad](https://docs.whop.com/api-reference/ads/decline-an-ad.md) makes it `declined`, and `decline_reason` and `decline_note` say why. Earlier versions return `in_review` for `pending_approval` and `rejected` for `declined`.
 
 **2026-12-09-1**
 

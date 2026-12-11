@@ -1,3 +1,11 @@
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.whop.com/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
 > ## Documentation Index
 > Fetch the complete documentation index at: https://docs.whop.com/llms.txt
 > Use this file to discover all available pages before exploring further.
@@ -115,7 +123,7 @@ When Apple asks for changes, reply on the same email thread. After Apple gives t
 > These items come from the Apple [Human Interface Guidelines for Tap to Pay on iPhone](https://developer.apple.com/design/human-interface-guidelines/tap-to-pay-on-iphone):
 >
 > * Sellers accept the Apple terms for Tap to Pay on iPhone before they serve customers. Only an administrator accepts them. Call [`prepare()`](https://docs.whop.com/tap-to-pay/payment-screen#prepare-the-reader) from a setup or settings screen that an administrator uses. The first connection on a device shows the Apple terms.
-> * Your app teaches sellers how to accept each payment type. It does this immediately after they accept the terms. Sellers can also find it later in a location such as Settings. On iOS 18, the Apple `ProximityReaderDiscovery` API supplies this education.
+> * Your app teaches sellers how to accept each payment type. It does this immediately after they accept the terms. Sellers can also find it later in a location such as Settings. Call [`TapToPay.presentContent()`](https://docs.whop.com/tap-to-pay/payment-screen#show-the-payment-guide) to show it.
 > * Your app prepares Tap to Pay on iPhone when it starts and each time that it comes back to the foreground. Thus, sellers do not wait at checkout. Call `prepare()` at these two times.
 > * The Tap to Pay on iPhone option is always visible at checkout, also during the configuration of the device. A progress indicator shows during the configuration. `phase` shows `.connecting` and `.updatingReader(progress:)` during `prepare()`.
 > * The button text is "Tap to Pay on iPhone," or "Tap to Pay" when there is not much space. If Tap to Pay on iPhone is your only payment method, your Charge or Checkout button can open it. Do not put the Apple logo on the button.

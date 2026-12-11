@@ -1,3 +1,11 @@
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.whop.com/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
 > ## Documentation Index
 > Fetch the complete documentation index at: https://docs.whop.com/llms.txt
 > Use this file to discover all available pages before exploring further.
@@ -132,4 +140,4 @@ Whop doesn't offer identity verification to people in these countries and declin
 
 - [Answer a Verification Request](https://docs.whop.com/developer/verification/rfis.md)
 - [Versioning](https://docs.whop.com/developer/api/versioning.md)
-- [Create Verification](https://docs.whop.com/api-reference/verifications/create-verification.md)
+- [Retrieve Verification](https://docs.whop.com/api-reference/verifications/retrieve-verification.md)

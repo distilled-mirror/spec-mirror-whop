@@ -1,3 +1,11 @@
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.whop.com/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
 > ## Documentation Index
 > Fetch the complete documentation index at: https://docs.whop.com/llms.txt
 > Use this file to discover all available pages before exploring further.
@@ -88,7 +96,7 @@ curl -X PUT "$UPLOAD_URL" \
 
 > [!WARNING]
 >
-> The presigned URL expires one hour after it's issued. Create the file right before you upload, and request a fresh one if a `PUT` fails with `403` after a long delay. Multipart part URLs expire sooner, after 15 minutes.
+> The presigned URL expires one hour after it's issued. Create the file right before you upload, and request a fresh one if a `PUT` fails with `403` after a long delay. Multipart part URLs expire one hour after they're issued too.
 
 **3. Poll until ready**
 

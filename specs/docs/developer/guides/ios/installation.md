@@ -1,3 +1,11 @@
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.whop.com/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
 > ## Documentation Index
 > Fetch the complete documentation index at: https://docs.whop.com/llms.txt
 > Use this file to discover all available pages before exploring further.
@@ -13,90 +21,15 @@
 > API: send `Authorization: Bearer <API_KEY>` from your server only, and pin a dated version with the `Api-Version-Date` header. OpenAPI spec: https://api.whop.com/api/v1/openapi.json
 > Which API: build on the Current API, whose pages live under https://docs.whop.com/api-reference/ (start at https://docs.whop.com/api-reference/overview.md). Pages under /api-reference/legacy/ are the Legacy API. Use one only when https://docs.whop.com/api-reference/stability.md lists the resource as Legacy-only.
 
-# Install the Whop iOS SDKs
+# Whop iOS SDKs
 
-> Install the WhopCheckout and WhopElements SDKs with Swift Package Manager, and create the API key WhopCheckout needs.
+> Install the WhopElements Swift package to add Whop chat, wallet, and payment views to your iOS app.
 
-Whop distributes its iOS SDKs as separate Swift packages — **WhopCheckout** for payments and **WhopElements** for embedded chat and payouts. Install only what you need.
+**WhopElements** is Whop's iOS SDK. It's one Swift package of SwiftUI views for chat, wallet, and payments.
 
-## WhopCheckout (in-app purchases)
+## Install WhopElements
 
-The WhopCheckout package handles subscriptions and payments in your app.
-
-### Step 1: Add package dependency
-
-In Xcode, go to **File** → **Add Package Dependencies...**.
-
-Enter the package URL:
-
-```
-https://github.com/whopio/whopsdk-checkout-swift
-```
-
-### Step 2: Select version
-
-Choose the latest version or a version range:
-
-* **Up to Next Major**: Recommended for production
-* **Exact Version**: For stability
-
-### Step 3: Create an API key
-
-The SDK requires an API key with only the `iap:read` permission. Whop designed this permission for client-side use, so you can embed the key in your app bundle.
-
-**1. Open Developer Settings**
-
-Go to [Whop Developer Settings](https://whop.com/dashboard/developer) and select your app.
-
-**2. Create the API key**
-
-Select **Create API Key** and then select **only** the `iap:read` permission.
-
-**3. Copy the key**
-
-Copy the generated key — you'll pass it to `Checkout.shared.configure()` in the next step.
-
-> [!WARNING]
->
-> Only grant the `iap:read` permission. It's the only permission designed for client-side use and limits the key to in-app purchase operations. Never ship a key with broader permissions inside your app.
-
-### Step 4: Import and configure
-
-```swift theme={null}
-import SwiftUI
-import WhopCheckout
-
-@main
-struct YourApp: App {
-    var body: some Scene {
-        WindowGroup {
-            ContentView()
-                .environment(Checkout.shared)
-                .task {
-                    try? await Checkout.shared.configure(
-                        // companyId: find in Dashboard URL (starts with biz_)
-                        companyId: "biz_xxxxxxxxxxxxxx",
-                        // apiKey: create in Dashboard > Developer with iap:read permission
-                        apiKey: "your_api_key_here",
-                        planMappings: [
-                            .init(whopId: "plan_xxxxx", appleId: "monthly_sub")
-                        ]
-                    )
-                }
-        }
-    }
-}
-```
-
-> [card] [Build a Paywall](https://docs.whop.com/developer/guides/ios/build-a-paywall.md)
->
-> Continue with the full setup guide
-
-***
-
-## WhopElements (embedded chat and wallet)
-
-Use WhopElements to embed Whop chat channels in your app.
+Add the package, then configure the element you need.
 
 ### Step 1: Add package dependency
 
@@ -151,14 +84,6 @@ struct YourApp: App {
 
 ## Next steps
 
-> [card] [Build a Paywall](https://docs.whop.com/developer/guides/ios/build-a-paywall.md)
->
-> Add subscriptions and payments
-
-> [card] [Check Entitlements](https://docs.whop.com/developer/guides/ios/check-entitlements.md)
->
-> Gate content based on subscription status
-
 > [card] [Embedded Chat](https://docs.whop.com/developer/guides/chat/quickstart.md)
 >
 > Add Whop chat to your app
@@ -167,13 +92,13 @@ struct YourApp: App {
 >
 > Show an account's balances and activity with the Swift wallet elements
 
-> [card] [API Reference](https://docs.whop.com/developer/guides/ios/checkout-reference.md)
+> [card] [Payment Elements](https://docs.whop.com/elements/latest/payments/payment.md)
 >
-> Full SDK documentation
+> Take payments in your app with the Swift payment elements
 
 
 ## Related topics
 
 - [Sell In-App Purchases on iOS](https://docs.whop.com/developer/guides/ios/overview.md)
-- [Add Checkout to Your Site](https://docs.whop.com/developer/guides/embed-checkout.md)
-- [Add Apple Pay and Google Pay Buttons](https://docs.whop.com/developer/guides/express-checkout.md)
+- [Tap to Pay SDK Reference](https://docs.whop.com/tap-to-pay/reference.md)
+- [Accept Tap to Pay Payments](https://docs.whop.com/tap-to-pay/accept-payments.md)

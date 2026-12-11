@@ -1,3 +1,11 @@
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.whop.com/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
 > ## Documentation Index
 > Fetch the complete documentation index at: https://docs.whop.com/llms.txt
 > Use this file to discover all available pages before exploring further.
@@ -128,6 +136,33 @@ public func prepare() async throws(TapToPayError)
 ```
 
 Connects the reader before a sale. Thus, the Tap to Pay screen shows sooner. On the first connection on a device, iOS shows the Apple terms for Tap to Pay on iPhone. `charge` connects automatically, thus this call is optional. Refer to [Prepare the reader](https://docs.whop.com/tap-to-pay/payment-screen.md#prepare-the-reader).
+
+### `hasAcceptedTerms()`
+
+```swift theme={null}
+public func hasAcceptedTerms() async throws(TapToPayError) -> Bool
+```
+
+Tells if the merchant accepted the Apple terms for Tap to Pay on iPhone for this account on this iPhone. If the value is `false`, `prepare()` shows the terms. It does not change `phase`. While a charge or `prepare()` runs, it throws `.busy`. Refer to [Check the terms](https://docs.whop.com/tap-to-pay/payment-screen.md#check-the-terms).
+
+### `presentContent(_:from:)`
+
+```swift theme={null}
+public static func presentContent(
+    _ topic: ProximityReaderDiscovery.Topic = .payment(.howToTap),
+    from presenter: UIViewController? = nil
+) async throws(TapToPayError)
+```
+
+Shows the Apple merchant education for Tap to Pay on iPhone. By default, it shows how to take a payment. It runs on the main actor and does not use an account. Refer to [Show the payment guide](https://docs.whop.com/tap-to-pay/payment-screen.md#show-the-payment-guide).
+
+**topic** `ProximityReaderDiscovery.Topic` (default: .payment(.howToTap))
+
+The content to show. To give a value, add `import ProximityReader`.
+
+**presenter** `UIViewController?` (default: nil)
+
+The view controller to show the guide from. If the value is `nil`, the SDK uses the top view controller of the key window.
 
 ### `cancel()`
 

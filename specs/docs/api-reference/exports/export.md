@@ -1,3 +1,11 @@
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.whop.com/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
 > ## Documentation Index
 > Fetch the complete documentation index at: https://docs.whop.com/llms.txt
 > Use this file to discover all available pages before exploring further.
@@ -15,11 +23,11 @@
 
 # Exports API
 
-> An Export is a CSV of one of an account's dashboard tables, such as members, payments, or disputes.
+> An Export is a CSV or PDF file generated from an account's data, such as members, payments, balance statements, or tax reports.
 
-Exports are generated in the background, so a new export starts `pending` and becomes `completed` with a download link.
+Exports run in the background, starting in `pending` and finishing as `completed` or `failed`.
 
-Use the Exports API to start an export, poll it until `download_url` is set, and list an account's past exports. Each table requires its own export scope, and finished files are deleted after 30 days.
+Use the Exports API to start exports, check their status, and list an account's past exports. Poll `GET /exports/:id` until `status` is `completed` or `failed`, then check `download_url`. Completed exports with no records have `download_url` set to `null`. Each resource requires its own export scope, and Whop deletes finished files after 30 days.
 
 ## Endpoints
 
@@ -42,7 +50,7 @@ When the export was requested, as an ISO 8601 timestamp.
 **download\_url** `string | null` *required*
 
 A short-lived link to download the finished file. `null` until `status` is
-`completed`, and again once the export has expired.
+`completed`, when a completed export has no records, or after it expires.
 
 **expires\_at** `string` *required*
 
@@ -55,13 +63,13 @@ Estimated completion percentage from 0 to 100.
 
 **resource** `string` *required*
 
-The resource that was exported, e.g. `receipts`, `members`, or `payouts`.
+The resource that was exported, such as `receipts`, `members`, or `payouts`.
 
-Available options: `ad_campaigns`, `ad_groups`, `ads`, `apps`, `audiences`, `bounties`, `bounty_submissions`, `card_transactions`, `checkout_configurations`, `disputes`, `events`, `external_accounts`, `financial-activity`, `payout_methods`, `payouts`, `people`, `plans`, `products`, `receipt_invoices`, `resolution_center_cases`, `shipments`, `social_accounts`, `team_members`, `transfers`, `webhooks`, `members`, `receipts`, `unclaimed_memberships`, `memberships`, `tracking_links`, `promo_codes`, `resolutions`, `entries`, `invoices`, `cancelation_reasons`, `child_companies`, `ledger_lines`, `withdrawal_lines`, `wrapped`
+Available options: `ad_campaigns`, `ad_groups`, `ads`, `apps`, `audiences`, `bounties`, `bounty_submissions`, `card_transactions`, `checkout_configurations`, `disputes`, `events`, `external_accounts`, `financial-activity`, `payout_methods`, `payouts`, `people`, `plans`, `products`, `receipt_invoices`, `resolution_center_cases`, `shipments`, `social_accounts`, `team_members`, `transfers`, `webhooks`, `members`, `receipts`, `tax_reports`, `unclaimed_memberships`, `memberships`, `tracking_links`, `promo_codes`, `resolutions`, `entries`, `invoices`, `cancelation_reasons`, `child_companies`, `ledger_lines`, `withdrawal_lines`, `wrapped`
 
 **status** `string` *required*
 
-`pending` or `processing` while the file is generated, `completed` when the download is ready, `failed` if it errored, `expired` once the file has been deleted.
+`pending` or `processing` while generating, `completed` when finished, `failed` on error, or `expired` after Whop deletes the file.
 
 Available options: `pending`, `processing`, `completed`, `failed`, `expired`
 

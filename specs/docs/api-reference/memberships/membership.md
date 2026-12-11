@@ -1,3 +1,11 @@
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.whop.com/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
 > ## Documentation Index
 > Fetch the complete documentation index at: https://docs.whop.com/llms.txt
 > Use this file to discover all available pages before exploring further.
@@ -36,6 +44,7 @@ Use the Memberships API to list an account's memberships or your own, retrieve o
 | [Apply Promo Code to Membership](https://docs.whop.com/api-reference/memberships/apply-promo-code-to-membership.md) | POST `/memberships/{id}/apply_promo_code` |
 | [Assign Affiliate to Membership](https://docs.whop.com/api-reference/memberships/assign-affiliate-to-membership.md) | POST `/memberships/{id}/assign_affiliate` |
 | [Cancel Membership](https://docs.whop.com/api-reference/memberships/cancel-membership.md) | POST `/memberships/{id}/cancel` |
+| [Change Membership Variant](https://docs.whop.com/api-reference/memberships/change-membership-variant.md) | POST `/memberships/{id}/change_variant` |
 | [Extend Membership](https://docs.whop.com/api-reference/memberships/extend-membership.md) | POST `/memberships/{id}/extend` |
 | [Pause Membership](https://docs.whop.com/api-reference/memberships/pause-membership.md) | POST `/memberships/{id}/pause` |
 | [Reactivate Membership](https://docs.whop.com/api-reference/memberships/reactivate-membership.md) | POST `/memberships/{id}/reactivate` |
@@ -154,6 +163,79 @@ or memberships with multiple renewal schedules.
 Whether the membership is set to cancel when the current billing period ends.
 Only meaningful for recurring variants.
 
+**cancel\_discount** `object | null` *required*
+
+Cancellation discount the buyer can accept instead of canceling. `null` unless the caller is the buyer, and always in webhooks. Also `null` when the membership can't take it now. For example, a cancellation is scheduled, a promo code is applied, or the buyer can't cancel an installment plan.
+
+> [accordion] Properties
+>
+> **code** `string` *required*
+>
+> The code that gives the discount. Send it as `promo_code` to
+> `apply_promo_code` to apply the discount.
+>
+> **discounted\_payments** `integer | null` *required*
+>
+> How many upcoming payments the discount covers, starting with the next one.
+> `null` when it covers every future payment.
+>
+> **discounted\_renewal\_price** `object` *required*
+>
+> The renewal price for each payment that the discount covers.
+>
+> > [accordion] Properties
+> >
+> > **amount** `string` *required*
+> >
+> > The amount in major units, as an exact decimal string. For example, `"10.00"`
+> > is ten dollars. It is a string so that no float rounds it in transit.
+> >
+> > **currency** `string` *required*
+> >
+> > Three-letter ISO 4217 currency code, lowercase.
+> >
+> > **decimals** `integer` *required*
+> >
+> > How many decimal places the amount carries. This is the precision the charge
+> > itself runs at.
+> >
+> > **display\_decimals** `integer` *required*
+> >
+> > How many decimal places to SHOW. Usually equal to `decimals`, and deliberately not always: COP is charged in centavos but written in whole pesos, so it is `2` and `0`. Format the number in your own locale using this.
+>
+> **percentage** `integer | null` *required*
+>
+> The discount as a percentage, rounded to a whole number. For example, `40` is
+> 40% off. `null` for a fixed-amount discount.
+>
+> **promo\_code\_id** `string` *required*
+>
+> The promo code that gives the discount, prefixed `promo_`.
+>
+> **renewal\_price** `object` *required*
+>
+> The renewal price before the discount.
+>
+> > [accordion] Properties
+> >
+> > **amount** `string` *required*
+> >
+> > The amount in major units, as an exact decimal string. For example, `"10.00"`
+> > is ten dollars. It is a string so that no float rounds it in transit.
+> >
+> > **currency** `string` *required*
+> >
+> > Three-letter ISO 4217 currency code, lowercase.
+> >
+> > **decimals** `integer` *required*
+> >
+> > How many decimal places the amount carries. This is the precision the charge
+> > itself runs at.
+> >
+> > **display\_decimals** `integer` *required*
+> >
+> > How many decimal places to SHOW. Usually equal to `decimals`, and deliberately not always: COP is charged in centavos but written in whole pesos, so it is `2` and `0`. Format the number in your own locale using this.
+
 **cancel\_option** `string | null` *required*
 
 The category the member picked for why they canceled. `null` when no category was picked.
@@ -259,6 +341,30 @@ The variant's current up-front price, in the variant's currency. A list price, n
 > **display\_decimals** `integer` *required*
 >
 > How many decimal places to SHOW. Usually equal to `decimals`, and deliberately not always: COP is charged in centavos but written in whole pesos, so it is `2` and `0`. Format the number in your own locale using this.
+
+**latest\_variant\_change** `object | null` *required*
+
+The most recent variant change that created a proration payment, with its outcome. `null` if the membership has never had one.
+
+> [accordion] Properties
+>
+> **created\_at** `string` *required*
+>
+> When the change was requested, as an ISO 8601 timestamp.
+>
+> **payment\_id** `string` *required*
+>
+> The proration payment, prefixed `pay_`.
+>
+> **status** `string` *required*
+>
+> `pending` while payment or application is unresolved, `applied` once the variant changes, or `failed` if the charge failed or was canceled. Whop keeps reconciling unresolved payments after 24 hours and refunds any capture after that window. `refund_processing`, `refunded`, and `refund_failed` mean the charge succeeded but the change could not apply.
+>
+> Available options: `pending`, `applied`, `failed`, `refund_processing`, `refund_failed`, `refunded`
+>
+> **variant\_id** `string` *required*
+>
+> The requested variant, prefixed `plan_`.
 
 **license\_key** `string | null` *required*
 
@@ -372,6 +478,11 @@ The variant's renewal price, in the variant's currency, after any promo code tha
 >
 > How many decimal places to SHOW. Usually equal to `decimals`, and deliberately not always: COP is charged in centavos but written in whole pesos, so it is `2` and `0`. Format the number in your own locale using this.
 
+**scheduled\_variant\_id** `string | null` *required*
+
+The variant scheduled to replace the current variant at renewal, prefixed
+`plan_`. `null` when no change is scheduled.
+
 **split\_pay\_current\_payments** `integer | null` *required*
 
 Paid installments counted so far on a split pay membership. `null` when the
@@ -414,6 +525,8 @@ The variant the buyer purchased, prefixed `plan_`.
 	"user_id": "user_xxxxxxxxxxxxx",
 	"product_id": "prod_xxxxxxxxxxxxx",
 	"variant_id": "plan_xxxxxxxxxxxxx",
+	"scheduled_variant_id": null,
+	"latest_variant_change": null,
 	"member_id": "mber_xxxxxxxxxxxxx",
 	"product": {
 		"id": "prod_xxxxxxxxxxxxx",
@@ -455,6 +568,7 @@ The variant the buyer purchased, prefixed `plan_`.
 		}
 	],
 	"manage_url": "https://whop.com/billing/manage/mber_xxxxxxxxxxxxx",
+	"cancel_discount": null,
 	"metadata": {
 		"external_customer_id": "cus_123"
 	},
@@ -480,4 +594,4 @@ The variant the buyer purchased, prefixed `plan_`.
 
 - [Membership (Legacy API)](https://docs.whop.com/api-reference/legacy/memberships/membership.md)
 - [Pause Membership (Legacy API)](https://docs.whop.com/api-reference/legacy/memberships/pause-membership.md)
-- [Retrieve Membership (Legacy API)](https://docs.whop.com/api-reference/legacy/memberships/retrieve-membership.md)
+- [Membership Activated (Legacy API)](https://docs.whop.com/api-reference/legacy/memberships/membership-activated.md)

@@ -1,3 +1,11 @@
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.whop.com/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
 > ## Documentation Index
 > Fetch the complete documentation index at: https://docs.whop.com/llms.txt
 > Use this file to discover all available pages before exploring further.
@@ -55,6 +63,14 @@ Account that sells this product.
 
 Average star rating across published reviews for this product, from `1.0` to
 `5.0`. Returns `0.0` when no published-review rating is available.
+
+**business\_type** `string | null` *required*
+
+Business type the product belongs to. It comes from the product's category,
+and is the account's own business type when the category allows it. See the
+[business types and industries
+glossary](https://docs.whop.com/api-reference/accounts/account#business-types-and-industries-glossary)
+for valid values. `null` when neither is classified.
 
 **collect\_shipping\_address** `boolean` *required*
 
@@ -247,6 +263,24 @@ Experiences the product includes, such as courses, chats and apps, oldest first.
 
 External identifier stored on the product for your own reference.
 
+**faq** `object[]` *required*
+
+Questions and answers shown on the product page, in display order.
+
+> [accordion] Properties
+>
+> **id** `string` *required*
+>
+> Question ID, prefixed `faq_`.
+>
+> **answer** `string` *required*
+>
+> Answer shown when a buyer opens the question.
+>
+> **question** `string` *required*
+>
+> Question shown on the product page.
+
 **gallery\_images** `object[]` *required*
 
 Gallery images for this product, ordered by position.
@@ -278,6 +312,12 @@ Available options: `enabled`, `disabled`
 **headline** `string | null` *required*
 
 Short marketing headline displayed on product page.
+
+**industry\_type** `string | null` *required*
+
+Industry type the product belongs to, within its `business_type`. It comes
+from the product's category, and is the account's own industry type when the
+category allows it. `null` when neither is classified.
 
 **labels** `string[]` *required*
 
@@ -316,6 +356,30 @@ Custom key-value pairs stored on the product.
 **owner\_user** `object | null` *required*
 
 User who owns the account selling this product.
+
+**product\_page\_config** `object` *required*
+
+Display settings of the product page.
+
+> [accordion] Properties
+>
+> **accent\_color** `string | null` *required*
+>
+> Accent color of the product page. `null` when the product page uses the default color.
+>
+> Available options: `ruby`, `tomato`, `red`, `crimson`, `pink`, `plum`, `purple`, `violet`, `iris`, `cyan`, `teal`, `jade`, `green`, `grass`, `brown`, `blue`, `orange`, `indigo`, `sky`, `mint`, `yellow`, `amber`, `lime`, `lemon`, `magenta`, `gold`, `bronze`, `gray`
+>
+> **show\_reviews** `boolean` *required*
+>
+> Whether the product page shows customer reviews.
+>
+> **show\_sale\_banner** `boolean` *required*
+>
+> Whether the product page shows a sale banner above the page.
+>
+> **strike\_through\_percentage** `number | null` *required*
+>
+> Discount the product page shows next to a struck-through price, as a percent, where `20` means 20%. `null` when no discount is shown.
 
 **product\_tax\_code** `object | null` *required*
 
@@ -661,6 +725,21 @@ Weight of one item, excluding packaging, in the supplied unit. `null` if no weig
 		"title": "Shine Time Auto Detailing"
 	},
 	"average_review_rating": 4.75,
+	"faq": [
+		{
+			"id": "faq_xxxxxxxxxxxxxx",
+			"question": "How long does the coating take?",
+			"answer": "Plan for two days. Paint correction takes the first day, and the coating cures overnight."
+		}
+	],
+	"business_type": "services",
+	"industry_type": "exterior_cleaning",
+	"product_page_config": {
+		"accent_color": "blue",
+		"show_reviews": true,
+		"show_sale_banner": false,
+		"strike_through_percentage": null
+	},
 	"collect_shipping_address": true,
 	"created_at": "2023-12-01T05:00:00.401Z",
 	"custom_cta": "get_access",

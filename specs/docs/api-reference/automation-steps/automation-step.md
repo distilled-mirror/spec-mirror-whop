@@ -1,3 +1,11 @@
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.whop.com/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
 > ## Documentation Index
 > Fetch the complete documentation index at: https://docs.whop.com/llms.txt
 > Use this file to discover all available pages before exploring further.
@@ -17,9 +25,9 @@
 
 > An Automation step is one step in a version of an automation. A `wait` step holds a member for `config.delay_seconds`.
 
-An `email` or `message` step runs its `source_code` to decide whether to send and what to say. Steps form a chain, and each step names the step before it. Only the draft version can change.
+An `email` or `message` step runs its `source_code` to decide whether to send and what to say. A `branch` step runs its `source_code` to send the member down one of its branches. Each step names the step before it, and the first step on a branch also names that branch. Only the draft version can change.
 
-Use the Automation steps API to list a version's steps, and to add, update and remove steps in the draft. You can also preview what an `email` or `message` step would send a member. A preview sends nothing.
+Use the Automation steps API to list a version's steps, and to add, update and remove steps in the draft. You can also preview what an `email` or `message` step would send a member, or which branch a `branch` step would take. A preview sends nothing.
 
 A step's code reads the account through the API. It holds every account-level `:read` permission that both the admin role and Whop AI hold, except `payout:account:read`. So it can't read cards. Setting a step's `source_code`, or previewing a step, needs every one of those permissions. So a credential can't write code that reads more than it can.
 
@@ -43,9 +51,9 @@ Its `key` stays the same.
 
 **action\_type** `string` *required*
 
-What the step does: `wait` holds the member for `config.delay_seconds`, `email` emails them, and `message` sends them a message from a team member. A draft step can switch between `email` and `message`, which clears `config.sender_id`. A `wait` can't become a sending step, or the other way round.
+What the step does: `wait` holds the member for `config.delay_seconds`, `email` emails them, and `message` sends them a message from a team member. `logic_branch` sends them down one of `config.branches`. A draft step can switch between `email` and `message`, which clears `config.sender_id`. A `wait` or a `logic_branch` can't become another kind of step, or the other way round.
 
-Available options: `wait`, `email`, `message`
+Available options: `wait`, `email`, `message`, `logic_branch`
 
 **automation\_id** `string` *required*
 
@@ -53,10 +61,10 @@ ID of the automation the step belongs to, prefixed `ato_`.
 
 **config** `object` *required*
 
-The step's settings for its `action_type`: `delay_seconds` for a `wait`, and
-`sender_id` and `attachment_ids` for an `email` or `message`. Writing it
-replaces the whole object, except that a step keeps its `attachment_ids` when
-the write leaves them out.
+The step's settings for its `action_type`: `delay_seconds` for a `wait`,
+`sender_id` and `attachment_ids` for an `email` or `message`, and `name` and
+`branches` for a `logic_branch`. Writing it replaces the whole object, except
+that a step keeps its `attachment_ids` when the write leaves them out.
 
 **created\_at** `string` *required*
 
@@ -71,6 +79,12 @@ been written. Empty when there's nothing.
 
 Identifies the same step across versions. A new step gets a key no step of the
 automation has used.
+
+**previous\_step\_branch** `string | null` *required*
+
+The branch of `previous_step_id` this step runs on, as that step's
+`config.branches` spells it. `null` unless the previous step is a
+`logic_branch`.
 
 **previous\_step\_id** `string | null` *required*
 
@@ -91,16 +105,18 @@ sends from the default sender.
 **source\_code** `string | null` *required*
 
 An `email` or `message` step's code: a TSX module whose default export gets
-the member and returns `message.send()`, `message.skip()` or `message.exit()`
-from `whop:message`. An `email` step sends its `subject`, its `react` element
-as the body and its `text` as the plain-text part. A `message` step sends its
-`text`. The code can import `react` and `@react-email/components`. It reads
-the account through the `whop` client from `whop:message`, which can only
-read. That client holds every account-level `:read` permission that both the
-admin role and Whop AI hold, except `payout:account:read`, as listed for
-previewing a step. Setting it, or previewing the step, needs every one of
-those permissions. Up to 64,000 characters. `null` on a `wait`, and until it
-is written.
+the member and returns `message.send()` or `message.skip()` from
+`whop:message`. `message.exit()` is deprecated. To take members out of the
+automation, use a `logic_branch` step with a branch that has no steps. An
+`email` step sends its `subject`, its `react` element as the body and its
+`text` as the plain-text part. A `message` step sends its `text`. The code can
+import `react` and `@react-email/components`. It reads the account through the
+`whop` client from `whop:message`, which can only read. That client holds
+every account-level `:read` permission that both the admin role and Whop AI
+hold, except `payout:account:read`, as listed for previewing a step. Setting
+it, or previewing the step, needs every one of those permissions. A
+`logic_branch` step's code returns one of `config.branches`. Up to 64,000
+characters. `null` on a `wait`, and until it is written.
 
 **updated\_at** `string` *required*
 
@@ -122,6 +138,7 @@ Members on this step's version who are waiting for it to run.
 	"version": 3,
 	"key": 2,
 	"previous_step_id": "atos_yyyyyyyyyyyyyy",
+	"previous_step_branch": null,
 	"action_type": "email",
 	"config": {
 		"sender_id": "emaddr_xxxxxxxxxxxxxx",

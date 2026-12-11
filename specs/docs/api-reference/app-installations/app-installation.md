@@ -1,3 +1,11 @@
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.whop.com/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
 > ## Documentation Index
 > Fetch the complete documentation index at: https://docs.whop.com/llms.txt
 > Use this file to discover all available pages before exploring further.
@@ -119,6 +127,21 @@ Whether the app now asks for permissions the account hasn't approved yet.
 When the installation last changed, such as a `metadata` update or the account
 changing the app's permissions, as an ISO 8601 timestamp.
 
+**website\_script** `object | null` *required*
+
+The websites of the account this app adds its script to. `null` when the app adds no script.
+
+> [accordion] Properties
+>
+> **all\_websites** `boolean` *required*
+>
+> Whether the app adds its script to every website of the account, including
+> ones made later.
+>
+> **website\_ids** `string[]` *required*
+>
+> When `all_websites` is `false`, the websites the app adds its script to, prefixed `app_`. Empty when it adds it to none.
+
 ```json AppInstallation theme={null}
 {
 	"id": "aag_T4k8M2p6W9r3Qx",
@@ -143,6 +166,7 @@ changing the app's permissions, as an ISO 8601 timestamp.
 		"quickbooks_realm_id": "9341452712"
 	},
 	"requesting_reauthorization": false,
+	"website_script": null,
 	"created_at": "2026-09-02T15:30:00.000Z",
 	"updated_at": "2026-10-16T21:00:04.000Z"
 }

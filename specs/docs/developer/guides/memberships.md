@@ -1,3 +1,11 @@
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.whop.com/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
 > ## Documentation Index
 > Fetch the complete documentation index at: https://docs.whop.com/llms.txt
 > Use this file to discover all available pages before exploring further.
@@ -114,6 +122,29 @@ if err := iter.Err(); err != nil {
     log.Fatal(err)
 }
 ```
+
+## Change a membership's variant
+
+Use [Change Membership Variant](https://docs.whop.com/api-reference/memberships/change-membership-variant.md) to switch an active or trialing membership with one recurring item. The target must use the same currency and billing period. The membership keeps its ID, renewal date, and affiliate. The default proration behavior, `none`, switches without a payment.
+
+A higher renewal price without a proration payment requires at least one day's notice before the next charge. The minimum rises to seven days during trials longer than seven days and 30 days for active memberships in billing periods of at least 180 days. The buyer receives the new price when the change is accepted.
+
+Use `proration_behavior: "charge_now"` to charge the upgrade price difference for the rest of the current period. It requires the `payment:charge` permission and a saved card that can be charged without an authentication challenge. Clear any scheduled variant change before using `charge_now`. On `202 Accepted`, retrieve the membership to track `latest_variant_change`. It includes the requested variant, payment ID, creation time, and status.
+
+| Status | Meaning |
+| - | - |
+| `pending` | The payment or variant change is still being processed. |
+| `applied` | The membership moved to the requested variant. |
+| `failed` | The charge failed or was canceled. |
+| `refund_processing` | The charge succeeded, but the variant change couldn't apply. The refund is being processed. |
+| `refunded` | The refund completed. |
+| `refund_failed` | The refund failed. The payment must be refunded before you can charge another proration. |
+
+If the payment is still unresolved after 24 hours, Whop reconciles it with the processor. The change stays pending while the processor can still complete the charge. A capture after that window is refunded.
+
+Proration payments use the `variant_change` billing reason. Filter by that reason to find them among subscription renewals.
+
+To switch at renewal, set `scheduled_variant_id` with [Update Membership](https://docs.whop.com/api-reference/memberships/update-membership.md). Set it to `null` to clear the schedule. The current variant stays in use until the change applies. An immediate change with the default proration behavior clears the schedule. If a scheduled price increase can no longer apply, the buyer receives a correction and the reason is logged on the membership.
 
 ## Pause and resume
 
@@ -452,6 +483,6 @@ For `pause` / `resume` / `extend`, the membership status doesn't flip, so no act
 
 ## Related topics
 
-- [Choose How to Take Payments](https://docs.whop.com/developer/payments/overview.md)
-- [Migrate from Previous Versions](https://docs.whop.com/developer/api/migrate-from-previous-versions.md)
 - [Pause Membership](https://docs.whop.com/api-reference/memberships/pause-membership.md)
+- [Memberships API](https://docs.whop.com/api-reference/memberships/membership.md)
+- [Choose How to Take Payments](https://docs.whop.com/developer/payments/overview.md)

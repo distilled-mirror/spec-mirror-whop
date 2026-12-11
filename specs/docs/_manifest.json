@@ -3,7 +3,7 @@
     "https://docs.whop.com/llms.txt",
     "https://docs.whop.com/sitemap.xml"
   ],
-  "count": 1159,
+  "count": 1167,
   "pages": [
     {
       "page": "https://docs.whop.com/account-settings/account-security/delete-your-account",
@@ -113,6 +113,14 @@
       "page": "https://docs.whop.com/api-reference/accounts/account",
       "markdown": "https://docs.whop.com/api-reference/accounts/account.md",
       "file": "api-reference/accounts/account.md",
+      "indexes": [
+        "sitemap"
+      ]
+    },
+    {
+      "page": "https://docs.whop.com/api-reference/accounts/account-deleted",
+      "markdown": "https://docs.whop.com/api-reference/accounts/account-deleted.md",
+      "file": "api-reference/accounts/account-deleted.md",
       "indexes": [
         "sitemap"
       ]
@@ -478,9 +486,25 @@
       ]
     },
     {
+      "page": "https://docs.whop.com/api-reference/ads/approve-an-ad",
+      "markdown": "https://docs.whop.com/api-reference/ads/approve-an-ad.md",
+      "file": "api-reference/ads/approve-an-ad.md",
+      "indexes": [
+        "sitemap"
+      ]
+    },
+    {
       "page": "https://docs.whop.com/api-reference/ads/create-an-ad",
       "markdown": "https://docs.whop.com/api-reference/ads/create-an-ad.md",
       "file": "api-reference/ads/create-an-ad.md",
+      "indexes": [
+        "sitemap"
+      ]
+    },
+    {
+      "page": "https://docs.whop.com/api-reference/ads/decline-an-ad",
+      "markdown": "https://docs.whop.com/api-reference/ads/decline-an-ad.md",
+      "file": "api-reference/ads/decline-an-ad.md",
       "indexes": [
         "sitemap"
       ]
@@ -4718,6 +4742,14 @@
       ]
     },
     {
+      "page": "https://docs.whop.com/api-reference/memberships/change-membership-variant",
+      "markdown": "https://docs.whop.com/api-reference/memberships/change-membership-variant.md",
+      "file": "api-reference/memberships/change-membership-variant.md",
+      "indexes": [
+        "sitemap"
+      ]
+    },
+    {
       "page": "https://docs.whop.com/api-reference/memberships/extend-membership",
       "markdown": "https://docs.whop.com/api-reference/memberships/extend-membership.md",
       "file": "api-reference/memberships/extend-membership.md",
@@ -7772,6 +7804,38 @@
       "file": "developer/quickstart.md",
       "indexes": [
         "llms.txt",
+        "sitemap"
+      ]
+    },
+    {
+      "page": "https://docs.whop.com/developer/sdks/pagination-errors-and-retries",
+      "markdown": "https://docs.whop.com/developer/sdks/pagination-errors-and-retries.md",
+      "file": "developer/sdks/pagination-errors-and-retries.md",
+      "indexes": [
+        "sitemap"
+      ]
+    },
+    {
+      "page": "https://docs.whop.com/developer/sdks/python",
+      "markdown": "https://docs.whop.com/developer/sdks/python.md",
+      "file": "developer/sdks/python.md",
+      "indexes": [
+        "sitemap"
+      ]
+    },
+    {
+      "page": "https://docs.whop.com/developer/sdks/ruby",
+      "markdown": "https://docs.whop.com/developer/sdks/ruby.md",
+      "file": "developer/sdks/ruby.md",
+      "indexes": [
+        "sitemap"
+      ]
+    },
+    {
+      "page": "https://docs.whop.com/developer/sdks/typescript",
+      "markdown": "https://docs.whop.com/developer/sdks/typescript.md",
+      "file": "developer/sdks/typescript.md",
+      "indexes": [
         "sitemap"
       ]
     },

@@ -1,3 +1,11 @@
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.whop.com/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
 > ## Documentation Index
 > Fetch the complete documentation index at: https://docs.whop.com/llms.txt
 > Use this file to discover all available pages before exploring further.
@@ -27,6 +35,8 @@
 | `isSupported` | `Bool` | Hide or disable Tap to Pay on a device that cannot use it. |
 | `readiness()` | `async throws -> TapToPayReadiness` | Make sure that the account can use Tap to Pay. |
 | `prepare()` | `async throws` | Connect the reader before the first charge. |
+| `hasAcceptedTerms()` | `async throws -> Bool` | Find out if `prepare()` will show the Apple terms. |
+| `TapToPay.presentContent(_:from:)` | `async throws` | Show the Apple guide to taking a payment. |
 | `cancel()` | `Void` | Stop the running charge or `prepare()`. |
 
 ## Show the phase
@@ -128,6 +138,35 @@ struct PaymentScreen: View {
 > `charge` connects the reader automatically. Thus, `prepare()` is optional. If you do not call it, the first charge after the app starts waits for the connection. Also, the Apple terms show during a sale.
 
 Call `prepare()` only after `readiness()` returns `.active`. Before that time, Whop does not start the session of the reader.
+
+## Check the terms
+
+`hasAcceptedTerms()` tells if the merchant accepted the Apple terms for Tap to Pay on iPhone for this account on this iPhone. If it returns `false`, the next `prepare()` shows the terms. Call it after `readiness()` returns `.active`. It does not change `phase`. While a charge or `prepare()` runs, it throws `.busy`.
+
+## Show the payment guide
+
+`TapToPay.presentContent(_:from:)` shows the Apple merchant education for Tap to Pay on iPhone. By default, it shows the guide that teaches the seller how to take a payment. Apple requires it immediately after the seller accepts the terms. Sellers must also find it later, for example in your settings. It does not use an account. Thus, you call it on the type.
+
+```swift theme={null}
+private func prepare() async {
+    guard tapToPay.isSupported, !tapToPay.isBusy else { return }
+    do throws(TapToPayError) {
+        let acceptedTerms = try await tapToPay.hasAcceptedTerms()
+        try await tapToPay.prepare()
+        if !acceptedTerms { try await TapToPay.presentContent() }
+    } catch {
+        message = error.message
+    }
+}
+```
+
+```swift theme={null}
+Button("How to tap") {
+    Task { try? await TapToPay.presentContent() }
+}
+```
+
+In SwiftUI, do not give `from:`. The SDK shows the guide over the top view controller of the key window. From a view controller, give it, for example `try await TapToPay.presentContent(from: self)`. To show a different topic, add `import ProximityReader` and give the topic as the first argument. On a device that cannot show the guide, it throws `.unsupportedDevice`.
 
 ## Check account readiness
 

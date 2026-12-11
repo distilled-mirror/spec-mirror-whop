@@ -1,3 +1,11 @@
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.whop.com/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
 > ## Documentation Index
 > Fetch the complete documentation index at: https://docs.whop.com/llms.txt
 > Use this file to discover all available pages before exploring further.
@@ -146,6 +154,34 @@ Available options: `individual`, `business`
 
 **last\_name** `string | null`
 
+**operating\_address** `object | null`
+
+Physical operating street address of the business when it differs from the registered address. Business verifications only. `null` when not set.
+
+> [accordion] Properties
+>
+> **city** `string | null`
+>
+> **country** `string | null`
+>
+> Two-letter ISO 3166-1 country code, for example `US`, `DE`, or `GB`.
+>
+> **line1** `string`
+>
+> First line of the street address.
+>
+> **line2** `string | null`
+>
+> Second line of the street address.
+>
+> **postal\_code** `string | null`
+>
+> Postal or ZIP code.
+>
+> **state** `string | null`
+>
+> State, province, or region code, for example `CA`.
+
 **owners** `object[]` *required*
 
 Owners of the business and the progress of each one's own verification. Empty for individual verifications.
@@ -244,6 +280,11 @@ What Whop still needs before review can continue, with one requirement per entry
 >
 > URL for a related action, such as completing liveness verification or viewing
 > a payment. Absent when no action is available.
+>
+> **allows\_non\_us\_address** `boolean`
+>
+> Present and `true` when this item accepts an operating address outside the 50
+> US states and the District of Columbia.
 >
 > **alternative\_document\_label** `string`
 >

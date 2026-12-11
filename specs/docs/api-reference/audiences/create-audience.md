@@ -1,3 +1,11 @@
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.whop.com/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
 > ## Documentation Index
 > Fetch the complete documentation index at: https://docs.whop.com/llms.txt
 > Use this file to discover all available pages before exploring further.
@@ -51,7 +59,7 @@ info:
   termsOfService: https://whop.com/tos-developer-api/
   title: Whop API
   version: 1.0.0
-  x-api-version-date: 2026-12-09-1
+  x-api-version-date: 2026-12-09-3
 servers:
   - description: Production Whop API
     url: https://api.whop.com/api/v1
@@ -808,17 +816,19 @@ tags:
     name: Events
     x-whop-summary: Conversion and engagement events tracked for attribution.
   - description: >
-      An Export is a CSV of one of an account's dashboard tables, such as
-      members, payments, or disputes. Exports are generated in the background,
-      so a new export starts `pending` and becomes `completed` with a download
-      link.
+      An Export is a CSV or PDF file generated from an account's data, such as
+      members, payments, balance statements, or tax reports. Exports run in the
+      background, starting in `pending` and finishing as `completed` or
+      `failed`.
 
 
-      Use the Exports API to start an export, poll it until `download_url` is
-      set, and list an account's past exports. Each table requires its own
-      export scope, and finished files are deleted after 30 days.
+      Use the Exports API to start exports, check their status, and list an
+      account's past exports. Poll `GET /exports/:id` until `status` is
+      `completed` or `failed`, then check `download_url`. Completed exports with
+      no records have `download_url` set to `null`. Each resource requires its
+      own export scope, and Whop deletes finished files after 30 days.
     name: Exports
-    x-whop-summary: Asynchronous CSV dumps of an account's dashboard data.
+    x-whop-summary: Asynchronous CSV and PDF exports of an account's data.
   - description: >
       A recommended action is one change that Whop recommends for an account
       with Economic Intelligence. Its `workflow` lists the API calls it makes
@@ -959,14 +969,16 @@ tags:
   - description: >
       An Automation step is one step in a version of an automation. A `wait`
       step holds a member for `config.delay_seconds`. An `email` or `message`
-      step runs its `source_code` to decide whether to send and what to say.
-      Steps form a chain, and each step names the step before it. Only the draft
-      version can change.
+      step runs its `source_code` to decide whether to send and what to say. A
+      `branch` step runs its `source_code` to send the member down one of its
+      branches. Each step names the step before it, and the first step on a
+      branch also names that branch. Only the draft version can change.
 
 
       Use the Automation steps API to list a version's steps, and to add, update
       and remove steps in the draft. You can also preview what an `email` or
-      `message` step would send a member. A preview sends nothing.
+      `message` step would send a member, or which branch a `branch` step would
+      take. A preview sends nothing.
 
 
       A step's code reads the account through the API. It holds every
@@ -975,7 +987,7 @@ tags:
       step's `source_code`, or previewing a step, needs every one of those
       permissions. So a credential can't write code that reads more than it can.
     name: Automation Steps
-    x-whop-summary: The wait, email and message steps of an automation's versions.
+    x-whop-summary: The wait, email, message and branch steps of an automation's versions.
   - description: >
       An Automation enrollment is one member's pass through an automation. It
       records the version the member is on, the step they reach next and when,
@@ -1078,7 +1090,7 @@ tags:
     x-whop-summary: Programmatic credentials for an account or app.
   - description: >
       An Identity Token is a short-lived OIDC token that Whop signs for the app,
-      account, or user that owns your API key. A service outside Whop verifies
+      account, or user behind your credential. A service outside Whop verifies
       it against Whop's public keys, so you need no shared secret with that
       service.
 
@@ -1311,7 +1323,7 @@ components:
       name: Api-Version-Date
       required: false
       schema:
-        example: 2026-12-09-1
+        example: 2026-12-09-3
         type: string
     IdempotencyKey:
       description: >-
@@ -1540,4 +1552,4 @@ components:
 
 - [Audiences API](https://docs.whop.com/api-reference/audiences/audience.md)
 - [Versioning](https://docs.whop.com/developer/api/versioning.md)
-- [Create Identity Token](https://docs.whop.com/api-reference/identity-tokens/create-identity-token.md)
+- [Create an Ad Group](https://docs.whop.com/api-reference/ad-groups/create-an-ad-group.md)
