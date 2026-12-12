@@ -197,10 +197,3 @@ Resolution.
 	"updated_at": "2026-09-15T14:30:05.000Z"
 }
 ```
-
-
-## Related topics
-
-- [Refund (Legacy API)](https://docs.whop.com/api-reference/legacy/refunds/refund.md)
-- [Refund Created (Legacy API)](https://docs.whop.com/api-reference/legacy/refunds/refund-created.md)
-- [Refund Updated (Legacy API)](https://docs.whop.com/api-reference/legacy/refunds/refund-updated.md)

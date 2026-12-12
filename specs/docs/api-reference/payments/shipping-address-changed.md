@@ -30,9 +30,3 @@ agent:
 ## OpenAPI
 
 <!-- OpenAPI source: `webhook shipping_address.changed`, docs.whop.com/openapi/api-v1-native.json (inlined by docs.whop.com; stripped on download; see specs/openapi.json) -->
-
-## Related topics
-
-- [CheckoutSession](https://docs.whop.com/elements/latest/checkout/checkoutSession.md)
-- [Checkout](https://docs.whop.com/elements/latest/checkout/overview.md)
-- [Update Webhook](https://docs.whop.com/api-reference/webhooks/update-webhook.md)

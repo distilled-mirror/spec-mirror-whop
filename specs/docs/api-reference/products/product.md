@@ -668,7 +668,7 @@ The product's variants whose `visibility` is `visible` and that were not generat
 >
 > **title** `string | null` *required*
 >
-> Variant display name shown to customers. Maximum 30 characters. A variant
+> Variant display name shown to customers. Maximum 80 characters. A variant
 > created without one defaults to its attribute values joined with `/`. `null`
 > if no title has been set.
 >
@@ -1120,10 +1120,3 @@ Weight of one item, excluding packaging, in the supplied unit. `null` if no weig
 	"weight": null
 }
 ```
-
-
-## Related topics
-
-- [Product (Legacy API)](https://docs.whop.com/api-reference/legacy/products/product.md)
-- [Product Affiliates API](https://docs.whop.com/api-reference/product-affiliates/product-affiliate.md)
-- [Create Product (Legacy API)](https://docs.whop.com/api-reference/legacy/products/create-product.md)

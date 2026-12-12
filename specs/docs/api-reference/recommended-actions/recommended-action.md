@@ -120,7 +120,7 @@ What the action does, written for the account owner.
 
 What kind of change the action makes. New values can be added, so skip an action whose type you do not know.
 
-Available options: `create_message_automation`, `create_email_automation`, `send_message_blast`, `send_email_blast`, `optimize_message_automation`, `optimize_email_automation`, `improve_landing_page`, `fix_broken_website`, `improve_seo`, `create_website`, `add_seasonal_campaign`, `add_order_bump`, `add_lead_capture`, `optimize_checkout`, `add_payment_method`, `make_checkout_onbrand`, `create_and_launch_ad_campaign`
+Available options: `create_message_automation`, `create_email_automation`, `send_message_blast`, `send_email_blast`, `optimize_message_automation`, `optimize_email_automation`, `improve_landing_page`, `fix_broken_website`, `improve_seo`, `improve_site_speed`, `create_website`, `add_seasonal_campaign`, `add_order_bump`, `add_lead_capture`, `optimize_checkout`, `add_payment_method`, `make_checkout_onbrand`, `create_and_launch_ad_campaign`
 
 **updated\_at** `string` *required*
 
@@ -237,10 +237,3 @@ The API calls the action makes when it runs. `null` while the action is `prepari
 	]
 }
 ```
-
-
-## Related topics
-
-- [Generate Recommended Actions](https://docs.whop.com/api-reference/recommended-actions/generate-recommended-actions.md)
-- [Retrieve Recommended Action](https://docs.whop.com/api-reference/recommended-actions/retrieve-recommended-action.md)
-- [List Recommended Actions](https://docs.whop.com/api-reference/users/list-recommended-actions.md)

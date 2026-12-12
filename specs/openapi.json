@@ -1973,6 +1973,7 @@
               "ec",
               "py",
               "bo",
+              "za",
               null
             ],
             "example": "usa",
@@ -2720,6 +2721,52 @@
                     "display_decimals": 2
                   },
                   "percentage": 2.7
+                },
+                "source": "default"
+              },
+              "za": {
+                "default": {
+                  "fixed": {
+                    "amount": "0.30",
+                    "currency": "usd",
+                    "decimals": 2,
+                    "display_decimals": 2
+                  },
+                  "percentage": 3.9
+                },
+                "fixed": {
+                  "amount": "0.30",
+                  "currency": "usd",
+                  "decimals": 2,
+                  "display_decimals": 2
+                },
+                "maximum": {
+                  "fixed": {
+                    "amount": "1.00",
+                    "currency": "usd",
+                    "decimals": 2,
+                    "display_decimals": 2
+                  },
+                  "percentage": 10
+                },
+                "minimum": {
+                  "fixed": {
+                    "amount": "0.00",
+                    "currency": "usd",
+                    "decimals": 2,
+                    "display_decimals": 2
+                  },
+                  "percentage": 3.7
+                },
+                "percentage": 3.9,
+                "reset": {
+                  "fixed": {
+                    "amount": "0.30",
+                    "currency": "usd",
+                    "decimals": 2,
+                    "display_decimals": 2
+                  },
+                  "percentage": 3.9
                 },
                 "source": "default"
               }
@@ -4024,7 +4071,8 @@
         "description": "The different use cases for generating an account link.",
         "enum": [
           "account_onboarding",
-          "payouts_portal"
+          "payouts_portal",
+          "cards_portal"
         ],
         "type": "string"
       },
@@ -10856,6 +10904,135 @@
           "openapi"
         ],
         "type": "string"
+      },
+      "Article": {
+        "properties": {
+          "attachments": {
+            "items": {
+              "$ref": "#/components/schemas/File",
+              "description": "Files attached to the article, in display order."
+            },
+            "type": "array"
+          },
+          "body": {
+            "description": "Content of the article, in Markdown. `null` when not set.",
+            "example": "1. Wash\n2. Clay\n3. Polish",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "categories": {
+            "items": {
+              "description": "Names of the categories the article belongs to, in display order.",
+              "example": "Checklists",
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "color": {
+            "description": "Name of the color for the article, for example `blue`. `null` when not set.",
+            "example": "green",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "created_at": {
+            "description": "When the article was created, as an ISO 8601 timestamp.",
+            "example": "2026-01-01T12:00:00.000Z",
+            "type": "string"
+          },
+          "created_by_user_id": {
+            "description": "ID of the user who created the article, prefixed `user_`. `null` when an API key created it.",
+            "example": null,
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "description": {
+            "description": "Short summary of the article. `null` when not set.",
+            "example": "The three stages we use.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "experience_id": {
+            "description": "ID of the experience that holds the article, prefixed `exp_`.",
+            "example": "exp_xxxxxxxxxxxxxx",
+            "type": "string"
+          },
+          "external_id": {
+            "description": "Your own identifier for the article, such as its ID in another system. `null` when not set.",
+            "example": "wx_4821",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "icon": {
+            "description": "Name of the icon for the article, for example `book20`. `null` when not set.",
+            "example": "book20",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "id": {
+            "description": "Article ID, prefixed `art_`.",
+            "example": "art_xxxxxxxxxxxxxx",
+            "type": "string"
+          },
+          "links": {
+            "items": {
+              "description": "HTTP or HTTPS URLs linked to the article, in display order.",
+              "example": "https://example.com/polish",
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "thumbnail": {
+            "description": "Image shown for the article. `null` when not set.",
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/File"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "title": {
+            "description": "Title of the article.",
+            "example": "Paint correction steps",
+            "type": "string"
+          },
+          "updated_at": {
+            "description": "When the article was last updated, as an ISO 8601 timestamp.",
+            "example": "2026-01-01T12:00:00.000Z",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "experience_id",
+          "title",
+          "description",
+          "body",
+          "icon",
+          "color",
+          "links",
+          "categories",
+          "attachments",
+          "thumbnail",
+          "external_id",
+          "created_by_user_id",
+          "created_at",
+          "updated_at"
+        ],
+        "type": "object"
       },
       "Audience": {
         "properties": {
@@ -24728,7 +24905,7 @@
         "properties": {
           "blurhash": {
             "description": "BlurHash placeholder for an image or video. Null when unavailable or removed by moderation.",
-            "example": null,
+            "example": "LA6bDXT$E3b:R6i+RibEIWbp%ej1",
             "type": [
               "string",
               "null"
@@ -24736,7 +24913,7 @@
           },
           "content_type": {
             "description": "The original file's MIME type, for example `application/pdf`. It is kept when moderation removes the file.",
-            "example": "application/pdf",
+            "example": "image/png",
             "type": [
               "string",
               "null"
@@ -24757,7 +24934,7 @@
           },
           "filename": {
             "description": "The original filename, including its extension.",
-            "example": "evidence.pdf",
+            "example": "coating-manual.pdf",
             "type": [
               "string",
               "null"
@@ -24765,7 +24942,7 @@
           },
           "height": {
             "description": "Image or video height in pixels. Null when unavailable or removed by moderation.",
-            "example": null,
+            "example": 100,
             "type": [
               "integer",
               "null"
@@ -24822,7 +24999,7 @@
           },
           "size": {
             "description": "The file size in bytes. `null` until the upload has finished.",
-            "example": 9670,
+            "example": 76,
             "type": [
               "integer",
               "null"
@@ -24841,7 +25018,7 @@
               "ready",
               "failed"
             ],
-            "example": "pending",
+            "example": "ready",
             "type": "string"
           },
           "upload_url": {
@@ -24854,7 +25031,7 @@
           },
           "url": {
             "description": "A URL to download the file. Public files get a permanent CDN URL, and private files get a signed URL that expires. `null` until the upload has finished. When moderation removes the file, a replacement image URL.",
-            "example": "https://whop-assets-example.s3.amazonaws.com/uploads/audio/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+            "example": "https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
             "type": [
               "string",
               "null"
@@ -24866,7 +25043,7 @@
               "public",
               "private"
             ],
-            "example": "private",
+            "example": "public",
             "type": "string"
           },
           "waveform_url": {
@@ -24879,7 +25056,7 @@
           },
           "width": {
             "description": "Image or video width in pixels. Null when unavailable or removed by moderation.",
-            "example": null,
+            "example": 100,
             "type": [
               "integer",
               "null"
@@ -29326,6 +29503,8 @@
               "card_interchange",
               "platform_interchange_share_expense",
               "platform_interchange_share_payable",
+              "card_issuing_fee",
+              "psp_card_issuing_fee",
               "account_settlement",
               "currency_conversion_outgoing",
               "currency_conversion_incoming",
@@ -38025,7 +38204,8 @@
                 ]
               },
               "title": {
-                "description": "Variant title.",
+                "description": "Variant title. Maximum 80 characters.",
+                "maxLength": 80,
                 "type": [
                   "string",
                   "null"
@@ -46103,6 +46283,10 @@
           "app_authorization:delete",
           "app_authorization:read",
           "app_authorization:update",
+          "article:create",
+          "article:delete",
+          "article:read",
+          "article:update",
           "audience:basic:read",
           "audience:update",
           "authorized_role:attach",
@@ -46125,6 +46309,12 @@
           "bounty:submission:delete",
           "bounty:submission:vote",
           "bounty:update",
+          "calendar_event:check_in",
+          "calendar_event:create",
+          "calendar_event:delete",
+          "calendar_event:manage",
+          "calendar_event:read",
+          "calendar_event:update",
           "chat:manage_webhook",
           "chat:message:create",
           "chat:moderate",
@@ -46411,6 +46601,10 @@
           "AppAuthorizationDelete",
           "AppAuthorizationRead",
           "AppAuthorizationUpdate",
+          "ArticleCreate",
+          "ArticleDelete",
+          "ArticleRead",
+          "ArticleUpdate",
           "AudienceBasicRead",
           "AudienceUpdate",
           "AuthorizedRoleAttach",
@@ -46433,6 +46627,12 @@
           "BountySubmissionDelete",
           "BountySubmissionVote",
           "BountyUpdate",
+          "CalendarEventCheckIn",
+          "CalendarEventCreate",
+          "CalendarEventDelete",
+          "CalendarEventManage",
+          "CalendarEventRead",
+          "CalendarEventUpdate",
           "ChatManageWebhook",
           "ChatMessageCreate",
           "ChatModerate",
@@ -47192,7 +47392,7 @@
             ]
           },
           "title": {
-            "description": "Variant display name shown to customers. Maximum 30 characters. A variant created without one defaults to its attribute values joined with ` / `. `null` if no title has been set.",
+            "description": "Variant display name shown to customers. Maximum 80 characters. A variant created without one defaults to its attribute values joined with ` / `. `null` if no title has been set.",
             "example": "Deprecated plan update",
             "type": [
               "string",
@@ -47615,7 +47815,7 @@
             ]
           },
           "title": {
-            "description": "Variant display name shown to customers. Maximum 30 characters. A variant created without one defaults to its attribute values joined with ` / `. `null` if no title has been set.",
+            "description": "Variant display name shown to customers. Maximum 80 characters. A variant created without one defaults to its attribute values joined with ` / `. `null` if no title has been set.",
             "example": "Unlimited Wash Club",
             "type": [
               "string",
@@ -50315,6 +50515,7 @@
               "improve_landing_page",
               "fix_broken_website",
               "improve_seo",
+              "improve_site_speed",
               "create_website",
               "add_seasonal_campaign",
               "add_order_bump",
@@ -59342,7 +59543,7 @@
             ]
           },
           "title": {
-            "description": "Variant display name shown to customers. Maximum 30 characters. A variant created without one defaults to its attribute values joined with ` / `. `null` if no title has been set.",
+            "description": "Variant display name shown to customers. Maximum 80 characters. A variant created without one defaults to its attribute values joined with ` / `. `null` if no title has been set.",
             "example": "Unlimited Wash Club",
             "type": [
               "string",
@@ -59735,7 +59936,7 @@
             ]
           },
           "title": {
-            "description": "Variant display name shown to customers. Maximum 30 characters. A variant created without one defaults to its attribute values joined with ` / `. `null` if no title has been set.",
+            "description": "Variant display name shown to customers. Maximum 80 characters. A variant created without one defaults to its attribute values joined with ` / `. `null` if no title has been set.",
             "example": "Unlimited Wash Club",
             "type": [
               "string",
@@ -61844,7 +62045,7 @@
                   },
                   "use_case": {
                     "$ref": "#/components/schemas/AccountLinkUseCases",
-                    "description": "The purpose of the account link, such as hosted payouts portal or hosted KYC onboarding."
+                    "description": "The purpose of the account link, such as the hosted payouts portal, the hosted cards portal or hosted KYC onboarding."
                   }
                 },
                 "required": [
@@ -84326,6 +84527,656 @@
       },
       "x-whop-surface": "native"
     },
+    "/articles": {
+      "get": {
+        "description": "Lists articles, newest first. Without `experience_id`, an API key lists the articles of its account. A user lists the articles of the accounts they manage and of the experiences they are a member of.",
+        "operationId": "listArticles",
+        "parameters": [
+          {
+            "description": "Only articles in this experience, prefixed `exp_`.",
+            "in": "query",
+            "name": "experience_id",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Only articles in the category with this name, matched exactly.",
+            "in": "query",
+            "name": "category",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Only articles whose title contains this text.",
+            "in": "query",
+            "name": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Only the article with this `external_id`, matched exactly and case-sensitively.",
+            "in": "query",
+            "name": "external_id",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Field to sort articles by.",
+            "in": "query",
+            "name": "order",
+            "required": false,
+            "schema": {
+              "default": "created_at",
+              "enum": [
+                "created_at"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "Sort direction.",
+            "in": "query",
+            "name": "direction",
+            "required": false,
+            "schema": {
+              "default": "desc",
+              "enum": [
+                "asc",
+                "desc"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "Number of results to return from the start of the range.",
+            "in": "query",
+            "name": "first",
+            "required": false,
+            "schema": {
+              "default": 20,
+              "maximum": 100,
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Return results after this cursor. Use `page_info.end_cursor` from the previous response to fetch the next page.",
+            "in": "query",
+            "name": "after",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Number of results to return from the end of the range.",
+            "in": "query",
+            "name": "last",
+            "required": false,
+            "schema": {
+              "maximum": 100,
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Return results before this cursor. Use `page_info.start_cursor` from the previous response to fetch the previous page.",
+            "in": "query",
+            "name": "before",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "items": {
+                        "$ref": "#/components/schemas/Article"
+                      },
+                      "type": "array"
+                    },
+                    "page_info": {
+                      "properties": {
+                        "end_cursor": {
+                          "example": null,
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "has_next_page": {
+                          "example": false,
+                          "type": "boolean"
+                        },
+                        "has_previous_page": {
+                          "example": false,
+                          "type": "boolean"
+                        },
+                        "start_cursor": {
+                          "example": "WyJjdXJzb3IiLDFd",
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "end_cursor",
+                        "start_cursor",
+                        "has_next_page",
+                        "has_previous_page"
+                      ],
+                      "type": "object"
+                    }
+                  },
+                  "required": [
+                    "data",
+                    "page_info"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "articles listed"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized",
+            "description": "missing or invalid authentication"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden",
+            "description": "no access to the experience"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound",
+            "description": "experience not found"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": [
+              "article:read"
+            ]
+          }
+        ],
+        "summary": "List Articles",
+        "tags": [
+          "Articles"
+        ]
+      },
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/ApiVersionDate"
+        }
+      ],
+      "post": {
+        "description": "Creates an article in an experience.",
+        "operationId": "createArticle",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "attachments": {
+                    "description": "Files attached to the article, in display order. Each file must finish its upload first. Replaces the current list.",
+                    "items": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "id": {
+                          "description": "ID of an uploaded file, prefixed `file_`.",
+                          "example": "file_xxxxxxxxxxxxxx",
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "id"
+                      ],
+                      "type": "object"
+                    },
+                    "maxItems": 20,
+                    "type": [
+                      "array",
+                      "null"
+                    ]
+                  },
+                  "body": {
+                    "description": "Content of the article, in Markdown. Send `null` to remove it.",
+                    "example": "1. Wash\n2. Clay\n3. Polish",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "categories": {
+                    "description": "Names of the categories the article belongs to, in display order. Each name has 1 to 64 characters with no leading or trailing spaces, and is matched exactly. Replaces the current list. Send `null` or an empty list to remove all categories.",
+                    "items": {
+                      "example": "Guides",
+                      "type": "string"
+                    },
+                    "maxItems": 20,
+                    "type": [
+                      "array",
+                      "null"
+                    ]
+                  },
+                  "color": {
+                    "description": "Name of the color for the article, for example `blue`. At most 32 characters.",
+                    "example": "green",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "description": {
+                    "description": "Short summary of the article, at most 1000 characters. Send `null` to remove it.",
+                    "example": "The three stages we use.",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "experience_id": {
+                    "description": "ID of the experience to add the article to, prefixed `exp_`.",
+                    "example": "exp_xxxxxxxxxxxxxx",
+                    "type": "string"
+                  },
+                  "external_id": {
+                    "description": "Your own identifier for the article, such as its ID in another system. At most 255 characters, case-sensitive, and unique among the experience's articles. Find the article with `GET /articles?external_id=`. Setting one that another article in the experience has returns a `409`. Send `null` to remove it.",
+                    "example": "wx_4821",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "icon": {
+                    "description": "Name of the icon for the article, for example `book20`. At most 64 characters.",
+                    "example": "book20",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "links": {
+                    "description": "HTTP or HTTPS URLs linked to the article, in display order. Each URL has at most 1024 characters. Replaces the current list. Send `null` or an empty list to remove all links.",
+                    "items": {
+                      "example": "https://example.com/polish",
+                      "type": "string"
+                    },
+                    "maxItems": 20,
+                    "type": [
+                      "array",
+                      "null"
+                    ]
+                  },
+                  "thumbnail": {
+                    "additionalProperties": false,
+                    "description": "Image shown for the article. The file must be an image and must finish its upload first. Replaced as a whole. Send `null` to remove it.",
+                    "properties": {
+                      "id": {
+                        "description": "ID of an uploaded image file, prefixed `file_`.",
+                        "example": "file_xxxxxxxxxxxxxx",
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "id"
+                    ],
+                    "type": [
+                      "object",
+                      "null"
+                    ],
+                    "x-whop-patch": "replace"
+                  },
+                  "title": {
+                    "description": "Title of the article, at most 255 characters.",
+                    "example": "Wheel cleaning",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "experience_id",
+                  "title"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Article"
+                }
+              }
+            },
+            "description": "the article was created"
+          },
+          "400": {
+            "$ref": "#/components/responses/InvalidParameters",
+            "description": "a category is listed twice"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized",
+            "description": "missing or invalid authentication"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden",
+            "description": "missing the `article:create` permission"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound",
+            "description": "experience not found"
+          },
+          "409": {
+            "$ref": "#/components/responses/Conflict",
+            "description": "another article in the experience has the external ID"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": [
+              "article:create"
+            ]
+          }
+        ],
+        "summary": "Create Article",
+        "tags": [
+          "Articles"
+        ]
+      },
+      "x-whop-surface": "native"
+    },
+    "/articles/{id}": {
+      "delete": {
+        "description": "Deletes an article.",
+        "operationId": "deleteArticle",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "deleted": {
+                      "description": "Always `true`. The article was deleted.",
+                      "example": true,
+                      "type": "boolean"
+                    },
+                    "id": {
+                      "description": "ID of the deleted article, prefixed `art_`.",
+                      "example": "art_xxxxxxxxxxxxxx",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "deleted"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "the article was deleted"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized",
+            "description": "missing or invalid authentication"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden",
+            "description": "missing the `article:delete` permission"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound",
+            "description": "article not found"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": [
+              "article:delete"
+            ]
+          }
+        ],
+        "summary": "Delete Article",
+        "tags": [
+          "Articles"
+        ]
+      },
+      "get": {
+        "description": "Retrieves an article. Members of the experience can retrieve its articles.",
+        "operationId": "retrieveArticle",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Article"
+                }
+              }
+            },
+            "description": "the article"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized",
+            "description": "missing or invalid authentication"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden",
+            "description": "no access to the article's experience"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound",
+            "description": "article not found"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": [
+              "article:read"
+            ]
+          }
+        ],
+        "summary": "Retrieve Article",
+        "tags": [
+          "Articles"
+        ]
+      },
+      "parameters": [
+        {
+          "description": "ID of the article, prefixed `art_`.",
+          "in": "path",
+          "name": "id",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "$ref": "#/components/parameters/ApiVersionDate"
+        }
+      ],
+      "patch": {
+        "description": "Updates an article. You cannot change its experience.",
+        "operationId": "updateArticle",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "attachments": {
+                    "description": "Files attached to the article, in display order. Each file must finish its upload first. Replaces the current list.",
+                    "items": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "id": {
+                          "description": "ID of an uploaded file, prefixed `file_`.",
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "id"
+                      ],
+                      "type": "object"
+                    },
+                    "maxItems": 20,
+                    "type": [
+                      "array",
+                      "null"
+                    ]
+                  },
+                  "body": {
+                    "description": "Content of the article, in Markdown. Send `null` to remove it.",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "categories": {
+                    "description": "Names of the categories the article belongs to, in display order. Each name has 1 to 64 characters with no leading or trailing spaces, and is matched exactly. Replaces the current list. Send `null` or an empty list to remove all categories.",
+                    "items": {
+                      "example": "Checklists",
+                      "type": "string"
+                    },
+                    "maxItems": 20,
+                    "type": [
+                      "array",
+                      "null"
+                    ]
+                  },
+                  "color": {
+                    "description": "Name of the color for the article, for example `blue`. At most 32 characters.",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "description": {
+                    "description": "Short summary of the article, at most 1000 characters. Send `null` to remove it.",
+                    "example": null,
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "external_id": {
+                    "description": "Your own identifier for the article, such as its ID in another system. At most 255 characters, case-sensitive, and unique among the experience's articles. Find the article with `GET /articles?external_id=`. Setting one that another article in the experience has returns a `409`. Send `null` to remove it.",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "icon": {
+                    "description": "Name of the icon for the article, for example `book20`. At most 64 characters.",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "links": {
+                    "description": "HTTP or HTTPS URLs linked to the article, in display order. Each URL has at most 1024 characters. Replaces the current list. Send `null` or an empty list to remove all links.",
+                    "items": {
+                      "type": "string"
+                    },
+                    "maxItems": 20,
+                    "type": [
+                      "array",
+                      "null"
+                    ]
+                  },
+                  "thumbnail": {
+                    "additionalProperties": false,
+                    "description": "Image shown for the article. The file must be an image and must finish its upload first. Replaced as a whole. Send `null` to remove it.",
+                    "properties": {
+                      "id": {
+                        "description": "ID of an uploaded image file, prefixed `file_`.",
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "id"
+                    ],
+                    "type": [
+                      "object",
+                      "null"
+                    ],
+                    "x-whop-patch": "replace"
+                  },
+                  "title": {
+                    "description": "Title of the article, at most 255 characters.",
+                    "example": "Coating aftercare",
+                    "type": "string"
+                  }
+                },
+                "required": [],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Article"
+                }
+              }
+            },
+            "description": "the article was updated"
+          },
+          "400": {
+            "$ref": "#/components/responses/InvalidParameters",
+            "description": "a field you cannot change"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized",
+            "description": "missing or invalid authentication"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden",
+            "description": "missing the `article:update` permission"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound",
+            "description": "article not found"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": [
+              "article:update"
+            ]
+          }
+        ],
+        "summary": "Update Article",
+        "tags": [
+          "Articles"
+        ]
+      },
+      "x-whop-surface": "native"
+    },
     "/audiences": {
       "get": {
         "description": "Lists an account's custom and lookalike audiences.",
@@ -95452,8 +96303,9 @@
                         ]
                       },
                       "title": {
-                        "description": "Variant display name shown to customers.",
+                        "description": "Variant display name shown to customers. Maximum 80 characters.",
                         "example": "Ceramic Coating — Full Vehicle",
+                        "maxLength": 80,
                         "type": [
                           "string",
                           "null"
@@ -122280,6 +123132,7 @@
                               "capital_withholding_reversal",
                               "card_interchange",
                               "card_interchange_receivable",
+                              "card_issuing_fee",
                               "card_load_deposit",
                               "card_load_transfer",
                               "card_spend_authorization",
@@ -122467,6 +123320,7 @@
                               "psp_bank_pull_clearing",
                               "psp_bank_pull_settlement",
                               "psp_billing_fee",
+                              "psp_card_issuing_fee",
                               "psp_clawback_fee",
                               "psp_clawback_settlement",
                               "psp_clawback_settlement_reversal",
@@ -129979,8 +130833,9 @@
                               ]
                             },
                             "title": {
-                              "description": "Variant title.",
+                              "description": "Variant title. Maximum 80 characters.",
                               "example": "Unlimited Wash Club",
+                              "maxLength": 80,
                               "type": [
                                 "string",
                                 "null"
@@ -130766,8 +131621,9 @@
                               ]
                             },
                             "title": {
-                              "description": "Variant title.",
+                              "description": "Variant title. Maximum 80 characters.",
                               "example": "Unlimited Wash Club",
+                              "maxLength": 80,
                               "type": [
                                 "string",
                                 "null"
@@ -132471,13 +133327,13 @@
               "schema": {
                 "properties": {
                   "experience_id": {
-                    "description": "ID of the livestreams experience that `position` counts in, prefixed `exp_`. Required with `position` when the livestream is in more than one experience.",
+                    "description": "ID of the livestream's experience, prefixed `exp_`. When given with `position`, it must match the livestream's experience.",
                     "example": "exp_xxxxxxxxxxxxxx",
                     "type": "string"
                   },
                   "position": {
                     "description": "Zero-based index in the experience's pinned livestreams after the change. Omit it to put a new pin first or keep an existing pin in place.",
-                    "example": 1,
+                    "example": 0,
                     "minimum": 0,
                     "type": "integer"
                   }
@@ -139107,7 +139963,7 @@
         }
       ],
       "post": {
-        "description": "Enrolls the calling user in the Whop partner program, making their partner businesses eligible for earnings. Idempotent — enrolling again keeps the original enrollment time.",
+        "description": "Enrolls the calling user in the Whop partner program, making their partner businesses eligible for earnings, and returns their referral link. Enrolling again keeps the original enrollment time and returns the same link.",
         "operationId": "createReferralPartner",
         "parameters": [
           {
@@ -139122,8 +139978,8 @@
                   "additionalProperties": false,
                   "properties": {
                     "referral_link": {
-                      "description": "The caller's referral link — businesses that sign up through it are attributed to the caller.",
-                      "example": "https://whop.com/network/",
+                      "description": "The caller's personal saved referral link, created if they have none. Businesses that sign up through it are attributed to the caller.",
+                      "example": "https://whop.com/start/",
                       "type": "string"
                     },
                     "whop_partner_enabled_at": {
@@ -139178,7 +140034,7 @@
         "operationId": "listPartnerBusinesses",
         "parameters": [
           {
-            "description": "List the referrals this business's team members made, past members included, instead of the authenticated user's own. Requires company:basic:read on that business, which every team member holds, and cannot be combined with user_id. The owner role reads every referral; anyone else reads only the referrals made by themselves and by the people under them in the org chart.",
+            "description": "List the referrals this business's team members made, past members included, instead of the authenticated user's own. Requires company:basic:read on that business, which every team member holds, and cannot be combined with user_id. The owner role and the business's account API keys read every referral. Anyone else reads only their own referrals and those of the people under them in the org chart.",
             "in": "query",
             "name": "referring_account_id",
             "required": false,
@@ -140006,6 +140862,7 @@
           "Partners"
         ],
         "x-whop-credentials": [
+          "account_api_key",
           "oauth_token"
         ]
       },
@@ -147903,7 +148760,8 @@
                                   ]
                                 },
                                 "title": {
-                                  "description": "Variant title.",
+                                  "description": "Variant title. Maximum 80 characters.",
+                                  "maxLength": 80,
                                   "type": [
                                     "string",
                                     "null"
@@ -148810,7 +149668,8 @@
                             ]
                           },
                           "title": {
-                            "description": "Variant title.",
+                            "description": "Variant title. Maximum 80 characters.",
+                            "maxLength": 80,
                             "type": [
                               "string",
                               "null"
@@ -149784,7 +150643,7 @@
                                 "title": {
                                   "description": "Product name, shown as the line's label on the receipt.",
                                   "example": "Delivery fee",
-                                  "maxLength": 30,
+                                  "maxLength": 80,
                                   "minLength": 1,
                                   "type": "string"
                                 }
@@ -160132,7 +160991,7 @@
                   },
                   "title": {
                     "example": "Deprecated plan creation",
-                    "maxLength": 30,
+                    "maxLength": 80,
                     "type": [
                       "string",
                       "null"
@@ -160508,7 +161367,7 @@
                   },
                   "title": {
                     "example": "Deprecated plan creation",
-                    "maxLength": 30,
+                    "maxLength": 80,
                     "type": [
                       "string",
                       "null"
@@ -168969,7 +169828,7 @@
                     ]
                   },
                   "purpose": {
-                    "description": "What the saved payment method will pay for. Set to `ads_billing` when saving a card to pay for Whop Ads on `account_id`: the card is verified by Whop Ads, the merchant that charges it, which helps minimize security declines on ad payments, and it requires `ad_campaign:create` on `account_id`. Omit it for any other payment method.",
+                    "description": "What the saved payment method will pay for. Set to `ads_billing` to save a card that pays for Whop Ads on `account_id`. Whop Ads charges the card, so Whop Ads verifies it. This helps reduce security declines on ad payments. `ads_billing` requires `ad_campaign:create` on `account_id`. The buyer always completes a 3D Secure challenge. Omit it for any other payment method.",
                     "enum": [
                       "ads_billing",
                       null
@@ -173045,7 +173904,7 @@
             }
           },
           {
-            "description": "IANA time zone to bucket the series in, for example America/New_York. Defaults to UTC. Not accepted by snapshot metrics, which are UTC only.",
+            "description": "IANA time zone to bucket the series in, for example America/New_York. Defaults to UTC. Metrics that are UTC only, such as snapshot metrics, accept only UTC.",
             "in": "query",
             "name": "time_zone",
             "required": false,
@@ -174292,7 +175151,7 @@
             }
           },
           {
-            "description": "IANA time zone to bucket the series in, for example America/New_York. Defaults to UTC. Not accepted by snapshot metrics, which are UTC only.",
+            "description": "IANA time zone to bucket the series in, for example America/New_York. Defaults to UTC. Metrics that are UTC only, such as snapshot metrics, accept only UTC.",
             "in": "query",
             "name": "time_zone",
             "required": false,
@@ -183003,9 +183862,9 @@
                     ]
                   },
                   "title": {
-                    "description": "The display name of the variant shown to customers on the product page. Maximum 30 characters.",
+                    "description": "The display name of the variant shown to customers on the product page. Maximum 80 characters.",
                     "example": "Unlimited Wash Club",
-                    "maxLength": 30,
+                    "maxLength": 80,
                     "type": [
                       "string",
                       "null"
@@ -183519,9 +184378,9 @@
                     ]
                   },
                   "title": {
-                    "description": "The display name of the variant shown to customers on the product page. Maximum 30 characters.",
+                    "description": "The display name of the variant shown to customers on the product page. Maximum 80 characters.",
                     "example": "Unlimited Wash Club",
-                    "maxLength": 30,
+                    "maxLength": 80,
                     "type": [
                       "string",
                       "null"
@@ -191718,6 +192577,11 @@
       "description": "A Livestream represents a live video broadcast in an experience. After a recorded livestream ends, members can watch the replay, and moderators can pin the best recordings to feature them.\n\nUse the Livestreams API to [list an experience's livestreams](/api-reference/livestreams/list-livestreams), [retrieve one](/api-reference/livestreams/retrieve-livestream) with its recording, and [pin](/api-reference/livestreams/pin-livestream) or [unpin](/api-reference/livestreams/unpin-livestream) recordings.\n",
       "name": "Livestreams",
       "x-whop-summary": "Live video broadcasts in an experience, and their recordings."
+    },
+    {
+      "description": "An Article is a page of content in an experience, with a Markdown body, links, and attached files. Each article lists the names of the categories it belongs to, and can belong to more than one.\n\nUse the Articles API to [list articles](/api-reference/articles/list-articles), [retrieve one](/api-reference/articles/retrieve-article), and [create](/api-reference/articles/create-article), [update](/api-reference/articles/update-article) or [delete](/api-reference/articles/delete-article) articles. Filter the list by `category` to get one category's articles.\n",
+      "name": "Articles",
+      "x-whop-summary": "Markdown articles in an experience, grouped by category."
     },
     {
       "description": "A Notification is a message delivered to a user, such as a new post, a payment, or a mention. Each one comes from an experience the user belongs to or a team they are on, and falls under a topic, like new sales, that users set preferences on.\n\nUse the Notifications API to list a user's feed, read and clear unread badges, send notifications from your app to an experience's users or an account's team, and list the topic catalog that notification preferences reference.\n",
@@ -213584,13 +214448,14 @@
       ]
     },
     {
-      "description": "Channels, the messages exchanged within them, livestreams, the notifications users receive, and email mailboxes.",
+      "description": "Channels, the messages exchanged within them, livestreams, articles, the notifications users receive, and email mailboxes.",
       "name": "Communication",
       "tags": [
         "Channels",
         "Channel Members",
         "Messages",
         "Livestreams",
+        "Articles",
         "Notifications",
         "Email addresses",
         "Automations",

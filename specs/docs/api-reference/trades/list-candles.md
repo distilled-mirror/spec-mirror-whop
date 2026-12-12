@@ -39,5 +39,5 @@ This endpoint is public: no API key is needed, and each IP address can make up t
 ## Related topics
 
 - [Trades API](https://docs.whop.com/api-reference/trades/trade.md)
+- [List Articles](https://docs.whop.com/api-reference/articles/list-articles.md)
 - [List Reviews](https://docs.whop.com/api-reference/reviews/list-reviews.md)
-- [List Products](https://docs.whop.com/api-reference/products/list-products.md)

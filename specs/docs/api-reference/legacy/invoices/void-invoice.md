@@ -42,4 +42,4 @@ Required permissions:
 
 - [Invoice Voided (Legacy API)](https://docs.whop.com/api-reference/legacy/invoices/invoice-voided.md)
 - [List Invoices (Legacy API)](https://docs.whop.com/api-reference/legacy/invoices/list-invoices.md)
-- [Invoice Paid (Legacy API)](https://docs.whop.com/api-reference/legacy/invoices/invoice-paid.md)
+- [Invoice Created (Legacy API)](https://docs.whop.com/api-reference/legacy/invoices/invoice-created.md)

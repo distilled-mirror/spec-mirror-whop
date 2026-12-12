@@ -192,7 +192,7 @@ Who visits, what converts, and how an account is performing.
 
 ### Communication
 
-Channels, the messages exchanged within them, livestreams, the notifications users receive, and email mailboxes.
+Channels, the messages exchanged within them, livestreams, articles, the notifications users receive, and email mailboxes.
 
 | Resource | What it's for |
 | - | - |
@@ -200,6 +200,7 @@ Channels, the messages exchanged within them, livestreams, the notifications use
 | [Channel Members](https://docs.whop.com/api-reference/channel-members/channel-member) | Channel participants and personal membership state. |
 | [Messages](https://docs.whop.com/api-reference/messages/message) | Chat messages, attachments, reactions and polls. |
 | [Livestreams](https://docs.whop.com/api-reference/livestreams/livestream) | Live video broadcasts in an experience, and their recordings. |
+| [Articles](https://docs.whop.com/api-reference/articles/article) | Markdown articles in an experience, grouped by category. |
 | [Notifications](https://docs.whop.com/api-reference/notifications/notification) | The user's notification feed: unread badges, mark-read, app sends, and the topic catalog. |
 | [Email Addresses](https://docs.whop.com/api-reference/email-addresses/email-address) | Mailboxes on an account's domains, for sending and receiving email. |
 | [Automations](https://docs.whop.com/api-reference/automations/automation) | Workflows that a webhook event or a trigger request starts for each member, running timed steps that message them. |

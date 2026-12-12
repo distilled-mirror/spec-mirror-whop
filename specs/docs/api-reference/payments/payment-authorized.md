@@ -43,9 +43,3 @@ Required permissions:
 ## OpenAPI
 
 <!-- OpenAPI source: `webhook payment.authorized`, docs.whop.com/openapi/api-v1-native.json (inlined by docs.whop.com; stripped on download; see specs/openapi.json) -->
-
-## Related topics
-
-- [Payment Authorized (Legacy API)](https://docs.whop.com/api-reference/legacy/payments/payment-authorized.md)
-- [Block Risky Payments](https://docs.whop.com/developer/guides/manage-fraud.md)
-- [Capture Payment](https://docs.whop.com/api-reference/payments/capture-payment.md)

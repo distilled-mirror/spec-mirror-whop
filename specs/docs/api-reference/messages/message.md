@@ -767,4 +767,4 @@ Experience view count. `null` for DM-backed channels.
 
 - [Message (Legacy API)](https://docs.whop.com/api-reference/legacy/messages/message.md)
 - [Delete Message (Legacy API)](https://docs.whop.com/api-reference/legacy/messages/delete-message.md)
-- [Update Message (Legacy API)](https://docs.whop.com/api-reference/legacy/messages/update-message.md)
+- [Create Message (Legacy API)](https://docs.whop.com/api-reference/legacy/messages/create-message.md)

@@ -156,10 +156,3 @@ When the rule was last changed, as an ISO 8601 timestamp.
 	"deleted_at": null
 }
 ```
-
-
-## Related topics
-
-- [Delete a Payment Rule](https://docs.whop.com/api-reference/payment-rules/delete-a-payment-rule.md)
-- [Activate a Payment Rule](https://docs.whop.com/api-reference/payment-rules/activate-a-payment-rule.md)
-- [Deactivate a Payment Rule](https://docs.whop.com/api-reference/payment-rules/deactivate-a-payment-rule.md)

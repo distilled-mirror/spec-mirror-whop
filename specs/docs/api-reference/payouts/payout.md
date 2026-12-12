@@ -307,10 +307,3 @@ reference is available, and on payouts that have none.
 	"trace_code": "021000021234567"
 }
 ```
-
-
-## Related topics
-
-- [Payout Account (Legacy API)](https://docs.whop.com/api-reference/legacy/payout-accounts/payout-account.md)
-- [Payout Method (Legacy API)](https://docs.whop.com/api-reference/legacy/payout-methods/payout-method.md)
-- [Payout Method Created (Legacy API)](https://docs.whop.com/api-reference/legacy/payout-methods/payout-method-created.md)

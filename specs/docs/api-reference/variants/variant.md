@@ -320,7 +320,7 @@ Available options: `mandate_challenge`, `mandate_if_required`, `frictionless_if_
 
 **title** `string | null` *required*
 
-Variant display name shown to customers. Maximum 30 characters. A variant
+Variant display name shown to customers. Maximum 80 characters. A variant
 created without one defaults to its attribute values joined with `/`. `null`
 if no title has been set.
 

@@ -47,4 +47,4 @@ Required permissions:
 
 - [Retrieve Webhook (Legacy API)](https://docs.whop.com/api-reference/legacy/webhooks/retrieve-webhook.md)
 - [Refund (Legacy API)](https://docs.whop.com/api-reference/legacy/refunds/refund.md)
-- [Refund Created (Legacy API)](https://docs.whop.com/api-reference/legacy/refunds/refund-created.md)
+- [Refund Updated (Legacy API)](https://docs.whop.com/api-reference/legacy/refunds/refund-updated.md)

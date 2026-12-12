@@ -34,5 +34,5 @@ agent:
 ## Related topics
 
 - [Files API](https://docs.whop.com/api-reference/files/file.md)
+- [List Articles](https://docs.whop.com/api-reference/articles/list-articles.md)
 - [List Channels](https://docs.whop.com/api-reference/channels/list-channels.md)
-- [List Ads](https://docs.whop.com/api-reference/ads/list-ads.md)

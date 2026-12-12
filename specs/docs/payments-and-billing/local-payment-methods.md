@@ -65,7 +65,7 @@ merchant operates from the US. A customer in the US may see ACH or Cash App.
 
 Fees apply to each successful payment. Fixed fees are set in USD and charged in the payment's currency at the current exchange rate. Where a row lists an FX fee, it applies when the payment settles in a different currency from your payout currency.
 
-ACH, SEPA Debit, iDEAL, Cash App, and PayPal support one-time payments and recurring subscriptions. All other local payment methods support one-time payments only.
+ACH, SEPA Debit, iDEAL, Cash App, and PayPal support one-time payments and recurring subscriptions. Pix Automático supports recurring subscriptions only. All other local payment methods support one-time payments only.
 
 ¹ Needs Whop to enable it for your account.
 
@@ -77,7 +77,7 @@ ACH, SEPA Debit, iDEAL, Cash App, and PayPal support one-time payments and recur
 | **US bank transfer** ¹ | US | USD | $5–$1M | 1% (capped at \$5) |
 | **Bank wire** | US | USD | $1–$1M | 0.8% (capped at \$5) |
 | **International bank wire** | All countries except US | USD | $1–$1M | 0.8% (capped at \$5) |
-| **EU bank transfers** | All countries except Germany | EUR | €5–€1M | 1% (capped at €5) |
+| **EU bank transfers** | All countries | EUR | €5–€1M | 1% (capped at €5) |
 | **UK bank transfer** | UK | GBP | £5–£1M | 1% (capped at £5) |
 | **Australian bank transfer** | AU | AUD | A$5–A$1M | 1% (capped at A\$5) |
 | **Canadian bank transfer** | CA | CAD | C$5–C$1M | 1% (capped at C\$5) |
@@ -86,6 +86,7 @@ ACH, SEPA Debit, iDEAL, Cash App, and PayPal support one-time payments and recur
 | **Bancontact** | EU | EUR | €0.50–€1M | 2.7% + \$0.30 |
 | **PayTo** | AU | AUD | A$5–A$10M | 2.9% + \$0.30 |
 | **Pix** | BR | BRL | R$1–R$1M | 2.7% + \$0.30 |
+| **Pix Automático** | BR | BRL | R$1–R$100M | 3.9% + \$0.30 |
 | **SPEI** | MX | MXN | MX$1–MX$100M | 2.9% + \$0.30 |
 | **PSE** | CO | COP | COP 1,600–100M | 2.9% + \$0.30 |
 | **Bancolombia** | CO | COP | COP 100–100M | 2.9% + \$0.30 |
@@ -146,7 +147,7 @@ Buy now, pay later methods have no fixed fee unless one is listed. See [Financin
 | **Zip** ¹ | US | USD | $35–$1.5k | 15% |
 | **Sezzle** ¹ | Global | USD | Up to \$2.5k | 15% |
 | **Sunbit** ¹ | US | USD | $60–$20k | 15% |
-| **Flex Pay** ¹ | US | USD | $50–$25k | 15% |
+| **Flex Pay** ¹ | US | USD | $50–$10k | 15% |
 | **ClarityPay** ¹ | US, PR | USD | $500–$30k | 15% (20% for no-interest plans) |
 | **Splitit** ¹ | US, UK, AU, CA, CH, HK, NO, EU | USD, GBP | Varies by country | 15% + \$0.30 |
 | **SeQura** ¹ | ES | EUR | €50–€5k | 3% |
@@ -180,7 +181,7 @@ ACH (Automated Clearing House) is the main US bank-to-bank transfer network. Cus
 
 Whop accepts one-time payments via EU bank transfers.
 
-* **Country:** All countries except Germany
+* **Country:** All countries
 * **Currency:** EUR
 * **Minimum–maximum amount:** €5 – €1M
 * **Fees:** 1% (capped at €5)

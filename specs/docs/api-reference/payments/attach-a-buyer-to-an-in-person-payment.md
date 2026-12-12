@@ -30,9 +30,3 @@ agent:
 ## OpenAPI
 
 <!-- OpenAPI source: `post /payments/{id}/attach_buyer`, docs.whop.com/openapi/api-v1-native.json (inlined by docs.whop.com; stripped on download; see specs/openapi.json) -->
-
-## Related topics
-
-- [Accept Tap to Pay Payments](https://docs.whop.com/tap-to-pay/accept-payments.md)
-- [Payments API](https://docs.whop.com/api-reference/payments/payment.md)
-- [In Person Payments API](https://docs.whop.com/api-reference/in-person-payments/in-person-payment.md)

@@ -43,9 +43,3 @@ Required permissions:
 ## OpenAPI
 
 <!-- OpenAPI source: `webhook payment.created`, docs.whop.com/openapi/api-v1-native.json (inlined by docs.whop.com; stripped on download; see specs/openapi.json) -->
-
-## Related topics
-
-- [Payment Created (Legacy API)](https://docs.whop.com/api-reference/legacy/payments/payment-created.md)
-- [Dispute created](https://docs.whop.com/api-reference/disputes/dispute-created.md)
-- [Capture Payment](https://docs.whop.com/api-reference/payments/capture-payment.md)

@@ -167,4 +167,4 @@ Example: `danawhitfield`
 
 - [Create Affiliate (Legacy API)](https://docs.whop.com/api-reference/legacy/affiliates/create-affiliate.md)
 - [Archive Affiliate (Legacy API)](https://docs.whop.com/api-reference/legacy/affiliates/archive-affiliate.md)
-- [Unarchive Affiliate (Legacy API)](https://docs.whop.com/api-reference/legacy/affiliates/unarchive-affiliate.md)
+- [Retrieve Affiliate (Legacy API)](https://docs.whop.com/api-reference/legacy/affiliates/retrieve-affiliate.md)

@@ -586,10 +586,3 @@ Each group shows a set of related codes. Open a group to see its codes.
 > | `TOBACCO_SMOKING` | Loose tobacco in packages, for pipes or hand-rolled cigarettes. |
 > | `VAPOR_NICOTINE` | Vapor liquid for an electronic cigarette, with nicotine. |
 > | `VAPOR_NO_NICOTINE` | Vapor liquid for an electronic cigarette, with no nicotine. |
-
-
-## Related topics
-
-- [Tax Categories](https://docs.whop.com/api-reference/products/tax-categories.md)
-- [Products API](https://docs.whop.com/api-reference/products/product.md)
-- [Retrieve Product (Legacy API)](https://docs.whop.com/api-reference/legacy/products/retrieve-product.md)

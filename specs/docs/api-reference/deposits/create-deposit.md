@@ -898,6 +898,21 @@ tags:
     name: Livestreams
     x-whop-summary: Live video broadcasts in an experience, and their recordings.
   - description: >
+      An Article is a page of content in an experience, with a Markdown body,
+      links, and attached files. Each article lists the names of the categories
+      it belongs to, and can belong to more than one.
+
+
+      Use the Articles API to [list
+      articles](/api-reference/articles/list-articles), [retrieve
+      one](/api-reference/articles/retrieve-article), and
+      [create](/api-reference/articles/create-article),
+      [update](/api-reference/articles/update-article) or
+      [delete](/api-reference/articles/delete-article) articles. Filter the list
+      by `category` to get one category's articles.
+    name: Articles
+    x-whop-summary: Markdown articles in an experience, grouped by category.
+  - description: >
       A Notification is a message delivered to a user, such as a new post, a
       payment, or a mention. Each one comes from an experience the user belongs
       to or a team they are on, and falls under a topic, like new sales, that

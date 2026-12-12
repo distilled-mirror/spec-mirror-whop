@@ -30,9 +30,3 @@ agent:
 ## OpenAPI
 
 <!-- OpenAPI source: `post /resolution_center_cases/{id}/appeal`, docs.whop.com/openapi/api-v1-native.json (inlined by docs.whop.com; stripped on download; see specs/openapi.json) -->
-
-## Related topics
-
-- [Resolution Center Cases API](https://docs.whop.com/api-reference/resolution-center-cases/resolution-center-case.md)
-- [Whop CLI Commands](https://docs.whop.com/cli/commands.md)
-- [List Resolution Center Cases (Legacy API)](https://docs.whop.com/api-reference/legacy/resolution-center-cases/list-resolution-center-cases.md)

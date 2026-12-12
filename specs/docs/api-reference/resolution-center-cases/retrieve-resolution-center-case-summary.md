@@ -30,9 +30,3 @@ agent:
 ## OpenAPI
 
 <!-- OpenAPI source: `get /resolution_center_cases/summary`, docs.whop.com/openapi/api-v1-native.json (inlined by docs.whop.com; stripped on download; see specs/openapi.json) -->
-
-## Related topics
-
-- [Resolution Center Cases API](https://docs.whop.com/api-reference/resolution-center-cases/resolution-center-case.md)
-- [Retrieve Resolution Center Case](https://docs.whop.com/api-reference/resolution-center-cases/retrieve-resolution-center-case.md)
-- [Retrieve Resolution Center Case (Legacy API)](https://docs.whop.com/api-reference/legacy/resolution-center-cases/retrieve-resolution-center-case.md)

@@ -35,4 +35,4 @@ agent:
 
 - [Imports API](https://docs.whop.com/api-reference/imports/import.md)
 - [Create Import](https://docs.whop.com/api-reference/imports/create-import.md)
-- [List Imports](https://docs.whop.com/api-reference/imports/list-imports.md)
+- [Retrieve Article](https://docs.whop.com/api-reference/articles/retrieve-article.md)

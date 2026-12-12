@@ -30,9 +30,3 @@ agent:
 ## OpenAPI
 
 <!-- OpenAPI source: `get /review_reports`, docs.whop.com/openapi/api-v1-native.json (inlined by docs.whop.com; stripped on download; see specs/openapi.json) -->
-
-## Related topics
-
-- [Review Reports API](https://docs.whop.com/api-reference/review-reports/review-report.md)
-- [List Reviews](https://docs.whop.com/api-reference/reviews/list-reviews.md)
-- [List Reviews (Legacy API)](https://docs.whop.com/api-reference/legacy/reviews/list-reviews.md)

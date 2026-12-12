@@ -35,4 +35,4 @@ agent:
 
 - [Users API](https://docs.whop.com/api-reference/users/user.md)
 - [Delete Passkey](https://docs.whop.com/api-reference/users/delete.md)
-- [List Reviews](https://docs.whop.com/api-reference/reviews/list-reviews.md)
+- [List Articles](https://docs.whop.com/api-reference/articles/list-articles.md)

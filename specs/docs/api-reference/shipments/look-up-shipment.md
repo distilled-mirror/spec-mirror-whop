@@ -30,9 +30,3 @@ agent:
 ## OpenAPI
 
 <!-- OpenAPI source: `post /shipments/lookup`, docs.whop.com/openapi/api-v1-native.json (inlined by docs.whop.com; stripped on download; see specs/openapi.json) -->
-
-## Related topics
-
-- [Shipments API](https://docs.whop.com/api-reference/shipments/shipment.md)
-- [Update Shipment](https://docs.whop.com/api-reference/shipments/update-shipment.md)
-- [Create Shipment](https://docs.whop.com/api-reference/shipments/create-shipment.md)
