@@ -215,4 +215,4 @@ Each environment rejects tokens from the other environment. `TapToPayEnvironment
 
 - [Tap to Pay SDK Reference](https://docs.whop.com/tap-to-pay/reference.md)
 - [Accept Tap to Pay Payments](https://docs.whop.com/tap-to-pay/accept-payments.md)
-- [Tap to Pay Troubleshooting and FAQ](https://docs.whop.com/tap-to-pay/troubleshooting.md)
+- [Handle Tap to Pay Errors](https://docs.whop.com/tap-to-pay/errors.md)

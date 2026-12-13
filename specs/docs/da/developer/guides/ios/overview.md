@@ -21,47 +21,47 @@ agent:
 > API: send `Authorization: Bearer <API_KEY>` from your server only, and pin a dated version with the `Api-Version-Date` header. OpenAPI spec: https://api.whop.com/api/v1/openapi.json
 > Which API: build on the Current API, whose pages live under https://docs.whop.com/api-reference/ (start at https://docs.whop.com/api-reference/overview.md). Pages under /api-reference/legacy/ are the Legacy API. Use one only when https://docs.whop.com/api-reference/stability.md lists the resource as Legacy-only.
 
-# Sell In-App Purchases on iOS
+# iOS Checkout SDK
 
-> Sell in-app purchases and subscriptions in your iOS app, with Whop payments in the US and StoreKit everywhere else.
+> Sælg køb i appen og abonnementer i din iOS-app med Whop-betalinger i USA og StoreKit alle andre steder.
 
-The Whop iOS Checkout SDK lets you sell in-app purchases and subscriptions in your native iOS app. In the United States, it automatically uses Whop's payment processing (2.7% + \$0.30 versus Apple's 15-30%). Elsewhere, it falls back to Apple's StoreKit for global coverage.
+Whop iOS Checkout SDK lader dig sælge køb i appen og abonnementer i din native iOS-app. I USA bruger det automatisk Whops betalingsbehandling (2,7 % + \$0,30 mod Apples 15-30 %). Andre steder falder det tilbage til Apples StoreKit for global dækning.
 
-To take payments in person, use the SDK's Apple Pay button to [accept one-time payments](https://docs.whop.com/developer/guides/ios/accept-one-time-payments.md) instead.
+For at modtage betalinger for fysiske varer og tjenester kan du i stedet bruge SDK'ets Apple Pay-knap til at [modtage engangsbetalinger](https://docs.whop.com/da/developer/guides/ios/accept-one-time-payments.md).
 
 > [!TIP]
 >
-> The SDK is configured with a scoped `iap:read` API key that's safe to ship in your app bundle. See [Create an API key](https://docs.whop.com/developer/guides/ios/installation.md#step-3-create-an-api-key) for setup.
+> SDK'et konfigureres med en afgrænset `iap:read`-API-nøgle, som er sikker at levere i dit app-bundle. Se [Opret en API-nøgle](https://docs.whop.com/da/developer/guides/ios/installation.md#step-3-create-an-api-key) for opsætning.
 
 > [!NOTE]
 >
-> Products and Variants are the current commerce resources. The iOS SDK still exposes compatibility symbols such as `plans`, `CheckoutPlan`, `planMappings`, and `planId`. Those symbols all refer to variants.
+> Produkter og varianter er de aktuelle handelsressourcer. iOS-SDK'et eksponerer stadig kompatibilitetssymboler som `plans`, `CheckoutPlan`, `planMappings` og `planId`. Disse symboler refererer alle til varianter.
 
-## What you can build
+## Hvad du kan bygge
 
-> [card] [Build a Paywall](https://docs.whop.com/developer/guides/ios/build-a-paywall.md)
+> [card] [Byg en betalingsmur](https://docs.whop.com/da/developer/guides/ios/build-a-paywall.md)
 >
-> Display subscription variants and handle purchases in your app
+> Vis abonnementsvarianter, og håndter køb i din app
 
-> [card] [Check Entitlements](https://docs.whop.com/developer/guides/ios/check-entitlements.md)
+> [card] [Tjek rettigheder](https://docs.whop.com/da/developer/guides/ios/check-entitlements.md)
 >
-> Verify subscription status and gate premium content
+> Verificer abonnementsstatus, og begræns adgangen til premiumindhold
 
-## Related iOS SDKs
+## Relaterede iOS-SDK'er
 
-Whop also ships separate SDKs for embedded experiences:
+Whop leverer også separate SDK'er til indlejrede experiences:
 
-> [card] [Embedded Chat](https://docs.whop.com/developer/guides/chat/quickstart.md)
+> [card] [Indlejret chat](https://docs.whop.com/da/developer/guides/chat/quickstart.md)
 >
-> Add Whop chat channels directly in your app
+> Tilføj Whop-chatkanaler direkte i din app
 
-> [card] [Wallet Elements](https://docs.whop.com/elements/latest/getting-started.md)
+> [card] [Wallet-elementer](https://docs.whop.com/da/elements/latest/getting-started.md)
 >
-> Show an account's balances and activity with the Swift wallet elements
+> Vis en kontos saldi og aktivitet med Swift-wallet-elementerne
 
-## Quick example
+## Hurtigt eksempel
 
-Here's a complete example showing the SDK in action:
+Her er et komplet eksempel, der viser SDK'et i aktion:
 
 ```swift theme={null}
 import SwiftUI
@@ -105,35 +105,35 @@ struct ContentView: View {
 }
 ```
 
-## Getting started
+## Kom i gang
 
-**1. Install the SDK**
+**1. Installér SDK'et**
 
-Add the WhopCheckout package to your Xcode project via Swift Package Manager.
+Tilføj WhopCheckout-pakken til dit Xcode-projekt via Swift Package Manager.
 
-[Installation guide →](https://docs.whop.com/developer/guides/ios/installation.md)
+[Installationsguide →](https://docs.whop.com/da/developer/guides/ios/installation.md)
 
-**2. Get your API key**
+**2. Hent din API-nøgle**
 
-Create an API key with the `iap:read` permission in your [Developer Settings](https://whop.com/dashboard/developer). [Why this is safe to embed →](https://docs.whop.com/developer/guides/ios/installation.md#step-3-create-an-api-key)
+Opret en API-nøgle med tilladelsen `iap:read` i dine [udviklerindstillinger](https://whop.com/dashboard/developer). [Hvorfor det er sikkert at indlejre →](https://docs.whop.com/da/developer/guides/ios/installation.md#step-3-create-an-api-key)
 
-**3. Configure the SDK**
+**3. Konfigurer SDK'et**
 
-Initialize the SDK with your account ID, API key, and variant mappings through the compatibility property `planMappings` on `Checkout.shared.configure()`.
+Initialiser SDK'et med dit konto-ID, din API-nøgle og dine variantmappings via kompatibilitetsegenskaben `planMappings` på `Checkout.shared.configure()`.
 
-**4. Build your paywall**
+**4. Byg din betalingsmur**
 
-Display variants and handle purchases. The SDK automatically uses Whop checkout in the US and StoreKit elsewhere.
+Vis varianter, og håndter køb. SDK'et bruger automatisk Whop-checkout i USA og StoreKit andre steder.
 
-[Build a paywall →](https://docs.whop.com/developer/guides/ios/build-a-paywall.md)
+[Byg en betalingsmur →](https://docs.whop.com/da/developer/guides/ios/build-a-paywall.md)
 
 ## Reference
 
-> [card] [API Reference](https://docs.whop.com/developer/guides/ios/checkout-reference.md)
+> [card] [API-reference](https://docs.whop.com/da/developer/guides/ios/checkout-reference.md)
 >
-> Complete API documentation for all Checkout classes, methods, and types
+> Komplet API-dokumentation for alle Checkout-klasser, -metoder og -typer
 
-## Requirements
+## Krav
 
 * iOS 17.0+
 * Xcode 15.0+
@@ -142,6 +142,6 @@ Display variants and handle purchases. The SDK automatically uses Whop checkout 
 
 ## Related topics
 
-- [Iframe SDK](https://docs.whop.com/developer/guides/iframe.md)
-- [Build Whop Apps with React Native](https://docs.whop.com/developer/guides/react-native.md)
-- [iOS Checkout SDK Reference](https://docs.whop.com/developer/guides/ios/checkout-reference.md)
+- [Reference til iOS Checkout SDK](https://docs.whop.com/da/developer/guides/ios/checkout-reference.md)
+- [Modtag betalinger](https://docs.whop.com/da/developer/guides/accept-payments.md)
+- [Installér Whops iOS-SDK'er](https://docs.whop.com/da/developer/guides/ios/installation.md)

@@ -34,6 +34,7 @@ Use the External Accounts API to list connected accounts, [connect a profile thr
 | Endpoint | Request |
 | - | - |
 | [List External Accounts](https://docs.whop.com/api-reference/external-accounts/list-external-accounts.md) | GET `/external_accounts` |
+| [List External Account Resources](https://docs.whop.com/api-reference/external-accounts/list-external-account-resources.md) | GET `/external_accounts/{id}/resources` |
 | [Create an External Account](https://docs.whop.com/api-reference/external-accounts/create-an-external-account.md) | POST `/external_accounts` |
 | [Refresh](https://docs.whop.com/api-reference/external-accounts/refresh.md) | POST `/external_accounts/{id}/refresh` |
 | [Connect an External Account](https://docs.whop.com/api-reference/external-accounts/connect-an-external-account.md) | POST `/external_accounts/connect` |
@@ -81,7 +82,7 @@ The external account this one belongs to on the platform, such as the Facebook p
 >
 > The platform the parent external account exists on.
 >
-> Available options: `x`, `instagram`, `youtube`, `tiktok`, `facebook`, `linkedin`, `snapchat`, `klaviyo`, `quickbooks`, `aimerce`, `stripe`, `shopify`, `square`
+> Available options: `x`, `instagram`, `youtube`, `tiktok`, `facebook`, `linkedin`, `snapchat`, `klaviyo`, `quickbooks`, `aimerce`, `stripe`, `shopify`, `square`, `slack`
 >
 > **profile\_picture\_url** `string | null` *required*
 >
@@ -104,7 +105,7 @@ Always `null`. Partnership ads are no longer available.
 
 The platform the external account exists on.
 
-Available options: `x`, `instagram`, `youtube`, `tiktok`, `facebook`, `linkedin`, `snapchat`, `klaviyo`, `quickbooks`, `aimerce`, `stripe`, `shopify`, `square`
+Available options: `x`, `instagram`, `youtube`, `tiktok`, `facebook`, `linkedin`, `snapchat`, `klaviyo`, `quickbooks`, `aimerce`, `stripe`, `shopify`, `square`, `slack`
 
 **profile\_picture\_url** `string | null` *required*
 

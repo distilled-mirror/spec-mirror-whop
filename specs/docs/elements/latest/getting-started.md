@@ -598,6 +598,6 @@ The checkout elements:
 
 ## Related topics
 
+- [Fix Common Integration Errors](https://docs.whop.com/developer/troubleshooting.md)
 - [Let Sellers Manage Their Own Payouts](https://docs.whop.com/developer/platforms/render-payout-portal.md)
 - [Getting Started with Tap to Pay](https://docs.whop.com/tap-to-pay/getting-started.md)
-- [Sell In-App Purchases on iOS](https://docs.whop.com/developer/guides/ios/overview.md)

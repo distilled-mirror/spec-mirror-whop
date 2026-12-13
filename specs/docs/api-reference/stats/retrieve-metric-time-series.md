@@ -34,5 +34,5 @@ agent:
 ## Related topics
 
 - [Stats API Reference](https://docs.whop.com/api-reference/stats/stats.md)
-- [Track Sales and Traffic](https://docs.whop.com/developer/guides/stats.md)
 - [Versioning](https://docs.whop.com/developer/api/versioning.md)
+- [Build Time Series](https://docs.whop.com/api-reference/stats/build-time-series.md)

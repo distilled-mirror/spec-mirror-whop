@@ -146,8 +146,6 @@ OAuth errors return a standard payload or redirect query string with `error` and
 
 ## Checkout errors
 
-The Checkout element and iOS checkout can fail for different reasons. Debug them the same way: check the variant or checkout configuration, inspect the error callback, and confirm fulfillment on your server.
-
 ### Checkout element
 
 * Attach `onError`. It runs when the element fails to load or crashes, with a `message` and a `code` for programmatic handling.
@@ -160,22 +158,7 @@ The Checkout element and iOS checkout can fail for different reasons. Debug them
 
 ### `iOS` checkout
 
-Handle expected and unexpected failures with different paths:
-
-```swift theme={null}
-do {
-    let result = try await checkout.purchase(planId)
-    print("Receipt ID: \(result.receiptId)")
-} catch WhopCheckoutError.notConfigured {
-    // SDK was not set up. Call WhopCheckout.configure() first.
-} catch WhopCheckoutError.cancelled {
-    // The user dismissed checkout. This is not a payment failure.
-} catch WhopCheckoutError.paymentFailed(let message) {
-    showError(message)
-} catch {
-    showError("Something went wrong. Please try again.")
-}
-```
+If the buyer can't press the pay button, check `payments.isComplete`. Make sure the buyer has selected a payment method and filled in all required fields. See the payment example in [Getting Started with Elements](https://docs.whop.com/elements/latest/getting-started.md#swift).
 
 ## Webhook delivery
 

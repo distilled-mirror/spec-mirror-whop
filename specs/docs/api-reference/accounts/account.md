@@ -518,6 +518,13 @@ Whop Cards application details for the account. Returned on `list`, `retrieve`, 
 >
 > Available options: `approved`, `pending`, `manual_review`, `denied`, `locked`, `canceled`, `needs_verification`, `needs_information`
 
+**checkout\_limit\_usd** `integer` *required*
+
+The maximum total price, in USD, a buyer can pay in a single checkout for this
+account. A subaccount inherits its parent platform's limit when the platform
+has a higher one. Bank wire and ACH push payments can exceed this limit on a
+one-time USD purchase.
+
 **collect\_vat\_id** `boolean` *required*
 
 The account's saved preference for offering optional buyer VAT/tax ID entry.
@@ -2964,6 +2971,7 @@ turns Whop Partner mode on by sending `whop_partner_enabled: true` on update.
 	"require_2fa": true,
 	"dispute_fighter_enabled": false,
 	"orchestration_enabled": true,
+	"checkout_limit_usd": 2500,
 	"collect_vat_id": false,
 	"capabilities": {
 		"accept_card_payments": "active",

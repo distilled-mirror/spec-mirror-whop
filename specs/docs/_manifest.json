@@ -3,7 +3,7 @@
     "https://docs.whop.com/llms.txt",
     "https://docs.whop.com/sitemap.xml"
   ],
-  "count": 1173,
+  "count": 1204,
   "pages": [
     {
       "page": "https://docs.whop.com/account-settings/account-security/delete-your-account",
@@ -2089,6 +2089,14 @@
       "page": "https://docs.whop.com/api-reference/external-accounts/external-account",
       "markdown": "https://docs.whop.com/api-reference/external-accounts/external-account.md",
       "file": "api-reference/external-accounts/external-account.md",
+      "indexes": [
+        "sitemap"
+      ]
+    },
+    {
+      "page": "https://docs.whop.com/api-reference/external-accounts/list-external-account-resources",
+      "markdown": "https://docs.whop.com/api-reference/external-accounts/list-external-account-resources.md",
+      "file": "api-reference/external-accounts/list-external-account-resources.md",
       "indexes": [
         "sitemap"
       ]
@@ -7098,6 +7106,54 @@
       ]
     },
     {
+      "page": "https://docs.whop.com/da/developer/guides/ios/accept-one-time-payments",
+      "markdown": "https://docs.whop.com/da/developer/guides/ios/accept-one-time-payments.md",
+      "file": "da/developer/guides/ios/accept-one-time-payments.md",
+      "indexes": [
+        "sitemap"
+      ]
+    },
+    {
+      "page": "https://docs.whop.com/da/developer/guides/ios/build-a-paywall",
+      "markdown": "https://docs.whop.com/da/developer/guides/ios/build-a-paywall.md",
+      "file": "da/developer/guides/ios/build-a-paywall.md",
+      "indexes": [
+        "sitemap"
+      ]
+    },
+    {
+      "page": "https://docs.whop.com/da/developer/guides/ios/check-entitlements",
+      "markdown": "https://docs.whop.com/da/developer/guides/ios/check-entitlements.md",
+      "file": "da/developer/guides/ios/check-entitlements.md",
+      "indexes": [
+        "sitemap"
+      ]
+    },
+    {
+      "page": "https://docs.whop.com/da/developer/guides/ios/checkout-reference",
+      "markdown": "https://docs.whop.com/da/developer/guides/ios/checkout-reference.md",
+      "file": "da/developer/guides/ios/checkout-reference.md",
+      "indexes": [
+        "sitemap"
+      ]
+    },
+    {
+      "page": "https://docs.whop.com/da/developer/guides/ios/installation",
+      "markdown": "https://docs.whop.com/da/developer/guides/ios/installation.md",
+      "file": "da/developer/guides/ios/installation.md",
+      "indexes": [
+        "sitemap"
+      ]
+    },
+    {
+      "page": "https://docs.whop.com/da/developer/guides/ios/overview",
+      "markdown": "https://docs.whop.com/da/developer/guides/ios/overview.md",
+      "file": "da/developer/guides/ios/overview.md",
+      "indexes": [
+        "sitemap"
+      ]
+    },
+    {
       "page": "https://docs.whop.com/developer/ads/events-api",
       "markdown": "https://docs.whop.com/developer/ads/events-api.md",
       "file": "developer/ads/events-api.md",
@@ -7519,54 +7575,6 @@
       "page": "https://docs.whop.com/developer/guides/invoices",
       "markdown": "https://docs.whop.com/developer/guides/invoices.md",
       "file": "developer/guides/invoices.md",
-      "indexes": [
-        "sitemap"
-      ]
-    },
-    {
-      "page": "https://docs.whop.com/developer/guides/ios/accept-one-time-payments",
-      "markdown": "https://docs.whop.com/developer/guides/ios/accept-one-time-payments.md",
-      "file": "developer/guides/ios/accept-one-time-payments.md",
-      "indexes": [
-        "sitemap"
-      ]
-    },
-    {
-      "page": "https://docs.whop.com/developer/guides/ios/build-a-paywall",
-      "markdown": "https://docs.whop.com/developer/guides/ios/build-a-paywall.md",
-      "file": "developer/guides/ios/build-a-paywall.md",
-      "indexes": [
-        "sitemap"
-      ]
-    },
-    {
-      "page": "https://docs.whop.com/developer/guides/ios/check-entitlements",
-      "markdown": "https://docs.whop.com/developer/guides/ios/check-entitlements.md",
-      "file": "developer/guides/ios/check-entitlements.md",
-      "indexes": [
-        "sitemap"
-      ]
-    },
-    {
-      "page": "https://docs.whop.com/developer/guides/ios/checkout-reference",
-      "markdown": "https://docs.whop.com/developer/guides/ios/checkout-reference.md",
-      "file": "developer/guides/ios/checkout-reference.md",
-      "indexes": [
-        "sitemap"
-      ]
-    },
-    {
-      "page": "https://docs.whop.com/developer/guides/ios/installation",
-      "markdown": "https://docs.whop.com/developer/guides/ios/installation.md",
-      "file": "developer/guides/ios/installation.md",
-      "indexes": [
-        "sitemap"
-      ]
-    },
-    {
-      "page": "https://docs.whop.com/developer/guides/ios/overview",
-      "markdown": "https://docs.whop.com/developer/guides/ios/overview.md",
-      "file": "developer/guides/ios/overview.md",
       "indexes": [
         "sitemap"
       ]
@@ -8497,9 +8505,105 @@
       ]
     },
     {
+      "page": "https://docs.whop.com/es/developer/guides/ios/accept-one-time-payments",
+      "markdown": "https://docs.whop.com/es/developer/guides/ios/accept-one-time-payments.md",
+      "file": "es/developer/guides/ios/accept-one-time-payments.md",
+      "indexes": [
+        "sitemap"
+      ]
+    },
+    {
+      "page": "https://docs.whop.com/es/developer/guides/ios/build-a-paywall",
+      "markdown": "https://docs.whop.com/es/developer/guides/ios/build-a-paywall.md",
+      "file": "es/developer/guides/ios/build-a-paywall.md",
+      "indexes": [
+        "sitemap"
+      ]
+    },
+    {
+      "page": "https://docs.whop.com/es/developer/guides/ios/check-entitlements",
+      "markdown": "https://docs.whop.com/es/developer/guides/ios/check-entitlements.md",
+      "file": "es/developer/guides/ios/check-entitlements.md",
+      "indexes": [
+        "sitemap"
+      ]
+    },
+    {
+      "page": "https://docs.whop.com/es/developer/guides/ios/checkout-reference",
+      "markdown": "https://docs.whop.com/es/developer/guides/ios/checkout-reference.md",
+      "file": "es/developer/guides/ios/checkout-reference.md",
+      "indexes": [
+        "sitemap"
+      ]
+    },
+    {
+      "page": "https://docs.whop.com/es/developer/guides/ios/installation",
+      "markdown": "https://docs.whop.com/es/developer/guides/ios/installation.md",
+      "file": "es/developer/guides/ios/installation.md",
+      "indexes": [
+        "sitemap"
+      ]
+    },
+    {
+      "page": "https://docs.whop.com/es/developer/guides/ios/overview",
+      "markdown": "https://docs.whop.com/es/developer/guides/ios/overview.md",
+      "file": "es/developer/guides/ios/overview.md",
+      "indexes": [
+        "sitemap"
+      ]
+    },
+    {
       "page": "https://docs.whop.com/fees",
       "markdown": "https://docs.whop.com/fees.md",
       "file": "fees.md",
+      "indexes": [
+        "sitemap"
+      ]
+    },
+    {
+      "page": "https://docs.whop.com/fr/developer/guides/ios/accept-one-time-payments",
+      "markdown": "https://docs.whop.com/fr/developer/guides/ios/accept-one-time-payments.md",
+      "file": "fr/developer/guides/ios/accept-one-time-payments.md",
+      "indexes": [
+        "sitemap"
+      ]
+    },
+    {
+      "page": "https://docs.whop.com/fr/developer/guides/ios/build-a-paywall",
+      "markdown": "https://docs.whop.com/fr/developer/guides/ios/build-a-paywall.md",
+      "file": "fr/developer/guides/ios/build-a-paywall.md",
+      "indexes": [
+        "sitemap"
+      ]
+    },
+    {
+      "page": "https://docs.whop.com/fr/developer/guides/ios/check-entitlements",
+      "markdown": "https://docs.whop.com/fr/developer/guides/ios/check-entitlements.md",
+      "file": "fr/developer/guides/ios/check-entitlements.md",
+      "indexes": [
+        "sitemap"
+      ]
+    },
+    {
+      "page": "https://docs.whop.com/fr/developer/guides/ios/checkout-reference",
+      "markdown": "https://docs.whop.com/fr/developer/guides/ios/checkout-reference.md",
+      "file": "fr/developer/guides/ios/checkout-reference.md",
+      "indexes": [
+        "sitemap"
+      ]
+    },
+    {
+      "page": "https://docs.whop.com/fr/developer/guides/ios/installation",
+      "markdown": "https://docs.whop.com/fr/developer/guides/ios/installation.md",
+      "file": "fr/developer/guides/ios/installation.md",
+      "indexes": [
+        "sitemap"
+      ]
+    },
+    {
+      "page": "https://docs.whop.com/fr/developer/guides/ios/overview",
+      "markdown": "https://docs.whop.com/fr/developer/guides/ios/overview.md",
+      "file": "fr/developer/guides/ios/overview.md",
       "indexes": [
         "sitemap"
       ]
@@ -8516,6 +8620,54 @@
       "page": "https://docs.whop.com/get-started",
       "markdown": "https://docs.whop.com/get-started.md",
       "file": "get-started.md",
+      "indexes": [
+        "sitemap"
+      ]
+    },
+    {
+      "page": "https://docs.whop.com/ko/developer/guides/ios/accept-one-time-payments",
+      "markdown": "https://docs.whop.com/ko/developer/guides/ios/accept-one-time-payments.md",
+      "file": "ko/developer/guides/ios/accept-one-time-payments.md",
+      "indexes": [
+        "sitemap"
+      ]
+    },
+    {
+      "page": "https://docs.whop.com/ko/developer/guides/ios/build-a-paywall",
+      "markdown": "https://docs.whop.com/ko/developer/guides/ios/build-a-paywall.md",
+      "file": "ko/developer/guides/ios/build-a-paywall.md",
+      "indexes": [
+        "sitemap"
+      ]
+    },
+    {
+      "page": "https://docs.whop.com/ko/developer/guides/ios/check-entitlements",
+      "markdown": "https://docs.whop.com/ko/developer/guides/ios/check-entitlements.md",
+      "file": "ko/developer/guides/ios/check-entitlements.md",
+      "indexes": [
+        "sitemap"
+      ]
+    },
+    {
+      "page": "https://docs.whop.com/ko/developer/guides/ios/checkout-reference",
+      "markdown": "https://docs.whop.com/ko/developer/guides/ios/checkout-reference.md",
+      "file": "ko/developer/guides/ios/checkout-reference.md",
+      "indexes": [
+        "sitemap"
+      ]
+    },
+    {
+      "page": "https://docs.whop.com/ko/developer/guides/ios/installation",
+      "markdown": "https://docs.whop.com/ko/developer/guides/ios/installation.md",
+      "file": "ko/developer/guides/ios/installation.md",
+      "indexes": [
+        "sitemap"
+      ]
+    },
+    {
+      "page": "https://docs.whop.com/ko/developer/guides/ios/overview",
+      "markdown": "https://docs.whop.com/ko/developer/guides/ios/overview.md",
+      "file": "ko/developer/guides/ios/overview.md",
       "indexes": [
         "sitemap"
       ]
@@ -8836,6 +8988,54 @@
       "page": "https://docs.whop.com/memberships-and-access/third-party-apps/content-rewards",
       "markdown": "https://docs.whop.com/memberships-and-access/third-party-apps/content-rewards.md",
       "file": "memberships-and-access/third-party-apps/content-rewards.md",
+      "indexes": [
+        "sitemap"
+      ]
+    },
+    {
+      "page": "https://docs.whop.com/nl/developer/guides/ios/accept-one-time-payments",
+      "markdown": "https://docs.whop.com/nl/developer/guides/ios/accept-one-time-payments.md",
+      "file": "nl/developer/guides/ios/accept-one-time-payments.md",
+      "indexes": [
+        "sitemap"
+      ]
+    },
+    {
+      "page": "https://docs.whop.com/nl/developer/guides/ios/build-a-paywall",
+      "markdown": "https://docs.whop.com/nl/developer/guides/ios/build-a-paywall.md",
+      "file": "nl/developer/guides/ios/build-a-paywall.md",
+      "indexes": [
+        "sitemap"
+      ]
+    },
+    {
+      "page": "https://docs.whop.com/nl/developer/guides/ios/check-entitlements",
+      "markdown": "https://docs.whop.com/nl/developer/guides/ios/check-entitlements.md",
+      "file": "nl/developer/guides/ios/check-entitlements.md",
+      "indexes": [
+        "sitemap"
+      ]
+    },
+    {
+      "page": "https://docs.whop.com/nl/developer/guides/ios/checkout-reference",
+      "markdown": "https://docs.whop.com/nl/developer/guides/ios/checkout-reference.md",
+      "file": "nl/developer/guides/ios/checkout-reference.md",
+      "indexes": [
+        "sitemap"
+      ]
+    },
+    {
+      "page": "https://docs.whop.com/nl/developer/guides/ios/installation",
+      "markdown": "https://docs.whop.com/nl/developer/guides/ios/installation.md",
+      "file": "nl/developer/guides/ios/installation.md",
+      "indexes": [
+        "sitemap"
+      ]
+    },
+    {
+      "page": "https://docs.whop.com/nl/developer/guides/ios/overview",
+      "markdown": "https://docs.whop.com/nl/developer/guides/ios/overview.md",
+      "file": "nl/developer/guides/ios/overview.md",
       "indexes": [
         "sitemap"
       ]
@@ -9260,6 +9460,54 @@
       "page": "https://docs.whop.com/third-party-integrations/zapier",
       "markdown": "https://docs.whop.com/third-party-integrations/zapier.md",
       "file": "third-party-integrations/zapier.md",
+      "indexes": [
+        "sitemap"
+      ]
+    },
+    {
+      "page": "https://docs.whop.com/tr/developer/guides/ios/accept-one-time-payments",
+      "markdown": "https://docs.whop.com/tr/developer/guides/ios/accept-one-time-payments.md",
+      "file": "tr/developer/guides/ios/accept-one-time-payments.md",
+      "indexes": [
+        "sitemap"
+      ]
+    },
+    {
+      "page": "https://docs.whop.com/tr/developer/guides/ios/build-a-paywall",
+      "markdown": "https://docs.whop.com/tr/developer/guides/ios/build-a-paywall.md",
+      "file": "tr/developer/guides/ios/build-a-paywall.md",
+      "indexes": [
+        "sitemap"
+      ]
+    },
+    {
+      "page": "https://docs.whop.com/tr/developer/guides/ios/check-entitlements",
+      "markdown": "https://docs.whop.com/tr/developer/guides/ios/check-entitlements.md",
+      "file": "tr/developer/guides/ios/check-entitlements.md",
+      "indexes": [
+        "sitemap"
+      ]
+    },
+    {
+      "page": "https://docs.whop.com/tr/developer/guides/ios/checkout-reference",
+      "markdown": "https://docs.whop.com/tr/developer/guides/ios/checkout-reference.md",
+      "file": "tr/developer/guides/ios/checkout-reference.md",
+      "indexes": [
+        "sitemap"
+      ]
+    },
+    {
+      "page": "https://docs.whop.com/tr/developer/guides/ios/installation",
+      "markdown": "https://docs.whop.com/tr/developer/guides/ios/installation.md",
+      "file": "tr/developer/guides/ios/installation.md",
+      "indexes": [
+        "sitemap"
+      ]
+    },
+    {
+      "page": "https://docs.whop.com/tr/developer/guides/ios/overview",
+      "markdown": "https://docs.whop.com/tr/developer/guides/ios/overview.md",
+      "file": "tr/developer/guides/ios/overview.md",
       "indexes": [
         "sitemap"
       ]

@@ -33,6 +33,6 @@ agent:
 
 ## Related topics
 
-- [Track Sales and Traffic](https://docs.whop.com/developer/guides/stats.md)
-- [Stats API Reference](https://docs.whop.com/api-reference/stats/stats.md)
 - [Versioning](https://docs.whop.com/developer/api/versioning.md)
+- [Stats API Reference](https://docs.whop.com/api-reference/stats/stats.md)
+- [List Experiments](https://docs.whop.com/api-reference/experiments/list-experiments.md)

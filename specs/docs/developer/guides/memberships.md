@@ -37,8 +37,9 @@ A Membership is the active relationship between a user and a product. It tracks 
 | - | - | - |
 | Pause billing | [`memberships.pause`](https://docs.whop.com/api-reference/memberships/pause-membership) | Stops future renewals until resumed. Existing access stays. |
 | Resume billing | [`memberships.resume`](https://docs.whop.com/api-reference/memberships/resume-membership) | Reverses a pause. |
-| Cancel | [`memberships.cancel`](https://docs.whop.com/api-reference/memberships/cancel-membership) | At period end, or immediate (default). |
-| Restore cancellation | [`memberships.update`](https://docs.whop.com/api-reference/memberships/update-membership) | Send `cancel_at_period_end: false` to reverse a pending cancellation. |
+| Cancel at period end | [`memberships.update`](https://docs.whop.com/api-reference/memberships/update-membership) | Set `cancel_at_period_end` to `true`. Past-due memberships end immediately. |
+| Undo a period-end cancellation | [`memberships.update`](https://docs.whop.com/api-reference/memberships/update-membership) | Set `cancel_at_period_end` to `false` with `member:manage`. |
+| Cancel now | [`memberships.cancel`](https://docs.whop.com/api-reference/memberships/cancel-membership) | Ends access immediately. |
 | Comp time | [`memberships.extend`](https://docs.whop.com/api-reference/memberships/extend-membership) | Extends the next renewal date by N days. |
 | Change the billing day | [`memberships.update`](https://docs.whop.com/api-reference/memberships/update-membership) | Send `current_period_end` to move the next renewal. Memberships billed every 30, 60, 90 … 360 or 365 days keep renewing on that day of the month. |
 | Update metadata | [`memberships.update`](https://docs.whop.com/api-reference/memberships/update-membership) | Patch metadata or other writable fields. |
@@ -214,132 +215,36 @@ if _, err := client.Memberships.Resume(context.TODO(), &whopsdk.ResumeMembership
 
 ## Cancel
 
-Two cancellation modes. `cancel_at_period_end: true` keeps access until the current renewal date and then deactivates. Omit it (or pass `false`) to revoke access immediately.
+### Cancel at period end
 
-```typescript TypeScript theme={null}
-// Cancel at the end of the current billing period
-await client.memberships.cancel({
-  id: "mem_xxxxxxxxxxxxx",
-  cancel_at_period_end: true,
-});
+Use `memberships.update` to stop renewal. The customer keeps access until the current billing period ends.
 
-// Cancel immediately. Access ends now.
-await client.memberships.cancel({
-  id: "mem_xxxxxxxxxxxxx",
-  cancel_at_period_end: false,
-  reason: "Requested by customer",
-});
-```
-
-```python Python theme={null}
-# Cancel at the end of the current billing period
-client.memberships.cancel(
-    "mem_xxxxxxxxxxxxx",
-    cancel_at_period_end=True,
-)
-
-# Cancel immediately. Access ends now.
-client.memberships.cancel(
-    "mem_xxxxxxxxxxxxx",
-    cancel_at_period_end=False,
-    reason="Requested by customer",
-)
-```
-
-```ruby Ruby theme={null}
-# Cancel at the end of the current billing period
-client.memberships.cancel(
-  id: "mem_xxxxxxxxxxxxx",
-  cancel_at_period_end: true,
-)
-
-# Cancel immediately. Access ends now.
-client.memberships.cancel(
-  id: "mem_xxxxxxxxxxxxx",
-  cancel_at_period_end: false,
-  reason: "Requested by customer",
-)
-```
-
-```rust Rust theme={null}
-// Cancel at the end of the current billing period
-client
-    .memberships
-    .cancel(
-        &"mem_xxxxxxxxxxxxx".to_string(),
-        &CancelMembershipsRequest {
-            cancel_at_period_end: Some(true),
-            ..Default::default()
-        },
-        None,
-    )
-    .await?;
-
-// Cancel immediately. Access ends now.
-client
-    .memberships
-    .cancel(
-        &"mem_xxxxxxxxxxxxx".to_string(),
-        &CancelMembershipsRequest {
-            cancel_at_period_end: Some(false),
-            reason: Some("Requested by customer".to_string()),
-        },
-        None,
-    )
-    .await?;
-```
-
-```go Go theme={null}
-// Cancel at the end of the current billing period
-_, err := client.Memberships.Cancel(context.TODO(), &whopsdk.CancelMembershipsRequest{
-    ID:                "mem_xxxxxxxxxxxxx",
-    CancelAtPeriodEnd: whopsdk.Bool(true),
-})
-if err != nil {
-    log.Fatal(err)
-}
-
-// Cancel immediately. Access ends now.
-_, err = client.Memberships.Cancel(context.TODO(), &whopsdk.CancelMembershipsRequest{
-    ID:                "mem_xxxxxxxxxxxxx",
-    CancelAtPeriodEnd: whopsdk.Bool(false),
-    Reason:            whopsdk.String("Requested by customer"),
-})
-if err != nil {
-    log.Fatal(err)
-}
-```
-
-> [!NOTE]
+> [!WARNING]
 >
-> `cancel_at_period_end: true` flips `cancel_at_period_end` to `true` on the membership. The user keeps access until renewal, then the membership deactivates and `membership.updated` fires with `previous_attributes.status` set to the status it left. Omitting the field revokes access immediately, so send it explicitly whenever you mean to cancel at period end.
-
-## Restore a cancellation
-
-If the user changes their mind before the period ends, clear the pending period-end cancellation with an update. Has no effect if the membership wasn't scheduled to cancel.
+> If the membership is `past_due`, this request ends access immediately.
 
 ```typescript TypeScript theme={null}
 await client.memberships.update({
   id: "mem_xxxxxxxxxxxxx",
-  cancel_at_period_end: false,
+  cancel_at_period_end: true,
 });
 ```
 
 ```python Python theme={null}
-client.memberships.update("mem_xxxxxxxxxxxxx", cancel_at_period_end=False)
+client.memberships.update("mem_xxxxxxxxxxxxx", cancel_at_period_end=True)
 ```
 
 ```ruby Ruby theme={null}
-client.memberships.update(id: "mem_xxxxxxxxxxxxx", cancel_at_period_end: false)
+client.memberships.update(id: "mem_xxxxxxxxxxxxx", cancel_at_period_end: true)
 ```
 
 ```rust Rust theme={null}
 client
     .memberships
     .update(
-        &"mem_xxxxxxxxxxxxx".to_string(),
+        "mem_xxxxxxxxxxxxx",
         &UpdateMembershipsRequest {
-            cancel_at_period_end: Some(false),
+            cancel_at_period_end: Some(true),
             ..Default::default()
         },
         None,
@@ -350,11 +255,59 @@ client
 ```go Go theme={null}
 if _, err := client.Memberships.Update(context.TODO(), &whopsdk.UpdateMembershipsRequest{
     ID:                "mem_xxxxxxxxxxxxx",
-    CancelAtPeriodEnd: whopsdk.Bool(false),
+    CancelAtPeriodEnd: whopsdk.Bool(true),
 }); err != nil {
     log.Fatal(err)
 }
 ```
+
+### Cancel now
+
+Use `memberships.cancel` to end access immediately. You can include a reason.
+
+```typescript TypeScript theme={null}
+await client.memberships.cancel({
+  id: "mem_xxxxxxxxxxxxx",
+  reason: "Requested by customer",
+});
+```
+
+```python Python theme={null}
+client.memberships.cancel("mem_xxxxxxxxxxxxx", reason="Requested by customer")
+```
+
+```ruby Ruby theme={null}
+client.memberships.cancel(id: "mem_xxxxxxxxxxxxx", reason: "Requested by customer")
+```
+
+```rust Rust theme={null}
+client
+    .memberships
+    .cancel(
+        "mem_xxxxxxxxxxxxx",
+        &CancelMembershipsRequest {
+            reason: Some("Requested by customer".to_string()),
+            ..Default::default()
+        },
+        None,
+    )
+    .await?;
+```
+
+```go Go theme={null}
+if _, err := client.Memberships.Cancel(context.TODO(), &whopsdk.CancelMembershipsRequest{
+    ID:     "mem_xxxxxxxxxxxxx",
+    Reason: whopsdk.String("Requested by customer"),
+}); err != nil {
+    log.Fatal(err)
+}
+```
+
+## Restore a cancellation
+
+Before the period ends, repeat the [period-end update](#cancel-at-period-end) with `cancel_at_period_end` set to `false`. This requires the seller's `member:manage` permission.
+
+A separate `cancels_at` date still applies. To remove it, send `cancels_at: null` in a separate [update](https://docs.whop.com/api-reference/memberships/update-membership.md).
 
 ## Add free days
 

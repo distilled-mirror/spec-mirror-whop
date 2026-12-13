@@ -207,4 +207,4 @@ Run the code on an iPhone. The first charge connects the reader. Thus, the first
 
 - [Request the Tap to Pay on iPhone Entitlement](https://docs.whop.com/tap-to-pay/entitlement.md)
 - [Getting Started with Elements](https://docs.whop.com/elements/latest/getting-started.md)
-- [Tap to Pay SDK Reference](https://docs.whop.com/tap-to-pay/reference.md)
+- [Authenticate the Tap to Pay SDK](https://docs.whop.com/tap-to-pay/authentication.md)

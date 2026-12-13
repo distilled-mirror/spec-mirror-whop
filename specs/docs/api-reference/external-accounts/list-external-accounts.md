@@ -33,6 +33,6 @@ agent:
 
 ## Related topics
 
-- [List Social Accounts](https://docs.whop.com/api-reference/social-accounts/list-social-accounts.md)
+- [List External Account Resources](https://docs.whop.com/api-reference/external-accounts/list-external-account-resources.md)
 - [External Accounts API](https://docs.whop.com/api-reference/external-accounts/external-account.md)
-- [List Memberships](https://docs.whop.com/api-reference/memberships/list-memberships.md)
+- [List Social Accounts](https://docs.whop.com/api-reference/social-accounts/list-social-accounts.md)

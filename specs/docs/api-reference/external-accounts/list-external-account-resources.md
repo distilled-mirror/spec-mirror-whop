@@ -21,84 +21,18 @@ agent:
 > API: send `Authorization: Bearer <API_KEY>` from your server only, and pin a dated version with the `Api-Version-Date` header. OpenAPI spec: https://api.whop.com/api/v1/openapi.json
 > Which API: build on the Current API, whose pages live under https://docs.whop.com/api-reference/ (start at https://docs.whop.com/api-reference/overview.md). Pages under /api-reference/legacy/ are the Legacy API. Use one only when https://docs.whop.com/api-reference/stability.md lists the resource as Legacy-only.
 
-# Whop iOS SDKs
+# List External Account Resources
 
-> Install the WhopElements Swift package to add Whop chat, wallet, and payment views to your iOS app.
+> Lists what a connected account can link to a customer with `external_resources` on `PATCH /members/{id}`. For Slack, the `chat` resources are the channels the teammate who connected it is in. Only that teammate can list them.
 
-**WhopElements** is Whop's iOS SDK. It's one Swift package of SwiftUI views for chat, wallet, and payments.
 
-## Install WhopElements
 
-Add the package, then configure the element you need.
+## OpenAPI
 
-### Step 1: Add package dependency
-
-In Xcode, go to **File** → **Add Package Dependencies...**.
-
-Enter the package URL:
-
-```
-https://github.com/whopio/whopsdk-elements-swift
-```
-
-### Step 2: Select version
-
-Choose the latest version or a version range.
-
-### Step 3: Import and Configure the specific element
-
-```swift theme={null}
-import SwiftUI
-import WhopElements
-
-@main
-struct YourApp: App {
-    var body: some Scene {
-        WindowGroup {
-            NavigationStack {
-                WhopChatView(channelId: "chat_feed_XXXXXXXXXXXXXX")
-            }
-            .task {
-                await WhopSDK.configureWithOAuth(appId: "app_XXXXXXXXXXXXXX")
-            }
-        }
-    }
-}
-```
-
-> [card] [Embedded Chat](https://docs.whop.com/developer/guides/chat/quickstart.md)
->
-> Continue with the chat integration guide
-
-> [card] [Wallet Elements](https://docs.whop.com/elements/latest/getting-started.md)
->
-> Show an account's balances and activity with the Swift wallet elements
-
-***
-
-## Requirements
-
-* iOS 17.0+
-* Xcode 15.0+
-* Swift 5.10+
-
-## Next steps
-
-> [card] [Embedded Chat](https://docs.whop.com/developer/guides/chat/quickstart.md)
->
-> Add Whop chat to your app
-
-> [card] [Wallet Elements](https://docs.whop.com/elements/latest/getting-started.md)
->
-> Show an account's balances and activity with the Swift wallet elements
-
-> [card] [Payment Elements](https://docs.whop.com/elements/latest/payments/payment.md)
->
-> Take payments in your app with the Swift payment elements
-
+<!-- OpenAPI source: `get /external_accounts/{id}/resources`, docs.whop.com/openapi/api-v1-native.json (inlined by docs.whop.com; stripped on download; see specs/openapi.json) -->
 
 ## Related topics
 
-- [Sell In-App Purchases on iOS](https://docs.whop.com/developer/guides/ios/overview.md)
-- [Tap to Pay SDK Reference](https://docs.whop.com/tap-to-pay/reference.md)
-- [Accept Tap to Pay Payments](https://docs.whop.com/tap-to-pay/accept-payments.md)
+- [External Accounts API](https://docs.whop.com/api-reference/external-accounts/external-account.md)
+- [List External Accounts](https://docs.whop.com/api-reference/external-accounts/list-external-accounts.md)
+- [List Social Accounts](https://docs.whop.com/api-reference/social-accounts/list-social-accounts.md)

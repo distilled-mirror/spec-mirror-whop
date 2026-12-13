@@ -75,7 +75,7 @@ The social account this one belongs to on the platform, such as the Facebook pag
 >
 > The platform the parent social account exists on.
 >
-> Available options: `x`, `instagram`, `youtube`, `tiktok`, `facebook`, `discord`, `telegram`, `linkedin`, `snapchat`, `klaviyo`, `quickbooks`, `aimerce`, `stripe`, `shopify`, `square`
+> Available options: `x`, `instagram`, `youtube`, `tiktok`, `facebook`, `discord`, `telegram`, `linkedin`, `snapchat`, `klaviyo`, `quickbooks`, `aimerce`, `stripe`, `shopify`, `square`, `slack`
 >
 > **profile\_picture\_url** `string | null` *required*
 >
@@ -98,7 +98,7 @@ Always `null`. Partnership ads are no longer available.
 
 The platform the social account exists on.
 
-Available options: `x`, `instagram`, `youtube`, `tiktok`, `facebook`, `discord`, `telegram`, `linkedin`, `snapchat`, `klaviyo`, `quickbooks`, `aimerce`, `stripe`, `shopify`, `square`
+Available options: `x`, `instagram`, `youtube`, `tiktok`, `facebook`, `discord`, `telegram`, `linkedin`, `snapchat`, `klaviyo`, `quickbooks`, `aimerce`, `stripe`, `shopify`, `square`, `slack`
 
 **profile\_picture\_url** `string | null` *required*
 

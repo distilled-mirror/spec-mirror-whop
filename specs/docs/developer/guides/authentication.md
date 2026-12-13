@@ -295,5 +295,5 @@ Same pattern in an API route. Swap `headers()` for `request.headers` and return 
 ## Related topics
 
 - [Check User Access](https://docs.whop.com/api-reference/users/check-user-access.md)
-- [Check Entitlements](https://docs.whop.com/developer/guides/ios/check-entitlements.md)
 - [Check Verification Status](https://docs.whop.com/developer/verification/retrieve.md)
+- [Build Whop Apps](https://docs.whop.com/developer/apps/overview.md)

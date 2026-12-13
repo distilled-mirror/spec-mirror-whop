@@ -394,5 +394,5 @@ def fulfill_order(payment):
 ## Related topics
 
 - [Enable Apple Pay and Google Pay](https://docs.whop.com/payments/apple-pay.md)
-- [Accept One-time Payments](https://docs.whop.com/developer/guides/ios/accept-one-time-payments.md)
 - [Migrate from Previous Versions](https://docs.whop.com/developer/api/migrate-from-previous-versions.md)
+- [Getting Started with Elements](https://docs.whop.com/elements/latest/getting-started.md)

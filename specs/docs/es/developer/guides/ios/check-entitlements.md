@@ -21,26 +21,26 @@ agent:
 > API: send `Authorization: Bearer <API_KEY>` from your server only, and pin a dated version with the `Api-Version-Date` header. OpenAPI spec: https://api.whop.com/api/v1/openapi.json
 > Which API: build on the Current API, whose pages live under https://docs.whop.com/api-reference/ (start at https://docs.whop.com/api-reference/overview.md). Pages under /api-reference/legacy/ are the Legacy API. Use one only when https://docs.whop.com/api-reference/stability.md lists the resource as Legacy-only.
 
-# Check Entitlements
+# Comprueba los entitlements
 
-> Gate premium iOS content with hasAccess(to:) or isSubscribed, list active memberships, log users in and out to sync devices, and support guest purchases.
+> Restringe el contenido premium de iOS con hasAccess(to:) o isSubscribed, lista las membresías activas, inicia y cierra la sesión de los usuarios para sincronizar dispositivos y admite compras como invitado.
 
-This guide shows you how to check if a user has an active subscription and gate premium content accordingly. You'll also learn how to handle user login/logout to sync subscriptions across devices.
+Esta guía te muestra cómo comprobar si un usuario tiene una suscripción activa y restringir el contenido premium en consecuencia. También aprenderás a gestionar el inicio y cierre de sesión de los usuarios para sincronizar las suscripciones entre dispositivos.
 
-## What you'll learn
+## Qué aprenderás
 
-* Check if a user has access to a product
-* Gate content based on subscription status
-* Sync subscriptions across devices with user login
+* Comprobar si un usuario tiene acceso a un producto
+* Restringir el contenido según el estado de la suscripción
+* Sincronizar las suscripciones entre dispositivos con el inicio de sesión del usuario
 
-## Prerequisites
+## Requisitos previos
 
-* [Install the SDK](https://docs.whop.com/developer/guides/ios/installation.md)
-* [Configure the SDK](https://docs.whop.com/developer/guides/ios/build-a-paywall.md#step-1-configure-the-sdk)
+* [Instala el SDK](https://docs.whop.com/es/developer/guides/ios/installation.md)
+* [Configura el SDK](https://docs.whop.com/es/developer/guides/ios/build-a-paywall.md#step-1-configure-the-sdk)
 
-## Check subscription status
+## Comprueba el estado de la suscripción
 
-Use `hasAccess(to:)` to check if the user has access to a specific product:
+Usa `hasAccess(to:)` para comprobar si el usuario tiene acceso a un producto específico:
 
 ```swift theme={null}
 struct ContentView: View {
@@ -65,7 +65,7 @@ struct ContentView: View {
 }
 ```
 
-Or use `isSubscribed` to check if the user has any active subscription:
+O usa `isSubscribed` para comprobar si el usuario tiene alguna suscripción activa:
 
 ```swift theme={null}
 if checkout.isSubscribed {
@@ -73,9 +73,9 @@ if checkout.isSubscribed {
 }
 ```
 
-## View active memberships
+## Consulta las membresías activas
 
-Access the `memberships` array to show subscription details:
+Accede al array `memberships` para mostrar los detalles de la suscripción:
 
 ```swift theme={null}
 struct SubscriptionStatusView: View {
@@ -116,11 +116,11 @@ struct MembershipRow: View {
 }
 ```
 
-## User login and logout
+## Inicio y cierre de sesión del usuario
 
-User IDs let subscriptions sync across devices. When a user logs in, the SDK automatically claims any unclaimed memberships from the current device and loads their existing memberships.
+Los IDs de usuario permiten sincronizar las suscripciones entre dispositivos. Cuando un usuario inicia sesión, el SDK reclama automáticamente las membresías no reclamadas del dispositivo actual y carga sus membresías existentes.
 
-### Log in a user
+### Inicia la sesión de un usuario
 
 ```swift theme={null}
 func handleLogin(userId: String) async {
@@ -133,7 +133,7 @@ func handleLogin(userId: String) async {
 }
 ```
 
-### Log out a user
+### Cierra la sesión de un usuario
 
 ```swift theme={null}
 func handleLogout() {
@@ -142,7 +142,7 @@ func handleLogout() {
 }
 ```
 
-### Check the current user
+### Comprueba el usuario actual
 
 ```swift theme={null}
 if let userId = checkout.appUserId {
@@ -152,9 +152,9 @@ if let userId = checkout.appUserId {
 }
 ```
 
-## Guest purchases
+## Compras como invitado
 
-Users can purchase subscriptions even without logging in. The SDK tracks these purchases by device ID and automatically claims them when the user logs in.
+Los usuarios pueden comprar suscripciones incluso sin iniciar sesión. El SDK registra estas compras por ID de dispositivo y las reclama automáticamente cuando el usuario inicia sesión.
 
 ```swift theme={null}
 struct PurchaseFlow: View {
@@ -189,9 +189,9 @@ struct PurchaseFlow: View {
 }
 ```
 
-## Complete example
+## Ejemplo completo
 
-Here's a complete example showing entitlement checking with user auth:
+Este es un ejemplo completo que muestra la comprobación de entitlements con autenticación de usuario:
 
 ```swift theme={null}
 struct MainView: View {
@@ -284,29 +284,29 @@ struct PremiumContentView: View {
 }
 ```
 
-## Reactive updates
+## Actualizaciones reactivas
 
-The SDK automatically updates views when subscription status changes. Since `Checkout` is `@Observable`, any view using `@Environment(Checkout.self)` will re-render when:
+El SDK actualiza automáticamente las vistas cuando cambia el estado de la suscripción. Como `Checkout` es `@Observable`, cualquier vista que use `@Environment(Checkout.self)` se vuelve a renderizar cuando:
 
-* A purchase completes
-* A user logs in or out
-* The SDK loads or updates memberships
+* Se completa una compra
+* Un usuario inicia o cierra sesión
+* El SDK carga o actualiza las membresías
 
-You don't need to refresh manually.
+No necesitas actualizar manualmente.
 
-## Next steps
+## Próximos pasos
 
-> [card] [Build a Paywall](https://docs.whop.com/developer/guides/ios/build-a-paywall.md)
+> [card] [Crea un paywall](https://docs.whop.com/es/developer/guides/ios/build-a-paywall.md)
 >
-> Display variants and handle purchases
+> Muestra variantes y gestiona las compras
 
-> [card] [API Reference](https://docs.whop.com/developer/guides/ios/checkout-reference.md)
+> [card] [Referencia de la API](https://docs.whop.com/es/developer/guides/ios/checkout-reference.md)
 >
-> Explore all available methods and properties
+> Explora todos los métodos y propiedades disponibles
 
 
 ## Related topics
 
-- [iOS Checkout SDK Reference](https://docs.whop.com/developer/guides/ios/checkout-reference.md)
-- [Build an iOS Paywall](https://docs.whop.com/developer/guides/ios/build-a-paywall.md)
-- [Sell In-App Purchases on iOS](https://docs.whop.com/developer/guides/ios/overview.md)
+- [Instala los SDKs de Whop para iOS](https://docs.whop.com/es/developer/guides/ios/installation.md)
+- [Crea un paywall para iOS](https://docs.whop.com/es/developer/guides/ios/build-a-paywall.md)
+- [SDK de Checkout para iOS](https://docs.whop.com/es/developer/guides/ios/overview.md)

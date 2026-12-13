@@ -35,4 +35,4 @@ agent:
 
 - [Versioning](https://docs.whop.com/developer/api/versioning.md)
 - [Stats API Reference](https://docs.whop.com/api-reference/stats/stats.md)
-- [Track Sales and Traffic](https://docs.whop.com/developer/guides/stats.md)
+- [Whop Plugin for Grok Build](https://docs.whop.com/developer/guides/plugins/grok.md)

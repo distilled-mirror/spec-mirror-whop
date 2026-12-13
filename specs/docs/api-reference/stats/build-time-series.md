@@ -35,4 +35,4 @@ agent:
 
 - [Versioning](https://docs.whop.com/developer/api/versioning.md)
 - [Stats API Reference](https://docs.whop.com/api-reference/stats/stats.md)
-- [Track Sales and Traffic](https://docs.whop.com/developer/guides/stats.md)
+- [Retrieve Metric Time Series](https://docs.whop.com/api-reference/stats/retrieve-metric-time-series.md)

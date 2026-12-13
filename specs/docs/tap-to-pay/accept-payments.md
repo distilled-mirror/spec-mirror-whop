@@ -218,4 +218,4 @@ Sometimes a charge stops before the reader gets the card. For example, you call 
 
 - [Build the Tap to Pay Payment Screen](https://docs.whop.com/tap-to-pay/payment-screen.md)
 - [Tap to Pay SDK Reference](https://docs.whop.com/tap-to-pay/reference.md)
-- [Onboard Accounts to Tap to Pay](https://docs.whop.com/tap-to-pay/onboarding.md)
+- [Accept Payments](https://docs.whop.com/developer/guides/accept-payments.md)

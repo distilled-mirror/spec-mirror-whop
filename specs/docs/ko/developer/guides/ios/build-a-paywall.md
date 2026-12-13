@@ -21,31 +21,31 @@ agent:
 > API: send `Authorization: Bearer <API_KEY>` from your server only, and pin a dated version with the `Api-Version-Date` header. OpenAPI spec: https://api.whop.com/api/v1/openapi.json
 > Which API: build on the Current API, whose pages live under https://docs.whop.com/api-reference/ (start at https://docs.whop.com/api-reference/overview.md). Pages under /api-reference/legacy/ are the Legacy API. Use one only when https://docs.whop.com/api-reference/stability.md lists the resource as Legacy-only.
 
-# Build an iOS Paywall
+# iOS 페이월 만들기
 
-> Build a SwiftUI paywall with the WhopCheckout SDK that shows your subscription variants and handles purchases.
+> WhopCheckout SDK로 구독 변형을 표시하고 구매를 처리하는 SwiftUI 페이월을 만드세요.
 
-This guide shows you how to build a paywall that displays your subscription variants and handles the purchase flow. By the end, you'll have a working paywall that lets users subscribe to your product.
+이 가이드는 구독 변형을 표시하고 구매 흐름을 처리하는 페이월을 만드는 방법을 보여줍니다. 가이드를 마치면 사용자가 상품을 구독할 수 있는 작동하는 페이월이 완성됩니다.
 
-## What you'll build
+## 만들 것
 
-* A paywall screen that displays available variants with pricing
-* A purchase flow that handles payments through Whop
-* Error handling for cancelled or failed purchases
+* 사용 가능한 변형을 가격과 함께 표시하는 페이월 화면
+* Whop을 통해 결제를 처리하는 구매 흐름
+* 취소되거나 실패한 구매에 대한 오류 처리
 
-## Prerequisites
+## 사전 요구 사항
 
-* [Install the SDK](https://docs.whop.com/developer/guides/ios/installation.md)
-* A Whop account with at least one product and variant
-* An API key scoped to `iap:read` — see [Create an API key](https://docs.whop.com/developer/guides/ios/installation.md#step-3-create-an-api-key) for setup
+* [SDK 설치하기](https://docs.whop.com/ko/developer/guides/ios/installation.md)
+* 최소 하나의 상품과 변형이 있는 Whop 계정
+* `iap:read` 범위의 API 키. 설정 방법은 [API 키 만들기](https://docs.whop.com/ko/developer/guides/ios/installation.md#step-3-create-an-api-key)를 참고하세요
 
 > [!NOTE]
 >
-> The `iap:read` permission is designed for client-side use and only grants access to in-app purchase operations. It's safe to embed in your app bundle. Never ship a key with broader permissions.
+> `iap:read` 권한은 클라이언트 측 사용을 위해 설계되었으며 인앱 구매 작업에 대한 접근만 부여합니다. 앱 번들에 임베드해도 안전합니다. 더 넓은 권한을 가진 키는 절대 배포하지 마세요.
 
-## Step 1: Configure the SDK
+## 1단계: SDK 구성하기
 
-Initialize the SDK in your app's entry point with your API key:
+앱의 진입점에서 API 키로 SDK를 초기화하세요:
 
 ```swift theme={null}
 import SwiftUI
@@ -76,13 +76,12 @@ struct MyApp: App {
 
 > [!NOTE]
 >
-> Find your account ID in the URL of your [Whop
-> Dashboard](https://whop.com/dashboard) (starts with `biz_`). Find your variant
-> IDs in the Products tab under each variant (IDs retain the `plan_` prefix).
+> 계정 ID는 [Whop 대시보드](https://whop.com/dashboard)의 URL에서 찾을 수 있습니다(`biz_`로 시작).
+> 변형 ID는 Products 탭의 각 변형 아래에서 찾을 수 있습니다(ID는 `plan_` 접두사를 유지합니다).
 
-## Step 2: Display available variants
+## 2단계: 사용 가능한 변형 표시하기
 
-Use the compatibility property `plans` to show available subscription variants:
+호환성 속성 `plans`를 사용해 사용 가능한 구독 변형을 표시하세요:
 
 ```swift theme={null}
 struct PaywallView: View {
@@ -142,14 +141,14 @@ struct PlanCard: View {
 }
 ```
 
-## Step 3: Handle the purchase flow
+## 3단계: 구매 흐름 처리하기
 
-When a user selects **Subscribe**, the SDK automatically:
+사용자가 **Subscribe**를 선택하면 SDK가 자동으로 다음을 수행합니다:
 
-1. Presents a checkout sheet with the Whop payment flow
-2. Handles payment processing
-3. Dismisses the sheet when complete
-4. Returns the result or throws an error
+1. Whop 결제 흐름이 담긴 체크아웃 시트를 표시합니다
+2. 결제 처리를 수행합니다
+3. 완료되면 시트를 닫습니다
+4. 결과를 반환하거나 오류를 발생시킵니다
 
 ```swift theme={null}
 func purchase(_ planId: String) async {
@@ -169,9 +168,9 @@ func purchase(_ planId: String) async {
 }
 ```
 
-## Complete example
+## 전체 예제
 
-Here's a full paywall implementation:
+다음은 전체 페이월 구현입니다:
 
 ```swift theme={null}
 struct PaywallView: View {
@@ -273,19 +272,19 @@ struct PaywallView: View {
 }
 ```
 
-## Next steps
+## 다음 단계
 
-> [card] [Check Entitlements](https://docs.whop.com/developer/guides/ios/check-entitlements.md)
+> [card] [이용 권한 확인하기](https://docs.whop.com/ko/developer/guides/ios/check-entitlements.md)
 >
-> Learn how to gate content based on subscription status
+> 구독 상태에 따라 콘텐츠 접근을 제한하는 방법을 알아보세요
 
-> [card] [API Reference](https://docs.whop.com/developer/guides/ios/checkout-reference.md)
+> [card] [API 레퍼런스](https://docs.whop.com/ko/developer/guides/ios/checkout-reference.md)
 >
-> Explore all available methods and properties
+> 사용 가능한 모든 메서드와 속성을 살펴보세요
 
 
 ## Related topics
 
-- [Sell In-App Purchases on iOS](https://docs.whop.com/developer/guides/ios/overview.md)
-- [iOS Checkout SDK Reference](https://docs.whop.com/developer/guides/ios/checkout-reference.md)
-- [Check Entitlements](https://docs.whop.com/developer/guides/ios/check-entitlements.md)
+- [iOS Checkout SDK](https://docs.whop.com/ko/developer/guides/ios/overview.md)
+- [Whop iOS SDK 설치하기](https://docs.whop.com/ko/developer/guides/ios/installation.md)
+- [iOS Checkout SDK 레퍼런스](https://docs.whop.com/ko/developer/guides/ios/checkout-reference.md)

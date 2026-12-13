@@ -73,5 +73,5 @@ Checkout configuration, variant, product, membership, payment. Each is defined i
 ## Related topics
 
 - [Accept Payments](https://docs.whop.com/developer/guides/accept-payments.md)
+- [Build the Tap to Pay Payment Screen](https://docs.whop.com/tap-to-pay/payment-screen.md)
 - [Take a Platform Fee](https://docs.whop.com/developer/platforms/fee-markups.md)
-- [In Person Payments API](https://docs.whop.com/api-reference/in-person-payments/in-person-payment.md)

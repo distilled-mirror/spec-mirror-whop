@@ -376,6 +376,11 @@
               }
             ]
           },
+          "checkout_limit_usd": {
+            "description": "The maximum total price, in USD, a buyer can pay in a single checkout for this account. A subaccount inherits its parent platform's limit when the platform has a higher one. Bank wire and ACH push payments can exceed this limit on a one-time USD purchase.",
+            "example": 2500,
+            "type": "integer"
+          },
           "collect_vat_id": {
             "description": "The account's saved preference for offering optional buyer VAT/tax ID entry. Checkouts where Whop collects and remits tax offer entry automatically, regardless of this preference. Does not require a VAT ID to purchase.",
             "example": false,
@@ -1014,6 +1019,7 @@
           "three_ds_level",
           "statement_descriptor",
           "merchant_of_record",
+          "checkout_limit_usd",
           "collect_vat_id",
           "target_audience",
           "dispute_fighter_enabled",
@@ -24530,7 +24536,8 @@
               "aimerce",
               "stripe",
               "shopify",
-              "square"
+              "square",
+              "slack"
             ],
             "example": "tiktok",
             "type": "string"
@@ -24627,7 +24634,8 @@
               "aimerce",
               "stripe",
               "shopify",
-              "square"
+              "square",
+              "slack"
             ],
             "example": "facebook",
             "type": "string"
@@ -24662,6 +24670,46 @@
           "profile_picture_url",
           "verified",
           "external_id"
+        ],
+        "type": "object"
+      },
+      "ExternalAccountResource": {
+        "properties": {
+          "external_id": {
+            "description": "The platform's ID for the resource, such as Slack's channel ID `C0123ABCD`. Pass it with `type` and the account's ID in `external_resources` on `PATCH /members/{id}` to link a customer to it.",
+            "example": "C1",
+            "type": "string"
+          },
+          "name": {
+            "description": "The resource's name, such as the Slack channel's name without the `#`.",
+            "example": "acme-support",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "shared": {
+            "description": "For a `chat`, whether the Slack channel is shared with another Slack workspace (Slack Connect). Only a shared channel can be linked to a customer. `null` for other types.",
+            "example": true,
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "type": {
+            "description": "What the resource is. `chat` is a channel or group chat, such as a Slack channel.",
+            "enum": [
+              "chat"
+            ],
+            "example": "chat",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "external_id",
+          "name",
+          "shared"
         ],
         "type": "object"
       },
@@ -32214,6 +32262,16 @@
               "null"
             ]
           },
+          "external_resources": {
+            "items": {
+              "$ref": "#/components/schemas/MemberExternalResource",
+              "description": "What's linked to this customer on other platforms, such as the Slack channel whose messages land in their support chat. Empty when nothing is linked. `null` without `social_account:read` on the account, and in webhooks."
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          },
           "id": {
             "description": "Member ID, prefixed `mber_`.",
             "example": "mber_xxxxxxxxxxxxxx",
@@ -32371,7 +32429,50 @@
           "unsubscribe_status",
           "metadata",
           "created_at",
+          "external_resources",
           "user"
+        ],
+        "type": "object"
+      },
+      "MemberExternalResource": {
+        "properties": {
+          "external_account_id": {
+            "description": "The external account the resource is linked through, prefixed `sacc_`.",
+            "type": "string"
+          },
+          "external_id": {
+            "description": "The platform's ID for the resource, such as Slack's channel ID `C0123ABCD`.",
+            "type": "string"
+          },
+          "linked_by_user_id": {
+            "description": "The teammate whose external account the resource is linked through. Replies to the customer post in Slack as them.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "name": {
+            "description": "The resource's name when it was linked, such as the Slack channel's name without the `#`.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "type": {
+            "description": "What the resource is. `chat` is a channel or group chat, such as a Slack channel. The customer's messages there land in their support chat, and replies go back to it.",
+            "enum": [
+              "chat"
+            ],
+            "example": "chat",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "external_account_id",
+          "external_id",
+          "name",
+          "linked_by_user_id"
         ],
         "type": "object"
       },
@@ -44097,6 +44198,11 @@
             "example": "reader_location",
             "type": "string"
           },
+          "merchant_name": {
+            "description": "The merchant name the reader shows the buyer. It is the account's current name, or the person's name for a personal account. It is `Whop Tap to Pay` when no name is set. A test-mode session returns a fixed name. Pass it as the merchant display name when the reader connects.",
+            "example": "Jack Sharkey the 5th",
+            "type": "string"
+          },
           "on_behalf_of_account": {
             "description": "The account the reader settles payments on. Pass it with `secret` when the reader connects. `null` when Whop settles the payment in the seller's country. Treat the value as opaque.",
             "example": null,
@@ -44124,7 +44230,8 @@
           "platform",
           "secret",
           "location_id",
-          "on_behalf_of_account"
+          "on_behalf_of_account",
+          "merchant_name"
         ],
         "title": "Reader",
         "type": "object"
@@ -50520,6 +50627,7 @@
               "add_seasonal_campaign",
               "add_order_bump",
               "add_lead_capture",
+              "add_competitor_comparison",
               "optimize_checkout",
               "add_payment_method",
               "make_checkout_onbrand",
@@ -55466,7 +55574,8 @@
               "aimerce",
               "stripe",
               "shopify",
-              "square"
+              "square",
+              "slack"
             ],
             "example": "instagram",
             "type": "string"
@@ -55564,7 +55673,8 @@
               "aimerce",
               "stripe",
               "shopify",
-              "square"
+              "square",
+              "slack"
             ],
             "example": "facebook",
             "type": "string"
@@ -119704,7 +119814,8 @@
                 "aimerce",
                 "stripe",
                 "shopify",
-                "square"
+                "square",
+                "slack"
               ],
               "type": "string"
             }
@@ -120006,7 +120117,7 @@
                     "type": "string"
                   },
                   "platform": {
-                    "description": "The platform to connect the external account on. Use `tiktok` to connect the authenticated user’s TikTok profile, `linkedin` for their LinkedIn profile, `youtube` for their YouTube channel, or `x` for their X profile. Use `stripe` to let Whop read the past payments of the account’s Stripe account: pass `account_id`, and the user installs Whop’s app in Stripe. Use `square` to let Whop read the past payments of the account’s Square account: pass `account_id`, and the user approves Whop’s app in Square. `stripe` and `square` require the `payout:account:update` scope instead of `social_account:create`.",
+                    "description": "The platform to connect the external account on. Use `tiktok` to connect the authenticated user’s TikTok profile, `linkedin` for their LinkedIn profile, `youtube` for their YouTube channel, or `x` for their X profile. Use `stripe` to let Whop read the past payments of the account’s Stripe account: pass `account_id`, and the user installs Whop’s app in Stripe. Use `square` to let Whop read the past payments of the account’s Square account: pass `account_id`, and the user approves Whop’s app in Square. `stripe` and `square` require the `payout:account:update` scope instead of `social_account:create`. Use `slack` to connect the authenticated user's Slack account to the account: pass `account_id`.",
                     "enum": [
                       "tiktok",
                       "linkedin",
@@ -120014,7 +120125,8 @@
                       "x",
                       "quickbooks",
                       "stripe",
-                      "square"
+                      "square",
+                      "slack"
                     ],
                     "example": "stripe",
                     "type": "string"
@@ -120264,6 +120376,122 @@
         ],
         "x-whop-deprecated-since": "2026-11-17"
       },
+      "x-whop-surface": "native"
+    },
+    "/external_accounts/{id}/resources": {
+      "get": {
+        "description": "Lists what a connected account can link to a customer with `external_resources` on `PATCH /members/{id}`. For Slack, the `chat` resources are the channels the teammate who connected it is in. Only that teammate can list them.",
+        "operationId": "listExternalAccountResources",
+        "parameters": [
+          {
+            "description": "The account the external account is connected to, prefixed `biz_`.",
+            "in": "query",
+            "name": "account_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Only list resources of this type. Optional when the account's platform has one type.",
+            "in": "query",
+            "name": "type",
+            "required": false,
+            "schema": {
+              "enum": [
+                "chat"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "Number of results to return from the start of the range.",
+            "in": "query",
+            "name": "first",
+            "required": false,
+            "schema": {
+              "default": 20,
+              "maximum": 100,
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Return results after this cursor. Use `page_info.end_cursor` from the previous response to fetch the next page.",
+            "in": "query",
+            "name": "after",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "items": {
+                        "$ref": "#/components/schemas/ExternalAccountResource"
+                      },
+                      "type": "array"
+                    },
+                    "page_info": {
+                      "example": {
+                        "end_cursor": null,
+                        "has_next_page": false,
+                        "has_previous_page": true,
+                        "start_cursor": null
+                      },
+                      "type": "object"
+                    }
+                  },
+                  "required": [
+                    "data",
+                    "page_info"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "the next page of channels, read from Slack once"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized",
+            "description": "missing or invalid authentication"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden",
+            "description": "a teammate who didn't connect the Slack account"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": [
+              "social_account:read"
+            ]
+          }
+        ],
+        "summary": "List External Account Resources",
+        "tags": [
+          "External Accounts"
+        ]
+      },
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/ApiVersionDate"
+        },
+        {
+          "description": "The connected Slack account, prefixed `sacc_`.",
+          "in": "path",
+          "name": "id",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
       "x-whop-surface": "native"
     },
     "/fee_markups": {
@@ -134372,6 +134600,39 @@
               "schema": {
                 "additionalProperties": false,
                 "properties": {
+                  "external_resources": {
+                    "description": "What's linked to this customer on other platforms. Replaces the list, and `[]` unlinks everything. A customer can have one `chat`, a Slack channel shared with the customer's Slack workspace, linked through your own Slack account so replies post as you. An entry another teammate linked must come back unchanged. List the channels with `GET /external_accounts/{id}/resources`. Requires `member:manage`.",
+                    "items": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "external_account_id": {
+                          "description": "Your own external account to link the resource through, prefixed `sacc_`.",
+                          "example": "sacc_xxxxxxxxxxxxxx",
+                          "type": "string"
+                        },
+                        "external_id": {
+                          "description": "The platform's ID for the resource, such as Slack's channel ID `C0123ABCD`.",
+                          "example": "C5",
+                          "type": "string"
+                        },
+                        "type": {
+                          "description": "`chat` is a Slack channel.",
+                          "enum": [
+                            "chat"
+                          ],
+                          "example": "chat",
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "external_account_id",
+                        "type",
+                        "external_id"
+                      ],
+                      "type": "object"
+                    },
+                    "type": "array"
+                  },
                   "metadata": {
                     "additionalProperties": {
                       "type": [
@@ -135693,7 +135954,7 @@
                     "type": "integer"
                   },
                   "cancel_at_period_end": {
-                    "description": "`true` cancels at the end of the current billing period (the customer keeps access until then); `false` reverses a pending cancellation.",
+                    "description": "Set to `true` to end access at the end of the billing period. Past-due memberships end immediately. Set to `false` with `member:manage` to undo a period-end cancellation. This keeps any separate `cancels_at` date.",
                     "example": true,
                     "type": "boolean"
                   },
@@ -136047,7 +136308,7 @@
                 "properties": {
                   "cancel_at_period_end": {
                     "deprecated": true,
-                    "description": "Deprecated: send `cancel_at_period_end` to `PATCH /memberships/:id` instead. `true` stops auto-renewal and keeps access until the current billing period ends. Omit or `false` revokes access immediately.",
+                    "description": "Deprecated. Use `PATCH /memberships/{id}` to schedule a cancellation. On this endpoint, `true` cancels at period end unless the membership is past due. Past-due memberships end immediately. Omitting this field or sending `false` ends access immediately.",
                     "example": true,
                     "type": "boolean"
                   },
@@ -171029,7 +171290,8 @@
                 "aimerce",
                 "stripe",
                 "shopify",
-                "square"
+                "square",
+                "slack"
               ],
               "type": "string"
             }
@@ -171317,7 +171579,7 @@
                     "type": "string"
                   },
                   "platform": {
-                    "description": "The platform to connect the external account on. Use `tiktok` to connect the authenticated user’s TikTok profile, `linkedin` for their LinkedIn profile, `youtube` for their YouTube channel, or `x` for their X profile. Use `stripe` to let Whop read the past payments of the account’s Stripe account: pass `account_id`, and the user installs Whop’s app in Stripe. Use `square` to let Whop read the past payments of the account’s Square account: pass `account_id`, and the user approves Whop’s app in Square. `stripe` and `square` require the `payout:account:update` scope instead of `social_account:create`.",
+                    "description": "The platform to connect the external account on. Use `tiktok` to connect the authenticated user’s TikTok profile, `linkedin` for their LinkedIn profile, `youtube` for their YouTube channel, or `x` for their X profile. Use `stripe` to let Whop read the past payments of the account’s Stripe account: pass `account_id`, and the user installs Whop’s app in Stripe. Use `square` to let Whop read the past payments of the account’s Square account: pass `account_id`, and the user approves Whop’s app in Square. `stripe` and `square` require the `payout:account:update` scope instead of `social_account:create`. Use `slack` to connect the authenticated user's Slack account to the account: pass `account_id`.",
                     "enum": [
                       "tiktok",
                       "linkedin",
@@ -171325,7 +171587,8 @@
                       "x",
                       "quickbooks",
                       "stripe",
-                      "square"
+                      "square",
+                      "slack"
                     ],
                     "example": "stripe",
                     "type": "string"
@@ -173985,7 +174248,7 @@
             }
           },
           {
-            "description": "Filter the events metric to one tracked event name, for example pixel.page or pixel.custom. Pair with breakdown_by=event_name to split by event.",
+            "description": "Filter `traffic_events` by event name, such as `pixel.page` or `pixel.custom`. Use `breakdown_by=event_name` to split by event.",
             "in": "query",
             "name": "event_name",
             "required": false,
@@ -173994,7 +174257,7 @@
             }
           },
           {
-            "description": "Filter the events metric to a canonical group of events: page_view (pixel page views plus whop.com store views), checkout_start (hosted and embedded checkout views), or other. Pair with breakdown_by=event_type to split by group.",
+            "description": "Filter `traffic_events` by group. `page_view` counts pixel page views and whop.com store views. `checkout_start` counts hosted and embedded checkout views. `other` counts the remaining events. Use `breakdown_by=event_type` to split by group.",
             "in": "query",
             "name": "event_type",
             "required": false,
@@ -174008,7 +174271,7 @@
             }
           },
           {
-            "description": "Filter the events metric to one merchant-defined custom event name. Only valid alongside event_name=pixel.custom. Pair with breakdown_by=custom_name to split custom events by name.",
+            "description": "Filter `traffic_events` by custom event name. Requires `event_name=pixel.custom`. Use `breakdown_by=custom_name` to split by name.",
             "in": "query",
             "name": "custom_name",
             "required": false,
@@ -175047,7 +175310,7 @@
       },
       "parameters": [
         {
-          "description": "The metric to retrieve, for example `net_revenue`. The Stats overview lists every metric key. The metric sets the unit and the properties you can filter or break down by.",
+          "description": "The metric key, for example `net_revenue`. See the Stats glossary for units, filters, and breakdowns. Use `GET /stats/{metric}/time_series` for keys from `GET /stats`.",
           "in": "path",
           "name": "metric",
           "required": true,
@@ -175232,7 +175495,7 @@
             }
           },
           {
-            "description": "Filter the events metric to one tracked event name, for example pixel.page or pixel.custom. Pair with breakdown_by=event_name to split by event.",
+            "description": "Filter `traffic_events` by event name, such as `pixel.page` or `pixel.custom`. Use `breakdown_by=event_name` to split by event.",
             "in": "query",
             "name": "event_name",
             "required": false,
@@ -175241,7 +175504,7 @@
             }
           },
           {
-            "description": "Filter the events metric to a canonical group of events: page_view (pixel page views plus whop.com store views), checkout_start (hosted and embedded checkout views), or other. Pair with breakdown_by=event_type to split by group.",
+            "description": "Filter `traffic_events` by group. `page_view` counts pixel page views and whop.com store views. `checkout_start` counts hosted and embedded checkout views. `other` counts the remaining events. Use `breakdown_by=event_type` to split by group.",
             "in": "query",
             "name": "event_type",
             "required": false,
@@ -175255,7 +175518,7 @@
             }
           },
           {
-            "description": "Filter the events metric to one merchant-defined custom event name. Only valid alongside event_name=pixel.custom. Pair with breakdown_by=custom_name to split custom events by name.",
+            "description": "Filter `traffic_events` by custom event name. Requires `event_name=pixel.custom`. Use `breakdown_by=custom_name` to split by name.",
             "in": "query",
             "name": "custom_name",
             "required": false,
@@ -192744,6 +193007,7 @@
                   },
                   "card_present_readiness": null,
                   "cards": null,
+                  "checkout_limit_usd": 2500,
                   "collect_vat_id": false,
                   "company_formation": {
                     "status": "draft"
@@ -193083,6 +193347,7 @@
                   },
                   "card_present_readiness": null,
                   "cards": null,
+                  "checkout_limit_usd": 2500,
                   "collect_vat_id": false,
                   "company_formation": {
                     "status": "draft"
@@ -193422,6 +193687,7 @@
                   },
                   "card_present_readiness": null,
                   "cards": null,
+                  "checkout_limit_usd": 2500,
                   "collect_vat_id": false,
                   "company_formation": {
                     "status": "draft"
@@ -193894,6 +194160,7 @@
                   },
                   "card_present_readiness": null,
                   "cards": null,
+                  "checkout_limit_usd": 2500,
                   "collect_vat_id": false,
                   "company_formation": {
                     "status": "draft"
@@ -203667,6 +203934,7 @@
                     "lifetime": "0.00"
                   },
                   "email": null,
+                  "external_resources": null,
                   "id": "mber_xxxxxxxxxxxxxx",
                   "joined_at": "2026-01-01T12:00:00.000Z",
                   "last_accessed_at": "2026-01-01T12:00:00.000Z",
@@ -203833,6 +204101,7 @@
                     "lifetime": "0.00"
                   },
                   "email": null,
+                  "external_resources": null,
                   "id": "mber_xxxxxxxxxxxxxx",
                   "joined_at": "2026-01-01T12:00:00.000Z",
                   "last_accessed_at": "2026-01-01T12:00:00.000Z",

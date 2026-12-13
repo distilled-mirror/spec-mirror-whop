@@ -172,5 +172,5 @@ To match a payment to an order in your system, compare `presentment_total`. The 
 ## Related topics
 
 - [How Payouts Work on Whop](https://docs.whop.com/developer/payouts/overview.md)
-- [Accept One-time Payments](https://docs.whop.com/developer/guides/ios/accept-one-time-payments.md)
 - [SettlementElement](https://docs.whop.com/elements/latest/wallet/balances-settlement.md)
+- [List Payment Fees](https://docs.whop.com/api-reference/payments/list-payment-fees.md)

@@ -40,6 +40,6 @@ Required permissions:
 
 ## Related topics
 
+- [Retrieve Course Chapter (Legacy API)](https://docs.whop.com/api-reference/legacy/course-chapters/retrieve-course-chapter.md)
 - [Retrieve Course Lesson (Legacy API)](https://docs.whop.com/api-reference/legacy/course-lessons/retrieve-course-lesson.md)
 - [Retrieve Course Student (Legacy API)](https://docs.whop.com/api-reference/legacy/course-students/retrieve-course-student.md)
-- [Retrieve Course Chapter (Legacy API)](https://docs.whop.com/api-reference/legacy/course-chapters/retrieve-course-chapter.md)

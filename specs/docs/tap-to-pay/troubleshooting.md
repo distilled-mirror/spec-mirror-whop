@@ -125,6 +125,6 @@ agent:
 
 ## Related topics
 
-- [Test Tap to Pay in Sandbox](https://docs.whop.com/tap-to-pay/testing.md)
 - [Handle Tap to Pay Errors](https://docs.whop.com/tap-to-pay/errors.md)
+- [Test Tap to Pay in Sandbox](https://docs.whop.com/tap-to-pay/testing.md)
 - [Tap to Pay Go-Live Checklist](https://docs.whop.com/tap-to-pay/go-live.md)

@@ -43,9 +43,14 @@ Use the Stats API to list metrics. Then build a time series or a report from the
 
 ## Metrics glossary
 
-Every metric has a `key` that you pass as the `{metric}` path segment to [Retrieve Metric Time Series](https://docs.whop.com/api-reference/stats/retrieve-metric-time-series.md). The tables below list each key with its unit and the properties you can filter or break down by. An unknown key returns a `404`.
+Choose the route by where you found the metric key.
 
-[List Metrics](https://docs.whop.com/api-reference/stats/list-metrics.md) returns only the metrics of the new stats system. Read those metrics with [Build Time Series](https://docs.whop.com/api-reference/stats/build-time-series.md) and [Build Report](https://docs.whop.com/api-reference/stats/build-report.md). [Build Cohorts](https://docs.whop.com/api-reference/stats/build-cohorts.md) builds cohorts of a metric by an anchor that its `cohort_anchors` lists.
+| Key source | Time series route |
+| - | - |
+| [List Metrics](https://docs.whop.com/api-reference/stats/list-metrics.md) (`GET /stats`) | [`GET /stats/{metric}/time_series`](https://docs.whop.com/api-reference/stats/build-time-series) |
+| The tables below, such as `gross_revenue` | [`GET /stats/time_series/{metric}`](https://docs.whop.com/api-reference/stats/retrieve-metric-time-series) |
+
+For keys from `GET /stats`, you can also [build a report](https://docs.whop.com/api-reference/stats/build-report.md). To [build cohorts](https://docs.whop.com/api-reference/stats/build-cohorts.md), choose an anchor from the metric's `cohort_anchors`.
 
 ### Units
 
@@ -57,12 +62,12 @@ Every metric has a `key` that you pass as the `{metric}` path segment to [Retrie
 
 ### Filtering and breaking down
 
-Each property works two ways unless noted otherwise:
+The tables show common filters and breakdowns. Unless a property says otherwise, you can use it both ways.
 
-* **Filter** — pass `property=value` to narrow the series to a single value, for example `?payment_method=card`.
-* **Break down** — pass `breakdown_by=property` to split each point into one entry per value. For example, `?breakdown_by=currency` returns an entry for `usd`, an entry for `eur`, and so on. One `breakdown_by` at a time.
+* **Filter** by passing `property=value` to narrow the series to a single value, for example `?payment_method=card`.
+* **Break down** by passing `breakdown_by=property` to split each point into one entry per value. For example, `?breakdown_by=currency` returns an entry for `usd`, an entry for `eur`, and so on. One `breakdown_by` at a time.
 
-Passing a property a metric doesn't list returns a `400`.
+An unsupported property returns `400`. An unknown metric key returns `404`.
 
 | Property | Values |
 | - | - |
@@ -74,12 +79,12 @@ Passing a property a metric doesn't list returns a `400`.
 | `country_code` | An uppercase ISO 3166-1 alpha-2 code, for example `US`. Empty when unknown (traffic metrics only). |
 | `payment_method` | `card` or `crypto`. |
 | `issuer` | The bank that issued the card, exactly as the processor reports it, for example `JPMORGAN CHASE BANK N A`, or `unknown` for payments with no reported bank. Filter only. `auth_rate` only. |
-| `card_network` | A card brand, for example `visa` or `mastercard`. A refinement of `payment_method=card` — only valid alongside it. |
+| `card_network` | A card brand, for example `visa` or `mastercard`. Requires `payment_method=card`. |
 | `dispute_reason` | A provider-normalized dispute reason such as `product_not_received`, `product_unacceptable`, `fraudulent`, or `credit_not_processed`. Use it on `snapshot_disputes`. Clients can group remaining reason slugs into “Other” for display. |
 | `product` | A product ID to scope the metric to a single product. |
 | `fee_type` | A fee line type, for example `payment_processing_percentage_fee` (see the [Ledger Activity fees glossary](https://docs.whop.com/api-reference/ledgers/ledger-activity#fees)). |
 | `status` | A membership status for New users, or an affiliate payment status for Partner metrics. |
-| `access_level` | A member's access level, for example `customer` (New users only). |
+| `access_level` | A member's access level, for example `customer` (New users and New product users). |
 | `most_recent_action` | A member's most recent lifecycle action (New users only). |
 | `account_id` | A referred business ID (Partner metrics only). |
 | `risk` | `canceling` for a membership set to cancel at the end of its period, or `past_due` (at-risk renewal metrics only). |
@@ -87,9 +92,9 @@ Passing a property a metric doesn't list returns a `400`.
 | `tier` | `first` or `second` (Partner metrics only). |
 | `referred_user_id` | A referred user ID. Filter-only. You can't use it with `breakdown_by` (Partner metrics only). |
 | `merchant` | A slugified merchant name, for example `starbucks`, or `other` when unknown (card metrics only). On `card_spend`, it names the transaction's merchant. On cashback metrics, it names the cashback offer's merchant bucket. |
-| `event_name` | A tracked event name, for example `pixel.page` or `pixel.custom` (`events` only). |
-| `event_type` | A canonical group of events: `page_view` (pixel page views plus whop.com store views), `checkout_start` (hosted and embedded checkout views), or `other` (`events` only). |
-| `custom_name` | The merchant-defined name of a custom event (`events` only). A refinement of `event_name=pixel.custom` — only valid alongside it, since no other event carries a custom name. |
+| `event_name` | A tracked event name, for example `pixel.page` or `pixel.custom` (`traffic_events` only). |
+| `event_type` | Filter `traffic_events` by group. Use `page_view` for pixel and store views, `checkout_start` for checkout views, or `other` for the remaining events. |
+| `custom_name` | Filter `traffic_events` by custom event name. Requires `event_name=pixel.custom`. |
 
 ### Query parameters
 
@@ -97,7 +102,7 @@ These apply to every metric on [Retrieve Metric Time Series](https://docs.whop.c
 
 | Parameter | Description |
 | - | - |
-| `from`, `to` | Required. The date range (`YYYY-MM-DD`) to plot. |
+| `from`, `to` | Required. For `GET /stats/time_series/{metric}`, a date range (`YYYY-MM-DD`) includes both dates. For `GET /stats/{metric}/time_series`, the range stops before `to`. |
 | `interval` | Point width: `hour`, `day`, `week`, or `month`. Defaults to `day`. Traffic metrics also accept `minute` for ranges up to one hour. `market_prices` accepts `five_minutes`, `thirty_minutes`, `hour`, or `day`. |
 | `convert_to` | Display currency for money metrics. The API converts every amount into this ISO currency at each period's rate. Defaults to `usd`. Filtering or breaking down by `currency` reports the original currency and ignores this parameter. `market_prices` currently supports only `usd`. |
 | `time_zone` | An Internet Assigned Numbers Authority (IANA) time zone to group the series, for example `America/New_York`. Defaults to Coordinated Universal Time (`UTC`). |
@@ -108,15 +113,15 @@ These apply to every metric on [Retrieve Metric Time Series](https://docs.whop.c
 
 | Metric | Unit | Filters & breakdowns | Description |
 | - | - | - | - |
-| `net_revenue` | `currency` | — | Earnings kept after refunds, disputes, and all fees. |
+| `net_revenue` | `currency` | `product` | Earnings kept after refunds, disputes, and all fees. |
 | `gross_revenue` | `currency` | `payment_method`, `product`, `currency` | Gross earnings from sales and platform income before refunds or fees. |
-| `net_volume` | `currency` | — | Gross earnings minus Whop fees before refunds and other deductions. |
+| `net_volume` | `currency` | None | Gross earnings minus Whop fees before refunds and other deductions. |
 | `gross_transaction_value` | `currency` | `currency` | Gross Merchandise Value (GMV): total value of completed sales before refunds or fees. |
 | `marketplace_revenue` | `currency` | `payment_method`, `product`, `currency` | Revenue from marketplace sales, excluding direct-to-consumer. |
-| `churned_revenue` | `currency` | — | Recurring revenue lost from memberships whose monthly recurring revenue decreased over the period. |
+| `churned_revenue` | `currency` | `product` | Recurring revenue lost from memberships whose monthly recurring revenue decreased over the period. |
 | `total_refunded` | `currency` | `payment_method`, `product`, `currency` | Total amount refunded to buyers. |
-| `monthly_recurring_revenue` | `currency` | `currency` | Monthly recurring revenue from active subscriptions. |
-| `annual_recurring_revenue` | `currency` | `currency` | Annualized recurring revenue: monthly recurring revenue times twelve. |
+| `monthly_recurring_revenue` | `currency` | `currency`, `product` | Monthly recurring revenue from active subscriptions. |
+| `annual_recurring_revenue` | `currency` | `currency`, `product` | Annualized recurring revenue: monthly recurring revenue times twelve. |
 | `average_revenue_per_user` | `currency` | `payment_method`, `product`, `currency` | Average revenue earned per paying user. |
 | `average_revenue_per_subscription` | `currency` | `payment_method`, `product`, `currency` | Average revenue earned per active subscription. |
 
@@ -144,26 +149,27 @@ Every fee metric accepts a `currency` filter.
 
 | Metric | Unit | Filters & breakdowns | Description |
 | - | - | - | - |
-| `disputes` | `count` | — | Disputes opened for the account. |
-| `dispute_alerts` | `count` | — | Early warning dispute alerts received on the account's payments. |
-| `dispute_rate` | `percent` | `payment_method` | Share of paid receipts with a dispute. |
-| `refund_rate` | `percent` | `payment_method` | Share of paid receipts refunded. |
+| `disputes` | `count` | `product` | Disputes opened for the account. |
+| `dispute_alerts` | `count` | `product` | Early warning dispute alerts received on the account's payments. |
+| `dispute_rate` | `percent` | `payment_method`, `product` | Share of paid receipts with a dispute. |
+| `refund_rate` | `percent` | `payment_method`, `product` | Share of paid receipts refunded. |
 
 ### Authorizations
 
 | Metric | Unit | Filters & breakdowns | Description |
 | - | - | - | - |
-| `auth_rate` | `percent` | `issuer` (filter only), `product` | Share of decided card authorizations the processor approved. |
+| `auth_rate` | `percent` | `issuer`, `product` (both filter only) | Share of decided card authorizations the processor approved. |
 
 ### Members & users
 
 | Metric | Unit | Filters & breakdowns | Description |
 | - | - | - | - |
-| `new_users` | `count` | `status`, `access_level`, `most_recent_action`, `product` | Users who joined. |
-| `users_growth` | `count` | — | Active members over time. |
-| `paid_active_members` | `count` | — | Active paying members. |
-| `churn_rate` | `percent` | — | Share of paying members who canceled. |
-| `trial_conversion_rate` | `percent` | — | Share of trials that converted to paid. |
+| `new_users` | `count` | `status`, `access_level`, `most_recent_action` | Users who joined. |
+| `product_new_users` | `count` | `product`, `access_level` | Users who joined a product. |
+| `users_growth` | `count` | None | Active members over time. |
+| `paid_active_members` | `count` | None | Active paying members. |
+| `churn_rate` | `percent` | None | Share of paying members who canceled. |
+| `trial_conversion_rate` | `percent` | `product` | Share of trials that converted to paid. |
 
 ### Renewals & cancellations
 
@@ -208,14 +214,16 @@ Card metrics report spend and cashback on the account's issued Whop cards. They 
 
 ### Advertising & traffic
 
-Traffic metrics cover pixel events on the merchant's own websites plus whop.com store views, support `interval=minute` for ranges up to one hour, and cap their range at 30 days. High-cardinality breakdowns (such as `page`) return at most the top 500 entries per point.
+Use `events` for event counts and dollar amounts, or `people` for distinct people. Both require `breakdown_by=metric`. Filter by full event names with `event`. See [Count checkout views](https://docs.whop.com/developer/guides/stats.md#count-checkout-views) for an example.
+
+The older `traffic_events` and `traffic_people` metrics accept up to 30 days per request. For ranges up to one hour, you can use `interval=minute`. Each point includes at most 500 breakdown entries.
 
 | Metric | Unit | Filters & breakdowns | Description |
 | - | - | - | - |
-| `ad_spend` | `currency` | — | Total advertising spend across the account's ad campaigns. |
-| `page_visits` | `count` | — | Store page views for the account. |
-| `events` | `count` | `event_name`, `custom_name`, `event_type`, `hostname`, `page`, `source`, `device_type`, `country_code` | Tracked events across the account's traffic, excluding crawlers. Filter by `event_type=page_view` or `event_type=checkout_start` for canonical counts, `event_name` for one raw event. |
-| `people` | `count` | `hostname`, `page`, `source`, `device_type`, `country_code` | Unique people across the account's traffic, deduplicated by resolved identity. |
+| `ad_spend` | `currency` | `product` | Total advertising spend across the account's ad campaigns. |
+| `page_visits` | `count` | None | Store page views for the account. |
+| `traffic_events` | `count` | `event_name`, `custom_name`, `event_type`, `hostname`, `page`, `source`, `device_type`, `country_code` | Pixel events on the account's websites and whop.com store views, excluding crawlers. |
+| `traffic_people` | `count` | `hostname`, `page`, `source`, `device_type`, `country_code` | Unique people across the account's traffic, deduplicated by resolved identity. |
 
 ### Snapshot metrics
 
@@ -229,36 +237,36 @@ Traffic metrics cover pixel events on the merchant's own websites plus whop.com 
 | Metric | Unit | `snapshot_window` | Filters & breakdowns | Description |
 | - | - | - | - | - |
 | `snapshot_receipts` | `count` | `30d` | `card_network`, `payment_method` | Paid receipts in the trailing 30 days. |
-| `snapshot_refunds` | `count` | `30d` | — | Refunds issued in the trailing 30 days. |
-| `snapshot_refund_rate` | `percent` | `30d` | — | Share of trailing-30-day paid receipts refunded. |
+| `snapshot_refunds` | `count` | `30d` | None | Refunds issued in the trailing 30 days. |
+| `snapshot_refund_rate` | `percent` | `30d` | None | Share of trailing-30-day paid receipts refunded. |
 | `snapshot_disputes` | `count` | `30d` | `card_network`, `payment_method`, `dispute_reason` | Disputes outside the Rapid Dispute Resolution (RDR) program filed in the trailing 30 days. Break down by normalized reason to build a dispute-composition chart. |
 | `snapshot_dispute_rate` | `percent` | `30d` | `card_network`, `payment_method` | Disputes filed in the trailing 30 days divided by paid receipts in that window. |
-| `visa_dispute_fraud_report_rate` | `percent` | `30d` | — | Visa disputes plus Visa fraud reports in the trailing 30 days divided by Visa paid receipts in that window. A payment with both counts twice. Not reported on a day without Visa payments, and not capped at 100. |
-| `projected_dispute_rate` | `percent` | `28d` | `card_network`, `payment_method` | Where the dispute rate of card payments 8 to 35 days old is heading, projected from the disputes and Visa fraud reports of each payment's first 7 days. Reported for Visa and Mastercard. Name a card network as a filter or breakdown within `payment_method=card`. Not reported for a network with fewer than 10 early events. |
-| `bank_return_rate` | `percent` | `30d` | `payment_method` | ACH or SEPA debits the bank took back after they were paid in the trailing 30 days, divided by the debits that became paid in that window. Name a bank method (`us_bank_account`, `sepa_debit`) as a filter or breakdown. Not reported without a paid debit in the window, and not capped at 100. |
+| `visa_dispute_fraud_report_rate` | `percent` | `30d` | None | Visa disputes plus Visa fraud reports in the trailing 30 days divided by Visa paid receipts in that window. A payment with both counts twice. Not reported on a day without Visa payments, and not capped at 100. |
+| `projected_dispute_rate` | `percent` | `28d` | `card_network`, `payment_method` | Projected dispute rate for card payments 8 to 35 days old. The projection uses disputes and Visa fraud reports from each payment's first 7 days. Reported for Visa and Mastercard. Name a card network as a filter or breakdown within `payment_method=card`. Not reported for a network with fewer than 10 early events. |
+| `bank_return_rate` | `percent` | `30d` | `payment_method` | Share of paid ACH or SEPA debits the bank took back in the trailing 30 days. The denominator counts debits that became paid during that window. Name a bank method (`us_bank_account`, `sepa_debit`) as a filter or breakdown. Not reported without a paid debit in the window, and not capped at 100. |
 | `snapshot_cohorted_dispute_rate_7d_attr` | `percent` | `7d`, `28d` | `card_network`, `payment_method` | Share of the latest mature sales cohort disputed within 7 days of purchase. |
 | `snapshot_cohorted_dispute_rate_14d_attr` | `percent` | `7d`, `28d` | `card_network`, `payment_method` | Share of the latest mature sales cohort disputed within 14 days. |
 | `snapshot_cohorted_dispute_rate_28d_attr` | `percent` | `7d`, `28d` | `card_network`, `payment_method` | Share of the latest mature sales cohort disputed within 28 days. |
-| `snapshot_vamp_rate` | `percent` | `7d`, `14d`, `28d`, `56d` | — | Visa disputes plus issuer TC40 fraud reports, counted once per payment, divided by Visa sales in the window. |
-| `snapshot_mastercard_ecm_rate` | `percent` | `7d`, `14d`, `28d`, `56d` | — | Mastercard chargebacks in the window divided by Mastercard sales in the window before it. |
-| `snapshot_mastercard_efm_rate` | `percent` | `7d`, `14d`, `28d`, `56d` | — | Mastercard fraud chargebacks in the window divided by Mastercard sales in the window before it. |
-| `snapshot_amex_fraud_rate` | `percent` | `7d`, `14d`, `28d`, `56d` | — | Amex fraud chargeback dollars in the window divided by Amex sales dollars in the window. |
-| `snapshot_vamp_disputes` | `count` | `7d`, `14d`, `28d`, `56d` | — | Visa disputes outside RDR whose first dispute is not fraud, counted once per payment in the window, part of the VAMP numerator. |
-| `snapshot_vamp_fraud_reports` | `count` | `7d`, `14d`, `28d`, `56d` | — | Visa payments with a TC40 fraud report or a fraud chargeback, counted once per payment in the window, part of the VAMP numerator. |
-| `snapshot_vamp_payments` | `count` | `7d`, `14d`, `28d`, `56d` | — | Visa sales in the window, the denominator of the VAMP ratio. |
-| `snapshot_mastercard_efm_fraud_disputes` | `count` | `7d`, `14d`, `28d`, `56d` | — | Mastercard fraud chargebacks in the window, the numerator of the Mastercard EFM ratio. |
-| `snapshot_mastercard_efm_prior_sales` | `count` | `7d`, `14d`, `28d`, `56d` | — | Mastercard sales in the window before it, the denominator of the Mastercard EFM ratio. |
-| `snapshot_amex_fraud_dispute_volume` | `currency` | `7d`, `14d`, `28d`, `56d` | — | USD value of Amex fraud chargebacks in the window, the numerator of the Amex fraud full recourse ratio. |
-| `snapshot_amex_sales_volume` | `currency` | `7d`, `14d`, `28d`, `56d` | — | USD value of Amex sales in the window, the denominator of the Amex fraud full recourse ratio. |
-| `snapshot_resolution_center_cases` | `count` | `30d` | — | Resolution Center cases opened in the trailing 30 days. |
-| `snapshot_resolution_center_case_rate` | `percent` | `30d` | — | Trailing-30-day Resolution Center cases divided by paid receipts. |
-| `snapshot_approved_authorizations` | `count` | `30d` | — | Card authorizations approved in the trailing 30 days. |
-| `snapshot_decided_authorizations` | `count` | `30d` | — | Card authorizations approved or declined in the trailing 30 days. |
-| `snapshot_auth_rate` | `percent` | `30d` | — | Trailing-30-day approved authorizations divided by decided authorizations. |
+| `snapshot_vamp_rate` | `percent` | `7d`, `14d`, `28d`, `56d` | None | Visa disputes plus issuer TC40 fraud reports, counted once per payment, divided by Visa sales in the window. |
+| `snapshot_mastercard_ecm_rate` | `percent` | `7d`, `14d`, `28d`, `56d` | None | Mastercard chargebacks in the window divided by Mastercard sales in the window before it. |
+| `snapshot_mastercard_efm_rate` | `percent` | `7d`, `14d`, `28d`, `56d` | None | Mastercard fraud chargebacks in the window divided by Mastercard sales in the window before it. |
+| `snapshot_amex_fraud_rate` | `percent` | `7d`, `14d`, `28d`, `56d` | None | Amex fraud chargeback dollars in the window divided by Amex sales dollars in the window. |
+| `snapshot_vamp_disputes` | `count` | `7d`, `14d`, `28d`, `56d` | None | Visa disputes outside RDR whose first dispute is not fraud, counted once per payment in the window, part of the VAMP numerator. |
+| `snapshot_vamp_fraud_reports` | `count` | `7d`, `14d`, `28d`, `56d` | None | Visa payments with a TC40 fraud report or a fraud chargeback, counted once per payment in the window, part of the VAMP numerator. |
+| `snapshot_vamp_payments` | `count` | `7d`, `14d`, `28d`, `56d` | None | Visa sales in the window, the denominator of the VAMP ratio. |
+| `snapshot_mastercard_efm_fraud_disputes` | `count` | `7d`, `14d`, `28d`, `56d` | None | Mastercard fraud chargebacks in the window, the numerator of the Mastercard EFM ratio. |
+| `snapshot_mastercard_efm_prior_sales` | `count` | `7d`, `14d`, `28d`, `56d` | None | Mastercard sales in the window before it, the denominator of the Mastercard EFM ratio. |
+| `snapshot_amex_fraud_dispute_volume` | `currency` | `7d`, `14d`, `28d`, `56d` | None | USD value of Amex fraud chargebacks in the window, the numerator of the Amex fraud full recourse ratio. |
+| `snapshot_amex_sales_volume` | `currency` | `7d`, `14d`, `28d`, `56d` | None | USD value of Amex sales in the window, the denominator of the Amex fraud full recourse ratio. |
+| `snapshot_resolution_center_cases` | `count` | `30d` | None | Resolution Center cases opened in the trailing 30 days. |
+| `snapshot_resolution_center_case_rate` | `percent` | `30d` | None | Trailing-30-day Resolution Center cases divided by paid receipts. |
+| `snapshot_approved_authorizations` | `count` | `30d` | None | Card authorizations approved in the trailing 30 days. |
+| `snapshot_decided_authorizations` | `count` | `30d` | None | Card authorizations approved or declined in the trailing 30 days. |
+| `snapshot_auth_rate` | `percent` | `30d` | None | Trailing-30-day approved authorizations divided by decided authorizations. |
 
 ### Card network program snapshots
 
-These metrics track a business against the card networks' monitoring programs: Visa's Acquirer Monitoring Program (VAMP), Mastercard's Excessive Chargeback (ECM) and Excessive Fraud (EFM) programs, and American Express Fraud Full Recourse. Each point covers the trailing `snapshot_window` ending at the capture time. Disputes exclude the Rapid Dispute Resolution (RDR) program, and fraud chargebacks are disputes with the normalized reason `fraudulent`. Mastercard metrics divide by sales in the preceding window of the same length, as Mastercard divides by the prior month's transactions. A day with no sales in the denominator window has no point.
+These metrics track a business against card network monitoring programs. They cover Visa's Acquirer Monitoring Program (VAMP) and American Express Fraud Full Recourse. They also cover Mastercard's Excessive Chargeback (ECM) and Excessive Fraud (EFM) programs. Each point covers the trailing `snapshot_window` ending at the capture time. Disputes exclude the Rapid Dispute Resolution (RDR) program, and fraud chargebacks are disputes with the normalized reason `fraudulent`. Mastercard metrics divide by sales in the preceding window of the same length, as Mastercard divides by the prior month's transactions. A day with no sales in the denominator window has no point.
 
 ### Cohorted dispute snapshots
 

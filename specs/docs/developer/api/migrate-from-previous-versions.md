@@ -99,8 +99,8 @@ Use the tab for the API you're leaving, then remove the old base URL, endpoints,
 > | `GET /memberships` | `GET /memberships` | Cursor pagination. See [Pagination](#pagination). Replace `discord_id=<id>` with `external_account=discord_<id>`. |
 > | `GET /memberships/{id}` | `GET /memberships/{id}` | Also accepts a license key in place of the `mem_` ID. |
 > | `POST /memberships/{id}` | `PATCH /memberships/{id}` | Send `metadata` to merge keys. Send `{}` to clear it. |
-> | `POST /memberships/{id}/cancel` | `POST /memberships/{id}/cancel` | Pass `cancel_at_period_end: true` to keep access until the renewal date. |
-> | `POST /memberships/{id}/terminate` | `POST /memberships/{id}/cancel` | Omit `cancel_at_period_end` to revoke access immediately. |
+> | `POST /memberships/{id}/cancel` | `PATCH /memberships/{id}` | Set `cancel_at_period_end` to `true` to stop renewal. Past-due memberships end immediately. |
+> | `POST /memberships/{id}/terminate` | `POST /memberships/{id}/cancel` | Ends access immediately. |
 > | `POST /memberships/{id}/add_free_days` | `POST /memberships/{id}/extend` | |
 > | `POST /memberships/{id}/validate_license` | `GET /memberships/{id}` and `PATCH /memberships/{id}` | Check the key and bind a machine from your server. See [License keys](#license-keys). |
 > | `GET /licenses` | `GET /memberships` | Each membership has a `license_key` when its product includes the Software app. |

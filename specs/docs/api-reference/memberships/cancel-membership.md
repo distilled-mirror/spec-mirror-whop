@@ -35,4 +35,4 @@ agent:
 
 - [Cancel Membership (Legacy API)](https://docs.whop.com/api-reference/legacy/memberships/cancel-membership.md)
 - [Memberships API](https://docs.whop.com/api-reference/memberships/membership.md)
-- [Pause, Cancel, or Change a Subscription](https://docs.whop.com/developer/guides/memberships.md)
+- [Zapier](https://docs.whop.com/third-party-integrations/zapier.md)

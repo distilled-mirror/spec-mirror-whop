@@ -34,5 +34,5 @@ agent:
 ## Related topics
 
 - [Channel Members API](https://docs.whop.com/api-reference/channel-members/channel-member.md)
-- [Retrieve Channel](https://docs.whop.com/api-reference/channels/retrieve-channel.md)
 - [Retrieve Member](https://docs.whop.com/api-reference/members/retrieve-member.md)
+- [Retrieve Channel](https://docs.whop.com/api-reference/channels/retrieve-channel.md)

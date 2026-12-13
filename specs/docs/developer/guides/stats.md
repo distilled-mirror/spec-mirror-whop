@@ -25,54 +25,46 @@ agent:
 
 > Find a metric key and query an account's metrics over time, with filters and breakdowns.
 
-Use the Stats API to find a metric key, then retrieve a time series for an account. The [Stats reference](https://docs.whop.com/api-reference/stats/stats) explains each metric, its units, and supported filters. To read market-wide figures instead, see [Whop Trends](https://docs.whop.com/developer/guides/trends.md).
-
-> [!NOTE]
->
-> Account revenue queries require the `stats:read` permission. See
-> [Permissions](https://docs.whop.com/developer/guides/permissions.md) to request permissions for your app.
+Use an account API key with [`stats:read`](https://docs.whop.com/developer/guides/permissions) to track sales or checkout views. For figures across Whop, see [Whop Trends](https://docs.whop.com/developer/guides/trends.md).
 
 ## Find a metric key
 
-Every metric has a `key`, such as `gross_revenue`. The [metrics glossary](https://docs.whop.com/api-reference/stats/stats#metrics-glossary) lists each key with its unit and the properties you can filter or break down by.
+Start with [`GET /stats`](https://docs.whop.com/api-reference/stats/list-metrics). Each metric lists its key, unit, intervals, and supported properties. Use its key in [`GET /stats/{metric}/time_series`](https://docs.whop.com/api-reference/stats/build-time-series).
 
-[List metrics](https://docs.whop.com/api-reference/stats/list-metrics.md) returns only the metrics of the new stats system. Read those metrics with [Build time series](https://docs.whop.com/api-reference/stats/build-time-series.md) and [Build report](https://docs.whop.com/api-reference/stats/build-report.md). [Build cohorts](https://docs.whop.com/api-reference/stats/build-cohorts.md) builds cohorts of a metric by an anchor that its `cohort_anchors` lists. Other metrics move to the new system one at a time.
+## Track daily sales
 
-## Retrieve a time series
-
-Pass your account ID and a date range to [Retrieve metric time series](https://docs.whop.com/api-reference/stats/retrieve-metric-time-series.md):
+For daily gross merchandise value in US dollars, use `gmv_usd`. To read August 1 through 7, set `to` to August 8. This route stops before `to`.
 
 ```bash theme={null}
-curl --get "https://api.whop.com/api/v1/stats/time_series/gross_revenue" \
+curl --get "https://api.whop.com/api/v1/stats/gmv_usd/time_series" \
   -H "Authorization: Bearer $WHOP_API_KEY" \
+  -H "Api-Version-Date: 2026-12-08-4" \
   --data-urlencode "account_id=YOUR_ACCOUNT_ID" \
   --data-urlencode "from=2026-08-01" \
-  --data-urlencode "to=2026-08-31" \
-  --data-urlencode "interval=day" \
-  --data-urlencode "convert_to=usd"
+  --data-urlencode "to=2026-08-08" \
+  --data-urlencode "interval=day"
 ```
 
-The response's `data.points` array contains a Unix `timestamp` in seconds and a `value` for each period. Read the value in the metric's unit: `count` is a count, `currency` is a decimal amount, and `percent` is already in percentage points (`1.6` means 1.6%).
+Read `data.periods[0].rows`. Each row gives the start of the day in `interval_start` and the dollar amount in `gmv_usd.amount`.
 
-Some metrics also return `data.totals` for the whole range. Use those totals when provided: averaging daily rates or summing daily unique counts doesn't give the whole-range result.
+## Count checkout views
 
-## Filter and break down results
+The [metrics glossary](https://docs.whop.com/api-reference/stats/stats#metrics-glossary) lists additional keys. These use [`GET /stats/time_series/{metric}`](https://docs.whop.com/api-reference/stats/retrieve-metric-time-series), with the key **after** `time_series`.
 
-Pass a property directly as a query parameter to filter it. Use `breakdown_by` to split each point by one property. This example filters gross revenue to card payments and splits it by the original transaction currency:
+Use `events` to count hosted and embedded checkout views. This route includes the `to` date, so August 7 gives you the same seven days.
 
 ```bash theme={null}
-curl --get "https://api.whop.com/api/v1/stats/time_series/gross_revenue" \
+curl --get "https://api.whop.com/api/v1/stats/time_series/events" \
   -H "Authorization: Bearer $WHOP_API_KEY" \
+  -H "Api-Version-Date: 2026-12-08-4" \
   --data-urlencode "account_id=YOUR_ACCOUNT_ID" \
   --data-urlencode "from=2026-08-01" \
-  --data-urlencode "to=2026-08-31" \
-  --data-urlencode "payment_method=card" \
-  --data-urlencode "breakdown_by=currency"
+  --data-urlencode "to=2026-08-07" \
+  --data-urlencode "event=page.checkout.view,page.checkout.embedded.view" \
+  --data-urlencode "breakdown_by=metric"
 ```
 
-Each point includes a `breakdown` array of `{ name, value }` entries. Filtering or breaking down transaction metrics by `currency` reports their original currency amounts without conversion.
-
-Only use properties listed for the metric. An unsupported property returns `400`. An unknown metric key returns `404`. See the [query parameters](https://docs.whop.com/api-reference/stats/stats#query-parameters) and [metric reference](https://docs.whop.com/api-reference/stats/retrieve-metric-time-series.md) for time zones, intervals, snapshot windows, and metric-specific options.
+Read the entry named `count` in `data.totals` for the whole week. For daily counts, look for `count` in each point's `breakdown` in `data.points`.
 
 
 ## Related topics

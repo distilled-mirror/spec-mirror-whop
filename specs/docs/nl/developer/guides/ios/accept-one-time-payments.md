@@ -21,37 +21,37 @@ agent:
 > API: send `Authorization: Bearer <API_KEY>` from your server only, and pin a dated version with the `Api-Version-Date` header. OpenAPI spec: https://api.whop.com/api/v1/openapi.json
 > Which API: build on the Current API, whose pages live under https://docs.whop.com/api-reference/ (start at https://docs.whop.com/api-reference/overview.md). Pages under /api-reference/legacy/ are the Legacy API. Use one only when https://docs.whop.com/api-reference/stability.md lists the resource as Legacy-only.
 
-# Accept One-time Payments
+# Eenmalige betalingen accepteren
 
-> Accept one-time Apple Pay payments for physical goods and real-world services in your iOS app.
+> Accepteer eenmalige Apple Pay-betalingen voor fysieke goederen en diensten in de echte wereld in je iOS-app.
 
-[Accept one-time payments on iOS with Whop](https://www.youtube.com/embed/K2e_sht1P1I?rel=0)
+[Eenmalige betalingen accepteren op iOS met Whop](https://www.youtube.com/embed/K2e_sht1P1I?rel=0)
 
-Use `Checkout.ApplePayButton` to accept one-time payments for physical goods or real-world services using Apple Pay. Whop processes payments at **2.7% + \$0.30** instead of Apple's 15–30% in-app purchase fees.
+Gebruik `Checkout.ApplePayButton` om met Apple Pay eenmalige betalingen te accepteren voor fysieke goederen of diensten in de echte wereld. Whop verwerkt betalingen tegen **2,7% + \$0,30** in plaats van de in-app-aankoopkosten van 15–30% bij Apple.
 
 > [!TIP]
 >
-> For web sales, use [checkout links or the Checkout element](https://docs.whop.com/developer/guides/accept-payments.md) for **100+ payment methods** across **195 countries**.
+> Gebruik voor verkoop op het web [checkoutlinks of het Checkout-element](https://docs.whop.com/nl/developer/guides/accept-payments.md) voor **meer dan 100 betaalmethoden** in **195 landen**.
 
 > [!WARNING]
 >
-> **Apple Pay isn't for digital content.** Only use `Checkout.ApplePayButton` if your app sells physical goods (merch, food, hardware) or real-world services (event tickets, deliveries). Apps selling digital content — premium features, subscriptions, in-app currency, content unlocks — must use StoreKit. See the [Apple Pay eligibility](https://docs.whop.com/developer/guides/ios/checkout-reference.md#apple-pay-eligibility) section for details.
+> **Apple Pay is niet bedoeld voor digitale content.** Gebruik `Checkout.ApplePayButton` alleen als je app fysieke goederen (merchandise, eten, hardware) of diensten in de echte wereld (evenementtickets, bezorgingen) verkoopt. Apps die digitale content verkopen, zoals premiumfuncties, abonnementen, in-app-valuta of het ontgrendelen van content, moeten StoreKit gebruiken. Zie de sectie [Geschiktheid voor Apple Pay](https://docs.whop.com/nl/developer/guides/ios/checkout-reference.md#apple-pay-eligibility) voor details.
 
-## What you'll build
+## Wat je gaat bouwen
 
-* A product detail screen with a native Apple Pay button
-* A purchase flow that handles success, failure, and cancellation
-* Variant configuration in the Whop dashboard for your physical goods
+* Een productdetailscherm met een native Apple Pay-knop
+* Een aankoopflow die succes, mislukking en annulering afhandelt
+* Variantconfiguratie in het Whop-dashboard voor je fysieke goederen
 
-## Prerequisites
+## Vereisten
 
-* [Install the WhopCheckout SDK](https://docs.whop.com/developer/guides/ios/installation.md)
-* An API key scoped to `iap:read` — see [Create an API key](https://docs.whop.com/developer/guides/ios/installation.md#step-3-create-an-api-key)
-* A Whop product with a one-time variant (see [Step 5](#step-5-set-up-your-variant))
+* [Installeer de WhopCheckout-SDK](https://docs.whop.com/nl/developer/guides/ios/installation.md)
+* Een API-sleutel afgebakend tot `iap:read`: zie [Een API-sleutel aanmaken](https://docs.whop.com/nl/developer/guides/ios/installation.md#step-3-create-an-api-key)
+* Een Whop-product met een eenmalige variant (zie [Stap 5](#step-5-set-up-your-variant))
 
-## Step 1: Configure the SDK
+## Stap 1: de SDK configureren
 
-Initialize the SDK at app launch. For one-time physical goods you don't need the compatibility property `planMappings` — that's only used for StoreKit fallback on subscriptions.
+Initialiseer de SDK bij het starten van de app. Voor eenmalige fysieke goederen heb je de compatibiliteitseigenschap `planMappings` niet nodig; die wordt alleen gebruikt voor de StoreKit-fallback bij abonnementen.
 
 ```swift theme={null}
 import SwiftUI
@@ -76,11 +76,11 @@ struct DropsApp: App {
 }
 ```
 
-See the [installation guide](https://docs.whop.com/developer/guides/ios/installation.md) for the full setup and security notes on the API key.
+Zie de [installatiegids](https://docs.whop.com/nl/developer/guides/ios/installation.md) voor de volledige installatie en beveiligingsopmerkingen over de API-sleutel.
 
-## Step 2: Add the `Apple Pay` button
+## Stap 2: de `Apple Pay`-knop toevoegen
 
-Drop `Checkout.ApplePayButton` into your product view. The component renders Apple's official, Human Interface Guidelines-compliant Apple Pay button — you can't substitute a custom-styled button.
+Plaats `Checkout.ApplePayButton` in je productweergave. De component rendert de officiële Apple Pay-knop van Apple die voldoet aan de Human Interface Guidelines; je kunt deze niet vervangen door een knop met een aangepaste stijl.
 
 ```swift theme={null}
 import SwiftUI
@@ -115,37 +115,37 @@ struct ProductDetailView: View {
 }
 ```
 
-When the user taps, they get the native Apple Pay sheet. Face ID or double-click confirms, and the payment flows through Whop.
+Wanneer de gebruiker tikt, verschijnt het native Apple Pay-venster. Face ID of dubbelklikken bevestigt de betaling, en de betaling loopt via Whop.
 
 > [!NOTE]
 >
-> `onCompletion` **isn't called** when the user cancels — the sheet just dismisses. No cleanup needed.
+> `onCompletion` **wordt niet aangeroepen** wanneer de gebruiker annuleert; het venster sluit gewoon. Opruimen is niet nodig.
 
-## Step 3: Choose a button label
+## Stap 3: een knoplabel kiezen
 
-The `label` parameter controls the text on the button. Pick the one that fits the action:
+De parameter `label` bepaalt de tekst op de knop. Kies het label dat bij de actie past:
 
-| Label | Button text | Use for |
+| Label | Knoptekst | Gebruiken voor |
 | - | - | - |
-| `.buy` | Buy with Apple Pay | One-time merchandise and physical goods |
-| `.checkout` | Check out with… | Cart-style checkout flows |
-| `.order` | Order with Apple Pay | Food, deliveries, made-to-order items |
-| `.book` | Book with Apple Pay | Reservations, appointments, events |
-| `.continue` | Continue with… | Multi-step flows where this isn't final |
-| `.plain` | (Apple Pay logo) | Fallback when no verb fits |
+| `.buy` | Buy with Apple Pay | Eenmalige merchandise en fysieke goederen |
+| `.checkout` | Check out with… | Checkoutflows in winkelwagenstijl |
+| `.order` | Order with Apple Pay | Eten, bezorgingen, items op bestelling |
+| `.book` | Book with Apple Pay | Reserveringen, afspraken, evenementen |
+| `.continue` | Continue with… | Flows met meerdere stappen waarin dit niet de laatste stap is |
+| `.plain` | (Apple Pay-logo) | Terugvaloptie als geen enkel werkwoord past |
 
-The full list comes from Apple's `PayWithApplePayButtonLabel` — see [Apple's documentation](https://developer.apple.com/documentation/passkit/paywithapplepaybuttonlabel) for every option.
+De volledige lijst komt uit `PayWithApplePayButtonLabel` van Apple; zie de [documentatie van Apple](https://developer.apple.com/documentation/passkit/paywithapplepaybuttonlabel) voor elke optie.
 
-## Step 4: Handle the purchase result
+## Stap 4: het aankoopresultaat afhandelen
 
-`onCompletion` receives a `Result<CheckoutPurchaseResult, Error>`. On success you get back:
+`onCompletion` ontvangt een `Result<CheckoutPurchaseResult, Error>`. Bij succes krijg je terug:
 
-| Property | Type | Description |
+| Eigenschap | Type | Beschrijving |
 | - | - | - |
-| `receiptId` | `String` | Unique receipt ID for this purchase |
-| `membership` | `CheckoutMembership?` | The membership Whop created for the purchase |
+| `receiptId` | `String` | Unieke bon-ID voor deze aankoop |
+| `membership` | `CheckoutMembership?` | Het lidmaatschap dat Whop voor de aankoop heeft aangemaakt |
 
-Use this to show a confirmation screen, kick off shipping, or store the receipt for your own records.
+Gebruik dit om een bevestigingsscherm te tonen, de verzending te starten of de bon op te slaan voor je eigen administratie.
 
 ```swift theme={null}
 onCompletion: { result in
@@ -164,29 +164,29 @@ onCompletion: { result in
 }
 ```
 
-## Step 5: Set up your variant
+## Stap 5: je variant instellen
 
-Each purchasable item needs a variant in your Whop dashboard:
+Elk koopbaar item heeft een variant in je Whop-dashboard nodig:
 
-**1. Create a variant**
+**1. Maak een variant aan**
 
-Go to your [Dashboard](https://whop.com/dashboard) > Products > select your product > **Variants** > **Create variant**.
+Ga naar je [dashboard](https://whop.com/dashboard) > Products > selecteer je product > **Variants** > **Create variant**.
 
-**2. Set it to one-time**
+**2. Stel deze in op eenmalig**
 
-Choose **One-time payment** and set the price.
+Kies **One-time payment** en stel de prijs in.
 
-**3. (Optional) Set inventory limits**
+**3. (Optioneel) Stel voorraadlimieten in**
 
-For limited drops, set a stock cap. The checkout enforces it automatically — when stock runs out, purchases stop.
+Stel voor beperkte drops een voorraadlimiet in. De checkout dwingt deze automatisch af: wanneer de voorraad op is, stoppen de aankopen.
 
-**4. Copy the variant ID**
+**4. Kopieer het variant-ID**
 
-The ID retains the `plan_` prefix. Pass it through the compatibility parameter `Checkout.ApplePayButton(planId:)`.
+Het ID behoudt het voorvoegsel `plan_`. Geef het door via de compatibiliteitsparameter `Checkout.ApplePayButton(planId:)`.
 
-## Handle fulfillment with webhooks
+## Uitlevering afhandelen met webhooks
 
-For physical goods, you'll need a server-side webhook to trigger shipping after a successful purchase. Listen for the `payment.succeeded` event:
+Voor fysieke goederen heb je een webhook aan de serverzijde nodig om de verzending te starten na een geslaagde aankoop. Luister naar het event `payment.succeeded`:
 
 ```typescript theme={null}
 import { unwrapWebhook } from "@whop/sdk/helpers";
@@ -207,11 +207,11 @@ export async function POST(request: Request) {
 
 > [!NOTE]
 >
-> The client-side `onCompletion` callback confirms the payment to the user, but your **server** should handle fulfillment via webhooks — don't rely on the client alone. See the full [webhooks guide](https://docs.whop.com/developer/guides/webhooks.md) for setup.
+> De callback `onCompletion` aan de clientzijde bevestigt de betaling aan de gebruiker, maar je **server** moet de uitlevering via webhooks afhandelen; vertrouw niet alleen op de client. Zie de volledige [webhooksgids](https://docs.whop.com/nl/developer/guides/webhooks.md) voor de instelling.
 
-## Complete example
+## Compleet voorbeeld
 
-A minimal merchandise detail view with size selection and Apple Pay:
+Een minimale detailweergave voor merchandise met maatkeuze en Apple Pay:
 
 ```swift theme={null}
 import SwiftUI
@@ -275,27 +275,27 @@ struct ProductDetailView: View {
 }
 ```
 
-## Next steps
+## Volgende stappen
 
-> [card] [Webhooks](https://docs.whop.com/developer/guides/webhooks.md)
+> [card] [Webhooks](https://docs.whop.com/nl/developer/guides/webhooks.md)
 >
-> Handle payment events and trigger fulfillment
+> Verwerk betalingsevents en start de uitlevering
 
-> [card] [Apple Pay eligibility](https://docs.whop.com/developer/guides/ios/checkout-reference.md#apple-pay-eligibility)
+> [card] [Geschiktheid voor Apple Pay](https://docs.whop.com/nl/developer/guides/ios/checkout-reference.md#apple-pay-eligibility)
 >
-> Confirm your app qualifies under App Store Review Guidelines
+> Controleer of je app voldoet aan de App Store Review Guidelines
 
-> [card] [Build a paywall](https://docs.whop.com/developer/guides/ios/build-a-paywall.md)
+> [card] [Een paywall bouwen](https://docs.whop.com/nl/developer/guides/ios/build-a-paywall.md)
 >
-> Sell subscriptions instead of one-time purchases
+> Verkoop abonnementen in plaats van eenmalige aankopen
 
-> [card] [API reference](https://docs.whop.com/developer/guides/ios/checkout-reference.md)
+> [card] [API-referentie](https://docs.whop.com/nl/developer/guides/ios/checkout-reference.md)
 >
-> Full SDK documentation
+> Volledige SDK-documentatie
 
 
 ## Related topics
 
-- [Sell In-App Purchases on iOS](https://docs.whop.com/developer/guides/ios/overview.md)
-- [Accept Payments](https://docs.whop.com/developer/guides/accept-payments.md)
-- [Accept Tap to Pay Payments](https://docs.whop.com/tap-to-pay/accept-payments.md)
+- [Betalingen accepteren](https://docs.whop.com/nl/developer/guides/accept-payments.md)
+- [Betaalmethoden opslaan](https://docs.whop.com/nl/developer/guides/save-payment-methods.md)
+- [Iframe SDK](https://docs.whop.com/nl/developer/guides/iframe.md)

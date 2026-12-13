@@ -42,7 +42,7 @@ Accept one-time and recurring payments with a checkout link, or on your own site
 
 > [!TIP]
 >
-> For an iOS app, the [Whop iOS Checkout SDK](https://docs.whop.com/developer/guides/ios/overview.md) handles checkout natively with lower fees (2.7% + \$0.30 vs Apple's 15–30%). The SDK uses a scoped `iap:read` API key that's [safe to embed in your app](https://docs.whop.com/developer/guides/ios/installation.md#step-3-create-an-api-key).
+> To take payments in your iOS app, use [Whop Elements for Swift](https://docs.whop.com/elements/latest/payments/payment.md#swift). For in-person payments on an iPhone, use the [Tap to Pay SDK](https://docs.whop.com/tap-to-pay/getting-started.md).
 
 ## Choose your integration
 
@@ -205,9 +205,9 @@ Run a test charge in the sandbox and watch it reach your server and dashboard. T
 >
 > Save a method now and charge it later
 
-> [card] [iOS payments](https://docs.whop.com/developer/guides/ios/overview.md)
+> [card] [iOS payments](https://docs.whop.com/elements/latest/payments/payment.md#swift)
 >
-> Accept payments in your iOS app with lower fees
+> Build a payment form in SwiftUI
 
 > [card] [Payment methods](https://docs.whop.com/payments-and-billing/local-payment-methods.md)
 >

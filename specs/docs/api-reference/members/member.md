@@ -105,6 +105,36 @@ The user's gross income across Whop, in USD, refreshed periodically. `null` when
 The user's email address. `null` without `member:email:read` on the account,
 when the buyer is another business, or when the user has no assigned email.
 
+**external\_resources** `object[] | null` *required*
+
+What's linked to this customer on other platforms, such as the Slack channel whose messages land in their support chat. Empty when nothing is linked. `null` without `social_account:read` on the account, and in webhooks.
+
+> [accordion] Properties
+>
+> **external\_account\_id** `string` *required*
+>
+> The external account the resource is linked through, prefixed `sacc_`.
+>
+> **external\_id** `string` *required*
+>
+> The platform's ID for the resource, such as Slack's channel ID `C0123ABCD`.
+>
+> **linked\_by\_user\_id** `string | null` *required*
+>
+> The teammate whose external account the resource is linked through. Replies to
+> the customer post in Slack as them.
+>
+> **name** `string | null` *required*
+>
+> The resource's name when it was linked, such as the Slack channel's name
+> without the `#`.
+>
+> **type** `string` *required*
+>
+> What the resource is. `chat` is a channel or group chat, such as a Slack channel. The customer's messages there land in their support chat, and replies go back to it.
+>
+> Available options: `chat`
+
 **joined\_at** `string` *required*
 
 When the member first joined the account, as an ISO 8601 timestamp.
@@ -305,6 +335,15 @@ The user behind this member. `null` when the buyer is another business rather th
 		"deal_stage": "qualified"
 	},
 	"created_at": "2026-07-01T00:00:00.000Z",
+	"external_resources": [
+		{
+			"type": "chat",
+			"external_account_id": "sacc_xxxxxxxxxxxxxx",
+			"external_id": "C0123ABCD",
+			"name": "whitfield-auto-care",
+			"linked_by_user_id": "user_xxxxxxxxxxxxx"
+		}
+	],
 	"user": {
 		"id": "user_xxxxxxxxxxxxx",
 		"username": "danawhitfield",
