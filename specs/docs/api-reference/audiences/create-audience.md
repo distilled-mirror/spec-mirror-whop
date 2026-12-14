@@ -59,7 +59,7 @@ info:
   termsOfService: https://whop.com/tos-developer-api/
   title: Whop API
   version: 1.0.0
-  x-api-version-date: 2026-12-09-3
+  x-api-version-date: '2026-12-13'
 servers:
   - description: Production Whop API
     url: https://api.whop.com/api/v1
@@ -521,16 +521,17 @@ tags:
     x-whop-summary: Discounts that creators configure for checkout.
   - description: >
       A Checkout Configuration is a reusable checkout link owned by an account.
-      In `payment` mode it sells a specific variant; in `setup` mode it collects
-      and saves payment details without charging. Each configuration can also
-      override which payment methods are accepted and how 3D Secure is enforced
-      for that checkout.
+      In `payment` mode, the link sells a specific variant. In `setup` mode, it
+      saves payment details without charging. Each configuration can override
+      the accepted payment methods and the 3D Secure policy. To manage free
+      trial eligibility yourself, set `trial_eligibility` to `always` in payment
+      mode.
 
 
-      Use the Checkout Configurations API to create checkout links for an
-      existing or inline variant, list configurations for an account, retrieve
-      the configuration behind a checkout URL, and delete links that should no
-      longer be used.
+      Use the Checkout Configurations API to create a checkout link for an
+      existing or inline variant. You can list configurations for an account or
+      retrieve the configuration behind a checkout URL. Delete checkout links
+      you no longer use.
     name: Checkout Configurations
     x-whop-summary: Turn a variant into a shareable, prefilled checkout link.
   - description: >
@@ -1338,7 +1339,7 @@ components:
       name: Api-Version-Date
       required: false
       schema:
-        example: 2026-12-09-3
+        example: '2026-12-13'
         type: string
     IdempotencyKey:
       description: >-

@@ -292,10 +292,3 @@ struct ProductDetailView: View {
 > [card] [API 레퍼런스](https://docs.whop.com/ko/developer/guides/ios/checkout-reference.md)
 >
 > 전체 SDK 문서
-
-
-## Related topics
-
-- [결제 받기](https://docs.whop.com/ko/developer/guides/accept-payments.md)
-- [결제 수단 저장](https://docs.whop.com/ko/developer/guides/save-payment-methods.md)
-- [결제 개요](https://docs.whop.com/ko/developer/payments/overview.md)

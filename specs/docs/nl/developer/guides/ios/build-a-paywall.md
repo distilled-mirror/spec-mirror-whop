@@ -282,10 +282,3 @@ struct PaywallView: View {
 > [card] [API-referentie](https://docs.whop.com/nl/developer/guides/ios/checkout-reference.md)
 >
 > Verken alle beschikbare methoden en eigenschappen
-
-
-## Related topics
-
-- [iOS Checkout SDK](https://docs.whop.com/nl/developer/guides/ios/overview.md)
-- [De Whop iOS-SDK's installeren](https://docs.whop.com/nl/developer/guides/ios/installation.md)
-- [Referentie voor de iOS Checkout SDK](https://docs.whop.com/nl/developer/guides/ios/checkout-reference.md)

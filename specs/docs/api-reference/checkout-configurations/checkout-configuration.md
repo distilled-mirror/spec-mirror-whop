@@ -23,11 +23,11 @@ agent:
 
 # Checkout Configurations API
 
-> A Checkout Configuration is a reusable checkout link owned by an account.
+> A Checkout Configuration is a reusable checkout link owned by an account. In `payment` mode, the link sells a specific variant.
 
-In `payment` mode it sells a specific variant; in `setup` mode it collects and saves payment details without charging. Each configuration can also override which payment methods are accepted and how 3D Secure is enforced for that checkout.
+In `setup` mode, it saves payment details without charging. Each configuration can override the accepted payment methods and the 3D Secure policy. To manage free trial eligibility yourself, set `trial_eligibility` to `always` in payment mode.
 
-Use the Checkout Configurations API to create checkout links for an existing or inline variant, list configurations for an account, retrieve the configuration behind a checkout URL, and delete links that should no longer be used.
+Use the Checkout Configurations API to create a checkout link for an existing or inline variant. You can list configurations for an account or retrieve the configuration behind a checkout URL. Delete checkout links you no longer use.
 
 > [!NOTE]
 >
@@ -130,6 +130,12 @@ configured.
 
 Available options: `mandate_challenge`, `mandate_if_required`, `frictionless_if_required`
 
+**trial\_eligibility** `string` *required*
+
+Free trial eligibility for the checkout variant. `once_per_variant` skips the trial if the buyer previously held the variant. `always` applies the configured trial regardless of buyer history.
+
+Available options: `once_per_variant`, `always`
+
 **updated\_at** `string` *required*
 
 When the checkout configuration was last updated, as an ISO 8601 timestamp.
@@ -208,6 +214,7 @@ Variant used for payment checkout. `null` in setup mode.
 		"campaign": "summer-launch"
 	},
 	"mode": "payment",
+	"trial_eligibility": "once_per_variant",
 	"payment_method_configuration": {
 		"enabled": ["card", "apple_pay"],
 		"disabled": ["crypto"],

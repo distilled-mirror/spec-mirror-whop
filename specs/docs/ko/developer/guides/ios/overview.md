@@ -138,10 +138,3 @@ Swift Package Manager를 통해 Xcode 프로젝트에 WhopCheckout 패키지를 
 * iOS 17.0+
 * Xcode 15.0+
 * Swift 5.10+
-
-
-## Related topics
-
-- [iOS Checkout SDK 레퍼런스](https://docs.whop.com/ko/developer/guides/ios/checkout-reference.md)
-- [결제 받기](https://docs.whop.com/ko/developer/guides/accept-payments.md)
-- [Whop iOS SDK 설치하기](https://docs.whop.com/ko/developer/guides/ios/installation.md)

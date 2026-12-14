@@ -25,12 +25,17 @@ agent:
 
 > Build a SwiftUI payment screen from the state of the Tap to Pay SDK.
 
+> [!WARNING]
+>
+> This page is for your own payment screens. Version 1.3 deprecates calling `charge` from your own screens, and version 2.0 removes it. Use `checkout(_:)` or `TapToPayCheckout`. `TapToPayCheckout` does these steps for you. Refer to [Use the checkout](https://docs.whop.com/tap-to-pay/accept-payments.md#use-the-checkout). On your own screen, `WhopTapToPayFooter()` must be visible when you call `charge`. If it isn't, `charge` throws `.brandingNotShown`.
+
 `TapToPay` is `@Observable` and updates on the main actor. Read its state in `body`. Callbacks are not necessary.
 
 | Member | Type | Use |
 | - | - | - |
 | `phase` | `TapToPay.Phase` | Show the current step. |
 | `isBusy` | `Bool` | Disable the charge button and settings while a charge runs. The value is `true` when `phase` is not `.idle`. |
+| `isAuthorizing` | `Bool` | Show your own progress while Whop confirms the card, after Apple's Tap to Pay screen closes. |
 | `lastError` | `TapToPayError?` | Show why the last charge failed. The SDK clears it when the next charge starts. |
 | `isSupported` | `Bool` | Hide or disable Tap to Pay on a device that cannot use it. |
 | `readiness()` | `async throws -> TapToPayReadiness` | Make sure that the account can use Tap to Pay. |

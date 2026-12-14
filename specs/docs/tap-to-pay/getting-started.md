@@ -33,7 +33,7 @@ Add the package to your `Package.swift` file. You can also select **File → Add
 
 ```swift Package.swift theme={null}
 dependencies: [
-    .package(url: "https://github.com/whopio/ttp-swift.git", from: "1.2.0")
+    .package(url: "https://github.com/whopio/ttp-swift.git", from: "1.3.0")
 ]
 ```
 

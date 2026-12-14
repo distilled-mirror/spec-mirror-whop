@@ -381,10 +381,3 @@ def fulfill_order(payment):
 * [Build a checkout with payment elements](https://docs.whop.com/developer/guides/payment-elements.md): design the form yourself and confirm the payment from your server.
 * [Webhooks](https://docs.whop.com/developer/guides/webhooks.md): create the endpoint, store the signing secret, and handle retries.
 * [Test in the sandbox](https://docs.whop.com/developer/guides/sandbox.md): run a test charge with cards that succeed, fail, and require action.
-
-
-## Related topics
-
-- [Add Sign In with Whop](https://docs.whop.com/developer/guides/oauth.md)
-- [Checkout](https://docs.whop.com/elements/latest/checkout/overview.md)
-- [Enable Apple Pay and Google Pay](https://docs.whop.com/payments/apple-pay.md)

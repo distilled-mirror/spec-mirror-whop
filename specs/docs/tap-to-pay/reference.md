@@ -27,6 +27,32 @@ agent:
 
 `import WhopTTP` adds all the types on this page.
 
+## `TapToPayCheckout`
+
+```swift theme={null}
+public struct TapToPayCheckout: View
+```
+
+The full-screen checkout. It opens the Apple screen for Tap to Pay on iPhone when it appears, and it shows the progress, the result, a receipt by email, and Whop's footer. Refer to [Use the checkout](https://docs.whop.com/tap-to-pay/accept-payments.md#use-the-checkout).
+
+```swift theme={null}
+TapToPayCheckout(_ tapToPay: TapToPay, sale: Sale, email: String? = nil, metadata: [String: String] = [:], appearance: Appearance = Appearance(), onFinish: @escaping @MainActor (Outcome) -> Void)
+```
+
+| Type | Values |
+| - | - |
+| `Sale` | `.variant(id:price:)`, `.amount(_:currency:)`, `.payment(id:total:)` |
+| `Outcome` | `.paid(TapToPayPayment)`, `.cancelled`, `.failed(TapToPayError)` |
+| `Appearance` | `accentColor: Color?` for the main button, `merchantLogo: Image?` for the card |
+
+## `WhopTapToPayFooter`
+
+```swift theme={null}
+public struct WhopTapToPayFooter: View
+```
+
+Whop's footer with the buyer terms. `TapToPayCheckout` shows it. On your own screens, it must be visible when you call `charge`, or `charge` throws `.brandingNotShown`.
+
 ## `TapToPay`
 
 ```swift theme={null}
@@ -62,7 +88,26 @@ Returns an access token for `accountID`, with the `payment:charge` and `payment:
 public typealias TokenProvider = @Sendable () async throws -> String
 ```
 
+### `checkout(_:email:metadata:appearance:from:)`
+
+```swift theme={null}
+@discardableResult
+public func checkout(
+    _ sale: TapToPayCheckout.Sale,
+    email: String? = nil,
+    metadata: [String: String] = [:],
+    appearance: TapToPayCheckout.Appearance = TapToPayCheckout.Appearance(),
+    from presenter: UIViewController? = nil
+) async -> TapToPayCheckout.Outcome
+```
+
+Presents `TapToPayCheckout` full screen over `presenter`, or over the top view controller of the key window, and returns its outcome after the checkout closes. It returns `.failed` with `.busy` if a different checkout already shows, and `.failed` with `.unknown` if no view controller is available. If you cancel the calling `Task`, the sale stops. Refer to [Present the checkout from code](https://docs.whop.com/tap-to-pay/accept-payments.md#present-the-checkout-from-code).
+
 ### Charge methods
+
+> [!WARNING]
+>
+> Version 1.3 deprecates calling `charge` from your own screens, and version 2.0 removes it. Use `checkout(_:)` or `TapToPayCheckout`.
 
 ```swift theme={null}
 public func charge(
@@ -102,6 +147,10 @@ The email of the buyer. Whop attaches the purchase to that buyer and sends a rec
 Your key-value data. Whop saves it on the payment as `metadata`.
 
 ### `charge(paymentID:)`
+
+> [!WARNING]
+>
+> Version 1.3 deprecates calling `charge` from your own screens, and version 2.0 removes it. Use `checkout(_:)` or `TapToPayCheckout`.
 
 ```swift theme={null}
 public func charge(paymentID: String) async throws(TapToPayError) -> TapToPayPayment
@@ -182,6 +231,10 @@ The current step of the charge or `prepare()` that runs. The value is `.idle` wh
 
 `true` when `phase` is not `.idle`.
 
+**isAuthorizing** `Bool`
+
+`true` while Whop confirms a card that the reader read, after the Apple Tap to Pay screen closes. Show your own progress at this time.
+
 **lastError** `TapToPayError?`
 
 The error from the last charge that failed. The SDK clears it when the next charge starts.
@@ -252,7 +305,25 @@ The upper-case currency code, for example `USD`.
 
 `true` when you charged without an email and did not attach a buyer after the charge.
 
-For SwiftUI previews and tests, the two types have a public `init`: `TapToPayPayment(id:status:total:canAttachBuyer:)` and `TapToPayAmount(amount:currency:)`.
+**card** `TapToPayCard?`
+
+The card that the buyer tapped, or `nil` if the reader did not report it.
+
+**TapToPayCard properties**
+
+**brand** `String`
+
+The lowercase ID of the card network, for example `visa` or `eftpos_au`.
+
+**brandName** `String`
+
+The name of the network for a receipt, for example `Visa`.
+
+**last4** `String`
+
+The last four digits of the card.
+
+For SwiftUI previews and tests, the types have a public `init`: `TapToPayPayment(id:status:total:canAttachBuyer:card:)`, `TapToPayCard(brand:last4:)` and `TapToPayAmount(amount:currency:)`.
 
 ## `TapToPayReadiness`
 
@@ -314,7 +385,7 @@ The type of failure.
 
 **Code cases**
 
-`unsupportedDevice`, `readerIncompatible`, `notPrepared`, `busy`, `invalidCredentials`, `credentialsUnavailable`, `invalidPayment`, `requestFailed`, `termsNotAccepted`, `passcodeRequired`, `cancelled`, `declined`, `outcomeUnknown`, `network`, `readerUnavailable`, `unknown`. Refer to [Handle errors](https://docs.whop.com/tap-to-pay/errors.md) for each code.
+`unsupportedDevice`, `readerIncompatible`, `notPrepared`, `busy`, `invalidCredentials`, `credentialsUnavailable`, `invalidPayment`, `requestFailed`, `termsNotAccepted`, `passcodeRequired`, `cancelled`, `declined`, `outcomeUnknown`, `network`, `readerUnavailable`, `brandingNotShown`, `unknown`. Refer to [Handle errors](https://docs.whop.com/tap-to-pay/errors.md) for each code.
 
 **message** `String`
 

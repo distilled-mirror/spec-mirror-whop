@@ -35,4 +35,4 @@ agent:
 
 - [Notifications API](https://docs.whop.com/api-reference/notifications/notification.md)
 - [Retrieve Channel](https://docs.whop.com/api-reference/channels/retrieve-channel.md)
-- [Users API](https://docs.whop.com/api-reference/users/user.md)
+- [Retrieve AI Chat (Legacy API)](https://docs.whop.com/api-reference/legacy/ai-chats/retrieve-ai-chat.md)

@@ -138,10 +138,3 @@ Toon varianten en verwerk aankopen. De SDK gebruikt automatisch de Whop-checkout
 * iOS 17.0+
 * Xcode 15.0+
 * Swift 5.10+
-
-
-## Related topics
-
-- [Referentie voor de iOS Checkout SDK](https://docs.whop.com/nl/developer/guides/ios/checkout-reference.md)
-- [Betalingen accepteren](https://docs.whop.com/nl/developer/guides/accept-payments.md)
-- [De Whop iOS-SDK's installeren](https://docs.whop.com/nl/developer/guides/ios/installation.md)

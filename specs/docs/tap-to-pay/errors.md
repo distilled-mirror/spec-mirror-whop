@@ -68,7 +68,7 @@ After a charge fails, `TapToPay.lastError` contains the same error until the nex
 | `.declined` | The issuer or the reader declined the card. | "Card declined. Try another card." | With another card |
 | `.outcomeUnknown` | The reader has the card, but the SDK could not confirm the result. | "Checking the payment…" Then find the payment. | Only after you examine the payment |
 | `.network` | A request did not go to Whop. | "Check your connection and try again." | Yes |
-| `.busy` | A different charge runs. | No message. Disable the button while `isBusy` is `true`. | After the other charge stops |
+| `.busy` | A different charge runs, or a checkout already shows. | No message. Disable the button while `isBusy` is `true`. | After the other charge stops |
 | `.notPrepared` | The reader lost its connection. | "Try again." | Yes |
 | `.termsNotAccepted` | The seller did not accept the Apple terms for Tap to Pay on iPhone. | "Accept the Tap to Pay terms. Sign in to an Apple Account first." | After the seller accepts the terms |
 | `.passcodeRequired` | The iPhone does not have a passcode. | "Add a passcode in Settings." | After the seller adds a passcode |
@@ -79,6 +79,7 @@ After a charge fails, `TapToPay.lastError` contains the same error until the nex
 | `.credentialsUnavailable` | The token provider failed, or the reader could not start a session. | "Could not connect to Whop. Try again." | Yes |
 | `.invalidPayment` | The payment is not in the correct state for this call. | `error.message` | No |
 | `.requestFailed` | Whop refused the request. | `error.message` | Refer to `underlyingCode` |
+| `.brandingNotShown` | Your app called `charge` from its own screen, and `WhopTapToPayFooter` was not visible. | No message. Correct the app. | After the footer is visible |
 | `.unknown` | All other failures. | `error.message` | Yes, one time |
 
 ## Error details
@@ -111,7 +112,7 @@ After a charge fails, `TapToPay.lastError` contains the same error until the nex
 
 > [accordion] busy
 >
-> Only one charge or `prepare()` can run on a device at a time, for all `TapToPay` instances. If a `charge` starts while a different charge or a `prepare()` runs, it throws `.busy`. The running operation does not change. Disable your charge button while `isBusy` is `true`.
+> Only one charge or `prepare()` can run on a device at a time, for all `TapToPay` instances. If a `charge` starts while a different charge or a `prepare()` runs, it throws `.busy`. The running operation does not change. Disable your charge button while `isBusy` is `true`. `checkout(_:)` also returns `.failed` with `.busy` if a different checkout already shows.
 
 > [accordion] notPrepared
 >
@@ -167,6 +168,10 @@ After a charge fails, `TapToPay.lastError` contains the same error until the nex
 > | `429` | Too many requests. The SDK tried two more times. Wait, then try again. |
 > | `502`, `503`, `504` | Whop was temporarily not available. The SDK tried two more times. Try again after a short time. |
 > | `500` and other `5xx` | A Whop error. The SDK does not try these requests again. Try again one time. Then contact Whop support with `underlyingCode`. |
+
+> [accordion] brandingNotShown
+>
+> Your app called `charge` from its own screen while `WhopTapToPayFooter` was not visible. The footer must be in a window, not hidden, not transparent, and not off the screen. Whop did not create a payment. Show `WhopTapToPayFooter()` on the screen that charges, or use `TapToPayCheckout`, which shows it for you and never throws this error.
 
 > [accordion] unknown
 >

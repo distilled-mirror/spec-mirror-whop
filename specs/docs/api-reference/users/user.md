@@ -42,6 +42,7 @@ Use the Users API to search for users, retrieve or update profiles, and check wh
 | [List Experiences](https://docs.whop.com/api-reference/users/list-experiences.md) | GET `/users/me/preferences/notifications/experiences` |
 | [List Topics](https://docs.whop.com/api-reference/users/list-topics.md) | GET `/users/me/preferences/notifications/topics` |
 | [Authorize an App](https://docs.whop.com/api-reference/users/authorize-an-app.md) | POST `/users/me/oauth_grants` |
+| [Revoke an OAuth Grant](https://docs.whop.com/api-reference/users/revoke-an-oauth-grant.md) | POST `/users/me/oauth_grants/{id}/revoke` |
 | [Register](https://docs.whop.com/api-reference/users/register.md) | POST `/users/me/passkeys` |
 | [Create Challenge](https://docs.whop.com/api-reference/users/create-challenge.md) | POST `/users/me/passkeys/challenge` |
 | [Update User](https://docs.whop.com/api-reference/users/update-user.md) | PATCH `/users/{id}` |

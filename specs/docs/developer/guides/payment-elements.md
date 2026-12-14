@@ -595,6 +595,6 @@ def fulfill_order(payment):
 
 ## Related topics
 
+- [Accept Tap to Pay Payments](https://docs.whop.com/tap-to-pay/accept-payments.md)
 - [Install the Whop Pixel](https://docs.whop.com/developer/ads/pixel.md)
 - [Add Checkout to Your Site](https://docs.whop.com/developer/guides/embed-checkout.md)
-- [Choose How to Take Payments](https://docs.whop.com/developer/payments/overview.md)

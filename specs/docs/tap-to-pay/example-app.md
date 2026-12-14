@@ -25,6 +25,14 @@ agent:
 
 > A complete SwiftUI payment screen that uses each part of the Tap to Pay SDK.
 
+> [!WARNING]
+>
+> Version 1.3 deprecates calling `charge` from your own screens, and version 2.0 removes it. Use `checkout(_:)` or `TapToPayCheckout`.
+
+> [!NOTE]
+>
+> This example builds its own screen with `charge`. For most apps, `TapToPayCheckout` is simpler. Refer to [Use the checkout](https://docs.whop.com/tap-to-pay/accept-payments.md#use-the-checkout). An app's own screen must show `WhopTapToPayFooter()` while it charges, as this example does.
+
 The screen uses the `BackendClient.fetchAccessToken()` helper from [Authentication](https://docs.whop.com/tap-to-pay/authentication.md#pass-a-token-provider-to-the-sdk). Your Info.plist must contain the keys from [Before you start](https://docs.whop.com/tap-to-pay/getting-started.md#before-you-start).
 
 ```swift PaymentScreen.swift theme={null}
@@ -84,6 +92,10 @@ struct PaymentScreen: View {
                         Button("Send receipt") { Task { await sendReceipt(for: payment) } }
                             .disabled(email.isEmpty)
                     }
+                }
+
+                Section {
+                    WhopTapToPayFooter()
                 }
             }
             .navigationTitle("Tap to Pay")
@@ -243,6 +255,10 @@ The cancel button shows only while `isBusy` is `true`.
 
 The email field shows only for a payment with `canAttachBuyer` set to `true`.
 
+**7. Whop's footer**
+
+`WhopTapToPayFooter()` is in the form, so it is visible when the screen calls `charge`. Without it, `charge` throws `.brandingNotShown`.
+
 To try the example in [sandbox](https://docs.whop.com/tap-to-pay/testing.md), give `environment: .sandbox` to `PaymentScreen`.
 
 ## Next steps
@@ -260,4 +276,4 @@ To try the example in [sandbox](https://docs.whop.com/tap-to-pay/testing.md), gi
 
 - [Build the Tap to Pay Payment Screen](https://docs.whop.com/tap-to-pay/payment-screen.md)
 - [Tap to Pay SDK Reference](https://docs.whop.com/tap-to-pay/reference.md)
-- [Getting Started with Tap to Pay](https://docs.whop.com/tap-to-pay/getting-started.md)
+- [Accept Tap to Pay Payments](https://docs.whop.com/tap-to-pay/accept-payments.md)

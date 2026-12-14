@@ -47,7 +47,8 @@ The [upcoming renewal email](https://docs.whop.com/manage-your-business/payment-
 ## Understanding trial abuse and prevention
 
 * **Trial abuse:** This happens when someone keeps signing up for free trials but cancels before they have to pay. They might use different emails or make new accounts to avoid paying.
-* **How Whop stops this:** Whop automatically catches when the same person tries to sign up for multiple free trials. If someone cancels and then tries to rejoin with another trial, the system will charge them full price instead of giving them another free period.
+* **How Whop stops this:** Whop automatically catches when the same person tries to sign up for multiple free trials. By default, the buyer pays the full price if they previously held the same variant.
+* **Decide eligibility yourself:** If your integration decides who gets a trial, set `trial_eligibility` to `always` when creating a [checkout configuration](https://docs.whop.com/api-reference/checkout-configurations/checkout-configuration). The link gives every buyer its variant's configured trial, including returning buyers.
 
 > [!TIP]
 >

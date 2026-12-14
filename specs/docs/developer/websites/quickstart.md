@@ -137,10 +137,3 @@ On a fresh machine this creates `./<app name>` from the production build's sourc
 > [card] [CLI reference](https://docs.whop.com/developer/cli.md)
 >
 > Every command, plus non-interactive use.
-
-
-## Related topics
-
-- [Host a Website on Whop](https://docs.whop.com/developer/websites/overview.md)
-- [Deploy a Blueprint Business](https://docs.whop.com/developer/websites/blueprints.md)
-- [Build with the CLI and Claude](https://docs.whop.com/developer/guides/cli-with-claude.md)

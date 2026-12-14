@@ -58,6 +58,12 @@ When upgrading, review every entry after your current pin through your target ve
 
 The TypeScript SDK releases listed below use the API version in that entry by default. Overriding `apiVersionDate` changes the response version, but not the SDK types.
 
+**2026-12-13**
+
+The checkout limit moved under payment controls
+
+On [accounts](https://docs.whop.com/api-reference/accounts/account), the checkout limit moved from `checkout_limit_usd` to `payment_controls.checkout_limit`, an amount with its currency. Like the rest of `payment_controls`, it's returned on retrieve and `me` for callers with `company:balance:read`.
+
 **2026-12-09-3**
 
 Declining an ad requires a note

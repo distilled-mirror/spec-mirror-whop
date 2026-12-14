@@ -3,7 +3,7 @@
     "https://docs.whop.com/llms.txt",
     "https://docs.whop.com/sitemap.xml"
   ],
-  "count": 1204,
+  "count": 1205,
   "pages": [
     {
       "page": "https://docs.whop.com/account-settings/account-security/delete-your-account",
@@ -6771,6 +6771,14 @@
       "page": "https://docs.whop.com/api-reference/users/retrieve-user-fees",
       "markdown": "https://docs.whop.com/api-reference/users/retrieve-user-fees.md",
       "file": "api-reference/users/retrieve-user-fees.md",
+      "indexes": [
+        "sitemap"
+      ]
+    },
+    {
+      "page": "https://docs.whop.com/api-reference/users/revoke-an-oauth-grant",
+      "markdown": "https://docs.whop.com/api-reference/users/revoke-an-oauth-grant.md",
+      "file": "api-reference/users/revoke-an-oauth-grant.md",
       "indexes": [
         "sitemap"
       ]

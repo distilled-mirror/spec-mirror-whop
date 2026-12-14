@@ -34,5 +34,5 @@ agent:
 ## Related topics
 
 - [Users API](https://docs.whop.com/api-reference/users/user.md)
+- [Revoke an OAuth Grant](https://docs.whop.com/api-reference/users/revoke-an-oauth-grant.md)
 - [List Passkeys](https://docs.whop.com/api-reference/users/list.md)
-- [Authorize an App](https://docs.whop.com/api-reference/users/authorize-an-app.md)

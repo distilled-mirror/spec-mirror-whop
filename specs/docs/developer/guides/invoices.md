@@ -540,6 +540,7 @@ To find the subscription, [retrieve the invoice as a payment](https://docs.whop.
 An invoice honors a recurring variant's `trial_period_days`, as checkout does. The first invoice bills only the variant's `initial_price`. Paying it starts the trial, and the first renewal bills `renewal_price` when the trial ends. Invoices created before 2026-11-16 17:00 UTC bill the first period and skip the trial.
 
 * A customer who already had a subscription to the variant gets no trial. Their first invoice bills `initial_price` plus `renewal_price`. Renewal invoices never start a trial.
+* To give a returning customer the variant's trial, send them a [checkout link](https://docs.whop.com/api-reference/checkout-configurations/checkout-configuration) created with `trial_eligibility` set to `always`.
 * The trial comes from the variant. For a custom recurring item, set `variant.trial_period_days`. An item-level `trial_period_days` is refused.
 * Every recurring item on the invoice needs the same trial length.
 * When the invoice charges nothing, issue or send it with a `payment_method_id`, which starts the trial right away, or with `collection_method: "send_invoice"`.

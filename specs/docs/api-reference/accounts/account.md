@@ -518,13 +518,6 @@ Whop Cards application details for the account. Returned on `list`, `retrieve`, 
 >
 > Available options: `approved`, `pending`, `manual_review`, `denied`, `locked`, `canceled`, `needs_verification`, `needs_information`
 
-**checkout\_limit\_usd** `integer` *required*
-
-The maximum total price, in USD, a buyer can pay in a single checkout for this
-account. A subaccount inherits its parent platform's limit when the platform
-has a higher one. Bank wire and ACH push payments can exceed this limit on a
-one-time USD purchase.
-
 **collect\_vat\_id** `boolean` *required*
 
 The account's saved preference for offering optional buyer VAT/tax ID entry.
@@ -1066,6 +1059,30 @@ The account's active first-tier partner. Present on retrieve responses; null whe
 Payment health controls currently applied to the account. Computed only on `retrieve` and `me` for callers with `company:balance:read` scope; `null` otherwise.
 
 > [accordion] Properties
+>
+> **checkout\_limit** `object | null` *required*
+>
+> Highest amount a buyer can pay in one purchase at this account. A purchase in another currency is converted to USD and checked against it. Bank wire and ACH push payments can go above it. The account cannot change it itself. `null` when unavailable.
+>
+> > [accordion] Properties
+> >
+> > **amount** `string` *required*
+> >
+> > The amount in major units, as an exact decimal string. For example, `"10.00"`
+> > is ten dollars. It is a string so that no float rounds it in transit.
+> >
+> > **currency** `string` *required*
+> >
+> > Three-letter ISO 4217 currency code, lowercase.
+> >
+> > **decimals** `integer` *required*
+> >
+> > How many decimal places the amount carries. This is the precision the charge
+> > itself runs at.
+> >
+> > **display\_decimals** `integer` *required*
+> >
+> > How many decimal places to SHOW. Usually equal to `decimals`, and deliberately not always: COP is charged in centavos but written in whole pesos, so it is `2` and `0`. Format the number in your own locale using this.
 >
 > **dispute\_alert\_auto\_refund** `object` *required*
 >
@@ -2971,7 +2988,6 @@ turns Whop Partner mode on by sending `whop_partner_enabled: true` on update.
 	"require_2fa": true,
 	"dispute_fighter_enabled": false,
 	"orchestration_enabled": true,
-	"checkout_limit_usd": 2500,
 	"collect_vat_id": false,
 	"capabilities": {
 		"accept_card_payments": "active",
@@ -3082,6 +3098,12 @@ turns Whop Partner mode on by sending `whop_partner_enabled: true` on update.
 		"pending_balance_delay_days": 0,
 		"financing_disabled": false,
 		"enforce_3ds": false,
+		"checkout_limit": {
+			"currency": "usd",
+			"amount": "2500.00",
+			"decimals": 2,
+			"display_decimals": 2
+		},
 		"restricted_payment_methods": [],
 		"payment_method_warnings": [],
 		"dispute_insurance": null,

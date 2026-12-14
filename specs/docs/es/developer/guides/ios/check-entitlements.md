@@ -303,10 +303,3 @@ No necesitas actualizar manualmente.
 > [card] [Referencia de la API](https://docs.whop.com/es/developer/guides/ios/checkout-reference.md)
 >
 > Explora todos los métodos y propiedades disponibles
-
-
-## Related topics
-
-- [Instala los SDKs de Whop para iOS](https://docs.whop.com/es/developer/guides/ios/installation.md)
-- [Crea un paywall para iOS](https://docs.whop.com/es/developer/guides/ios/build-a-paywall.md)
-- [SDK de Checkout para iOS](https://docs.whop.com/es/developer/guides/ios/overview.md)
