@@ -600,5 +600,5 @@ Reference repository: [Mercor clone](https://github.com/whopio/mercor-clone)
 ## Related topics
 
 - [Build Your Own Checkout](https://docs.whop.com/developer/guides/payment-elements.md)
+- [Build a Custom Wallet Button](https://docs.whop.com/developer/guides/payment-request.md)
 - [Run a Marketplace That Takes a Cut](https://docs.whop.com/developer/platforms/quickstart.md)
-- [How Marketplaces Work on Whop](https://docs.whop.com/developer/marketplaces/overview.md)

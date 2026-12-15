@@ -34,5 +34,5 @@ agent:
 ## Related topics
 
 - [Void Invoice (Legacy API)](https://docs.whop.com/api-reference/legacy/invoices/void-invoice.md)
-- [Send an Invoice](https://docs.whop.com/developer/guides/invoices.md)
 - [Delete Invoice](https://docs.whop.com/api-reference/invoices/delete-invoice.md)
+- [Invoices API](https://docs.whop.com/api-reference/invoices/invoice.md)

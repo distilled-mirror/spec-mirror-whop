@@ -3,7 +3,7 @@
     "https://docs.whop.com/llms.txt",
     "https://docs.whop.com/sitemap.xml"
   ],
-  "count": 1205,
+  "count": 1219,
   "pages": [
     {
       "page": "https://docs.whop.com/account-settings/account-security/delete-your-account",
@@ -4918,6 +4918,14 @@
       ]
     },
     {
+      "page": "https://docs.whop.com/api-reference/messages/chat-message-created",
+      "markdown": "https://docs.whop.com/api-reference/messages/chat-message-created.md",
+      "file": "api-reference/messages/chat-message-created.md",
+      "indexes": [
+        "sitemap"
+      ]
+    },
+    {
       "page": "https://docs.whop.com/api-reference/messages/delete-message",
       "markdown": "https://docs.whop.com/api-reference/messages/delete-message.md",
       "file": "api-reference/messages/delete-message.md",
@@ -6255,6 +6263,14 @@
       ]
     },
     {
+      "page": "https://docs.whop.com/api-reference/shipments/create-shipment-quote",
+      "markdown": "https://docs.whop.com/api-reference/shipments/create-shipment-quote.md",
+      "file": "api-reference/shipments/create-shipment-quote.md",
+      "indexes": [
+        "sitemap"
+      ]
+    },
+    {
       "page": "https://docs.whop.com/api-reference/shipments/list-shipments",
       "markdown": "https://docs.whop.com/api-reference/shipments/list-shipments.md",
       "file": "api-reference/shipments/list-shipments.md",
@@ -6306,6 +6322,14 @@
       "page": "https://docs.whop.com/api-reference/shipments/update-shipment",
       "markdown": "https://docs.whop.com/api-reference/shipments/update-shipment.md",
       "file": "api-reference/shipments/update-shipment.md",
+      "indexes": [
+        "sitemap"
+      ]
+    },
+    {
+      "page": "https://docs.whop.com/api-reference/shipments/void-shipment-label",
+      "markdown": "https://docs.whop.com/api-reference/shipments/void-shipment-label.md",
+      "file": "api-reference/shipments/void-shipment-label.md",
       "indexes": [
         "sitemap"
       ]
@@ -7759,6 +7783,38 @@
       ]
     },
     {
+      "page": "https://docs.whop.com/developer/invoices/email-and-schedule-an-invoice",
+      "markdown": "https://docs.whop.com/developer/invoices/email-and-schedule-an-invoice.md",
+      "file": "developer/invoices/email-and-schedule-an-invoice.md",
+      "indexes": [
+        "sitemap"
+      ]
+    },
+    {
+      "page": "https://docs.whop.com/developer/invoices/invoice-a-subscription",
+      "markdown": "https://docs.whop.com/developer/invoices/invoice-a-subscription.md",
+      "file": "developer/invoices/invoice-a-subscription.md",
+      "indexes": [
+        "sitemap"
+      ]
+    },
+    {
+      "page": "https://docs.whop.com/developer/invoices/invoice-errors-and-permissions",
+      "markdown": "https://docs.whop.com/developer/invoices/invoice-errors-and-permissions.md",
+      "file": "developer/invoices/invoice-errors-and-permissions.md",
+      "indexes": [
+        "sitemap"
+      ]
+    },
+    {
+      "page": "https://docs.whop.com/developer/invoices/track-and-manage-invoices",
+      "markdown": "https://docs.whop.com/developer/invoices/track-and-manage-invoices.md",
+      "file": "developer/invoices/track-and-manage-invoices.md",
+      "indexes": [
+        "sitemap"
+      ]
+    },
+    {
       "page": "https://docs.whop.com/developer/marketplaces/overview",
       "markdown": "https://docs.whop.com/developer/marketplaces/overview.md",
       "file": "developer/marketplaces/overview.md",
@@ -7775,9 +7831,65 @@
       ]
     },
     {
+      "page": "https://docs.whop.com/developer/payments/common-payment-errors",
+      "markdown": "https://docs.whop.com/developer/payments/common-payment-errors.md",
+      "file": "developer/payments/common-payment-errors.md",
+      "indexes": [
+        "sitemap"
+      ]
+    },
+    {
+      "page": "https://docs.whop.com/developer/payments/create-promo-codes",
+      "markdown": "https://docs.whop.com/developer/payments/create-promo-codes.md",
+      "file": "developer/payments/create-promo-codes.md",
+      "indexes": [
+        "sitemap"
+      ]
+    },
+    {
+      "page": "https://docs.whop.com/developer/payments/go-live-with-payments",
+      "markdown": "https://docs.whop.com/developer/payments/go-live-with-payments.md",
+      "file": "developer/payments/go-live-with-payments.md",
+      "indexes": [
+        "sitemap"
+      ]
+    },
+    {
       "page": "https://docs.whop.com/developer/payments/overview",
       "markdown": "https://docs.whop.com/developer/payments/overview.md",
       "file": "developer/payments/overview.md",
+      "indexes": [
+        "sitemap"
+      ]
+    },
+    {
+      "page": "https://docs.whop.com/developer/payments/sell-a-product",
+      "markdown": "https://docs.whop.com/developer/payments/sell-a-product.md",
+      "file": "developer/payments/sell-a-product.md",
+      "indexes": [
+        "sitemap"
+      ]
+    },
+    {
+      "page": "https://docs.whop.com/developer/payments/sell-a-subscription",
+      "markdown": "https://docs.whop.com/developer/payments/sell-a-subscription.md",
+      "file": "developer/payments/sell-a-subscription.md",
+      "indexes": [
+        "sitemap"
+      ]
+    },
+    {
+      "page": "https://docs.whop.com/developer/payments/sell-multiple-items",
+      "markdown": "https://docs.whop.com/developer/payments/sell-multiple-items.md",
+      "file": "developer/payments/sell-multiple-items.md",
+      "indexes": [
+        "sitemap"
+      ]
+    },
+    {
+      "page": "https://docs.whop.com/developer/payments/sell-software-with-license-keys",
+      "markdown": "https://docs.whop.com/developer/payments/sell-software-with-license-keys.md",
+      "file": "developer/payments/sell-software-with-license-keys.md",
       "indexes": [
         "sitemap"
       ]

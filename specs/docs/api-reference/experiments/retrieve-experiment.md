@@ -34,5 +34,5 @@ agent:
 ## Related topics
 
 - [Experiments API](https://docs.whop.com/api-reference/experiments/experiment.md)
+- [Retrieve Recommended Action](https://docs.whop.com/api-reference/recommended-actions/retrieve-recommended-action.md)
 - [Activate Experiment](https://docs.whop.com/api-reference/experiments/activate-experiment.md)
-- [Retrieve Account](https://docs.whop.com/api-reference/accounts/retrieve-account.md)

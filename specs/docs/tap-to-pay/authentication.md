@@ -171,9 +171,9 @@ let tapToPay = TapToPay(accountID: "biz_xxxxxxxxxxxxx") {
 
 > [accordion] When the token provider fails
 >
-> If the provider throws an error or returns an empty string, the charge fails with `TapToPayError` code `.credentialsUnavailable`. If the provider throws a `TapToPayError`, the SDK gives you that error without a change.
+> If the provider throws an error or returns an empty string, the sale fails with `TapToPayError` code `.credentialsUnavailable`. If the provider throws a `TapToPayError`, the SDK gives you that error without a change.
 >
-> If Whop also rejects a new token, the charge fails with `.invalidCredentials`. Usually, the cause is a token from the other environment. If the token does not have the correct permissions, the charge fails with `.requestFailed` and an `underlyingCode` of `403`.
+> If Whop also rejects a new token, the sale fails with `.invalidCredentials`. Usually, the cause is a token from the other environment. If the token does not have the correct permissions, the sale fails with `.requestFailed` and an `underlyingCode` of `403`.
 
 > [accordion] How to cut off a device
 >
@@ -204,7 +204,7 @@ Each environment rejects tokens from the other environment. `TapToPayEnvironment
 
 > [card] [Accept payments](https://docs.whop.com/tap-to-pay/accept-payments.md)
 >
-> Charge a variant or a custom amount.
+> Sell a variant or a custom amount.
 
 > [card] [Test in sandbox](https://docs.whop.com/tap-to-pay/testing.md)
 >
@@ -214,5 +214,5 @@ Each environment rejects tokens from the other environment. `TapToPayEnvironment
 ## Related topics
 
 - [Tap to Pay SDK Reference](https://docs.whop.com/tap-to-pay/reference.md)
+- [Start with Tap to Pay](https://docs.whop.com/tap-to-pay/getting-started.md)
 - [Accept Tap to Pay Payments](https://docs.whop.com/tap-to-pay/accept-payments.md)
-- [Handle Tap to Pay Errors](https://docs.whop.com/tap-to-pay/errors.md)

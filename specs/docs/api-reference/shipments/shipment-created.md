@@ -39,5 +39,5 @@ Required permissions:
 ## Related topics
 
 - [Shipment Created (Legacy API)](https://docs.whop.com/api-reference/legacy/shipments/shipment-created.md)
-- [Create Shipment](https://docs.whop.com/api-reference/shipments/create-shipment.md)
+- [List Shipments](https://docs.whop.com/api-reference/shipments/list-shipments.md)
 - [Look Up Shipment](https://docs.whop.com/api-reference/shipments/look-up-shipment.md)

@@ -436,6 +436,6 @@ For `pause` / `resume` / `extend`, the membership status doesn't flip, so no act
 
 ## Related topics
 
-- [Pause Membership](https://docs.whop.com/api-reference/memberships/pause-membership.md)
-- [Memberships API](https://docs.whop.com/api-reference/memberships/membership.md)
-- [Choose How to Take Payments](https://docs.whop.com/developer/payments/overview.md)
+- [Sell a Subscription](https://docs.whop.com/developer/payments/sell-a-subscription.md)
+- [Payments](https://docs.whop.com/developer/payments/overview.md)
+- [Sell Software with License Keys](https://docs.whop.com/developer/payments/sell-software-with-license-keys.md)

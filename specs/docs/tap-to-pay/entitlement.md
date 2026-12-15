@@ -154,5 +154,5 @@ When Apple asks for changes, reply on the same email thread. After Apple gives t
 ## Related topics
 
 - [Tap to Pay Go-Live Checklist](https://docs.whop.com/tap-to-pay/go-live.md)
-- [Getting Started with Tap to Pay](https://docs.whop.com/tap-to-pay/getting-started.md)
+- [Start with Tap to Pay](https://docs.whop.com/tap-to-pay/getting-started.md)
 - [Test Tap to Pay in Sandbox](https://docs.whop.com/tap-to-pay/testing.md)

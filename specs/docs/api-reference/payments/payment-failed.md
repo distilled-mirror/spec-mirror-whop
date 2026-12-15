@@ -46,6 +46,6 @@ Required permissions:
 
 ## Related topics
 
+- [Payments](https://docs.whop.com/developer/payments/overview.md)
 - [Retry Failed Ads Payments](https://docs.whop.com/api-reference/accounts/retry-failed-ads-payments.md)
 - [Payment Failed (Legacy API)](https://docs.whop.com/api-reference/legacy/payments/payment-failed.md)
-- [Ad campaign payment failed](https://docs.whop.com/api-reference/ad-campaigns/ad-campaign-payment-failed.md)

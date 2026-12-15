@@ -35,4 +35,4 @@ agent:
 
 - [Retrieve Shipment (Legacy API)](https://docs.whop.com/api-reference/legacy/shipments/retrieve-shipment.md)
 - [Shipments API](https://docs.whop.com/api-reference/shipments/shipment.md)
-- [Retrieve Payment](https://docs.whop.com/api-reference/payments/retrieve-payment.md)
+- [Versioning](https://docs.whop.com/developer/api/versioning.md)

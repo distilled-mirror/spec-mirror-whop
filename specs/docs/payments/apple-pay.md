@@ -23,7 +23,7 @@ agent:
 
 # Enable Apple Pay and Google Pay
 
-> Host the Apple Pay verification file and register your domain so Apple Pay and Google Pay work in Whop Elements on your site.
+> Register your domain so Apple Pay and Google Pay work on your site.
 
 Apple Pay and Google Pay let customers pay from the wallet already on their device. When a [Whop Elements](https://docs.whop.com/elements/latest/getting-started.md) checkout or payment element renders on your own site, both wallets require Apple Pay to be ready on the page's domain. One domain with Apple Pay ready clears both wallets for every element on that page.
 
@@ -194,5 +194,5 @@ Register the domain from the dashboard or through the API. Either way, Whop chec
 ## Related topics
 
 - [Add Apple Pay and Google Pay Buttons](https://docs.whop.com/developer/guides/express-checkout.md)
-- [Open a Wallet Sheet from Your Own Button](https://docs.whop.com/developer/guides/payment-request.md)
-- [Migrate from Previous Versions](https://docs.whop.com/developer/api/migrate-from-previous-versions.md)
+- [Build a Custom Wallet Button](https://docs.whop.com/developer/guides/payment-request.md)
+- [Payments](https://docs.whop.com/developer/payments/overview.md)

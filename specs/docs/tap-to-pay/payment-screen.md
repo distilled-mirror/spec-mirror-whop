@@ -25,9 +25,13 @@ agent:
 
 > Build a SwiftUI payment screen from the state of the Tap to Pay SDK.
 
+> [!NOTE]
+>
+> All apps use these sections: [Prepare the reader](#prepare-the-reader), [Check the terms](#check-the-terms), [Show the payment guide](#show-the-payment-guide), [Check account readiness](#check-account-readiness), and [Ask for location permission](#ask-for-location-permission). The other sections are only for your own payment screens.
+
 > [!WARNING]
 >
-> This page is for your own payment screens. Version 1.3 deprecates calling `charge` from your own screens, and version 2.0 removes it. Use `checkout(_:)` or `TapToPayCheckout`. `TapToPayCheckout` does these steps for you. Refer to [Use the checkout](https://docs.whop.com/tap-to-pay/accept-payments.md#use-the-checkout). On your own screen, `WhopTapToPayFooter()` must be visible when you call `charge`. If it isn't, `charge` throws `.brandingNotShown`.
+> Version 1.3 deprecates `charge` on your own screens, and version 2.0 removes it. Use `checkout(_:)` or `TapToPayCheckout`. The checkout shows the phase, the progress, and the cancel button for you. Refer to [Use the checkout](https://docs.whop.com/tap-to-pay/accept-payments.md#use-the-checkout). On your own screen, `WhopTapToPayFooter()` must be visible when you call `charge`. If it is not visible, `charge` throws `.brandingNotShown`.
 
 `TapToPay` is `@Observable` and updates on the main actor. Read its state in `body`. Callbacks are not necessary.
 
@@ -41,8 +45,8 @@ agent:
 | `readiness()` | `async throws -> TapToPayReadiness` | Make sure that the account can use Tap to Pay. |
 | `prepare()` | `async throws` | Connect the reader before the first charge. |
 | `hasAcceptedTerms()` | `async throws -> Bool` | Find out if `prepare()` will show the Apple terms. |
-| `TapToPay.presentContent(_:from:)` | `async throws` | Show the Apple guide to taking a payment. |
-| `cancel()` | `Void` | Stop the running charge or `prepare()`. |
+| `TapToPay.presentContent(_:from:)` | `async throws` | Show the Apple guide that tells how to take a payment. |
+| `cancel()` | `Void` | Stop the charge or `prepare()` that runs. |
 
 ## Show the phase
 
@@ -65,7 +69,7 @@ private var statusText: String {
 
 | `Phase` | When | Suggested UI |
 | - | - | - |
-| `.idle` | No charge is running. | The charge button and the last result. |
+| `.idle` | No charge runs. | The charge button and the last result. |
 | `.connecting` | A charge started, and the reader connects. On the first charge, this step continues for some seconds. | A spinner. |
 | `.updatingReader(progress:)` | The reader installs an update before it can read a card. `progress` increases from `0` to `1`. | A progress bar. Tell the seller to keep the app open. |
 | `.waitingForCard` | iOS shows its Tap to Pay screen. | A short prompt and a cancel button. |
@@ -101,7 +105,7 @@ if tapToPay.isSupported {
 
 ## Prepare the reader
 
-`prepare()` connects the reader of the iPhone before a sale. Thus, the Tap to Pay screen shows immediately when the seller charges. Call it when your app starts. Also call it each time that the app comes back to the foreground. Apple examines the two calls in its review for Tap to Pay on iPhone.
+`prepare()` connects the reader of the iPhone before a sale. Thus, the Tap to Pay screen shows immediately when the sale starts. Call it when your app starts. Also call it each time that the app comes back to the foreground. Apple examines the two calls in its review for Tap to Pay on iPhone.
 
 ```swift theme={null}
 struct PaymentScreen: View {
@@ -134,19 +138,19 @@ struct PaymentScreen: View {
 >
 > * On the first connection on a device, iOS shows the Apple terms for Tap to Pay on iPhone. Make sure that only an administrator accepts them. Thus, call `prepare()` before the first sale, from a screen for the owner or an administrator. Examples are a setup screen or a settings screen.
 > * While `prepare()` runs, `phase` changes to `.connecting`. If the reader installs an update, `phase` changes to `.updatingReader(progress:)`. Show the progress, as you do during a charge.
-> * `prepare()` uses the same lock as a charge. Thus, a `charge` that starts before `prepare()` is complete throws `.busy`. Disable the charge button while `isBusy` is `true`.
+> * `prepare()` uses the same lock as a sale. If a checkout opens while `prepare()` runs, the checkout waits for it. On your own screens, a `charge` that starts before `prepare()` is complete throws `.busy`. Disable your button while `isBusy` is `true`.
 > * `cancel()` stops `prepare()`, and `prepare()` throws `.cancelled`.
-> * `prepare()` throws the same errors as a charge, for example `.unsupportedDevice`, `.termsNotAccepted`, `.passcodeRequired`, and `.network`. Refer to [Handle errors](https://docs.whop.com/tap-to-pay/errors.md).
+> * `prepare()` throws the same errors as a sale, for example `.unsupportedDevice`, `.termsNotAccepted`, `.passcodeRequired`, and `.network`. Refer to [Handle errors](https://docs.whop.com/tap-to-pay/errors.md).
 
 > [accordion] Without prepare
 >
-> `charge` connects the reader automatically. Thus, `prepare()` is optional. If you do not call it, the first charge after the app starts waits for the connection. Also, the Apple terms show during a sale.
+> The checkout connects the reader if it is not connected. Thus, `prepare()` is optional. If you do not call it, the first sale after the app starts waits for the connection. Also, the Apple terms show during a sale.
 
 Call `prepare()` only after `readiness()` returns `.active`. Before that time, Whop does not start the session of the reader.
 
 ## Check the terms
 
-`hasAcceptedTerms()` tells if the merchant accepted the Apple terms for Tap to Pay on iPhone for this account on this iPhone. If it returns `false`, the next `prepare()` shows the terms. Call it after `readiness()` returns `.active`. It does not change `phase`. While a charge or `prepare()` runs, it throws `.busy`.
+`hasAcceptedTerms()` tells if the merchant accepted the Apple terms for Tap to Pay on iPhone for this account on this iPhone. If it returns `false`, the next `prepare()` shows the terms. Call it after `readiness()` returns `.active`. It does not change `phase`. While a sale or `prepare()` runs, it throws `.busy`.
 
 ## Show the payment guide
 
@@ -175,7 +179,7 @@ In SwiftUI, do not give `from:`. The SDK shows the guide over the top view contr
 
 ## Check account readiness
 
-`readiness()` asks Whop if the account can use Tap to Pay on iPhone. Call it when the screen opens, before you show the charge button:
+`readiness()` asks Whop if the account can use Tap to Pay on iPhone. Call it when the screen opens, before you show the Tap to Pay button:
 
 ```swift theme={null}
 .task {
@@ -211,7 +215,7 @@ You can call `cancel()` from all threads, as with `isSupported`. If no charge ru
 
 ## Ask for location permission
 
-Tap to Pay must have When In Use location permission. Ask for it before the first charge, for example when the payment screen opens:
+Tap to Pay must have When In Use location permission. Ask for it before the first payment, for example when the payment screen opens:
 
 ```swift theme={null}
 import CoreLocation
@@ -244,4 +248,4 @@ Your Info.plist must contain `NSLocationWhenInUseUsageDescription`. If it does n
 
 - [Accept Tap to Pay Payments](https://docs.whop.com/tap-to-pay/accept-payments.md)
 - [Tap to Pay SDK Reference](https://docs.whop.com/tap-to-pay/reference.md)
-- [Getting Started with Tap to Pay](https://docs.whop.com/tap-to-pay/getting-started.md)
+- [Start with Tap to Pay](https://docs.whop.com/tap-to-pay/getting-started.md)

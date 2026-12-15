@@ -143,4 +143,4 @@ asyncio.run(main())
 
 - [Ruby SDK](https://docs.whop.com/developer/sdks/ruby.md)
 - [TypeScript SDK](https://docs.whop.com/developer/sdks/typescript.md)
-- [Test Tap to Pay in Sandbox](https://docs.whop.com/tap-to-pay/testing.md)
+- [Create Promo Codes](https://docs.whop.com/developer/payments/create-promo-codes.md)

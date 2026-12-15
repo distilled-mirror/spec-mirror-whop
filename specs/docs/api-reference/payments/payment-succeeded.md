@@ -46,6 +46,6 @@ Required permissions:
 
 ## Related topics
 
+- [Payments](https://docs.whop.com/developer/payments/overview.md)
 - [Payment Succeeded (Legacy API)](https://docs.whop.com/api-reference/legacy/payments/payment-succeeded.md)
-- [Accept Payments](https://docs.whop.com/developer/guides/accept-payments.md)
-- [Payment requires action](https://docs.whop.com/api-reference/payments/payment-requires-action.md)
+- [Common Payment Errors](https://docs.whop.com/developer/payments/common-payment-errors.md)

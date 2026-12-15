@@ -29,6 +29,10 @@ Requests to `/invoices` reach native invoices when they send `Api-Version-Date: 
 
 The native API doesn't list or retrieve legacy `inv_` invoices. Read them with an earlier version. A native invoice is a separate bill. It doesn't convert or replace a legacy one.
 
+Issue, send, cancel a scheduled send, and generate a PDF exist only in the native API, so they reach native invoices on any version. Paths that both APIs have, such as `GET /invoices` and `POST /invoices/{id}/void`, follow the version. A date that isn't a released version returns a `400`.
+
+Send the header on every request instead of relying on a key's pin. Then changing keys never moves you between the two APIs.
+
 ## Pick a version
 
 | Version | Invoice change |
@@ -50,6 +54,8 @@ The examples below need `2026-10-27-2` or later. [API versions](https://docs.who
 | **Payment page** | `pay_online_url` | `checkout_link` |
 | **Past due** | `status: past_due` | `overdue: true` |
 | **Webhooks** | `invoice.*` | `payment.*` for the invoice's `pay_` ID |
+| **Invoice email** | Whop emails the invoice and sends reminders | Sent when you call Send Invoice, with reminders after `due_at` |
+| **Dashboard** | **Legacy invoices** tab | **Invoices** tab: listed, created, and sent |
 
 ## Endpoints
 
@@ -201,6 +207,6 @@ Native invoices can also be `authorized`, `pending`, or `unresolved`. Treat thes
 
 ## Related topics
 
+- [Send an Invoice](https://docs.whop.com/developer/guides/invoices.md)
+- [Payments](https://docs.whop.com/developer/payments/overview.md)
 - [Legacy Invoice](https://docs.whop.com/api-reference/legacy/invoices/legacy-invoice.md)
-- [Create Invoice (Legacy API)](https://docs.whop.com/api-reference/legacy/invoices/create-invoice.md)
-- [Delete Invoice (Legacy API)](https://docs.whop.com/api-reference/legacy/invoices/delete-invoice.md)

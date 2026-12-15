@@ -33,6 +33,6 @@ agent:
 
 ## Related topics
 
+- [Create Promo Codes](https://docs.whop.com/developer/payments/create-promo-codes.md)
 - [Create Promo Code (Legacy API)](https://docs.whop.com/api-reference/legacy/promo-codes/create-promo-code.md)
 - [Promo Codes API](https://docs.whop.com/api-reference/promo-codes/promo-code.md)
-- [Migrate from Previous Versions](https://docs.whop.com/developer/api/migrate-from-previous-versions.md)

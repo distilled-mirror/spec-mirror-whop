@@ -21,57 +21,137 @@ agent:
 > API: send `Authorization: Bearer <API_KEY>` from your server only, and pin a dated version with the `Api-Version-Date` header. OpenAPI spec: https://api.whop.com/api/v1/openapi.json
 > Which API: build on the Current API, whose pages live under https://docs.whop.com/api-reference/ (start at https://docs.whop.com/api-reference/overview.md). Pages under /api-reference/legacy/ are the Legacy API. Use one only when https://docs.whop.com/api-reference/stability.md lists the resource as Legacy-only.
 
-# Choose How to Take Payments
+# Payments
 
 > Accept one-time and recurring payments, manage subscriptions, and handle refunds and disputes.
 
-Payments is how you charge customers on Whop: one-time purchases, subscriptions, and everything around them. Whop runs the full money path: checkout, billing, payment methods, and the subscription lifecycle.
+Use Whop to charge customers once or on a schedule. Whop runs the checkout, the billing, and the payment methods.
 
-## What you can build
+## Get started
 
-* **Take payments** with a shareable checkout link or the Checkout element on your own site.
-* **Sell subscriptions** and manage their lifecycle: pause, resume, cancel, restore, add free days.
-* **Save payment methods** to charge customers again later.
-* **Handle the edge cases**: issue refunds, respond to disputes with evidence, and react to chargebacks as they happen.
-* **Manage fraud** with payment rules that block, challenge, or allow checkouts on your own terms.
+If you're new to Whop payments, build in the [sandbox](https://docs.whop.com/developer/guides/sandbox.md) first. It has its own dashboard, API keys, and test cards. To get one payment working in five minutes, [take your first payment](https://docs.whop.com/developer/guides/accept-payments.md).
 
-## Core objects
+### Most popular
 
-Checkout configuration, variant, product, membership, payment. Each is defined in [Core Concepts](https://docs.whop.com/developer/concepts.md).
-
-## Where to go next
-
-> [card] [Accept payments](https://docs.whop.com/developer/guides/accept-payments.md)
+> [card] [Sell a product](https://docs.whop.com/developer/payments/sell-a-product.md)
 >
-> Take your first payment with a link or the Checkout element.
+> Charge a customer once and fulfill the order from a webhook.
 
-> [card] [Embed a checkout](https://docs.whop.com/developer/guides/embed-checkout.md)
+> [card] [Sell a subscription](https://docs.whop.com/developer/payments/sell-a-subscription.md)
 >
-> Walk through the Checkout element, the return page, and the webhook step by step.
+> Bill on a schedule and update access when billing changes.
 
-> [card] [Build with payment elements](https://docs.whop.com/developer/guides/payment-elements.md)
->
-> Design your own checkout form and confirm the charge from your server.
+## Choose your checkout
 
-> [card] [Memberships](https://docs.whop.com/developer/guides/memberships.md)
->
-> Manage the subscription lifecycle.
+Pick by how much of the checkout you want to own. Every option on your own site runs on [Whop Elements](https://docs.whop.com/elements/latest/getting-started.md).
 
-> [card] [Save payment methods](https://docs.whop.com/developer/guides/save-payment-methods.md)
+| | Checkout link | [Checkout element](https://docs.whop.com/developer/guides/embed-checkout.md) | [Payment elements](https://docs.whop.com/developer/guides/payment-elements.md) | [Express checkout](https://docs.whop.com/developer/guides/express-checkout.md) | [Payment request](https://docs.whop.com/developer/guides/payment-request.md) |
+| - | - | - | - | - | - |
+| **What you get** | A Whop-hosted checkout page | Whop's whole checkout on your page | PCI-isolated fields for a form you design | Apple Pay and Google Pay buttons for a variant | The wallet sheet behind your own button |
+| **Effort** | Low | Low | High | Low | High |
+| **Customization** | Branding | Theme and layout | Your own form and pay button | Wallets and layout | Everything but the sheet |
+| **Price** | From the variant | From one or more variants | From one or more variants, or an amount you pass | From one or more variants | An amount you pass |
+| **Server code in the purchase path** | No | No | Yes, to charge the confirmation token | No | Yes, to charge the confirmation token |
+| **Off-site steps** | Handled | Handled, returns to `returnUrl` | You run `handleNextAction` | Handled, returns to `returnUrl` | You run `handleNextAction` |
+| **Best for** | Sharing a link, quick setup | A product page or cart in your own design | A checkout you design end to end | One-press purchase of a variant | A cart or total you compute yourself |
+
+Two rules hold for every option. Fulfill from the [`payment.succeeded` webhook](https://docs.whop.com/developer/guides/webhooks), never from the browser. Where an option takes a `returnUrl`, the buyer lands there after an off-site step, even when the payment failed. Whop appends `payment` and `status` (`succeeded`, `failed`, or `canceled`), so the page at `returnUrl` must read `status` before it shows a thank-you.
+
+## Payment options
+
+### Checkout on your site
+
+> [card] [Add checkout to your site](https://docs.whop.com/developer/guides/embed-checkout.md)
 >
-> Charge customers again later.
+> Whop's whole checkout on your page, with no server code in the purchase path.
+
+> [card] [Build your own checkout](https://docs.whop.com/developer/guides/payment-elements.md)
+>
+> Design the form yourself and charge from your server.
+
+> [card] [Add Apple Pay and Google Pay buttons](https://docs.whop.com/developer/guides/express-checkout.md)
+>
+> One-press wallet buttons for a product page.
+
+> [card] [Build a custom wallet button](https://docs.whop.com/developer/guides/payment-request.md)
+>
+> Render the button yourself and set the total yourself.
+
+> [card] [Enable Apple Pay and Google Pay](https://docs.whop.com/payments/apple-pay.md)
+>
+> Get your domain ready for both wallets.
+
+### Subscriptions
+
+> [card] [Sell a subscription](https://docs.whop.com/developer/payments/sell-a-subscription.md)
+>
+> Recurring prices, free trials, and failed renewals.
+
+> [card] [Pause, cancel, or change a subscription](https://docs.whop.com/developer/guides/memberships.md)
+>
+> Pause, cancel, restore, add free days, or move the renewal date.
+
+### Invoices
+
+> [card] [Send an invoice](https://docs.whop.com/developer/guides/invoices.md)
+>
+> Bill one customer for an agreed price and collect payment.
+
+> [card] [Migrate from legacy invoices](https://docs.whop.com/developer/guides/migrate-from-legacy-invoices.md)
+>
+> Move existing code to the current invoice API.
+
+### Software and apps
+
+> [card] [Sell software with license keys](https://docs.whop.com/developer/payments/sell-software-with-license-keys.md)
+>
+> Give each buyer a key and check it before your software runs.
+
+> [card] [Sell in an iOS app](https://docs.whop.com/elements/latest/payments/payment.md#swift)
+>
+> Build a payment form in SwiftUI with Whop Elements for Swift.
+
+### Saved cards
+
+> [card] [Save a card and charge it later](https://docs.whop.com/developer/guides/save-payment-methods.md)
+>
+> Save a card once, then charge it from your server.
+
+> [card] [Send card details directly](https://docs.whop.com/developer/guides/card-details.md)
+>
+> Charge card details your own PCI-compliant systems hold.
+
+## After the payment
 
 > [card] [Refunds and disputes](https://docs.whop.com/developer/guides/refunds-and-disputes.md)
 >
-> Handle refunds, disputes, and chargebacks.
+> Refund a payment and answer a dispute with evidence.
 
-> [card] [Manage fraud](https://docs.whop.com/developer/guides/manage-fraud.md)
+> [card] [Block risky payments](https://docs.whop.com/developer/guides/manage-fraud.md)
 >
-> Block, challenge, or allow checkouts with your own payment rules.
+> Block, challenge, or review checkouts with your own rules.
+
+## Test and launch
+
+> [card] [Common payment errors](https://docs.whop.com/developer/payments/common-payment-errors.md)
+>
+> Why a payment failed and what to do about it.
+
+> [card] [Go live with payments](https://docs.whop.com/developer/payments/go-live-with-payments.md)
+>
+> Move from the sandbox to production.
+
+## More guides
+
+* [Webhooks](https://docs.whop.com/developer/guides/webhooks.md)
+* [Sandbox and test cards](https://docs.whop.com/developer/guides/sandbox.md)
+* [Format tax IDs](https://docs.whop.com/developer/guides/tax-ids.md)
+* [Core concepts](https://docs.whop.com/developer/concepts.md): product, variant, checkout configuration, payment, and membership
+* [Payments API reference](https://docs.whop.com/api-reference/payments/payment)
 
 
 ## Related topics
 
-- [Accept Payments](https://docs.whop.com/developer/guides/accept-payments.md)
-- [Build the Tap to Pay Payment Screen](https://docs.whop.com/tap-to-pay/payment-screen.md)
-- [Take a Platform Fee](https://docs.whop.com/developer/platforms/fee-markups.md)
+- [Payments](https://docs.whop.com/elements/latest/payments/overview.md)
+- [Payments API](https://docs.whop.com/api-reference/payments/payment.md)
+- [Void Payment](https://docs.whop.com/api-reference/payments/void-payment.md)

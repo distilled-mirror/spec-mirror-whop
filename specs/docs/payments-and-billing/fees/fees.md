@@ -106,7 +106,9 @@ Give your customers the flexibility to split their purchases into monthly instal
 
 per successful transaction through financing partners\\
 
-20% for ClarityPay No Interest\
+20% for ClarityPay No Interest\\
+
+25% for ClarityPay Gold\
 \\
 
 **Klarna supported countries & transaction limits**

@@ -58,6 +58,22 @@ When upgrading, review every entry after your current pin through your target ve
 
 The TypeScript SDK releases listed below use the API version in that entry by default. Overriding `apiVersionDate` changes the response version, but not the SDK types.
 
+**2026-12-14**
+
+Chat message webhooks deliver the message
+
+`chat.message.created` webhooks pinned at or after this version deliver the [message](https://docs.whop.com/api-reference/messages/message) as their `data`, the same object `GET /messages/{id}` returns. Each new message sends one event to each subscribed webhook.
+
+Webhooks pinned earlier, and webhooks without a pin, keep the previous payload. They still get one event for each notification a message creates, so a reply that mentions someone sends several events.
+
+**2026-12-13-1**
+
+Shipment labels and checkout
+
+[Shipments](https://docs.whop.com/api-reference/shipments/shipment) return `tracking_number`, `tracking_url` and `carrier` under `label`. To create or update a shipment, pass `label.tracking_number` for an external label or `label.rate_id` for a Whop label.
+
+Accounts can list and retrieve shipments while their labels await payment. Render the payment element with `label.variant_id` and `label.seller_account_id`. Create the checkout session with `label.checkout_configuration_id` to pay for this shipment. Tracking becomes available after purchase.
+
 **2026-12-13**
 
 The checkout limit moved under payment controls

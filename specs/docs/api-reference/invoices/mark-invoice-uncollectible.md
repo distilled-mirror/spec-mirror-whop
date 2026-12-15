@@ -35,4 +35,4 @@ agent:
 
 - [Mark Uncollectible Invoice (Legacy API)](https://docs.whop.com/api-reference/legacy/invoices/mark-uncollectible-invoice.md)
 - [Invoices API](https://docs.whop.com/api-reference/invoices/invoice.md)
-- [Send an Invoice](https://docs.whop.com/developer/guides/invoices.md)
+- [Invoice Marked Uncollectible (Legacy API)](https://docs.whop.com/api-reference/legacy/invoices/invoice-marked-uncollectible.md)

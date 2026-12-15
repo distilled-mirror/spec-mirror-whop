@@ -37,5 +37,5 @@ Required permissions:
 ## Related topics
 
 - [Webhooks](https://docs.whop.com/developer/guides/webhooks.md)
-- [Update Webhook](https://docs.whop.com/api-reference/webhooks/update-webhook.md)
 - [Retrieve Webhook](https://docs.whop.com/api-reference/webhooks/retrieve-webhook.md)
+- [Update Webhook](https://docs.whop.com/api-reference/webhooks/update-webhook.md)

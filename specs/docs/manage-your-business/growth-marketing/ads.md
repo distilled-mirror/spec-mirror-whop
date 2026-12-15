@@ -23,22 +23,20 @@ agent:
 
 # Whop Ads
 
-> Run ads through Whop-owned ad accounts with first-party attribution from real buyer data
+> Create ad campaigns in your Whop dashboard, run them wherever they'll get results, and measure results with first-party attribution from real buyer data
 
-Whop Ads gives creators and businesses external advertising infrastructure. It includes Whop-owned ad accounts on major ad networks and Whop's first-party attribution pixel ([the Whop Pixel](#whop-attribution-pixel)). You run everything from one dashboard inside Whop. **No setup fees, no monthly fees, no minimum spend.**
+Whop Ads lets creators and businesses advertise across the internet from one dashboard inside Whop. You create a campaign, and Whop reviews it and runs it wherever it will get results across the internet, including ad networks. Whop's first-party attribution pixel ([the Whop Pixel](#whop-attribution-pixel)) measures the results. **No setup fees, no monthly fees, no minimum spend.**
 
-You bring the strategy and creative — Whop Ads is infrastructure, not a managed service. Your media buyer (or you) still runs the campaigns.
+You bring the strategy, creative, targeting, and budget. Whop Ads isn't a managed service.
 
-## How Whop Ads compares to running your own ad account
+## How it works
 
-| | Your own ad account | Whop Ads |
-| - | - | - |
-| **Account standing** | Standard | High-standing Whop accounts — priority bidding and lower cost per thousand impressions at scale |
-| **Ad rejections** | Common | Fewer thanks to higher account standing |
-| **Support** | Standard platform support | Whop account manager |
-| **Bulk uploads** | Limited | Launch dozens of ads in minutes |
-| **Daily spend** | Hard platform limits | No spend limit — scale from day one |
-| **Attribution** | Browser-based, degrading as cookies disappear | First-party attribution from real payment data (the Whop Pixel) |
+1. **You create a campaign** in the **Ads** tab: its objective, budget, targeting, and ads.
+2. **Whop reviews it.** Whop checks that your creative and copy meet its policy before your campaign runs.
+3. **Whop runs it** wherever it will get results across the internet, including ad networks.
+4. **You see results and pay for spend in Whop.** Spend and any ad rejections show in your dashboard, and the Whop Pixel attributes your conversions.
+
+You don't connect a social profile or an ad account of your own.
 
 ## Pricing
 
@@ -56,17 +54,21 @@ It's free to use Whop Ads. There are no platform, setup, or monthly fees when yo
 
 Open the **Ads** tab in your Whop business dashboard. There's no application or waitlist — every business can launch ads today.
 
-### 2. Connect your accounts
+### 2. Set up billing
 
-Connect your social accounts via OAuth. Whop automatically provisions a pixel for your business, seeded with your existing Whop sales data.
+Add a payment method in Ads settings. You need one to launch a campaign, but you can build drafts without it. If Whop asks you to sign the Whop Ads agreement, sign it before you launch.
 
-### 3. Import custom audiences (optional)
+### 3. Install the Whop Pixel (if you use your own site)
+
+Whop tracks purchases on a Whop checkout automatically. If your ads send people to a page outside whop.com, [install the Whop Pixel](https://docs.whop.com/developer/ads/pixel.md) there first.
+
+### 4. Import custom audiences (optional)
 
 Bring your custom audiences over from your existing ad account into your Whop ad account.
 
-### 4. Run the self-serve setup
+### 5. Create and launch your campaign
 
-Self-serve setup takes under 5 minutes, and you can launch your first campaign right away.
+Choose a campaign type, objective, budget, targeting, and ads, then launch. Your ads start delivering once Whop's review passes.
 
 > [!TIP]
 >
@@ -106,19 +108,15 @@ Fund campaigns the same day from your **pending Whop balance** instead of waitin
 
 The **Whop Card** draws from your Whop balance, so you can put the revenue you earn on Whop directly toward ad spend.
 
-You don't need a Whop Card to start — a regular credit card works on day one. Your account manager can walk you through getting set up with one whenever you're ready. [Learn more about Whop Cards](https://docs.whop.com/whop-finance/cards.md).
-
-## Spend limits
-
-There's no spend limit on Whop's ad accounts. You can scale from day one. Whop's account standing supports high daily spend without the hard platform caps of a standard account.
+You don't need a Whop Card to start — a regular credit card works on day one. [Learn more about Whop Cards](https://docs.whop.com/whop-finance/cards.md).
 
 ## Where your ads run
 
-Whop runs your campaigns on the ad networks it partners with.
+Whop runs your campaigns wherever they'll get results across the internet, including ad networks. If an ad gets rejected, the rejection shows on the ad as an issue so you know what to change.
 
 > [!NOTE]
 >
-> Manage campaigns inside the Whop dashboard, not in an ad network's own ads manager. The Whop Pixel and cross-platform features live in the Whop UI, which provides a consistent experience across every network. AI creative tools are coming soon.
+> Manage campaigns inside the Whop dashboard, not in an ad network's own ads manager. Reporting, the Whop Pixel, and billing live in the Whop UI, wherever your ads run.
 
 ## Who can advertise
 
@@ -134,7 +132,7 @@ Whop Ads supports legitimate ("white hat") businesses across most categories. Be
 
 ## Limits to know about
 
-* One ad account per Whop business
+* A daily budget is at least \$5
 * No credit lines — fund ad spend through a credit card, Whop Card, or pending Whop balance
 
 ## Next steps

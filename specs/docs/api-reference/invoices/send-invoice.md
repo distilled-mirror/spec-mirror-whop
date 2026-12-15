@@ -35,4 +35,4 @@ agent:
 
 - [Send an Invoice](https://docs.whop.com/developer/guides/invoices.md)
 - [Invoices API](https://docs.whop.com/api-reference/invoices/invoice.md)
-- [Cancel Scheduled Send](https://docs.whop.com/api-reference/invoices/cancel-scheduled-send.md)
+- [Invoice a Subscription](https://docs.whop.com/developer/invoices/invoice-a-subscription.md)

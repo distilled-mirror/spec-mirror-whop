@@ -399,6 +399,6 @@ The elements this group mounts. Each has its own page:
 
 ## Related topics
 
+- [Payments](https://docs.whop.com/developer/payments/overview.md)
 - [Payments API](https://docs.whop.com/api-reference/payments/payment.md)
 - [Void Payment](https://docs.whop.com/api-reference/payments/void-payment.md)
-- [Accept Payments](https://docs.whop.com/developer/guides/accept-payments.md)

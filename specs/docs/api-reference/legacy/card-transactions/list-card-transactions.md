@@ -42,4 +42,4 @@ Required permissions:
 
 - [Card Transaction (Legacy API)](https://docs.whop.com/api-reference/legacy/card-transactions/card-transaction.md)
 - [List Payments (Legacy API)](https://docs.whop.com/api-reference/legacy/payments/list-payments.md)
-- [List Card Transactions](https://docs.whop.com/api-reference/cards/list-card-transactions.md)
+- [List Webhooks (Legacy API)](https://docs.whop.com/api-reference/legacy/webhooks/list-webhooks.md)

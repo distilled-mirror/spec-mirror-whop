@@ -34,7 +34,7 @@ agent:
 ## App configuration
 
 * Info.plist has `NSBluetoothAlwaysUsageDescription` and `NSLocationWhenInUseUsageDescription`. The text of each key is clear to your sellers.
-* The app asks for When In Use location permission before the first charge.
+* The app asks for When In Use location permission before the first payment.
 * Your app uses a released version of `WhopTTP`. You did not add a different version of `WhopTTPCore`.
 * There is no API key in the app bundle, its configuration files, or its build settings.
 
@@ -57,12 +57,12 @@ agent:
 * After `readiness()` is `.active`, you call `prepare()` when the app starts. You also call it each time that the app comes back to the foreground.
 * On each device, an administrator accepts the Apple terms during `prepare()`, before the first sale.
 * Immediately after an administrator accepts the terms, you show the Apple guide with `TapToPay.presentContent()`. Sellers can also open it later, for example from your settings.
-* You disable the charge button while `isBusy` is `true`.
-* The seller can cancel while `phase` is `.waitingForCard`.
-* You show a clear message for each `TapToPayError` code. You record `code`, `underlyingCode`, and `paymentID`.
-* For `.outcomeUnknown`, you examine the payment before you let the seller charge again.
+* You take payments with `TapToPayCheckout` or `checkout(_:)`. Version 2.0 removes `charge`.
+* You disable the Tap to Pay button while `isBusy` is `true`.
+* For each `.failed` outcome, you record `code`, `underlyingCode`, and `paymentID`.
+* For `.outcomeUnknown`, you examine the payment before you let the seller try again.
 * You make custom amounts from strings or integers, not from `Double`.
-* You did a real charge on a production account with a real card. Then you refunded it.
+* You did a real payment on a production account with a real card. Then you refunded it.
 
 ## Next steps
 
@@ -79,4 +79,4 @@ agent:
 
 - [Request the Tap to Pay on iPhone Entitlement](https://docs.whop.com/tap-to-pay/entitlement.md)
 - [Onboard Accounts to Tap to Pay](https://docs.whop.com/tap-to-pay/onboarding.md)
-- [Tap to Pay SwiftUI Example](https://docs.whop.com/tap-to-pay/example-app.md)
+- [Start with Tap to Pay](https://docs.whop.com/tap-to-pay/getting-started.md)

@@ -101,9 +101,10 @@ Bring the decision-maker, the media buyer, and the website owner into onboarding
 
 In Ads settings:
 
-* **General:** check the reporting currency and time zone. Reporting currency only changes how numbers display, so confirm the billing currency too.
 * **Billing:** review the available primary and backup funding methods. The owner adds and authorizes funding.
-* **Facebook and Instagram:** connect the Facebook page and any required Instagram profile through the owner's connection link. Connecting a page doesn't import its old ad account or give access to Whop's Business Manager.
+* **Reporting:** check the reporting currency. It only changes how numbers display, so confirm the billing currency too. The time zone is in the business's general settings.
+
+The business doesn't connect a social profile or an ad account of its own. Whop reviews each campaign's creative and runs it wherever it will get results across the internet, including ad networks. The business manages and pays for it in the Whop dashboard.
 
 For an external funnel, add the business's pixel across the whole customer journey, including redirects, and fire the lead, booked-call, or purchase event where that action happens. Purchases on Whop checkout are tracked automatically; purchases elsewhere need their own integration. If you combine browser and server events, have the technical owner check identifiers and duplicate handling.
 

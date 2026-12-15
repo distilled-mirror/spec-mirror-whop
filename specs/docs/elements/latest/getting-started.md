@@ -600,4 +600,4 @@ The checkout elements:
 
 - [Fix Common Integration Errors](https://docs.whop.com/developer/troubleshooting.md)
 - [Let Sellers Manage Their Own Payouts](https://docs.whop.com/developer/platforms/render-payout-portal.md)
-- [Getting Started with Tap to Pay](https://docs.whop.com/tap-to-pay/getting-started.md)
+- [Onboard Sellers as Subaccounts](https://docs.whop.com/developer/platforms/enroll-subaccounts.md)

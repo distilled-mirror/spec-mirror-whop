@@ -95,6 +95,16 @@ App that is installed.
 >
 > App display name.
 
+**app\_script** `object | null` *required*
+
+The account's website apps this app's script is allowed to load on. `null` when the app adds no script.
+
+> [accordion] Properties
+>
+> **allowed\_app\_ids** `string[]` *required*
+>
+> The account's website apps the app's script is allowed to load on, prefixed `app_`. These are website apps, not the installed app. Empty when none.
+
 **created\_at** `string` *required*
 
 When the app was first installed on the account, as an ISO 8601 timestamp.
@@ -127,21 +137,6 @@ Whether the app now asks for permissions the account hasn't approved yet.
 When the installation last changed, such as a `metadata` update or the account
 changing the app's permissions, as an ISO 8601 timestamp.
 
-**website\_script** `object | null` *required*
-
-The websites of the account this app adds its script to. `null` when the app adds no script.
-
-> [accordion] Properties
->
-> **all\_websites** `boolean` *required*
->
-> Whether the app adds its script to every website of the account, including
-> ones made later.
->
-> **website\_ids** `string[]` *required*
->
-> When `all_websites` is `false`, the websites the app adds its script to, prefixed `app_`. Empty when it adds it to none.
-
 ```json AppInstallation theme={null}
 {
 	"id": "aag_T4k8M2p6W9r3Qx",
@@ -166,7 +161,7 @@ The websites of the account this app adds its script to. `null` when the app add
 		"quickbooks_realm_id": "9341452712"
 	},
 	"requesting_reauthorization": false,
-	"website_script": null,
+	"app_script": null,
 	"created_at": "2026-09-02T15:30:00.000Z",
 	"updated_at": "2026-10-16T21:00:04.000Z"
 }

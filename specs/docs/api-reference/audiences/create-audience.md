@@ -59,7 +59,7 @@ info:
   termsOfService: https://whop.com/tos-developer-api/
   title: Whop API
   version: 1.0.0
-  x-api-version-date: '2026-12-13'
+  x-api-version-date: '2026-12-14'
 servers:
   - description: Production Whop API
     url: https://api.whop.com/api/v1
@@ -562,15 +562,15 @@ tags:
     name: Memberships
     x-whop-summary: A customer's purchase of a variant, from checkout through cancellation.
   - description: >
-      A Shipment is one parcel with a carrier tracking number. It carries line
-      items from the payments of one order. It follows the package from label
-      creation to delivery, with the delivery status and a tracking URL for the
-      customer.
+      A Shipment is one parcel with an external tracking number or a Whop label.
+      It carries line items from the payments of one order. It follows the
+      package from label creation to delivery, with the delivery status and a
+      tracking URL for the customer.
 
 
       Use the Shipments API to list an account's shipments and retrieve one by
-      its ID or by a payment it carries. You can also ship line items with a
-      tracking number, and change a shipment's tracking number or contents.
+      its ID or by a payment it carries. You can also quote rates, buy a label
+      and change a shipment's tracking number or contents.
     name: Shipments
     x-whop-summary: Track the delivery of an order by its carrier tracking number.
   - description: >
@@ -1339,7 +1339,7 @@ components:
       name: Api-Version-Date
       required: false
       schema:
-        example: '2026-12-13'
+        example: '2026-12-14'
         type: string
     IdempotencyKey:
       description: >-

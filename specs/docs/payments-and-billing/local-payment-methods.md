@@ -74,13 +74,13 @@ ACH, SEPA Debit, iDEAL, Cash App, and PayPal support one-time payments and recur
 | Method | Countries | Currency | Minimum–maximum | Fee |
 | - | - | - | - | - |
 | **US Bank Transfer (ACH)** | US | USD | $0.50–$1M | 1.5% (capped at \$5) |
-| **US bank transfer** ¹ | US | USD | $5–$1M | 1% (capped at \$5) |
+| **US bank transfer** ¹ | US | USD | $5–$1M | 1% (capped at $5) + $0.30 |
 | **Bank wire** | US | USD | $1–$1M | 0.8% (capped at \$5) |
 | **International bank wire** | All countries except US | USD | $1–$1M | 0.8% (capped at \$5) |
-| **EU bank transfers** | All countries | EUR | €5–€1M | 1% (capped at €5) |
-| **UK bank transfer** | UK | GBP | £5–£1M | 1% (capped at £5) |
-| **Australian bank transfer** | AU | AUD | A$5–A$1M | 1% (capped at A\$5) |
-| **Canadian bank transfer** | CA | CAD | C$5–C$1M | 1% (capped at C\$5) |
+| **EU bank transfers** | All countries | EUR | €5–€1M | 1% (capped at €5) + \$0.30 |
+| **UK bank transfer** | UK | GBP | £5–£1M | 1% (capped at £5) + \$0.30 |
+| **Australian bank transfer** | AU | AUD | A$5–A$1M | 1% (capped at A$5) + $0.30 |
+| **Canadian bank transfer** | CA | CAD | C$5–C$1M | 1% (capped at C$5) + $0.30 |
 | **SEPA Debit** | EU | EUR | €0.50–€100k | 1% + \$0.30 |
 | **iDEAL** | EU | EUR | €0–€1M | 1.5% + \$0.80 |
 | **Bancontact** | EU | EUR | €0.50–€1M | 2.7% + \$0.30 |
@@ -91,7 +91,7 @@ ACH, SEPA Debit, iDEAL, Cash App, and PayPal support one-time payments and recur
 | **PSE** | CO | COP | COP 1,600–100M | 2.9% + \$0.30 |
 | **Bancolombia** | CO | COP | COP 100–100M | 2.9% + \$0.30 |
 | **Bre-B** | CO | COP | COP 100–100M | 2.9% + \$0.30 |
-| **Webpay** ¹ | CL | CLP | CLP 1–100M | 4.9% + \$0.30 |
+| **Webpay** | CL | CLP | CLP 1–100M | 4.9% + \$0.30 |
 | **Nigerian bank transfer** | NG | NGN | ₦51–₦100M | 3.9% + \$0.30 |
 
 ### Wallets and apps
@@ -148,8 +148,8 @@ Buy now, pay later methods have no fixed fee unless one is listed. See [Financin
 | **Sezzle** ¹ | Global | USD | Up to \$2.5k | 15% |
 | **Sunbit** ¹ | US | USD | $60–$20k | 15% |
 | **Flex Pay** ¹ | US | USD | $50–$10k | 15% |
-| **ClarityPay** ¹ | US, PR | USD | $500–$30k | 15% (20% for no-interest plans) |
-| **Splitit** ¹ | US, UK, AU, CA, CH, HK, NO, EU | USD, GBP | Varies by country | 15% + \$0.30 |
+| **ClarityPay** ¹ | US, PR | USD | $500–$30k | 15% (20% for no-interest plans, 25% for ClarityPay Gold) |
+| **Splitit** ¹ | US, UK, AU, CA, CH, HK, NO, EU | USD, GBP | Varies by country | 15% |
 | **SeQura** ¹ | ES | EUR | €50–€5k | 3% |
 | **Oney (Pay in 3, Pay in 4)** ¹ | FR | EUR | €100–€3k | 15% + \$0.30 |
 | **Tabby** ¹ | AE | AED | AED 2–20k | 15% |
@@ -184,7 +184,7 @@ Whop accepts one-time payments via EU bank transfers.
 * **Country:** All countries
 * **Currency:** EUR
 * **Minimum–maximum amount:** €5 – €1M
-* **Fees:** 1% (capped at €5)
+* **Fees:** 1% (capped at €5) + \$0.30
 * **Payment support:** One-time payments only
 * **Settlement:** The transfer usually arrives in 1 business day, followed by the standard payout time for your country (e.g. 3 business days in many EU countries).
 * **Refunds:** Yes. Refunds require customer bank details. You can request them within a limited window (e.g. up to 180 days). They usually reach the customer in 5–10 business days.

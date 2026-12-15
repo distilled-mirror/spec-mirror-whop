@@ -773,6 +773,6 @@ Available options: `estimated`, `final`
 
 ## Related topics
 
-- [Send an Invoice](https://docs.whop.com/developer/guides/invoices.md)
 - [Legacy Invoice](https://docs.whop.com/api-reference/legacy/invoices/legacy-invoice.md)
-- [Migrate from Legacy Invoices](https://docs.whop.com/developer/guides/migrate-from-legacy-invoices.md)
+- [Send an Invoice](https://docs.whop.com/developer/guides/invoices.md)
+- [Invoice a Subscription](https://docs.whop.com/developer/invoices/invoice-a-subscription.md)

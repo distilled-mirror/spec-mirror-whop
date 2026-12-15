@@ -238,5 +238,5 @@ If you need to update or change your pricing and settings, you can edit your che
 ## Related topics
 
 - [Create Checkout Links for Your Products](https://docs.whop.com/payments/create-checkout-link.md)
+- [Tap to Pay on iPhone](https://docs.whop.com/payments-and-billing/tap-to-pay.md)
 - [Access Higher Checkout Links](https://docs.whop.com/manage-your-business/payment-processing/access-higher-checkout-links.md)
-- [Set Up a Product to Accept Payments](https://docs.whop.com/payments/create-a-product.md)

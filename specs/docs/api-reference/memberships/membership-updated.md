@@ -40,4 +40,4 @@ Required permissions:
 
 - [Membership Updated (Legacy API)](https://docs.whop.com/api-reference/legacy/memberships/membership-updated.md)
 - [Pause, Cancel, or Change a Subscription](https://docs.whop.com/developer/guides/memberships.md)
-- [Retrieve Webhook](https://docs.whop.com/api-reference/webhooks/retrieve-webhook.md)
+- [Update Webhook (Legacy API)](https://docs.whop.com/api-reference/legacy/webhooks/update-webhook.md)

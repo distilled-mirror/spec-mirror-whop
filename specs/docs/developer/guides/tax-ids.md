@@ -261,6 +261,6 @@ These match the examples shown in the Whop dashboard, which uses `eu_vat` for Po
 
 ## Related topics
 
+- [Payments](https://docs.whop.com/developer/payments/overview.md)
 - [Variants API](https://docs.whop.com/api-reference/variants/variant.md)
 - [Versioning](https://docs.whop.com/developer/api/versioning.md)
-- [TaxIdElement](https://docs.whop.com/elements/latest/payments/taxId.md)

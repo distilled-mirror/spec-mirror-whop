@@ -128,5 +128,5 @@ The Resolution Center category shows you:
 ## Related topics
 
 - [Tracking Integrations](https://docs.whop.com/manage-your-business/growth-marketing/tracking-integrations.md)
-- [Whop Ads](https://docs.whop.com/manage-your-business/growth-marketing/ads.md)
 - [Create a Checkout Link to Accept Payments](https://docs.whop.com/manage-your-business/payment-processing/create-checkout-link.md)
+- [Team Management](https://docs.whop.com/manage-your-business/team-management/manage-team-roles.md)

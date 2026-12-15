@@ -79,4 +79,4 @@ When the payment processor declines a payment, you will receive one of these spe
 
 - [Handle Payment Declines and Failed Renewals](https://docs.whop.com/payments/payment-declines.md)
 - [Card Declines & Risk Rules](https://docs.whop.com/whop-finance/card-declines-and-risk-rules.md)
-- [Tap to Pay on iPhone](https://docs.whop.com/payments-and-billing/tap-to-pay.md)
+- [Failed Subscription Payments](https://docs.whop.com/payments-and-billing/payment-issues/troubleshoot-failed-payments.md)

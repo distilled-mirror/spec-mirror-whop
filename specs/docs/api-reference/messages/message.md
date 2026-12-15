@@ -446,6 +446,11 @@ The message outside chat that this message was sent or received as. `object` say
 >
 > The email's ID, prefixed `emsg_`.
 >
+> **clicked\_at** `string | null` *required*
+>
+> When the recipient first clicked a link in the email, as an ISO 8601
+> timestamp. `null` when no click was reported.
+>
 > **from\_address** `string | null` *required*
 >
 > The address the email was sent from.
@@ -453,6 +458,11 @@ The message outside chat that this message was sent or received as. `object` say
 > **object** `string` *required*
 >
 > Always `email_message`.
+>
+> **opened\_at** `string | null` *required*
+>
+> When the recipient first opened the email, as an ISO 8601 timestamp. `null`
+> when no open was reported.
 >
 > **status** `string` *required*
 >

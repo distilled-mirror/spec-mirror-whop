@@ -64,4 +64,4 @@ To start accepting payments through Whop, make sure you've completed the rest of
 
 - [Create a Waitlist](https://docs.whop.com/manage-your-business/products/create-waitlist.md)
 - [Educational Programs](https://docs.whop.com/supported-business-models/educational-programs.md)
-- [Paid Groups](https://docs.whop.com/supported-business-models/paid-groups.md)
+- [Create and Send Invoices on Whop](https://docs.whop.com/manage-your-business/manage-payments/send-invoice.md)

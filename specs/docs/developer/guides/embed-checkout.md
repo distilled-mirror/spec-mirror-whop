@@ -23,7 +23,7 @@ agent:
 
 # Add Checkout to Your Site
 
-> Drop Whop's whole checkout into your page with the Checkout element, straight from the browser, and fulfill from a webhook
+> Embed Whop's checkout on your own page.
 
 Drop Whop's whole checkout into your own page with the Checkout element. It runs entirely in the browser. Your server only listens for the webhook that says the buyer paid.
 
@@ -381,3 +381,10 @@ def fulfill_order(payment):
 * [Build a checkout with payment elements](https://docs.whop.com/developer/guides/payment-elements.md): design the form yourself and confirm the payment from your server.
 * [Webhooks](https://docs.whop.com/developer/guides/webhooks.md): create the endpoint, store the signing secret, and handle retries.
 * [Test in the sandbox](https://docs.whop.com/developer/guides/sandbox.md): run a test charge with cards that succeed, fail, and require action.
+
+
+## Related topics
+
+- [Sell Multiple Items in One Checkout](https://docs.whop.com/developer/payments/sell-multiple-items.md)
+- [Payments](https://docs.whop.com/developer/payments/overview.md)
+- [Take Your First Payment](https://docs.whop.com/developer/guides/accept-payments.md)

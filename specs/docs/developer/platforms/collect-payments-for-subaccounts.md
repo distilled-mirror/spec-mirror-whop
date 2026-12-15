@@ -320,5 +320,5 @@ Use transfers when your backend controls payout timing and amount. Use direct ch
 ## Related topics
 
 - [Onboard Sellers as Subaccounts](https://docs.whop.com/developer/platforms/enroll-subaccounts.md)
-- [Payments](https://docs.whop.com/elements/latest/payments/overview.md)
+- [Payments](https://docs.whop.com/developer/payments/overview.md)
 - [Create Payment Quote](https://docs.whop.com/api-reference/payment-quotes/create-payment-quote.md)

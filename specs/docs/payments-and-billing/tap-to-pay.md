@@ -23,136 +23,196 @@ agent:
 
 # Tap to Pay on iPhone
 
-> Accept in-person contactless payments right on your iPhone with the Whop app. No card reader or extra hardware required.
+> Accept in-person contactless payments on your iPhone with the Whop app. No card reader or other hardware is necessary.
 
-Tap to Pay on iPhone lets you accept in-person payments directly on your iPhone using the Whop iOS app. Customers hold a contactless card or their phone over your iPhone and the payment clears in seconds. There's no card reader, no dock, and no extra hardware to buy.
+Use Tap to Pay on iPhone to accept in-person payments on your iPhone with the Whop iOS app. The customer holds a contactless card or a phone near your iPhone. The payment is complete in a few seconds. A card reader, a dock, or other hardware is not necessary.
 
-> [card] No hardware required
+> [card] No other hardware
 >
-> Your iPhone is the card reader. Nothing else to buy or carry.
+> Your iPhone is the card reader. Other hardware is not necessary.
 
 > [card] One balance
 >
-> In-person sales land in the same Whop balance as your online sales.
+> Whop adds in-person sales to the same Whop balance as your online sales.
 
 > [card] Contactless
 >
-> Accept contactless cards, Apple Pay, and other mobile wallets.
+> Accept contactless cards, Apple Pay, Google Pay, and other mobile wallets.
 
 > [!NOTE]
 >
-> You'll need an **iPhone XS or later** running **iOS 18 or later**, plus the
-> latest [Whop iOS app](https://apps.apple.com/app/apple-store/id1600181492?pt=123864738\&ct=docs_tap_to_pay\&mt=8).
-> Your business address must be in a [supported country](#where-its-available).
-> You also need an internet connection. Tap to Pay isn't available offline.
+> You must have:
+>
+> * An **iPhone XS or a later model** with **iOS 18 or later**.
+> * The latest [Whop iOS app](https://apps.apple.com/app/apple-store/id1600181492?pt=123864738\&ct=docs_tap_to_pay\&mt=8).
+> * A business address in a [supported country](#where-its-available).
+> * An internet connection. Tap to Pay does not operate offline.
 
-## Where it's available
+## Supported countries
 
-Availability follows the country on your **business address**, which you set under **Settings** → **Tax** on Whop. Tap to Pay on iPhone currently works for businesses based in:
+Whop uses the country of your **business address**. For most businesses, this is the country of the business verification. Whop does not use the location of your iPhone. To see or change your business address, open **Settings** → **Tax** on Whop. If Whop does not have a complete business address for you, the Whop app asks for it when you tap **Tap to Pay**.
 
 | Country | In-person currency |
 | - | - |
-| Australia | <abbr title="Australian dollars">AUD</abbr> |
-| Canada | <abbr title="Canadian dollars">CAD</abbr> |
-| Poland | <abbr title="Polish złoty">PLN</abbr> |
-| United Kingdom | <abbr title="British pounds">GBP</abbr> |
-| United States | <abbr title="United States dollars">USD</abbr> |
+| Australia | Australian dollar (AUD) |
+| Austria | Euro (EUR) |
+| Belgium | Euro (EUR) |
+| Bulgaria | Euro (EUR) |
+| Canada | Canadian dollar (CAD) |
+| Croatia | Euro (EUR) |
+| Cyprus | Euro (EUR) |
+| Czechia | Czech koruna (CZK) |
+| Denmark | Danish krone (DKK) |
+| Estonia | Euro (EUR) |
+| Finland | Euro (EUR) |
+| France | Euro (EUR) |
+| Germany | Euro (EUR) |
+| Hungary | Hungarian forint (HUF) |
+| Ireland | Euro (EUR) |
+| Italy | Euro (EUR) |
+| Latvia | Euro (EUR) |
+| Lithuania | Euro (EUR) |
+| Luxembourg | Euro (EUR) |
+| Malta | Euro (EUR) |
+| Netherlands | Euro (EUR) |
+| Norway | Norwegian krone (NOK) |
+| Poland | Polish złoty (PLN) |
+| Portugal | Euro (EUR) |
+| Romania | Romanian leu (RON) |
+| Slovakia | Euro (EUR) |
+| Slovenia | Euro (EUR) |
+| Spain | Euro (EUR) |
+| Sweden | Swedish krona (SEK) |
+| United Kingdom | British pound (GBP) |
+| United States | United States dollar (USD) |
 
-An in-person sale settles in your business's own country, so Whop needs a payments entity there. Poland is the only European Union country available today.
+Each in-person sale must be in the currency of your country. Whop does not accept an in-person sale in a different currency.
 
 > [!WARNING]
 >
-> In every other country, Whop declines an in-person charge — even where Apple
-> offers Tap to Pay. Share the checkout link or let the customer scan the QR code instead.
+> Use the checkout link or the QR code if your business address is not in a
+> supported country. Whop does not accept in-person payments for businesses in
+> other countries. The customer can pay online with the link or the QR code.
+
+## Before the first payment
+
+Most accounts can accept payments immediately. Some accounts must do one more step first:
+
+* **Setup screen:** If the setup of your account is not complete, the Whop app shows a setup screen when you tap **Tap to Pay**. Tap **Set up Tap to Pay**. You do the setup in the app. It is not necessary to go to a different website.
+* **Card payments:** In some countries, for example Germany and France, the business verification must be in the same country as your business address. Whop must also make card payments available on your account. Until this is complete, the app shows the setup screen again when you tap **Tap to Pay**. Try again later.
+* **Apple terms:** At your first payment, Apple can ask you to accept the Tap to Pay on iPhone terms. Sign in to an Apple Account on the iPhone before the first payment.
+
+## If you cannot accept a payment
+
+Tap **Tap to Pay** to see the reason:
+
+* If identity verification or a different action on your account stops card payments, the app shows that action and a button for it.
+* If there is no action to do, the app shows the message "Tap to Pay isn't available for this payment account yet."
+
+Then make sure that:
+
+* Your business address is in a [supported country](#where-its-available).
+* Your payout setup and identity verification on Whop are complete.
+* Your account can accept card payments and is not suspended.
 
 ## How it works
 
-**1. Create a product**
+**1. Enter the amount**
 
-In the Whop app, add a product for whatever you're selling in person. A
-single general product works well for a shop or stall.
+In the Whop app, open your business home and tap **Request**. Enter
+the amount. You can also select a product. Then continue to the next screen.
 
-**2. Create a checkout link**
+**2. Open Tap to Pay**
 
-When it's time for a customer to pay, create a checkout link for the
-product from your iPhone. A **Tap to pay** button appears below the QR code
-on the checkout screen.
+The app shows a QR code for the payment. Tap **Tap to Pay** below the QR code.
 
-![Whop iOS checkout screen showing a product QR code with Copy link, Share link, and Tap to pay buttons](https://mintcdn.com/whop/SLzd5Nz08GLJ309O/images/tap-to-pay-checkout.png?fit=max\&auto=format\&n=SLzd5Nz08GLJ309O\&q=85\&s=93a79786375614a21e45e88152380d15)
+![The Whop iOS checkout screen with a product QR code and the Copy link, Share link, and Tap to pay buttons](https://mintcdn.com/whop/SLzd5Nz08GLJ309O/images/tap-to-pay-checkout.png?fit=max\&auto=format\&n=SLzd5Nz08GLJ309O\&q=85\&s=93a79786375614a21e45e88152380d15)
 
-**3. Tap the button and take the payment**
+**3. Accept the payment**
 
-Tap **Tap to pay**, then have the customer hold their contactless card,
-iPhone, or Apple Watch to the top of your iPhone. The payment clears in
-seconds.
+Tell the customer to hold a contactless card, an iPhone, or an Apple Watch
+near the top of your iPhone. The payment is complete in a few seconds.
 
 **4. Send a receipt (optional)**
 
-The customer can add their email at checkout to receive a receipt. The sale
-shows up alongside your other payments in the Whop dashboard.
+After the payment, type the email address of the customer. Then tap
+**Send receipt**. If Whop finds a Whop customer with that card, Whop
+adds the sale to the account of that customer. The Whop dashboard shows the
+sale with your other payments.
 
 > [!TIP]
 >
-> To let customers pay themselves, share the checkout link or let them
-> scan the QR code instead of tapping. Both flows settle to the same balance.
-> Turn on **Point of Sale** in **Settings** → **Tap to Pay**
-> to charge from your product list or a custom amount.
-> You can also **Ask for a tip** before the customer presents their card.
+> Customers can also pay on their own devices. Send the checkout link to the
+> customer, or show the QR code to the customer. Whop adds the two payment types
+> to the same balance.
 
-## Charge from a link
+## Point of Sale and tips
 
-A Tap to Pay link opens the Whop app straight on the Tap to Pay screen for one checkout link. Send it to your team so anyone who takes payments for your business can charge it from their own iPhone.
+When the setup of Tap to Pay is complete, open **Settings** → **Tap to Pay** in the Whop app.
 
-To get the link, open the checkout link in the Whop app, tap the menu in the top right corner, and choose **Copy Tap to Pay link** or **Share Tap to Pay link**. It's the checkout link with `?ttp=1` added:
+* Set **Point of Sale** to on. Then you can accept payments from your product list or for a custom amount. The app shows a **Point of Sale** button on your business home.
+* Set **Ask for a tip** to on. Then the customer can add a tip before they hold their card near your iPhone.
+
+## Accept a payment from a link
+
+A Tap to Pay link opens the Whop app on the Tap to Pay screen for one checkout link. Send the link to your team. Each team member who accepts payments for your business can then use the link on their iPhone. To get the link, do these steps:
+
+1. Open the checkout link in the Whop app.
+2. Tap the menu in the top-right corner.
+3. Select **Copy Tap to Pay link** or **Share Tap to Pay link**.
+
+The link is the checkout link with `?ttp=1` at the end:
 
 ```text theme={null}
 https://whop.com/checkout/plan_XXXXXXXXXXXXXX?ttp=1
 ```
 
-* **On an iPhone with the Whop app**, signed in as a team member who can take payments for the business, the link opens Tap to Pay for that checkout link.
-* **Everywhere else**, it opens the normal checkout page, where the customer can pay online.
+* **On an iPhone with the Whop app**, the link opens Tap to Pay for that checkout link. Sign in to the app as a team member who can accept payments for the business.
+* **On all other devices**, the link opens the checkout page. The customer can pay online on that page.
 
 ### Add metadata to a sale
 
-An integration can tag an in-person sale by adding `metadata[key]=value` parameters to the link:
+An integration can add data to an in-person sale. Add `metadata[key]=value` parameters to the link:
 
 ```text theme={null}
 https://whop.com/checkout/plan_XXXXXXXXXXXXXX?ttp=1&metadata[order_id]=1234&metadata[table]=7
 ```
 
-A payment taken with Tap to Pay from that link carries those values in its `metadata`, on the payment in the API and in payment webhooks.
+A Tap to Pay payment from that link keeps these values in its `metadata`. You can see the values on the payment in the API and in payment webhooks.
 
-* You can add up to 50 keys. A key can be up to 100 characters and a value up to 500.
-* If Whop rejects the metadata, the sale fails with the reason and the customer isn't charged.
-* Only Tap to Pay sales carry the metadata. A customer who pays the same link in a browser creates a payment without it.
-* Anyone who has the link can change the values, so don't put anything in them that you need to trust.
+* You can add a maximum of 50 keys. A key can have a maximum of 100 characters. A value can have a maximum of 500 characters.
+* If Whop does not accept the metadata, the sale fails and the app shows the reason. Whop does not take money from the customer.
+* Only Tap to Pay sales keep the metadata. If a customer uses the same link in a browser, the payment does not have the metadata.
+* Do not put data that must be correct in the values. All persons who have the link can change the values.
 
 ## What you can accept
 
-* Accept **contactless cards** (Visa, Mastercard, American Express, Discover)
-* **Apple Pay** and other mobile wallets
-* **Apple Watch** and phone-based contactless payments
+* **Debit cards and credit cards** that are contactless, from the large card networks, for example Visa and Mastercard
+* **Apple Pay**, **Google Pay**, and other mobile wallets
+* **Apple Watch** and other contactless devices
 
 > [!WARNING]
 >
-> Tap to Pay supports **one-time payments only**. It can't start subscriptions or
-> recurring plans.
+> Use Tap to Pay only for one-time payments. Tap to Pay cannot start
+> subscriptions or other plans that take money from the customer more than one time.
+> Make sure that the price is more than zero and that card payments are on for
+> the checkout link.
 
 ## Fees and payouts
 
-Tap to Pay sales settle to your Whop balance just like online payments. Whop
-pays them out through your normal payout method and schedule. For per-transaction
-pricing, see the [Fees](https://docs.whop.com/payments-and-billing/fees/fees.md) page.
+Whop adds Tap to Pay sales to your Whop balance, the same as online payments.
+Whop sends this money to you with your payout method and on your payout schedule. For
+the fee of each payment, refer to the [Fees](https://docs.whop.com/payments-and-billing/fees/fees.md) page.
 
 ## Related resources
 
 > [card] [Create a checkout link](https://docs.whop.com/manage-your-business/payment-processing/create-checkout-link.md)
 >
-> Set up the checkout link customers pay through in person.
+> Make a checkout link for in-person payments.
 
 > [card] [Brick and mortar](https://docs.whop.com/supported-business-models/brick-and-mortar.md)
 >
-> A full walkthrough for running in-store sales on Whop.
+> A full procedure for in-store sales on Whop.
 
 
 ## Related topics

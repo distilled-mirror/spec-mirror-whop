@@ -713,6 +713,6 @@ puts "Payment: #{payment.id} #{payment.status}"
 
 ## Related topics
 
+- [Payments](https://docs.whop.com/developer/payments/overview.md)
+- [Sell a Subscription](https://docs.whop.com/developer/payments/sell-a-subscription.md)
 - [Sandbox and Production](https://docs.whop.com/developer/guides/sandbox.md)
-- [Add Funds to Your Balance](https://docs.whop.com/developer/platforms/add-funds-to-your-balance.md)
-- [Save CPA Projections](https://docs.whop.com/api-reference/partners/save-cpa-projections.md)

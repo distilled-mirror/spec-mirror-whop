@@ -33,10 +33,10 @@ Start with [`GET /stats`](https://docs.whop.com/api-reference/stats/list-metrics
 
 ## Track daily sales
 
-For daily gross merchandise value in US dollars, use `gmv_usd`. To read August 1 through 7, set `to` to August 8. This route stops before `to`.
+For daily gross merchandise value in US dollars, use `gmv`. To read August 1 through 7, set `to` to August 8. This route stops before `to`.
 
 ```bash theme={null}
-curl --get "https://api.whop.com/api/v1/stats/gmv_usd/time_series" \
+curl --get "https://api.whop.com/api/v1/stats/gmv/time_series" \
   -H "Authorization: Bearer $WHOP_API_KEY" \
   -H "Api-Version-Date: 2026-12-08-4" \
   --data-urlencode "account_id=YOUR_ACCOUNT_ID" \
@@ -45,7 +45,7 @@ curl --get "https://api.whop.com/api/v1/stats/gmv_usd/time_series" \
   --data-urlencode "interval=day"
 ```
 
-Read `data.periods[0].rows`. Each row gives the start of the day in `interval_start` and the dollar amount in `gmv_usd.amount`.
+Read `data.periods[0].rows`. Each row gives the start of the day in `interval_start` and the dollar amount in `gmv.amount`.
 
 ## Count checkout views
 
@@ -69,6 +69,6 @@ Read the entry named `count` in `data.totals` for the whole week. For daily coun
 
 ## Related topics
 
+- [Create Promo Codes](https://docs.whop.com/developer/payments/create-promo-codes.md)
 - [Install the Whop Pixel](https://docs.whop.com/developer/ads/pixel.md)
 - [Track Visitors](https://docs.whop.com/developer/websites/tracking.md)
-- [Stats API Reference](https://docs.whop.com/api-reference/stats/stats.md)

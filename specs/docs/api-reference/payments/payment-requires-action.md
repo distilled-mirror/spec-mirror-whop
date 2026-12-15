@@ -47,5 +47,5 @@ Required permissions:
 ## Related topics
 
 - [Payment Requires Action (Legacy API)](https://docs.whop.com/api-reference/legacy/payments/payment-requires-action.md)
-- [Webhooks](https://docs.whop.com/developer/guides/webhooks.md)
-- [Setup intent requires action](https://docs.whop.com/api-reference/setup-intents/setup-intent-requires-action.md)
+- [Common Payment Errors](https://docs.whop.com/developer/payments/common-payment-errors.md)
+- [Go Live with Payments](https://docs.whop.com/developer/payments/go-live-with-payments.md)

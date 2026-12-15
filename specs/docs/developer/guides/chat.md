@@ -507,6 +507,6 @@ Add these from the [Permissions guide](https://docs.whop.com/developer/guides/pe
 
 ## Related topics
 
-- [Open a Wallet Sheet from Your Own Button](https://docs.whop.com/developer/guides/payment-request.md)
+- [Build a Custom Wallet Button](https://docs.whop.com/developer/guides/payment-request.md)
 - [Send Server-Side Events](https://docs.whop.com/developer/ads/events-api.md)
 - [Send Message](https://docs.whop.com/api-reference/messages/send-message.md)

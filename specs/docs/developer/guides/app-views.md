@@ -238,4 +238,4 @@ Configure your views in the Hosting section of your app dashboard to get started
 
 - [List Your App on the App Store](https://docs.whop.com/developer/apps/listing-requirements.md)
 - [Build Whop Apps](https://docs.whop.com/developer/apps/overview.md)
-- [Xero](https://docs.whop.com/third-party-integrations/xero.md)
+- [Take Your First Payment](https://docs.whop.com/developer/guides/accept-payments.md)

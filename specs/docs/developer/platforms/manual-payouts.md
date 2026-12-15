@@ -447,5 +447,5 @@ When `platform_covers_fees` is `true`, the subaccount receives the full payout a
 ## Related topics
 
 - [Pay Out Cashback](https://docs.whop.com/api-reference/cashback-rules/pay-out-cashback.md)
-- [Cashback Rules API](https://docs.whop.com/api-reference/cashback-rules/cashback-rule.md)
 - [How Marketplaces Work on Whop](https://docs.whop.com/developer/marketplaces/overview.md)
+- [Collect Payments for Sellers](https://docs.whop.com/developer/platforms/collect-payments-for-subaccounts.md)

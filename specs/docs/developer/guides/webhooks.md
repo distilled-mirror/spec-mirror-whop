@@ -252,10 +252,9 @@ the `webhook-signature` header is `v1,046B11XXOpx7zrQSTM+XYW8FwYZ+NqHCuvMDAF5Wr/
 
 ## Events and versions
 
-Two version fields control the data that your endpoint receives:
+Whop sends webhooks in the `v1` format. If you used the v2 or v5 format, [create a v1 endpoint](https://docs.whop.com/developer/api/migrate-from-previous-versions.md#webhooks-in-the-v2-format).
 
-* **`api_version`** — the envelope format. Use `v1`. This page describes only `v1`. The legacy formats `v2` and `v5` exist for old integrations and don't use Standard Webhooks signatures. Don't use them for new integrations. They stop receiving events at the end of December 6, 2026, Pacific time.
-* **`api_version_date`** — the dated API version that sets the shape of `data` and of the envelope itself (for example, pins from `2026-08-14` carry `account_id` where older pins carry `company_id`). It operates the same as the `Api-Version-Date` header on REST reads. Set it when you create a webhook with the API. Then the payload shape stays stable when the API changes. Webhooks without a pin keep their initial payload and envelope shape. Exception: resources that exist only on the current API (cards, variants, transfers, swaps, deposits, exports) always receive the latest `data` shape — the envelope still follows the pin.
+Set `api_version_date` when you create a webhook to pin the shape of the event envelope and its `data`. The date works like the `Api-Version-Date` header on REST reads. For example, pins from `2026-08-14` use `account_id` where older pins use `company_id`. Webhooks without a pin keep their initial payload and envelope shape. Exception: resources that exist only on the current API (cards, variants, transfers, swaps, deposits, exports) always receive the latest `data` shape — the envelope still follows the pin.
 
 Event names have the format `resource.action`. Each event in the table links to a reference page with the payload schema:
 
@@ -283,7 +282,7 @@ Event names have the format `resource.action`. Each event in the table links to 
 | Ledgers | [`financial_activity.funds_available`](https://docs.whop.com/api-reference/ledgers/financial-activity-funds-available) |
 | Members | [`member.created`](https://docs.whop.com/api-reference/members/member-created), [`member.updated`](https://docs.whop.com/api-reference/members/member-updated) |
 | Memberships | [`membership.activated`](https://docs.whop.com/api-reference/memberships/membership-activated), [`membership.trial_ending_soon`](https://docs.whop.com/api-reference/memberships/membership-trial-ending-soon), [`membership.updated`](https://docs.whop.com/api-reference/memberships/membership-updated) |
-| Messages | [`chat.message.created`](https://docs.whop.com/api-reference/legacy/messages/chat-message-created) |
+| Messages | [`chat.message.created`](https://docs.whop.com/api-reference/messages/chat-message-created) |
 | Payments | [`payment.authorized`](https://docs.whop.com/api-reference/payments/payment-authorized), [`payment.canceled`](https://docs.whop.com/api-reference/payments/payment-canceled), [`payment.created`](https://docs.whop.com/api-reference/payments/payment-created), [`payment.failed`](https://docs.whop.com/api-reference/payments/payment-failed), [`payment.pending`](https://docs.whop.com/api-reference/payments/payment-pending), [`payment.requires_action`](https://docs.whop.com/api-reference/payments/payment-requires-action), [`payment.succeeded`](https://docs.whop.com/api-reference/payments/payment-succeeded), [`shipping_address.changed`](https://docs.whop.com/api-reference/payments/shipping-address-changed) |
 | Payout accounts | [`payout_account.status_updated`](https://docs.whop.com/api-reference/legacy/payout-accounts/payout-account-status-updated) |
 | Payout methods | [`payout_method.created`](https://docs.whop.com/api-reference/payouts/payout-method-created) |

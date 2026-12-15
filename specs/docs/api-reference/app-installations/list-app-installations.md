@@ -35,4 +35,4 @@ agent:
 
 - [App Installations API](https://docs.whop.com/api-reference/app-installations/app-installation.md)
 - [List Apps](https://docs.whop.com/api-reference/apps/list-apps.md)
-- [Update App Installation](https://docs.whop.com/api-reference/app-installations/update-app-installation.md)
+- [Retrieve App Installation](https://docs.whop.com/api-reference/app-installations/retrieve-app-installation.md)

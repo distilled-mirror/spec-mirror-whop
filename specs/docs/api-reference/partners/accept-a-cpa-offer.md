@@ -34,5 +34,5 @@ agent:
 ## Related topics
 
 - [Partners API](https://docs.whop.com/api-reference/partners/partner.md)
-- [Accept Tap to Pay Payments](https://docs.whop.com/tap-to-pay/accept-payments.md)
 - [Save CPA Projections](https://docs.whop.com/api-reference/partners/save-cpa-projections.md)
+- [Accept Tap to Pay Payments](https://docs.whop.com/tap-to-pay/accept-payments.md)

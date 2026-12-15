@@ -55,7 +55,7 @@ Call `readiness()`. If the sandbox account is `.needsOnboarding`, [activate Tap 
 
 > [tab] iOS Simulator
 >
-> The Simulator does not have NFC. Thus, the SDK connects a simulated reader. A charge runs from start to end without a card. Use the Simulator to make and do tests of your screens, your token endpoint, and your error procedures.
+> The Simulator does not have NFC. Thus, the SDK connects a simulated reader. A sale runs from start to end without a card. Use the Simulator to do tests of your screens, your token endpoint, and your error procedures.
 >
 > Use the Simulator only with `.sandbox`. Production does not accept simulated payments.
 
@@ -67,7 +67,7 @@ Call `readiness()`. If the sandbox account is `.needsOnboarding`, [activate Tap 
 
 ## Use the example app
 
-The [SDK repository](https://github.com/whopio/ttp-swift) contains `TTPExample`. This app has one screen, and it charges a variant. It does not have a server. On the first start, it asks for an API key, an account ID, and a variant ID. It keeps these values in the Keychain. Then it gives the key directly to the token provider. Use Settings in its toolbar to change between sandbox and production.
+The [SDK repository](https://github.com/whopio/ttp-swift) contains `TTPExample`. This app has one screen. It sells a variant with `checkout(_:)`. It does not have a server. On the first start, it asks for an API key, an account ID, and a variant ID. It keeps these values in the Keychain. Then it gives the key directly to the token provider. Use Settings in its toolbar to change between sandbox and production.
 
 > [!WARNING]
 >
@@ -75,12 +75,12 @@ The [SDK repository](https://github.com/whopio/ttp-swift) contains `TTPExample`.
 
 ## Items to test
 
-* A charge for a variant, and a charge for a custom amount.
-* A charge with an email. Also, `attachBuyer` after a charge without an email.
-* A cancel while `phase` is `.waitingForCard`.
-* A second charge while a charge runs. Make sure that you disable your button. Also make sure that `charge` throws `.busy`.
-* A failure of your token endpoint. Make sure that `charge` throws `.credentialsUnavailable`.
-* Airplane mode during a charge. Make sure that your app shows the correct messages for `.network` and `.outcomeUnknown`.
+* A sale of a variant, and a sale of a custom amount.
+* A sale with an email. Also, **Email receipt** after a sale without an email.
+* A cancel while iOS shows its Tap to Pay screen. Make sure that the outcome is `.cancelled` or `.failed` with `.cancelled`.
+* A second `checkout` while a checkout shows. Make sure that you disable your button. Also make sure that the outcome is `.failed` with `.busy`.
+* A failure of your token endpoint. Make sure that the outcome is `.failed` with `.credentialsUnavailable`.
+* Airplane mode during a sale. Make sure that your app handles `.network` and `.outcomeUnknown`.
 
 ## Next steps
 
@@ -95,6 +95,6 @@ The [SDK repository](https://github.com/whopio/ttp-swift) contains `TTPExample`.
 
 ## Related topics
 
-- [Tap to Pay Troubleshooting and FAQ](https://docs.whop.com/tap-to-pay/troubleshooting.md)
-- [Getting Started with Tap to Pay](https://docs.whop.com/tap-to-pay/getting-started.md)
+- [Start with Tap to Pay](https://docs.whop.com/tap-to-pay/getting-started.md)
+- [Tap to Pay Problems and Questions](https://docs.whop.com/tap-to-pay/troubleshooting.md)
 - [Authenticate the Tap to Pay SDK](https://docs.whop.com/tap-to-pay/authentication.md)

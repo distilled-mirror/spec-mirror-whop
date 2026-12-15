@@ -33,7 +33,7 @@ agent:
 public struct TapToPayCheckout: View
 ```
 
-The full-screen checkout. It opens the Apple screen for Tap to Pay on iPhone when it appears, and it shows the progress, the result, a receipt by email, and Whop's footer. Refer to [Use the checkout](https://docs.whop.com/tap-to-pay/accept-payments.md#use-the-checkout).
+The full-screen checkout. When it appears, it opens the Apple screen for Tap to Pay on iPhone. It shows the progress, the result, a receipt option, and Whop's footer. Refer to [Use the checkout](https://docs.whop.com/tap-to-pay/accept-payments.md#use-the-checkout).
 
 ```swift theme={null}
 TapToPayCheckout(_ tapToPay: TapToPay, sale: Sale, email: String? = nil, metadata: [String: String] = [:], appearance: Appearance = Appearance(), onFinish: @escaping @MainActor (Outcome) -> Void)
@@ -41,9 +41,11 @@ TapToPayCheckout(_ tapToPay: TapToPay, sale: Sale, email: String? = nil, metadat
 
 | Type | Values |
 | - | - |
-| `Sale` | `.variant(id:price:)`, `.amount(_:currency:)`, `.payment(id:total:)` |
-| `Outcome` | `.paid(TapToPayPayment)`, `.cancelled`, `.failed(TapToPayError)` |
+| `Sale` | `.variant(id:price:)`, `.amount(_:currency:)`, `.payment(id:total:)`. `price` and `total` are optional `TapToPayAmount` values. |
+| `Outcome` | `.paid(TapToPayPayment)`, `.cancelled`, `.failed(TapToPayError)`. The enum is `@frozen`. |
 | `Appearance` | `accentColor: Color?` for the main button, `merchantLogo: Image?` for the card |
+
+For a `.payment` sale, the checkout ignores `email` and `metadata`. Your server sets them when it creates the payment.
 
 ## `WhopTapToPayFooter`
 
@@ -51,7 +53,7 @@ TapToPayCheckout(_ tapToPay: TapToPay, sale: Sale, email: String? = nil, metadat
 public struct WhopTapToPayFooter: View
 ```
 
-Whop's footer with the buyer terms. `TapToPayCheckout` shows it. On your own screens, it must be visible when you call `charge`, or `charge` throws `.brandingNotShown`.
+Whop's footer with the buyer terms. `TapToPayCheckout` shows it. On your own screens, it must be visible when you call `charge`. If it is not visible, `charge` throws `.brandingNotShown`.
 
 ## `TapToPay`
 
@@ -101,13 +103,92 @@ public func checkout(
 ) async -> TapToPayCheckout.Outcome
 ```
 
-Presents `TapToPayCheckout` full screen over `presenter`, or over the top view controller of the key window, and returns its outcome after the checkout closes. It returns `.failed` with `.busy` if a different checkout already shows, and `.failed` with `.unknown` if no view controller is available. If you cancel the calling `Task`, the sale stops. Refer to [Present the checkout from code](https://docs.whop.com/tap-to-pay/accept-payments.md#present-the-checkout-from-code).
+Shows `TapToPayCheckout` full screen over `presenter`. If `presenter` is `nil`, it uses the top view controller of the key window. It returns the outcome after the checkout closes.
 
-### Charge methods
+* If a different checkout already shows, it returns `.failed` with `.busy`.
+* If no view controller is available, it returns `.failed` with `.unknown`.
+* If you cancel the `Task` that called `checkout`, the sale stops, and it returns `.cancelled`. If the buyer already paid, it returns `.paid`.
+
+Refer to [Present the checkout from code](https://docs.whop.com/tap-to-pay/accept-payments.md#present-the-checkout-from-code).
+
+### `readiness()`
+
+```swift theme={null}
+public func readiness() async throws(TapToPayError) -> TapToPayReadiness
+```
+
+Tells if the account can use Tap to Pay on iPhone. Refer to [Onboard accounts](https://docs.whop.com/tap-to-pay/onboarding.md).
+
+### `prepare()`
+
+```swift theme={null}
+public func prepare() async throws(TapToPayError)
+```
+
+Connects the reader before a sale. Thus, the Tap to Pay screen shows sooner. On the first connection on a device, iOS shows the Apple terms for Tap to Pay on iPhone. The checkout connects the reader if it is not connected. Thus, this call is optional. Refer to [Prepare the reader](https://docs.whop.com/tap-to-pay/payment-screen.md#prepare-the-reader).
+
+### `hasAcceptedTerms()`
+
+```swift theme={null}
+public func hasAcceptedTerms() async throws(TapToPayError) -> Bool
+```
+
+Tells if the merchant accepted the Apple terms for Tap to Pay on iPhone for this account on this iPhone. If the value is `false`, `prepare()` shows the terms. It does not change `phase`. While a sale or `prepare()` runs, it throws `.busy`. Refer to [Check the terms](https://docs.whop.com/tap-to-pay/payment-screen.md#check-the-terms).
+
+### `presentContent(_:from:)`
+
+```swift theme={null}
+public static func presentContent(
+    _ topic: ProximityReaderDiscovery.Topic = .payment(.howToTap),
+    from presenter: UIViewController? = nil
+) async throws(TapToPayError)
+```
+
+Shows the Apple merchant education for Tap to Pay on iPhone. By default, it shows how to take a payment. It runs on the main actor and does not use an account. Refer to [Show the payment guide](https://docs.whop.com/tap-to-pay/payment-screen.md#show-the-payment-guide).
+
+**topic** `ProximityReaderDiscovery.Topic` (default: .payment(.howToTap))
+
+The content to show. To give a value, add `import ProximityReader`.
+
+**presenter** `UIViewController?` (default: nil)
+
+The view controller to show the guide from. If the value is `nil`, the SDK uses the top view controller of the key window.
+
+### `cancel()`
+
+```swift theme={null}
+public nonisolated func cancel()
+```
+
+Stops the sale or `prepare()` that this instance runs. A `charge` or `prepare()` call then throws `.cancelled`. If no operation runs, `cancel()` does nothing. If you cancel the `Task` that runs the operation, the result is the same.
+
+### State
+
+**phase** `TapToPay.Phase`
+
+The current step of the sale or `prepare()` that runs. The value is `.idle` when no operation runs.
+
+**isBusy** `Bool`
+
+`true` when `phase` is not `.idle`.
+
+**isAuthorizing** `Bool`
+
+`true` while Whop confirms a card that the reader read, after the Apple Tap to Pay screen closes. On your own screens, show your own progress at this time.
+
+**lastError** `TapToPayError?`
+
+The error from the last sale or `prepare()` that failed. The SDK clears it when the next operation starts.
+
+**isSupported** `Bool`
+
+`true` if this device can use Tap to Pay with this SDK. It is `nonisolated`. Thus, you can read it from all threads.
+
+### `charge(variantID:)` and `charge(_:currency:)` (deprecated)
 
 > [!WARNING]
 >
-> Version 1.3 deprecates calling `charge` from your own screens, and version 2.0 removes it. Use `checkout(_:)` or `TapToPayCheckout`.
+> Version 1.3 deprecates `charge` on your own screens, and version 2.0 removes it. Use `checkout(_:)` or `TapToPayCheckout`.
 
 ```swift theme={null}
 public func charge(
@@ -146,17 +227,17 @@ The email of the buyer. Whop attaches the purchase to that buyer and sends a rec
 
 Your key-value data. Whop saves it on the payment as `metadata`.
 
-### `charge(paymentID:)`
+### `charge(paymentID:)` (deprecated)
 
 > [!WARNING]
 >
-> Version 1.3 deprecates calling `charge` from your own screens, and version 2.0 removes it. Use `checkout(_:)` or `TapToPayCheckout`.
+> Version 1.3 deprecates `charge` on your own screens, and version 2.0 removes it. Use `checkout(_:)` or `TapToPayCheckout`.
 
 ```swift theme={null}
 public func charge(paymentID: String) async throws(TapToPayError) -> TapToPayPayment
 ```
 
-Reads the card for a `card_present` payment that your server created with [Create Payment](https://docs.whop.com/api-reference/payments/create-payment.md). Then it returns when Whop has the result. The payment must be part of the account of this `TapToPay` and must wait for a card. If not, the method throws `.invalidPayment` before the reader starts. The SDK voids the payment if the reader started but did not get the card. The result has `canAttachBuyer` set to `false`. Refer to [Charge a payment from your server](https://docs.whop.com/tap-to-pay/accept-payments.md#charge-a-payment-from-your-server).
+Reads the card for a `card_present` payment that your server created with [Create Payment](https://docs.whop.com/api-reference/payments/create-payment.md). Then it returns when Whop has the result. The payment must be part of the account of this `TapToPay`, and it must wait for a card. If not, the method throws `.invalidPayment` before the reader starts. If the reader started but did not get the card, the SDK voids the payment. The result has `canAttachBuyer` set to `false`. Refer to [Sell a payment from your server](https://docs.whop.com/tap-to-pay/accept-payments.md#sell-a-payment-from-your-server).
 
 **paymentID** `String` *required*
 
@@ -168,84 +249,12 @@ The Whop payment ID, `pay_…`, that your server got from Create Payment.
 public func attachBuyer(email: String, to payment: TapToPayPayment) async throws(TapToPayError)
 ```
 
-Gives the purchase to the buyer with this email and sends the receipt to the buyer. You can use it one time, on a payment that this instance charged without an email, while the app runs. In other conditions, it throws `.invalidPayment`.
-
-### `readiness()`
-
-```swift theme={null}
-public func readiness() async throws(TapToPayError) -> TapToPayReadiness
-```
-
-Reads if the account can use Tap to Pay on iPhone. Refer to [Onboard accounts](https://docs.whop.com/tap-to-pay/onboarding.md).
-
-### `prepare()`
-
-```swift theme={null}
-public func prepare() async throws(TapToPayError)
-```
-
-Connects the reader before a sale. Thus, the Tap to Pay screen shows sooner. On the first connection on a device, iOS shows the Apple terms for Tap to Pay on iPhone. `charge` connects automatically, thus this call is optional. Refer to [Prepare the reader](https://docs.whop.com/tap-to-pay/payment-screen.md#prepare-the-reader).
-
-### `hasAcceptedTerms()`
-
-```swift theme={null}
-public func hasAcceptedTerms() async throws(TapToPayError) -> Bool
-```
-
-Tells if the merchant accepted the Apple terms for Tap to Pay on iPhone for this account on this iPhone. If the value is `false`, `prepare()` shows the terms. It does not change `phase`. While a charge or `prepare()` runs, it throws `.busy`. Refer to [Check the terms](https://docs.whop.com/tap-to-pay/payment-screen.md#check-the-terms).
-
-### `presentContent(_:from:)`
-
-```swift theme={null}
-public static func presentContent(
-    _ topic: ProximityReaderDiscovery.Topic = .payment(.howToTap),
-    from presenter: UIViewController? = nil
-) async throws(TapToPayError)
-```
-
-Shows the Apple merchant education for Tap to Pay on iPhone. By default, it shows how to take a payment. It runs on the main actor and does not use an account. Refer to [Show the payment guide](https://docs.whop.com/tap-to-pay/payment-screen.md#show-the-payment-guide).
-
-**topic** `ProximityReaderDiscovery.Topic` (default: .payment(.howToTap))
-
-The content to show. To give a value, add `import ProximityReader`.
-
-**presenter** `UIViewController?` (default: nil)
-
-The view controller to show the guide from. If the value is `nil`, the SDK uses the top view controller of the key window.
-
-### `cancel()`
-
-```swift theme={null}
-public nonisolated func cancel()
-```
-
-Stops the charge or `prepare()` that this instance runs. That call then throws `.cancelled`. If no charge runs, `cancel()` does nothing. If you cancel the `Task` that called `charge`, the result is the same.
-
-### State
-
-**phase** `TapToPay.Phase`
-
-The current step of the charge or `prepare()` that runs. The value is `.idle` when no operation runs.
-
-**isBusy** `Bool`
-
-`true` when `phase` is not `.idle`.
-
-**isAuthorizing** `Bool`
-
-`true` while Whop confirms a card that the reader read, after the Apple Tap to Pay screen closes. Show your own progress at this time.
-
-**lastError** `TapToPayError?`
-
-The error from the last charge that failed. The SDK clears it when the next charge starts.
-
-**isSupported** `Bool`
-
-`true` if this device can use Tap to Pay with this SDK. It is `nonisolated`. Thus, you can read it from all threads.
+Gives the purchase to the buyer with this email and sends the receipt to the buyer. You can use it one time, on a payment that this instance took without an email, while the app runs. In other conditions, it throws `.invalidPayment`. `TapToPayCheckout` calls it when the seller sends a receipt.
 
 ## `TapToPay.Phase`
 
 ```swift theme={null}
+@frozen
 public enum Phase: Sendable, Equatable {
     case idle
     case connecting
@@ -255,10 +264,12 @@ public enum Phase: Sendable, Equatable {
 }
 ```
 
+`Phase` is `@frozen`. Thus, a `switch` on it needs no `@unknown default`.
+
 | Case | Meaning |
 | - | - |
-| `idle` | No charge runs. |
-| `connecting` | A charge started, and the reader connects. |
+| `idle` | No operation runs. |
+| `connecting` | A sale or `prepare()` started, and the reader connects. |
 | `updatingReader(progress:)` | The reader installs an update. `progress` increases from `0` to `1`. |
 | `waitingForCard` | iOS shows its Tap to Pay screen. |
 | `processing` | The reader has the card, and Whop confirms the payment. |
@@ -289,7 +300,7 @@ The card authorization holds the funds, and the payment must have a capture.
 
 **total** `TapToPayAmount?`
 
-The amount of the charge, or `nil` if Whop did not return an amount.
+The amount of the payment, or `nil` if Whop did not return an amount.
 
 **TapToPayAmount properties**
 
@@ -303,7 +314,7 @@ The upper-case currency code, for example `USD`.
 
 **canAttachBuyer** `Bool`
 
-`true` when you charged without an email and did not attach a buyer after the charge.
+`true` when the sale had no email, and you did not attach a buyer after the sale.
 
 **card** `TapToPayCard?`
 

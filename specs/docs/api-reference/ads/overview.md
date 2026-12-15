@@ -25,7 +25,7 @@ agent:
 
 > Launch Whop Ads through the API by generating a creative, then creating the campaign, ad group, and ad in one request.
 
-Whop Ads runs paid ads on external ad networks directly from your Whop account. Ads spend is billed to the account's configured card or balance across its campaigns. Whop handles the ad account, review, launch, and billing.
+Whop Ads runs paid ads on external ad networks directly from your Whop account. Ads spend is billed to the account's configured card or balance across its campaigns. Whop reviews each campaign, runs it wherever it will get results across the internet, including ad networks, and handles billing.
 
 Two API calls take you from nothing to a live ad: generate a creative, then create the campaign, ad group, and ad in one request.
 

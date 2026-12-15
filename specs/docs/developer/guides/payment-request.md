@@ -21,9 +21,9 @@ agent:
 > API: send `Authorization: Bearer <API_KEY>` from your server only, and pin a dated version with the `Api-Version-Date` header. OpenAPI spec: https://api.whop.com/api/v1/openapi.json
 > Which API: build on the Current API, whose pages live under https://docs.whop.com/api-reference/ (start at https://docs.whop.com/api-reference/overview.md). Pages under /api-reference/legacy/ are the Legacy API. Use one only when https://docs.whop.com/api-reference/stability.md lists the resource as Legacy-only.
 
-# Open a Wallet Sheet from Your Own Button
+# Build a Custom Wallet Button
 
-> Open the Apple Pay or Google Pay sheet from a button you render, price the order yourself, and charge the confirmation token from your server
+> Open Apple Pay or Google Pay from a button you design.
 
 Use the payment request resource when you render the buy button yourself and price the order yourself. One press opens the Apple Pay or Google Pay sheet, the sheet hands you a confirmation token, and your server passes the token to the Payments API to charge.
 
@@ -615,7 +615,7 @@ def fulfill_order(payment):
 ## Next steps
 
 * [PaymentRequest reference](https://docs.whop.com/elements/latest/payments/paymentRequest.md): shipping and billing change handlers, `updateWith`, and every option on the resource.
-* [Add express checkout](https://docs.whop.com/developer/guides/express-checkout.md): let Whop render the wallet buttons for a variant and confirm the payment for you.
+* [Add Apple Pay and Google Pay buttons](https://docs.whop.com/developer/guides/express-checkout.md): let Whop render the wallet buttons for a variant and confirm the payment for you.
 * [Enable Apple Pay and Google Pay](https://docs.whop.com/payments/apple-pay.md): add Apple Pay to your domain.
 * [Webhooks](https://docs.whop.com/developer/guides/webhooks.md): create the endpoint, store the signing secret, and handle retries.
 
@@ -623,5 +623,5 @@ def fulfill_order(payment):
 ## Related topics
 
 - [Add Apple Pay and Google Pay Buttons](https://docs.whop.com/developer/guides/express-checkout.md)
-- [Accept Payments](https://docs.whop.com/developer/guides/accept-payments.md)
-- [ExpressCheckoutElement](https://docs.whop.com/elements/latest/checkout/expressCheckout.md)
+- [Payments](https://docs.whop.com/developer/payments/overview.md)
+- [Enable Apple Pay and Google Pay](https://docs.whop.com/payments/apple-pay.md)

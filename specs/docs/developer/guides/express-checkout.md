@@ -23,7 +23,7 @@ agent:
 
 # Add Apple Pay and Google Pay Buttons
 
-> Put one-press Apple Pay and Google Pay buttons on your page with the Express Checkout element, straight from the browser, and fulfill from a webhook
+> Add one-press Apple Pay and Google Pay buttons to your page.
 
 Put one-press Apple Pay and Google Pay buttons on a product page with the Express Checkout element. Whop renders the wallets the device can pay with and confirms the payment for you. Your server only listens for the webhook.
 
@@ -386,13 +386,13 @@ def fulfill_order(payment):
 ## Next steps
 
 * [Express Checkout element reference](https://docs.whop.com/elements/latest/checkout/expressCheckout.md): every option, event, and styling hook on the element.
-* [Open a wallet sheet from your own button](https://docs.whop.com/developer/guides/payment-request.md): render the button yourself and price the order yourself with the payment request resource.
+* [Build a custom wallet button](https://docs.whop.com/developer/guides/payment-request.md): render the button yourself and price the order yourself with the payment request resource.
 * [Enable Apple Pay and Google Pay](https://docs.whop.com/payments/apple-pay.md): add Apple Pay to your domain.
 * [Embed a checkout](https://docs.whop.com/developer/guides/embed-checkout.md): the full checkout form, which already shows the wallet buttons above it.
 
 
 ## Related topics
 
+- [Build a Custom Wallet Button](https://docs.whop.com/developer/guides/payment-request.md)
+- [Payments](https://docs.whop.com/developer/payments/overview.md)
 - [Enable Apple Pay and Google Pay](https://docs.whop.com/payments/apple-pay.md)
-- [Migrate from Previous Versions](https://docs.whop.com/developer/api/migrate-from-previous-versions.md)
-- [Getting Started with Elements](https://docs.whop.com/elements/latest/getting-started.md)

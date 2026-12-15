@@ -35,4 +35,4 @@ agent:
 
 - [Swaps API](https://docs.whop.com/api-reference/swaps/swap.md)
 - [List Trades](https://docs.whop.com/api-reference/trades/list-trades.md)
-- [List Financial Activity](https://docs.whop.com/api-reference/ledgers/list-financial-activity.md)
+- [List Webhooks](https://docs.whop.com/api-reference/webhooks/list-webhooks.md)

@@ -822,4 +822,4 @@ build/
 
 - [Build Whop Apps](https://docs.whop.com/developer/apps/overview.md)
 - [Build a Website with the CLI](https://docs.whop.com/developer/websites/quickstart.md)
-- [CardFields](https://docs.whop.com/elements/latest/payments/cardFields.md)
+- [Add Apple Pay and Google Pay Buttons](https://docs.whop.com/developer/guides/express-checkout.md)

@@ -33,6 +33,6 @@ agent:
 
 ## Related topics
 
-- [Send an Invoice](https://docs.whop.com/developer/guides/invoices.md)
+- [Email and Schedule an Invoice](https://docs.whop.com/developer/invoices/email-and-schedule-an-invoice.md)
 - [Migrate from Legacy Invoices](https://docs.whop.com/developer/guides/migrate-from-legacy-invoices.md)
 - [Invoices API](https://docs.whop.com/api-reference/invoices/invoice.md)

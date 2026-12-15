@@ -21,9 +21,9 @@ agent:
 > API: send `Authorization: Bearer <API_KEY>` from your server only, and pin a dated version with the `Api-Version-Date` header. OpenAPI spec: https://api.whop.com/api/v1/openapi.json
 > Which API: build on the Current API, whose pages live under https://docs.whop.com/api-reference/ (start at https://docs.whop.com/api-reference/overview.md). Pages under /api-reference/legacy/ are the Legacy API. Use one only when https://docs.whop.com/api-reference/stability.md lists the resource as Legacy-only.
 
-# Accept Payments
+# Take Your First Payment
 
-> Accept one-time and recurring payments across 195 countries with 100+ payment methods
+> Take a test payment in the Whop sandbox in five minutes.
 
 ✨ Build this with AI
 
@@ -38,184 +38,189 @@ Lovable
 
 [Open](https://whop.com/network/examples?filter=checkouts)
 
-Accept one-time and recurring payments with a checkout link, or on your own site with Whop Elements. Whop supports **100+ payment methods** across **195 countries**, and the right ones appear automatically based on the buyer's location. [See all payment methods](https://docs.whop.com/payments-and-billing/local-payment-methods.md).
+A script creates a \$10 product and a link to a Whop-hosted checkout. You pay the link with a test card, and the payment appears in your sandbox dashboard. Nothing is charged.
 
-> [!TIP]
->
-> To take payments in your iOS app, use [Whop Elements for Swift](https://docs.whop.com/elements/latest/payments/payment.md#swift). For in-person payments on an iPhone, use the [Tap to Pay SDK](https://docs.whop.com/tap-to-pay/getting-started.md).
+Pick this if you want the shortest path to a working payment. To put the checkout on your own page, [choose your checkout](https://docs.whop.com/developer/payments/overview.md#choose-your-checkout). For an iOS app, use [Whop Elements for Swift](https://docs.whop.com/elements/latest/payments/payment.md#swift).
 
-## Choose your integration
+## Take a test payment
 
-Every path on your own site runs on [Whop Elements](https://docs.whop.com/elements/latest/getting-started.md). Pick by how much of the checkout you want to own. Each row links to a step-by-step quickstart with the client, the server, and the return page side by side.
+**1. Get a sandbox API key**
 
-| | Checkout link | [Checkout element](https://docs.whop.com/developer/guides/embed-checkout.md) | [Payment elements](https://docs.whop.com/developer/guides/payment-elements.md) | [Express checkout](https://docs.whop.com/developer/guides/express-checkout.md) | [Payment request](https://docs.whop.com/developer/guides/payment-request.md) |
-| - | - | - | - | - | - |
-| **What you get** | A Whop-hosted checkout page | Whop's whole checkout on your page | PCI-isolated fields for a form you design | Apple Pay and Google Pay buttons for a variant | The wallet sheet behind your own button |
-| **Effort** | Low | Low | High | Low | High |
-| **Customization** | Branding | Theme and layout | Your own form and pay button | Wallets and layout | Everything but the sheet |
-| **Price** | From the variant | From the variant | From the variant, or an amount you pass | From the variant | An amount you pass |
-| **Server code in the purchase path** | No | No | Yes, to charge the confirmation token | No | Yes, to charge the confirmation token |
-| **Off-site steps** | Handled | Handled, returns to `returnUrl` | You run `handleNextAction` | Handled, returns to `returnUrl` | You run `handleNextAction` |
-| **Best for** | Sharing a link, quick setup | A product page or cart in your own design | A checkout you design end to end | One-press purchase of a variant | A cart or total you compute yourself |
+Sign in at [sandbox.whop.com](https://sandbox.whop.com) and create an API key in the [developer settings](https://sandbox.whop.com/dashboard/developer). Copy your account ID from the dashboard settings. It starts with `biz_`.
 
-Whatever you pick, two rules hold. Fulfill from the [`payment.succeeded` webhook](https://docs.whop.com/developer/guides/webhooks), never from the browser. And where a path takes a `returnUrl`, the buyer lands there after an off-site step **whatever its outcome**. Whop appends `payment` and `status` (`succeeded`, `failed`, or `canceled`), so the page at `returnUrl` has to read `status` before it shows a thank-you.
+```bash theme={null}
+export WHOP_API_KEY="your sandbox API key"
+export WHOP_ACCOUNT_ID="biz_xxxxxxxxxxxxx"
+```
 
-> [card] [Build a checkout with payment elements](https://docs.whop.com/developer/guides/payment-elements.md)
->
-> Collect a confirmation token in the browser and charge it from your server.
+**2. Install the SDK**
 
-> [card] [Embed a checkout](https://docs.whop.com/developer/guides/embed-checkout.md)
->
-> Drop Whop's whole checkout into your page with no server code in the purchase path.
+```bash Node.js theme={null}
+npm install @whop/sdk
+```
 
-> [card] [Add express checkout](https://docs.whop.com/developer/guides/express-checkout.md)
->
-> One-press Apple Pay and Google Pay buttons for a variant.
+```bash Python theme={null}
+pip install whop-sdk
+```
 
-> [card] [Build a wallet button](https://docs.whop.com/developer/guides/payment-request.md)
->
-> Open the wallet sheet from your own button and price the order yourself.
+```bash Ruby theme={null}
+gem install whop_sdk
+```
 
-## Share a checkout link
+**3. Create a product, a price, and a checkout**
 
-Checkout links are the simplest way to accept payments. Create a variant to get a shareable checkout URL.
+Save this file and run it. It creates a demo product with a \$10 one-time price, then a checkout that returns the buyer to `redirect_url`. It prints the checkout link.
 
-> [tab] Dashboard
->
-> 1. Go to your [Dashboard](https://whop.com/dashboard/links/checkout) > **Checkout links**
->    2\. Select **+ Create checkout link**
-> 2. Select a product and configure your pricing (free, one-time, or recurring)
-> 3. Select **Create checkout link**
->
-> The generated link can be shared directly with customers or embedded on your website.
+```javascript quickstart.mjs theme={null}
+import { WhopClient, WhopEnvironment } from "@whop/sdk";
 
-> [tab] API
->
-> Create a variant via the API to get a `purchase_url`:
->
-> ```typescript TypeScript theme={null}
-> import { WhopClient } from "@whop/sdk";
->
-> const client = new WhopClient({
->   token: "Account API Key",
-> });
->
-> // account_id: find in Dashboard > Settings
-> // product_id: find in Dashboard > Products
-> const variant = await client.variants.create({
->   account_id: "biz_xxxxxxxxxxxxx",
->   product_id: "prod_xxxxxxxxxxxxx",
->   initial_price: 10.0,
->   plan_type: "one_time",
-> });
->
-> console.log(variant.purchase_url);
-> ```
->
-> ```python Python theme={null}
-> from whop_sdk import Whop
->
-> client = Whop(
->     token="Account API Key",
-> )
->
-> # account_id: find in Dashboard > Settings
-> # product_id: find in Dashboard > Products
-> variant = client.variants.create(
->     account_id="biz_xxxxxxxxxxxxx",
->     product_id="prod_xxxxxxxxxxxxx",
->     initial_price=10.0,
->     plan_type="one_time",
-> )
->
-> print(variant.purchase_url)
-> ```
->
-> ```rust Rust theme={null}
-> use whop_sdk::prelude::*;
->
-> let config = ClientConfig {
->     token: Some("Account API Key".to_string()),
->     ..Default::default()
-> };
-> let client = Whop::new(config).expect("Failed to build client");
->
-> // account_id: find in Dashboard > Settings
-> // product_id: find in Dashboard > Products
-> let variant = client
->     .variants
->     .create(
->         &CreateVariantsRequest {
->             account_id: Some("biz_xxxxxxxxxxxxx".to_string()),
->             product_id: Some("prod_xxxxxxxxxxxxx".to_string()),
->             initial_price: Some(10.0),
->             plan_type: Some("one_time".to_string()),
->             ..Default::default()
->         },
->         None,
->     )
->     .await?;
->
-> println!("{}", variant.purchase_url);
-> ```
->
-> ```go Go theme={null}
-> import (
->     "context"
->     "fmt"
->     "log"
->
->     whopsdk "github.com/whopio/whopsdk-go/v2"
->     "github.com/whopio/whopsdk-go/v2/client"
->     "github.com/whopio/whopsdk-go/v2/option"
-> )
->
-> client := client.NewWhop(option.WithToken("Account API Key"))
->
-> // account_id: find in Dashboard > Settings
-> // product_id: find in Dashboard > Products
-> variant, err := client.Variants.Create(context.TODO(), &whopsdk.CreateVariantsRequest{
->     AccountID:    whopsdk.String("biz_xxxxxxxxxxxxx"),
->     ProductID:    whopsdk.String("prod_xxxxxxxxxxxxx"),
->     InitialPrice: whopsdk.Float64(10.0),
->     PlanType:     whopsdk.String("one_time"),
-> })
-> if err != nil {
->     log.Fatal(err)
-> }
->
-> fmt.Println(variant.PurchaseURL)
-> ```
->
-> Redirect customers to the `purchase_url` to complete payment on a Whop-hosted checkout page.
+const client = new WhopClient({
+  token: process.env.WHOP_API_KEY,
+  environment: WhopEnvironment.Sandbox,
+});
 
-## Test it end to end
+const product = await client.products.create({
+  account_id: process.env.WHOP_ACCOUNT_ID,
+  title: "Quickstart Demo",
+});
 
-Run a test charge in the sandbox and watch it reach your server and dashboard. The [sandbox guide](https://docs.whop.com/developer/guides/sandbox.md) covers the URL changes and lists test cards for every payment outcome. When the charge settles, your handler receives a `payment.succeeded` event with the `metadata` you attached, which is how you map the payment back to your own order. The test charge also appears in the sandbox dashboard under **Payments**.
+const variant = await client.variants.create({
+  account_id: process.env.WHOP_ACCOUNT_ID,
+  product_id: product.id,
+  billing_type: "one_time",
+  initial_price: 10.0,
+  currency: "usd",
+});
+
+const checkout = await client.checkoutConfigurations.create({
+  account_id: process.env.WHOP_ACCOUNT_ID,
+  variant_id: variant.id,
+  redirect_url: "https://example.com/thanks",
+});
+
+console.log(checkout.purchase_url);
+```
+
+```python quickstart.py theme={null}
+import os
+from whop_sdk import Whop, WhopEnvironment
+
+client = Whop(
+    token=os.environ["WHOP_API_KEY"],
+    environment=WhopEnvironment.SANDBOX,
+)
+
+product = client.products.create(
+    account_id=os.environ["WHOP_ACCOUNT_ID"],
+    title="Quickstart Demo",
+)
+
+variant = client.variants.create(
+    account_id=os.environ["WHOP_ACCOUNT_ID"],
+    product_id=product.id,
+    billing_type="one_time",
+    initial_price=10.0,
+    currency="usd",
+)
+
+checkout = client.checkout_configurations.create(
+    account_id=os.environ["WHOP_ACCOUNT_ID"],
+    variant_id=variant.id,
+    redirect_url="https://example.com/thanks",
+)
+
+print(checkout.purchase_url)
+```
+
+```ruby quickstart.rb theme={null}
+require "whop_sdk"
+
+client = Whop_sdk::Client.new(
+  token: ENV.fetch("WHOP_API_KEY"),
+  environment: Whop_sdk::Environment::SANDBOX,
+)
+
+product = client.products.create(
+  account_id: ENV.fetch("WHOP_ACCOUNT_ID"),
+  title: "Quickstart Demo",
+)
+
+variant = client.variants.create(
+  account_id: ENV.fetch("WHOP_ACCOUNT_ID"),
+  product_id: product.id,
+  billing_type: "one_time",
+  initial_price: 10,
+  currency: "usd",
+)
+
+checkout = client.checkout_configurations.create(
+  account_id: ENV.fetch("WHOP_ACCOUNT_ID"),
+  variant_id: variant.id,
+  redirect_url: "https://example.com/thanks",
+)
+
+puts checkout.purchase_url
+```
+
+```bash Node.js theme={null}
+node quickstart.mjs
+```
+
+```bash Python theme={null}
+python quickstart.py
+```
+
+```bash Ruby theme={null}
+ruby quickstart.rb
+```
+
+**4. Pay with a test card**
+
+Open the link the script printed and pay with a test card. Use any future expiry date and any three-digit security code.
+
+| Scenario | Card number |
+| - | - |
+| Payment succeeds | `4242 4242 4242 4242` |
+| Payment needs 3D Secure | `5385 3083 6013 5181`. Enter `Checkout1!` on the 3D Secure screen. |
+| Payment is declined | `4000 0000 0000 0002` |
+
+After a successful payment, Whop sends you to the `redirect_url`.
+
+**5. See the payment**
+
+Open your sandbox dashboard. The payment is in the payments list.
 
 ![Sandbox dashboard Payments page showing the payments list](https://mintcdn.com/whop/jU1qiugUa1yCR1I4/images/sandbox-payments-dashboard.png?fit=max\&auto=format\&n=jU1qiugUa1yCR1I4\&q=85\&s=0dac30d4936ad5a412f1ceb5d54d056b)
 
+> [!TIP]
+>
+> To skip the code, create the link in your dashboard under [**Checkout links**](https://whop.com/dashboard/links/checkout): select a product, set the price, and share the link.
+
+## Fulfill the order
+
+This page stops at the payment. A real integration delivers the order from your server when Whop sends the `payment.succeeded` webhook. [Sell a product](https://docs.whop.com/developer/payments/sell-a-product.md) adds that step.
+
 ## Next steps
 
-> [card] [Webhooks](https://docs.whop.com/developer/guides/webhooks.md)
+> [card] [Sell a subscription](https://docs.whop.com/developer/payments/sell-a-subscription.md)
 >
-> Handle payment events in real time
+> Bill on a schedule and update access when billing changes.
 
-> [card] [Save payment methods](https://docs.whop.com/developer/guides/save-payment-methods.md)
+> [card] [Add checkout to your site](https://docs.whop.com/developer/guides/embed-checkout.md)
 >
-> Save a method now and charge it later
+> Show the same checkout inside your own page.
 
-> [card] [iOS payments](https://docs.whop.com/elements/latest/payments/payment.md#swift)
+> [card] [Refunds and disputes](https://docs.whop.com/developer/guides/refunds-and-disputes.md)
 >
-> Build a payment form in SwiftUI
+> Refund a payment and answer a dispute.
 
-> [card] [Payment methods](https://docs.whop.com/payments-and-billing/local-payment-methods.md)
+> [card] [Go live with payments](https://docs.whop.com/developer/payments/go-live-with-payments.md)
 >
-> 100+ payment methods across 195 countries
+> Move from the sandbox to production.
 
 
 ## Related topics
 
-- [Collect Payments for Sellers](https://docs.whop.com/developer/platforms/collect-payments-for-subaccounts.md)
-- [Choose How to Take Payments](https://docs.whop.com/developer/payments/overview.md)
-- [Build Whop Apps with React Native](https://docs.whop.com/developer/guides/react-native.md)
+- [Start with Tap to Pay](https://docs.whop.com/tap-to-pay/getting-started.md)
+- [Payments](https://docs.whop.com/developer/payments/overview.md)
+- [What You Can Build with Whop](https://docs.whop.com/developer/start.md)

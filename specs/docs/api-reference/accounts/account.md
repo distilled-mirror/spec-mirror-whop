@@ -894,6 +894,12 @@ Available options: `whop`, `pending`, `rejected`, `account`
 
 Arbitrary key/value metadata supplied at account creation.
 
+**negative\_balance\_liability** `string | null` *required*
+
+Who is responsible for payment-related negative balances on this subaccount. `platform`: the platform is liable when this subaccount can't pay back negative balances resulting from payments, and holds them as a reserve. `whop`: Whop is liable when this subaccount can't pay back negative balances resulting from payments. The platform sets it when it creates the subaccount, and after that only Whop can change it. Null for an account that isn't a subaccount.
+
+Available options: `whop`, `platform`
+
 **onboarding\_type** `string | null` *required*
 
 Type of onboarding the account has completed.
@@ -1159,13 +1165,44 @@ Payment health controls currently applied to the account. Computed only on `retr
 >
 > > [accordion] Properties
 > >
+> > **amount** `object | null` *required*
+> >
+> > The total the platform asked this subaccount to hold in reserve, in USD. `null` unless `set_by` is `platform` and the platform set an amount. The amount held now is on `GET /accounts/\{id}/reserves`.
+> >
+> > > [accordion] Properties
+> > >
+> > > **amount** `string` *required*
+> > >
+> > > The amount in major units, as an exact decimal string. For example, `"10.00"`
+> > > is ten dollars. It is a string so that no float rounds it in transit.
+> > >
+> > > **currency** `string` *required*
+> > >
+> > > Three-letter ISO 4217 currency code, lowercase.
+> > >
+> > > **decimals** `integer` *required*
+> > >
+> > > How many decimal places the amount carries. This is the precision the charge
+> > > itself runs at.
+> > >
+> > > **display\_decimals** `integer` *required*
+> > >
+> > > How many decimal places to SHOW. Usually equal to `decimals`, and deliberately not always: COP is charged in centavos but written in whole pesos, so it is `2` and `0`. Format the number in your own locale using this.
+> >
 > > **hold\_period\_days** `integer` *required*
 > >
 > > Number of days reserved funds are held before release.
 > >
 > > **percentage** `number | null` *required*
 > >
-> > Percentage of incoming payment volume held in reserve. `null` when no reserve is applied.
+> > Percentage of incoming payment volume held in reserve. `null` when no reserve
+> > is applied.
+> >
+> > **set\_by** `string` *required*
+> >
+> > Who sets this reserve. `whop` when Whop sets it. `platform` when the platform that covers this subaccount's negative balances set it with `PATCH /accounts/\{id}`. Whop then leaves it alone. It goes back to Whop when the platform sends `whop`, Whop stops the cover, or Whop staff set another reserve.
+> >
+> > Available options: `whop`, `platform`
 >
 > **resolution\_center\_auto\_refund** `object` *required*
 >
@@ -1480,7 +1517,7 @@ Actions the account owner must take to unblock capabilities like payouts and car
 >
 > What the holder must do; new values may be added, so handle unknown actions gracefully
 >
-> Available options: `deposit_funds`, `review_held_payments`, `submit_information_request`, `update_automatic_withdrawal_method`, `reauthorize_payout_methods`, `update_payout_method`, `update_payout_profile`, `card_usage_review`, `verify_identity`, `scale_account_setup`, `sign_formation_documents`, `configure_tax_remitter`, `add_vat_registration`, `confirm_tax_details`, `accept_payout_terms`, `enable_two_factor_authentication`, `respond_to_abuse_report`
+> Available options: `deposit_funds`, `review_held_payments`, `submit_information_request`, `update_automatic_withdrawal_method`, `reauthorize_payout_methods`, `update_payout_method`, `update_payout_profile`, `card_usage_review`, `verify_identity`, `scale_account_setup`, `sign_formation_documents`, `configure_tax_remitter`, `add_vat_registration`, `confirm_tax_details`, `accept_payout_terms`, `enable_two_factor_authentication`, `respond_to_abuse_report`, `update_external_account`
 >
 > **blocked\_capabilities** `string[]` *required*
 >
@@ -2100,7 +2137,7 @@ The account's terms of service document, or `null` if they have not published on
 
 **three\_ds\_level** `string | null` *required*
 
-3D Secure behavior for supported on-session card payments. `mandate_challenge` requires a 3DS challenge before payment processing; `mandate_if_required` mandates a challenge only when the payment processor requires it; `frictionless_if_required` uses the regular frictionless 3DS flow. Payments of \$1,000 or more use `mandate_if_required` unless `mandate_challenge` is selected. Risk and authentication recovery requirements can override the preference. `null` uses the standard checkout flow.
+3D Secure behavior for supported on-session card payments. `mandate_challenge` requires a 3DS challenge before payment processing. `mandate_if_required` mandates a challenge only when the payment processor requires it. `frictionless_if_required` uses the regular frictionless 3DS flow. Payments of \$1,000 or more use `mandate_if_required` unless `mandate_challenge` is selected. Risk and authentication recovery requirements can override the preference. `null` uses the standard checkout flow.
 
 Available options: `mandate_challenge`, `mandate_if_required`, `frictionless_if_required`
 
@@ -3108,8 +3145,10 @@ turns Whop Partner mode on by sending `whop_partner_enabled: true` on update.
 		"payment_method_warnings": [],
 		"dispute_insurance": null,
 		"reserve": {
+			"set_by": "whop",
 			"percentage": null,
-			"hold_period_days": 90
+			"hold_period_days": 90,
+			"amount": null
 		},
 		"withdrawal_schedule": {
 			"frequency": "monthly",
@@ -3200,6 +3239,7 @@ turns Whop Partner mode on by sending `whop_partner_enabled: true` on update.
 	"status_reason": null,
 	"deleted_at": null,
 	"funds_release_at": null,
+	"negative_balance_liability": null,
 	"terms_of_service": null,
 	"three_ds_level": "mandate_challenge",
 	"statement_descriptor": "WHOP*SHINETIME",

@@ -1269,5 +1269,5 @@ dependencies: [
 ## Related topics
 
 - [Payments](https://docs.whop.com/elements/latest/payments/overview.md)
-- [Open a Wallet Sheet from Your Own Button](https://docs.whop.com/developer/guides/payment-request.md)
+- [Build a Custom Wallet Button](https://docs.whop.com/developer/guides/payment-request.md)
 - [Void Payment](https://docs.whop.com/api-reference/payments/void-payment.md)

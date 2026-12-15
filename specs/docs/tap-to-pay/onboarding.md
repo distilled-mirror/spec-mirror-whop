@@ -31,7 +31,7 @@ Most integrations do a readiness check when the payment screen opens. If the ans
 
 > [tab] In the app
 >
-> `readiness()` uses the same token as `charge`:
+> `readiness()` uses the same token as the checkout:
 >
 > ```swift theme={null}
 > let readiness = try await tapToPay.readiness()
@@ -41,6 +41,7 @@ Most integrations do a readiness check when the payment screen opens. If the ans
 > case .needsOnboarding: askServerToTurnOnTapToPay()
 > case .pending: showMessage("Whop is still setting up card payments. Try again later.")
 > case .unsupported: showMessage("Tap to Pay isn't available for this business.")
+> @unknown default: showMessage("Tap to Pay isn't available yet.")
 > }
 > ```
 
@@ -64,7 +65,7 @@ Most integrations do a readiness check when the payment screen opens. If the ans
 
 | Status | SDK | Meaning | Action |
 | - | - | - | - |
-| `active` | `.active` | The account can use Tap to Pay. | Charge. |
+| `active` | `.active` | The account can use Tap to Pay. | Show the Tap to Pay button. |
 | `needs_onboarding` | `.needsOnboarding` | The account is eligible, but Tap to Pay is not active. | [Activate it](#turn-it-on). |
 | `pending` | `.pending` | Whop enables card payments on the account. | Do the check again later. |
 | `unsupported` | `.unsupported` | The account cannot use Tap to Pay on iPhone. | Hide Tap to Pay for this account. |
@@ -94,7 +95,7 @@ The response is the account preferences, with `card_present_enabled` set to `tru
 
 ## Supported countries
 
-The countries where Tap to Pay on iPhone is available, and the currency to charge in each country, are on [Supported countries](https://docs.whop.com/tap-to-pay/supported-countries.md).
+The countries where Tap to Pay on iPhone is available, and the currency to use in each country, are on [Supported countries](https://docs.whop.com/tap-to-pay/supported-countries.md).
 
 ## Next steps
 
@@ -109,6 +110,6 @@ The countries where Tap to Pay on iPhone is available, and the currency to charg
 
 ## Related topics
 
+- [Start with Tap to Pay](https://docs.whop.com/tap-to-pay/getting-started.md)
 - [Tap to Pay SDK Reference](https://docs.whop.com/tap-to-pay/reference.md)
 - [Build the Tap to Pay Payment Screen](https://docs.whop.com/tap-to-pay/payment-screen.md)
-- [Getting Started with Tap to Pay](https://docs.whop.com/tap-to-pay/getting-started.md)

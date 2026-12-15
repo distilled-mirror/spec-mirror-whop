@@ -1081,6 +1081,6 @@ Disputes arriving on payments with no matches mean a rule is too narrow. A rule 
 
 ## Related topics
 
-- [Payment Rules API](https://docs.whop.com/api-reference/payment-rules/payment-rule.md)
-- [Replace a Payment Rule](https://docs.whop.com/api-reference/payment-rules/replace-a-payment-rule.md)
-- [PaymentElement](https://docs.whop.com/elements/latest/payments/payment.md)
+- [Payments](https://docs.whop.com/developer/payments/overview.md)
+- [Common Payment Errors](https://docs.whop.com/developer/payments/common-payment-errors.md)
+- [Go Live with Payments](https://docs.whop.com/developer/payments/go-live-with-payments.md)

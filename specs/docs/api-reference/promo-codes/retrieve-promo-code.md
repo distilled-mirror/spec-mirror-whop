@@ -35,4 +35,4 @@ agent:
 
 - [Retrieve Promo Code (Legacy API)](https://docs.whop.com/api-reference/legacy/promo-codes/retrieve-promo-code.md)
 - [Promo Codes API](https://docs.whop.com/api-reference/promo-codes/promo-code.md)
-- [Delete Promo Code](https://docs.whop.com/api-reference/promo-codes/delete-promo-code.md)
+- [Create Promo Codes](https://docs.whop.com/developer/payments/create-promo-codes.md)

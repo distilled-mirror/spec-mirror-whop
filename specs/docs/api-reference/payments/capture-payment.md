@@ -34,5 +34,5 @@ agent:
 ## Related topics
 
 - [Payments API](https://docs.whop.com/api-reference/payments/payment.md)
+- [Accept Tap to Pay Payments](https://docs.whop.com/tap-to-pay/accept-payments.md)
 - [Block Risky Payments](https://docs.whop.com/developer/guides/manage-fraud.md)
-- [Replace a Payment Rule](https://docs.whop.com/api-reference/payment-rules/replace-a-payment-rule.md)

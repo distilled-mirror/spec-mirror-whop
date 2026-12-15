@@ -50,14 +50,10 @@ agent:
 
 The API version used to format payloads sent to this webhook endpoint.
 
-Available options: `v1`, `v2`, `v5`
-
 **api\_version\_date** `string | null` *required*
 
-The dated API version (Api-Version-Date) that v1 payloads for this endpoint
-are pinned to: events serialize exactly like a REST read at this version (the
-native serializer where the resource has one). Null when unpinned — legacy
-(v2/v5) webhooks, and v1 webhooks on the legacy payload shape.
+The API version date for this endpoint, or `null` if unpinned. Event payloads
+match REST responses for that version.
 
 **child\_resource\_events** `boolean` *required*
 

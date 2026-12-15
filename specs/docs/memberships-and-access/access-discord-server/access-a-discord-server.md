@@ -81,4 +81,4 @@ Whop opens Discord, where you should now have access to the Discord community.
 
 - [Transfer a Membership](https://docs.whop.com/memberships-and-access/accessing-your-purchase/transfer-a-membership.md)
 - [Access Content on Mobile](https://docs.whop.com/memberships-and-access/access-discord-server/access-content-on-mobile.md)
-- [SaaS](https://docs.whop.com/supported-business-models/saas.md)
+- [Duplicate Whop Accounts](https://docs.whop.com/memberships-and-access/accessing-your-purchase/duplicate-whop-accounts.md)

@@ -176,6 +176,12 @@ as `https://store.example.com`. Use it to tell apart payments from different
 websites on one account. Null when the website was not recorded, including for
 payments made without the buyer present.
 
+**checkout\_session\_id** `string | null` *required*
+
+The checkout session the buyer paid through, prefixed `chs_`. The
+`checkout_started` event for that session ends its `id` with this ID. Null
+when the payment did not come from a checkout session, such as a renewal.
+
 **checkout\_surface** `string | null` *required*
 
 The checkout experience that produced this payment, such as `embedded_checkout` for a checkout on the account's own website or `off_session` for a subscription renewal. Null when the checkout was not recorded.
@@ -447,8 +453,9 @@ the buyer.
 
 **metadata** `object | null` *required*
 
-Your own key-value data attached when the payment was created. Null when you
-read the payment as its buyer.
+Your own key-value data on the payment, as it is now. You set it when you
+create the payment and change it with Update Payment. Null when you read the
+payment as its buyer.
 
 **missing\_tracking** `boolean | null` *required*
 
@@ -1318,6 +1325,7 @@ present at checkout, or without the member:basic:read permission.
 	},
 	"billing_reason": "subscription_create",
 	"checkout_configuration_id": null,
+	"checkout_session_id": "chs_xxxxxxxxxxxxx",
 	"capture_expires_at": null,
 	"client_secret": null,
 	"created_at": "2026-01-01T12:00:00.000Z",
@@ -1591,6 +1599,6 @@ present at checkout, or without the member:basic:read permission.
 
 ## Related topics
 
+- [Payments](https://docs.whop.com/developer/payments/overview.md)
 - [Payment (Legacy API)](https://docs.whop.com/api-reference/legacy/payments/payment.md)
 - [In Person Payments API](https://docs.whop.com/api-reference/in-person-payments/in-person-payment.md)
-- [Payment Rules API](https://docs.whop.com/api-reference/payment-rules/payment-rule.md)

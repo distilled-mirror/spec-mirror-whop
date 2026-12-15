@@ -181,7 +181,7 @@ Use the tab for the API you're leaving, then remove the old base URL, endpoints,
 >
 > #### Webhooks in the v2 format
 >
-> Webhooks in the v2 and v5 formats stop receiving events at the end of December 6, 2026, Pacific time. To receive the current format, create a new webhook from the dashboard or with `POST /webhooks`, move your handler to it, then delete the v2 webhook. [Webhooks](https://docs.whop.com/developer/guides/webhooks.md) covers signature checks and event types.
+> Whop stopped sending v2 and v5 webhooks at the end of December 6, 2026, Pacific time. To resume delivery, create a v1 webhook in the dashboard or with `POST /webhooks` and update your handler to verify Standard Webhooks signatures. [Webhooks](https://docs.whop.com/developer/guides/webhooks.md) covers signature checks and event types.
 
 > [tab] Public GraphQL
 >

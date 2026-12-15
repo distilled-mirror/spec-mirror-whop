@@ -242,6 +242,6 @@ Include as much of the following as you can:
 
 ## Related topics
 
-- [Advertise with Whop Ads](https://docs.whop.com/developer/ads/overview.md)
-- [QuickBooks](https://docs.whop.com/third-party-integrations/quickbooks.md)
-- [Add Sign In with Whop](https://docs.whop.com/developer/guides/oauth.md)
+- [Common Payment Errors](https://docs.whop.com/developer/payments/common-payment-errors.md)
+- [Sell a Product](https://docs.whop.com/developer/payments/sell-a-product.md)
+- [Send an Invoice](https://docs.whop.com/developer/guides/invoices.md)

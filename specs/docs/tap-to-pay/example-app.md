@@ -27,7 +27,7 @@ agent:
 
 > [!WARNING]
 >
-> Version 1.3 deprecates calling `charge` from your own screens, and version 2.0 removes it. Use `checkout(_:)` or `TapToPayCheckout`.
+> Version 1.3 deprecates `charge` on your own screens, and version 2.0 removes it. Use `checkout(_:)` or `TapToPayCheckout`.
 
 > [!NOTE]
 >
@@ -132,6 +132,7 @@ struct PaymentScreen: View {
         case .pending: "Whop is setting up card payments. Try again later."
         case .unsupported: "Tap to Pay isn't available for this business."
         case nil: "Checking…"
+        @unknown default: "Tap to Pay isn't available yet."
         }
     }
 
@@ -276,4 +277,4 @@ To try the example in [sandbox](https://docs.whop.com/tap-to-pay/testing.md), gi
 
 - [Build the Tap to Pay Payment Screen](https://docs.whop.com/tap-to-pay/payment-screen.md)
 - [Tap to Pay SDK Reference](https://docs.whop.com/tap-to-pay/reference.md)
-- [Accept Tap to Pay Payments](https://docs.whop.com/tap-to-pay/accept-payments.md)
+- [Handle Tap to Pay Errors](https://docs.whop.com/tap-to-pay/errors.md)

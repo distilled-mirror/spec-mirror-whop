@@ -112,7 +112,7 @@ def start_checkout(user_id: str) -> str:
     return checkout.purchase_url
 ```
 
-To keep buyers on your own page instead, [embed the Checkout element](https://docs.whop.com/developer/guides/embed-checkout.md) and pass the same `metadata` on its handle. [Accept payments](https://docs.whop.com/developer/guides/accept-payments.md) compares every checkout option.
+To keep buyers on your own page instead, [embed the Checkout element](https://docs.whop.com/developer/guides/embed-checkout.md) and pass the same `metadata` on its handle. [Choose your checkout](https://docs.whop.com/developer/payments/overview.md#choose-your-checkout) compares every option.
 
 ### 3. Save the Whop user ID from the webhook
 
@@ -201,76 +201,7 @@ Link customers to their [Whop orders](https://whop.com/@me/settings/orders) to u
 
 Use this path for software that runs on the customer's machine. Each purchase comes with a unique license key. Your software asks for the key, and your server checks it with Whop.
 
-### 1. Add the Software app to your product
-
-[Install the Software app](https://whop.com/apps/app_jHH5YT7jHYQANi/install/) on your whop, open it, and add your software's name and download link. Buyers then see their license key and the download in their orders. The API returns a membership's `license_key` only when its product includes this app.
-
-### 2. Validate keys from your server
-
-Check keys from your own server, never from the software you ship. Your API key can read and change every membership in your business, so never embed it in a desktop app or script that users download. Your software sends the license key and a machine identifier to your server, and your server checks it with Whop.
-
-To limit each key to one machine, store a hardware ID in the membership's metadata the first time someone uses the key, then compare it on every later check:
-
-* **The key isn't bound yet** (no `hwid` in its metadata): save the machine's `hwid` and grant access.
-* **The stored `hwid` matches:** grant access.
-* **The stored `hwid` is different:** deny access. The key is in use on another machine until the customer resets it.
-
-```typescript TypeScript theme={null}
-// Add "past_due" if you let customers keep access while Whop retries a failed renewal.
-const VALID_STATUSES = ["active", "trialing", "completed"];
-
-export async function validateLicense(licenseKey: string, hwid: string) {
-  // Retrieve accepts a license key in place of a membership ID. An unknown key throws a 404 error.
-  const membership = await client.memberships.retrieve({ id: licenseKey });
-
-  if (!VALID_STATUSES.includes(membership.status)) {
-    return { valid: false, reason: "membership_inactive" };
-  }
-
-  const boundHwid = membership.metadata?.hwid;
-
-  if (!boundHwid) {
-    // Update merges these keys into the existing metadata.
-    await client.memberships.update({ id: membership.id, metadata: { hwid } });
-    return { valid: true };
-  }
-
-  if (boundHwid !== hwid) {
-    return { valid: false, reason: "bound_to_another_machine" };
-  }
-
-  return { valid: true };
-}
-```
-
-```python Python theme={null}
-# Add "past_due" if you let customers keep access while Whop retries a failed renewal.
-VALID_STATUSES = {"active", "trialing", "completed"}
-
-
-def validate_license(license_key: str, hwid: str) -> dict:
-    # Retrieve accepts a license key in place of a membership ID. An unknown key raises a 404 error.
-    membership = client.memberships.retrieve(license_key)
-
-    if membership.status not in VALID_STATUSES:
-        return {"valid": False, "reason": "membership_inactive"}
-
-    bound_hwid = (membership.metadata or {}).get("hwid")
-
-    if not bound_hwid:
-        # Update merges these keys into the existing metadata.
-        client.memberships.update(membership.id, metadata={"hwid": hwid})
-        return {"valid": True}
-
-    if bound_hwid != hwid:
-        return {"valid": False, "reason": "bound_to_another_machine"}
-
-    return {"valid": True}
-```
-
-### 3. Reset a license key
-
-Customers can reset their key from their orders. To reset it from your server, [update the membership](https://docs.whop.com/api-reference/memberships/update-membership.md) with an empty metadata object (`metadata: {}`). The next check from any machine binds the key again.
+[Sell software with license keys](https://docs.whop.com/developer/payments/sell-software-with-license-keys.md) has the full setup: add the Software app, validate a key from your server, lock it to one machine, and reset it.
 
 ## Design your store page
 

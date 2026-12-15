@@ -21,13 +21,13 @@ agent:
 > API: send `Authorization: Bearer <API_KEY>` from your server only, and pin a dated version with the `Api-Version-Date` header. OpenAPI spec: https://api.whop.com/api/v1/openapi.json
 > Which API: build on the Current API, whose pages live under https://docs.whop.com/api-reference/ (start at https://docs.whop.com/api-reference/overview.md). Pages under /api-reference/legacy/ are the Legacy API. Use one only when https://docs.whop.com/api-reference/stability.md lists the resource as Legacy-only.
 
-# Tap to Pay Troubleshooting and FAQ
+# Tap to Pay Problems and Questions
 
-> Solutions for frequent Tap to Pay SDK problems, for example an app stop at the first charge or a rejected token. Also, answers to frequent questions.
+> Solutions for frequent Tap to Pay SDK problems, for example an app stop at the first payment or a rejected token. Also, answers to frequent questions.
 
-## Troubleshooting
+## Problems
 
-> [accordion] The app stops at the first charge
+> [accordion] The app stops at the first payment
 >
 > `NSBluetoothAlwaysUsageDescription` or `NSLocationWhenInUseUsageDescription` is not in Info.plist. If an app uses Bluetooth or location without the usage description, iOS stops the app. Add the two keys. Refer to [Before you start](https://docs.whop.com/tap-to-pay/getting-started.md#before-you-start).
 
@@ -39,19 +39,19 @@ agent:
 > * You sign the app with the Tap to Pay on iPhone entitlement.
 > * Your app does not add a version of `WhopTTPCore` that is different from the version that `WhopTTP` uses.
 
-> [accordion] Charges fail after an SDK update
+> [accordion] Payments fail after an SDK update
 >
-> `charge` throws `.readerIncompatible`. `WhopTTP` and `WhopTTPCore` must come from the same release. Add only `WhopTTP` to your app. Swift Package Manager then adds the correct `WhopTTPCore`. If you added `WhopTTPCore`, remove it. Then select **File → Packages → Reset Package Caches**.
+> The outcome is `.failed` with `.readerIncompatible`. `WhopTTP` and `WhopTTPCore` must come from the same release. Add only `WhopTTP` to your app. Swift Package Manager then adds the correct `WhopTTPCore`. If you added `WhopTTPCore`, remove it. Then select **File → Packages → Reset Package Caches**.
 >
 > Whop also sends this code when it does not accept your SDK version for an account. Update `WhopTTP`. Then release a new build.
 
 > [accordion] Whop rejects every token
 >
-> `charge` throws `.invalidCredentials`. The token is for the other environment. If you create a `TapToPay` without `environment`, it uses production. Thus, your server must use a production API key. In sandbox, the key and `TapToPay(…, environment: .sandbox)` must both be for sandbox.
+> The outcome is `.failed` with `.invalidCredentials`. The token is for the other environment. If you create a `TapToPay` without `environment`, it uses production. Thus, your server must use a production API key. In sandbox, the key and `TapToPay(…, environment: .sandbox)` must both be for sandbox.
 
-> [accordion] Whop refuses every charge with a 403
+> [accordion] Whop refuses every payment with a 403
 >
-> `charge` throws `.requestFailed` with an `underlyingCode` of `403`. Thus, the token cannot charge this account. Make sure that these conditions are true:
+> The outcome is `.failed` with `.requestFailed` and an `underlyingCode` of `403`. Thus, the token cannot take payments for this account. Make sure that these conditions are true:
 >
 > * Your server creates the token with the same `biz_` ID in `account_id` that you give to `TapToPay(accountID:)`.
 > * `scoped_actions` includes `payment:charge` and `payment:basic:read`.
@@ -60,19 +60,19 @@ agent:
 
 > [accordion] The SDK cannot get a token
 >
-> `charge` throws `.credentialsUnavailable`. Your token provider threw an error or returned an empty string. Call your token endpoint manually. Make sure that it returns `{ "token": "…" }`. If a token provider throws a `TapToPayError`, the SDK gives you that error.
+> The outcome is `.failed` with `.credentialsUnavailable`. Your token provider threw an error or returned an empty string. Call your token endpoint manually. Make sure that it returns `{ "token": "…" }`. If a token provider throws a `TapToPayError`, the SDK gives you that error.
 
-> [accordion] The first charge is slow
+> [accordion] The first payment is slow
 >
-> The first charge connects the reader. It can also install a reader update, which `.updatingReader(progress:)` shows. The charges after it use the same connection and start sooner. Call [`prepare()`](https://docs.whop.com/tap-to-pay/payment-screen#prepare-the-reader) when the app starts and each time that it comes back to the foreground. Then the connection is ready before the seller charges.
+> The first payment connects the reader. It can also install a reader update, which `.updatingReader(progress:)` shows. The payments after it use the same connection and start sooner. Call [`prepare()`](https://docs.whop.com/tap-to-pay/payment-screen#prepare-the-reader) when the app starts and each time that it comes back to the foreground. Then the connection is ready before the sale starts.
 
 > [accordion] The Apple terms screen does not show, or fails
 >
-> The seller must sign in to an Apple Account under **Settings** on the iPhone. If the seller does not, `charge` throws `.termsNotAccepted`.
+> The seller must sign in to an Apple Account under **Settings** on the iPhone. If the seller does not, the outcome is `.failed` with `.termsNotAccepted`.
 
-> [accordion] A charge is busy when no operation runs
+> [accordion] A sale is busy when no operation runs
 >
-> A different `TapToPay` instance in your app runs a charge, or it did not complete a charge. Only one charge can run on a device at a time. Keep one `TapToPay` for each account while your payment screen is open. Do not create a new instance for each charge.
+> A different `TapToPay` instance in your app runs a sale, or a different checkout shows. Only one sale can run on a device at a time. Keep one `TapToPay` for each account while your payment screen is open. Do not create a new instance for each sale.
 
 > [accordion] readiness shows unsupported
 >
@@ -94,7 +94,7 @@ agent:
 
 > [accordion] Several accounts in one app
 >
-> Create a `TapToPay` for each account. Give each instance its own token provider. Only one charge can run on the device at a time, for all accounts.
+> Create a `TapToPay` for each account. Give each instance its own token provider. Only one sale can run on the device at a time, for all accounts.
 
 > [accordion] Refunds
 >
@@ -110,7 +110,7 @@ agent:
 
 > [accordion] Background use
 >
-> For a charge, your app must be in the foreground, because iOS shows its Tap to Pay screen over the app. The Bluetooth background mode is not necessary.
+> For a sale, your app must be in the foreground, because iOS shows its Tap to Pay screen over the app. The Bluetooth background mode is not necessary.
 
 ## Next steps
 

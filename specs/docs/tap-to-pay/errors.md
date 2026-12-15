@@ -25,27 +25,29 @@ agent:
 
 > The cause of each TapToPayError code, and the message to show the seller.
 
-All throwing methods on `TapToPay` throw `TapToPayError` with Swift typed throws. Catch it with `do throws(TapToPayError)`. Then you can read the `code` of the error without a cast:
+The checkout shows each payment error to the seller on its failure screen. After the seller taps **Close**, `checkout` returns `.failed` with the `TapToPayError`:
 
 ```swift theme={null}
-do throws(TapToPayError) {
-    let payment = try await tapToPay.charge(variantID: "plan_xxxxxxxxxxxxx")
+switch await tapToPay.checkout(.variant(id: "plan_xxxxxxxxxxxxx")) {
+case let .paid(payment):
     show("Paid \(payment.id)")
-} catch {
+case .cancelled:
+    break
+case let .failed(error):
     switch error.code {
     case .cancelled:
         break
-    case .declined:
-        show("Card declined. Try another card.")
     case .outcomeUnknown:
-        show("Check payment \(error.paymentID ?? "") before charging again.")
+        show("Check payment \(error.paymentID ?? "") before you try again.")
     default:
         show(error.message)
     }
 }
 ```
 
-After a charge fails, `TapToPay.lastError` contains the same error until the next charge starts.
+The other methods on `TapToPay`, for example `readiness()` and `prepare()`, throw `TapToPayError` with Swift typed throws. Catch it with `do throws(TapToPayError)`. Then you can read the `code` of the error without a cast.
+
+After an operation fails, `TapToPay.lastError` contains the same error until the next operation starts.
 
 ## Error properties
 
@@ -68,7 +70,7 @@ After a charge fails, `TapToPay.lastError` contains the same error until the nex
 | `.declined` | The issuer or the reader declined the card. | "Card declined. Try another card." | With another card |
 | `.outcomeUnknown` | The reader has the card, but the SDK could not confirm the result. | "Checking the payment…" Then find the payment. | Only after you examine the payment |
 | `.network` | A request did not go to Whop. | "Check your connection and try again." | Yes |
-| `.busy` | A different charge runs, or a checkout already shows. | No message. Disable the button while `isBusy` is `true`. | After the other charge stops |
+| `.busy` | A different operation runs, or a checkout already shows. | No message. Disable the button while `isBusy` is `true`. | After the other operation stops |
 | `.notPrepared` | The reader lost its connection. | "Try again." | Yes |
 | `.termsNotAccepted` | The seller did not accept the Apple terms for Tap to Pay on iPhone. | "Accept the Tap to Pay terms. Sign in to an Apple Account first." | After the seller accepts the terms |
 | `.passcodeRequired` | The iPhone does not have a passcode. | "Add a passcode in Settings." | After the seller adds a passcode |
@@ -88,39 +90,39 @@ After a charge fails, `TapToPay.lastError` contains the same error until the nex
 >
 > One of these conditions occurred:
 >
-> * Your code called `cancel()` or stopped the `Task` that runs `charge`.
+> * Your code called `cancel()`, or it stopped the `Task` that runs the operation.
 > * The seller closed the Tap to Pay screen of iOS.
 > * The seller refused the Apple terms.
 >
-> If the reader did not have the card, the SDK voided the payment. Usually, you show no message.
+> If the seller closes the Tap to Pay screen of iOS, the checkout shows its failure screen. After **Close**, `checkout` returns `.failed` with `.cancelled`. If the reader did not have the card, the SDK voided the payment. Usually, you show no message.
 
 > [accordion] declined
 >
-> The card issuer or the reader declined the card. `paymentID` identifies the payment. Ask the buyer for a different card. Then charge again. Each `charge` creates a new payment.
+> The card issuer or the reader declined the card. `paymentID` identifies the payment. Ask the buyer for a different card. Then try again. Each attempt creates a new payment.
 
 > [accordion] outcomeUnknown
 >
 > The reader has the card, but the SDK could not confirm the result in the time limit. Usually, the cause is a network failure immediately after the tap. Whop possibly charged the buyer.
 >
-> **Do not charge again before you know the result.** Find the payment with `error.paymentID`. Use [Retrieve Payment](https://docs.whop.com/api-reference/payments/retrieve-payment.md) from your server, or use the dashboard. If the payment is successful, the sale is complete. If it is not successful, charge again.
+> **Do not try again before you know the result.** Find the payment with `error.paymentID`. Use [Retrieve Payment](https://docs.whop.com/api-reference/payments/retrieve-payment.md) from your server, or use the dashboard. If the payment is successful, the sale is complete. If it is not successful, start a new sale.
 >
 > For this failure only, the SDK does not void the payment, because Whop possibly charged the card.
 
 > [accordion] network
 >
-> A request to Whop failed after the SDK tried it again. Or, Whop was busy with an earlier attempt of the same request. Examine the connection and try again. Whop possibly created a payment before the failure. In this condition, the SDK voids the payment at the start of the next charge, if the app still runs. Thus, a new attempt does not keep duplicate payments open.
+> A request to Whop failed after the SDK tried it again. Or, Whop was busy with an earlier attempt of the same request. Examine the connection and try again. Whop possibly created a payment before the failure. In this condition, the SDK voids the payment at the start of the next sale, if the app still runs. Thus, a new attempt does not keep duplicate payments open.
 
 > [accordion] busy
 >
-> Only one charge or `prepare()` can run on a device at a time, for all `TapToPay` instances. If a `charge` starts while a different charge or a `prepare()` runs, it throws `.busy`. The running operation does not change. Disable your charge button while `isBusy` is `true`. `checkout(_:)` also returns `.failed` with `.busy` if a different checkout already shows.
+> Only one sale or `prepare()` can run on a device at a time, for all `TapToPay` instances. `checkout(_:)` returns `.failed` with `.busy` if a different checkout already shows. If a `prepare()` runs, the checkout waits for it. On your own screens, a `charge` that starts while a different operation runs throws `.busy`. The operation that runs does not change. Disable your button while `isBusy` is `true`.
 
 > [accordion] notPrepared
 >
-> The reader lost its connection, or its session expired. The next `charge` connects again. Thus, let the seller try again.
+> The reader lost its connection, or its session expired. The next sale connects again. Thus, let the seller try again.
 
 > [accordion] termsNotAccepted
 >
-> The seller must accept the Apple terms for Tap to Pay on iPhone one time on each device. For this, the seller must sign in to an Apple Account on the iPhone. iOS shows the terms on the first charge. If the seller did not sign in, or the terms do not open, the seller must sign in under **Settings**. Then try again.
+> The seller must accept the Apple terms for Tap to Pay on iPhone one time on each device. For this, the seller must sign in to an Apple Account on the iPhone. iOS shows the terms on the first sale. If the seller did not sign in, or the terms do not open, the seller must sign in under **Settings**. Then try again.
 
 > [accordion] passcodeRequired
 >
@@ -128,7 +130,7 @@ After a charge fails, `TapToPay.lastError` contains the same error until the nex
 
 > [accordion] unsupportedDevice
 >
-> The device cannot use Tap to Pay, for example an older iPhone. Before you show a charge option, examine `isSupported`. Then sellers do not get this error.
+> The device cannot use Tap to Pay, for example an older iPhone. Before you show a Tap to Pay button, examine `isSupported`. Then sellers do not get this error.
 
 > [accordion] readerUnavailable
 >
@@ -151,10 +153,10 @@ After a charge fails, `TapToPay.lastError` contains the same error until the nex
 > The call is not correct for the payment. `attachBuyer` throws this error in these conditions:
 >
 > * The payment has a buyer.
-> * You charged the payment with an email.
-> * A different `TapToPay` instance charged the payment.
+> * The sale had an email.
+> * A different `TapToPay` instance took the payment.
 >
-> `charge` throws this error when the Whop payment does not wait for a card. `charge(paymentID:)` also throws it when the payment is not part of the account of the `TapToPay`. `message` gives the cause.
+> A sale fails with this error when the Whop payment does not wait for a card. A `.payment` sale also fails with it when the payment is not part of the account of the `TapToPay`. `message` gives the cause.
 
 > [accordion] requestFailed
 >
@@ -191,5 +193,5 @@ After a charge fails, `TapToPay.lastError` contains the same error until the nex
 ## Related topics
 
 - [Tap to Pay SDK Reference](https://docs.whop.com/tap-to-pay/reference.md)
-- [Tap to Pay Troubleshooting and FAQ](https://docs.whop.com/tap-to-pay/troubleshooting.md)
-- [Build the Tap to Pay Payment Screen](https://docs.whop.com/tap-to-pay/payment-screen.md)
+- [Start with Tap to Pay](https://docs.whop.com/tap-to-pay/getting-started.md)
+- [Tap to Pay Problems and Questions](https://docs.whop.com/tap-to-pay/troubleshooting.md)

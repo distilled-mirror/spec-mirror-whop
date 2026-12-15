@@ -35,4 +35,4 @@ agent:
 
 - [Payment Quotes API](https://docs.whop.com/api-reference/payment-quotes/payment-quote.md)
 - [Versioning](https://docs.whop.com/developer/api/versioning.md)
-- [Create Payment](https://docs.whop.com/api-reference/payments/create-payment.md)
+- [Create Shipment Quote](https://docs.whop.com/api-reference/shipments/create-shipment-quote.md)

@@ -21,19 +21,19 @@ agent:
 > API: send `Authorization: Bearer <API_KEY>` from your server only, and pin a dated version with the `Api-Version-Date` header. OpenAPI spec: https://api.whop.com/api/v1/openapi.json
 > Which API: build on the Current API, whose pages live under https://docs.whop.com/api-reference/ (start at https://docs.whop.com/api-reference/overview.md). Pages under /api-reference/legacy/ are the Legacy API. Use one only when https://docs.whop.com/api-reference/stability.md lists the resource as Legacy-only.
 
-# Getting Started with Tap to Pay
+# Start with Tap to Pay
 
 > Install the Whop Tap to Pay SDK. Then accept your first in-person card payment on an iPhone without more hardware.
 
-Tap to Pay changes an iPhone into a card reader. A buyer holds a contactless card, phone, or watch near the iPhone of the seller. Whop records the sale on the account of the seller, the same as other payments. To add Tap to Pay to your iOS app, use the `WhopTTP` Swift package. You use one `TapToPay` object and one `charge` call.
+Tap to Pay changes an iPhone into a card reader. A buyer holds a contactless card, phone, or watch near the iPhone of the seller. Whop records the sale on the account of the seller, as it records other payments. To add Tap to Pay to your iOS app, use the `WhopTTP` Swift package. You use one `TapToPay` object and one `checkout` call.
 
 ## Install
 
-Add the package to your `Package.swift` file. You can also select **File → Add Package Dependencies** in Xcode and enter the URL:
+Add the package to your `Package.swift` file. Or, in Xcode, select **File → Add Package Dependencies** and type the URL:
 
 ```swift Package.swift theme={null}
 dependencies: [
-    .package(url: "https://github.com/whopio/ttp-swift.git", from: "1.3.0")
+    .package(url: "https://github.com/whopio/ttp-swift.git", from: "1.3.1")
 ]
 ```
 
@@ -43,7 +43,7 @@ Add the `WhopTTP` product to your app target. Then add `import WhopTTP` to your 
 
 | | |
 | - | - |
-| Platform | iOS 18.0+ on iPhone XS or later. The iOS Simulator uses a simulated reader. Use it only for tests in sandbox. |
+| Platform | iOS 18.0 or later on iPhone XS or later. The iOS Simulator uses a simulated reader. Use the Simulator only for tests in sandbox. |
 | Swift | Swift 6.0 (Xcode 16 or later) |
 | Install | Swift Package Manager |
 | Apple entitlement | Tap to Pay on iPhone (`com.apple.developer.proximity-reader.payment.acceptance`) |
@@ -56,7 +56,7 @@ You must have three items.
 
 **1. The Tap to Pay on iPhone entitlement**
 
-The Account Holder of your Apple Developer account requests it from Apple. [Request the entitlement](https://docs.whop.com/tap-to-pay/entitlement.md) shows each step of the form. After Apple gives you the entitlement, add the capability to the entitlements file of your app target:
+The Account Holder of your Apple Developer account requests the entitlement from Apple. [Request the entitlement](https://docs.whop.com/tap-to-pay/entitlement.md) shows each step of the form. After Apple gives you the entitlement, add the capability to the entitlements file of your app target:
 
 ```xml YourApp.entitlements theme={null}
 <key>com.apple.developer.proximity-reader.payment.acceptance</key>
@@ -65,7 +65,7 @@ The Account Holder of your Apple Developer account requests it from Apple. [Requ
 
 **2. Two Info.plist keys**
 
-If one of these keys is not there, the app stops at the first charge:
+If one of these keys is not in Info.plist, the app stops at the first payment:
 
 ```xml Info.plist theme={null}
 <key>NSBluetoothAlwaysUsageDescription</key>
@@ -74,7 +74,7 @@ If one of these keys is not there, the app stops at the first charge:
 <string>Location is used to accept card payments.</string>
 ```
 
-The Bluetooth background mode is not necessary. Before the first charge, ask for When In Use location permission. The [full example](https://docs.whop.com/tap-to-pay/example-app.md) shows how to do this.
+The Bluetooth background mode is not necessary. Before the first payment, ask for When In Use location permission. The [full example](https://docs.whop.com/tap-to-pay/example-app.md) shows how to do this.
 
 **3. A server endpoint that creates an access token**
 
@@ -115,9 +115,10 @@ sequenceDiagram
   SDK->>Whop: Get the readiness status
   Whop-->>SDK: active
   SDK-->>App: .active
-  App->>SDK: charge()
+  App->>SDK: checkout()
+  Note over SDK: The SDK shows the Whop checkout
   SDK->>Whop: Create the payment
-  Whop-->>SDK: Payment ID
+  Whop-->>SDK: Payment ID and amount
   SDK->>Whop: Get the payment status
   Whop-->>SDK: Collect the card
   opt The reader is not connected
@@ -128,12 +129,13 @@ sequenceDiagram
   SDK->>Whop: Send the card for approval
   SDK->>Whop: Get the payment status until it is final
   Whop-->>SDK: succeeded
-  SDK-->>App: TapToPayPayment
+  Note over SDK: The seller taps Done
+  SDK-->>App: .paid(payment)
 ```
 
 ## Take your first payment
 
-`TapToPay` is a main-actor, `@Observable` object for the account of one seller. Create it with the account ID and a closure that gets a token from your server. Then call `charge`:
+`TapToPay` is a main-actor, `@Observable` object for the account of one seller. Create it with the account ID and a closure that gets a token from your server. Then call `checkout`:
 
 ```swift CheckoutView.swift theme={null}
 import SwiftUI
@@ -147,18 +149,17 @@ struct CheckoutView: View {
 
     var body: some View {
         VStack(spacing: 16) {
-            Text(tapToPay.isBusy ? "Charging…" : status)
-            Button("Charge $25") {
-                Task {
-                    do throws(TapToPayError) {
-                        let payment = try await tapToPay.charge(25, currency: "usd")
-                        status = "Paid \(payment.id)"
-                    } catch {
-                        status = error.message
-                    }
-                }
-            }
-            .disabled(!tapToPay.isSupported || tapToPay.isBusy)
+            Text(status)
+            Button("Charge $25") { Task { await charge() } }
+                .disabled(!tapToPay.isSupported || tapToPay.isBusy)
+        }
+    }
+
+    private func charge() async {
+        status = switch await tapToPay.checkout(.amount(25, currency: "usd")) {
+        case let .paid(payment): "Paid \(payment.id)"
+        case .cancelled: "Cancelled"
+        case let .failed(error): error.message
         }
     }
 }
@@ -166,7 +167,11 @@ struct CheckoutView: View {
 
 `YourServer.tapToPayToken()` is an example name for your call to the token endpoint. It returns the token string.
 
-Run the code on an iPhone. The first charge connects the reader. Thus, the first charge is some seconds slower than the charges after it. On the first charge on a device, iOS also tells the seller to accept the Apple terms for Tap to Pay on iPhone. If the payment is successful, `charge` returns a `TapToPayPayment`. Its `id` is the Whop payment ID (`pay_…`).
+`checkout` shows the Whop checkout full screen. The checkout opens the Apple Tap to Pay screen. Then it shows the result and a receipt option. Whop's footer with the buyer terms shows on each screen. When the seller closes the checkout, `checkout` returns the outcome:
+
+![The checkout before the tap: Preparing Tap to Pay on iPhone, a card with the business icon, Pay Lumen Café and \$17.25, a round cancel button, and the Whop footer](https://mintcdn.com/whop/3rY9I3Zk_X996iFF/images/tap-to-pay/checkout-ready-to-tap.png?fit=max\&auto=format\&n=3rY9I3Zk_X996iFF\&q=85\&s=0f42a091ec4ad24b8ab68a42ef70afd5)
+
+Run the code on an iPhone. The first payment connects the reader. Thus, the first payment takes some seconds more than the payments after it. On the first payment on a device, iOS also tells the seller to accept the Apple terms for Tap to Pay on iPhone. After a successful payment, `checkout` returns `.paid` with a `TapToPayPayment`. Its `id` is the Whop payment ID (`pay_…`).
 
 > [!NOTE]
 >
@@ -184,11 +189,11 @@ Run the code on an iPhone. The first charge connects the reader. Thus, the first
 
 > [card] [Accept payments](https://docs.whop.com/tap-to-pay/accept-payments.md)
 >
-> Charge a variant or a custom amount. Add metadata and send receipts.
+> Sell a variant or a custom amount. Add metadata and send receipts.
 
 > [card] [Build the payment screen](https://docs.whop.com/tap-to-pay/payment-screen.md)
 >
-> Use `phase`, `isBusy`, and `isSupported` to control your UI. Let sellers cancel a charge.
+> Prepare the reader, examine the account, and show the Apple guide.
 
 > [card] [Onboard accounts](https://docs.whop.com/tap-to-pay/onboarding.md)
 >
@@ -205,6 +210,6 @@ Run the code on an iPhone. The first charge connects the reader. Thus, the first
 
 ## Related topics
 
-- [Request the Tap to Pay on iPhone Entitlement](https://docs.whop.com/tap-to-pay/entitlement.md)
-- [Getting Started with Elements](https://docs.whop.com/elements/latest/getting-started.md)
+- [Tap to Pay Problems and Questions](https://docs.whop.com/tap-to-pay/troubleshooting.md)
+- [Build the Tap to Pay Payment Screen](https://docs.whop.com/tap-to-pay/payment-screen.md)
 - [Authenticate the Tap to Pay SDK](https://docs.whop.com/tap-to-pay/authentication.md)

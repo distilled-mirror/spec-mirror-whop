@@ -35,4 +35,4 @@ agent:
 
 - [CheckoutSession](https://docs.whop.com/elements/latest/checkout/checkoutSession.md)
 - [Checkout](https://docs.whop.com/elements/latest/checkout/overview.md)
-- [Update Webhook](https://docs.whop.com/api-reference/webhooks/update-webhook.md)
+- [PaymentRequest](https://docs.whop.com/elements/latest/payments/paymentRequest.md)

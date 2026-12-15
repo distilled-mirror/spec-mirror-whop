@@ -178,3 +178,10 @@ struct YourApp: App {
 > [card] [API 레퍼런스](https://docs.whop.com/ko/developer/guides/ios/checkout-reference.md)
 >
 > 전체 SDK 문서
+
+
+## Related topics
+
+- [Whop 픽셀 설치하기](https://docs.whop.com/ko/developer/ads/pixel.md)
+- [Whop API 빠른 시작](https://docs.whop.com/ko/developer/quickstart.md)
+- [Shopify에 Whop 픽셀 설치하기](https://docs.whop.com/ko/developer/ads/platforms/shopify.md)

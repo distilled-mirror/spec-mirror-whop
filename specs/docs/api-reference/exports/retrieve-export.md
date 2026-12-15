@@ -35,4 +35,4 @@ agent:
 
 - [Exports API](https://docs.whop.com/api-reference/exports/export.md)
 - [Retrieve Webhook](https://docs.whop.com/api-reference/webhooks/retrieve-webhook.md)
-- [Send an Invoice](https://docs.whop.com/developer/guides/invoices.md)
+- [Track and Manage Invoices](https://docs.whop.com/developer/invoices/track-and-manage-invoices.md)

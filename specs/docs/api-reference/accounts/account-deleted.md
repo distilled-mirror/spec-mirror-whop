@@ -36,6 +36,6 @@ Required permissions:
 
 ## Related topics
 
-- [Create Email Address](https://docs.whop.com/api-reference/email-addresses/create-email-address.md)
 - [Webhooks](https://docs.whop.com/developer/guides/webhooks.md)
+- [Create Email Address](https://docs.whop.com/api-reference/email-addresses/create-email-address.md)
 - [Update Webhook (Legacy API)](https://docs.whop.com/api-reference/legacy/webhooks/update-webhook.md)

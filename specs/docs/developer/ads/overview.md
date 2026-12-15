@@ -25,13 +25,13 @@ agent:
 
 > Buy ads on external ad networks through your Whop account, with billing handled at the account level.
 
-Advertising lets you buy ads on external ad networks from your Whop account. Whop owns the ad account, the review and launch path, and the billing relationship. You create a campaign through the API instead of connecting an ad account you manage yourself.
+Advertising lets you buy ads on external ad networks from your Whop account. You create a campaign through the API, and Whop reviews it, runs it wherever it will get results across the internet, including ad networks, and handles billing. You don't connect an ad account or social profile of your own.
 
 ## What you can build
 
 * **Run campaigns** with an objective, a budget, and a schedule.
 * **Target an audience** by location, demographics, interests, devices, and languages, or upload a customer list as an [audience](https://docs.whop.com/api-reference/audiences/audience).
-* **Generate creatives** as AI images or video from a prompt, supply your own assets, or promote a post that already exists on a connected external account.
+* **Generate creatives** as AI images or video from a prompt, or supply your own assets.
 * **Read attributed performance**: spend, results, cost per result, and return on ad spend, all on the campaign object itself.
 
 ## Countries you cannot target

@@ -35,4 +35,4 @@ agent:
 
 - [Variants API](https://docs.whop.com/api-reference/variants/variant.md)
 - [Versioning](https://docs.whop.com/developer/api/versioning.md)
-- [Accept Payments](https://docs.whop.com/developer/guides/accept-payments.md)
+- [Variant created](https://docs.whop.com/api-reference/variants/variant-created.md)

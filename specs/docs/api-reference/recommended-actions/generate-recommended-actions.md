@@ -35,4 +35,4 @@ agent:
 
 - [Recommended Actions API](https://docs.whop.com/api-reference/recommended-actions/recommended-action.md)
 - [Retrieve Recommended Action](https://docs.whop.com/api-reference/recommended-actions/retrieve-recommended-action.md)
-- [List Recommended Actions](https://docs.whop.com/api-reference/users/list-recommended-actions.md)
+- [Dismiss Recommended Action](https://docs.whop.com/api-reference/recommended-actions/dismiss-recommended-action.md)

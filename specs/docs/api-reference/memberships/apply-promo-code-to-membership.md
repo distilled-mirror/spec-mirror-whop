@@ -33,6 +33,6 @@ agent:
 
 ## Related topics
 
+- [Create Promo Codes](https://docs.whop.com/developer/payments/create-promo-codes.md)
 - [Memberships API](https://docs.whop.com/api-reference/memberships/membership.md)
 - [Retrieve Membership](https://docs.whop.com/api-reference/memberships/retrieve-membership.md)
-- [Resume Membership](https://docs.whop.com/api-reference/memberships/resume-membership.md)

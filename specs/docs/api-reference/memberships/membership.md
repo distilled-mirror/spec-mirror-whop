@@ -499,6 +499,13 @@ Billing state of the membership. `active` and `trialing` memberships grant acces
 
 Available options: `trialing`, `active`, `past_due`, `completed`, `canceled`, `expired`, `unresolved`, `scheduled`
 
+**top\_up\_eligible** `boolean` *required*
+
+Whether the buyer can pay now to add another term to this membership. To do
+this, create a checkout session for its variant and set `top_up_membership` to
+this membership. Only memberships on an expiring one-time variant are
+eligible.
+
 **updated\_at** `string` *required*
 
 When the membership was last changed, as an ISO 8601 timestamp. Reflects the
@@ -569,6 +576,7 @@ The variant the buyer purchased, prefixed `plan_`.
 	],
 	"manage_url": "https://whop.com/billing/manage/mber_xxxxxxxxxxxxx",
 	"cancel_discount": null,
+	"top_up_eligible": false,
 	"metadata": {
 		"external_customer_id": "cus_123"
 	},

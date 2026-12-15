@@ -151,9 +151,16 @@ Klarna appears at checkout as two options:
 
 ### 6. ClarityPay
 
-**Overview:** ClarityPay is a financing provider designed for higher-ticket purchases, giving customers the ability to spread payments over longer monthly terms while merchants receive the full payment upfront. ClarityPay offers two financing products: Standard and No Interest.
+**Overview:** ClarityPay is a financing provider designed for higher-ticket purchases, giving customers the ability to spread payments over longer monthly terms while merchants receive the full payment upfront. ClarityPay offers three financing products: Gold, Standard, and No Interest. New ClarityPay accounts start on Gold.
 
 To enable ClarityPay on your checkout, [contact Whop Support](https://whop.com/support).
+
+**ClarityPay Gold** — approves more customers than Standard and No Interest:
+
+* **Supported countries:** USA and Puerto Rico
+* **Minimum amount:** \$500
+* **Maximum amount:** \$30,000
+* **Fee:** 25% per successful transaction
 
 **ClarityPay Standard** — term-based repayment financing:
 

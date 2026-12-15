@@ -23,7 +23,7 @@ agent:
 
 # Build Your Own Checkout
 
-> Design your own checkout around the payment elements: collect a confirmation token in the browser, charge it from your server, and fulfill from a webhook
+> Build a custom card form with Whop payment elements.
 
 Design your own checkout around Whop's payment elements. The elements collect the payment method in PCI-isolated fields and hand you a confirmation token. Your server passes that token to the Payments API to charge, or to the Setup Intents API to save the method. The browser then finishes any step the buyer still owes.
 
@@ -595,6 +595,6 @@ def fulfill_order(payment):
 
 ## Related topics
 
+- [Sell Multiple Items in One Checkout](https://docs.whop.com/developer/payments/sell-multiple-items.md)
+- [Payments](https://docs.whop.com/developer/payments/overview.md)
 - [Accept Tap to Pay Payments](https://docs.whop.com/tap-to-pay/accept-payments.md)
-- [Install the Whop Pixel](https://docs.whop.com/developer/ads/pixel.md)
-- [Add Checkout to Your Site](https://docs.whop.com/developer/guides/embed-checkout.md)

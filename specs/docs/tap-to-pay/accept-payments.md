@@ -23,11 +23,11 @@ agent:
 
 # Accept Tap to Pay Payments
 
-> Take Tap to Pay payments with the drop-in checkout, or charge from your own screens with the Tap to Pay SDK.
+> Take Tap to Pay payments with the Whop checkout. Sell a variant, a custom amount, or a payment that your server created.
 
 ## Use the checkout
 
-`TapToPayCheckout` is the checkout to use. It is a full-screen SwiftUI view. It opens the Apple screen for Tap to Pay on iPhone as soon as it appears. Then it shows the progress of the reader, the result, and a receipt by email. Whop's footer with the buyer terms shows on every screen. Present it when you know the final amount:
+`TapToPayCheckout` is the checkout to use. It is a full-screen SwiftUI view. When it appears, it opens the Apple screen for Tap to Pay on iPhone. Then it shows the progress of the reader, the result, and a receipt option. Whop's footer with the buyer terms shows on each screen. Show the checkout when you know the final amount:
 
 ```swift theme={null}
 .fullScreenCover(isPresented: $isCharging) {
@@ -38,93 +38,71 @@ agent:
 }
 ```
 
-| `sale` | Use for |
+`onFinish` runs one time, with one of these outcomes:
+
+| `Outcome` | When |
 | - | - |
-| `.variant(id:price:)` | A variant on Whop. Give `price` to show it before the tap. |
-| `.amount(_:currency:)` | A custom amount without a product. |
-| `.payment(id:total:)` | A payment that your server created with `POST /api/v1/payments`. |
+| `.paid(payment)` | The buyer paid, and the seller tapped **Done**. |
+| `.cancelled` | The seller cancelled before the reader read the card. |
+| `.failed(error)` | The payment failed, and the seller tapped **Close**. Offer a different way to pay. |
 
-`onFinish` runs one time, with `.paid(payment)`, `.cancelled` if the seller cancelled before the reader read the card, or `.failed(error)` after the seller closes the failure screen. After `.failed`, offer a different way to pay.
+On the failure screen, **Try again** starts the sale again. `Outcome` is `@frozen`. Thus, a `switch` on it needs no `@unknown default`.
 
-Give `email` when you know the buyer before the tap. Whop then gives the payment to that buyer, and the checkout does not offer a receipt.
+The checkout looks like the Apple Tap to Pay screen. The business name and the amount are on a card in the same location. Thus, nothing moves when the Apple screen opens and closes. Whop gives the business name, and the Apple screen shows the same name. The checkout runs one sale at a time.
 
-The checkout looks like the Apple Tap to Pay screen. The business name and the amount are on a card in the same location. Thus, nothing moves when the Apple screen opens and closes. Whop gives the business name, and the Apple screen shows the same name. The checkout runs one charge at a time.
+![The checkout before the tap: Preparing Tap to Pay on iPhone, a card with the business icon, Pay Lumen Café and \$17.25, a round cancel button, and the Whop footer](https://mintcdn.com/whop/3rY9I3Zk_X996iFF/images/tap-to-pay/checkout-ready-to-tap.png?fit=max\&auto=format\&n=3rY9I3Zk_X996iFF\&q=85\&s=0f42a091ec4ad24b8ab68a42ef70afd5)
 
-![The checkout before the tap, with the business logo, Total and the amount on a card, and Cancel](https://mintcdn.com/whop/2_VNr2k91uo20D9T/images/tap-to-pay/checkout-ready-to-tap.png?fit=max\&auto=format\&n=2_VNr2k91uo20D9T\&q=85\&s=1afcaf2d10de268b2aa4f16a53d9d355)
+![The checkout after the payment: Payment received with Visa •••• 3161, the same card, Email receipt and Done buttons, and the Whop footer](https://mintcdn.com/whop/3rY9I3Zk_X996iFF/images/tap-to-pay/checkout-approved.png?fit=max\&auto=format\&n=3rY9I3Zk_X996iFF\&q=85\&s=6768d47b669e7f77a9772870a58b9a19)
 
-![The checkout after the payment, with Payment received, the card, an Email receipt button and Done](https://mintcdn.com/whop/2_VNr2k91uo20D9T/images/tap-to-pay/checkout-approved.png?fit=max\&auto=format\&n=2_VNr2k91uo20D9T\&q=85\&s=95f2c144c0976243d6ff1a77c19d097d)
-
-### Present the checkout from code
-
-Any code, such as a view controller, shows the same checkout with one call. `checkout` presents it full screen over the view controller that you give, or over the top view controller of the key window. It returns the outcome after the seller finishes and the checkout closes:
+`Appearance(accentColor:merchantLogo:)` sets the color of the main button and puts your logo on the card:
 
 ```swift theme={null}
-switch await tapToPay.checkout(.variant(id: "plan_…"), from: self) {
-case let .paid(payment): showReceipt(for: payment)
-case .cancelled: break
-case let .failed(error): showError(error)
+TapToPayCheckout(
+    tapToPay,
+    sale: .variant(id: "plan_xxxxxxxxxxxxx"),
+    appearance: .init(accentColor: .indigo, merchantLogo: Image("Logo"))
+) { outcome in
+    isCharging = false
 }
 ```
 
-* `checkout` takes the same `sale`, `email`, `metadata`, and `appearance` as `TapToPayCheckout`.
-* Only one checkout shows at a time. A second call returns `.failed` with `.busy`. A call without a view controller to present from returns `.failed` with `.unknown`.
-* If you cancel the `Task` that called `checkout`, the sale stops and `checkout` returns `.cancelled`. A sale that the buyer already paid returns `.paid`.
+## Select the sale
 
-## Build your own screens (deprecated)
+| `sale` | Use for | Source of the price |
+| - | - | - |
+| `.variant(id:price:)` | A variant on Whop. Examples are memberships and passes. | The variant on Whop |
+| `.amount(_:currency:)` | A one-time payment without a product. Examples are tips and custom prices. | Your app |
+| `.payment(id:total:)` | A payment that your server created and approved before the tap. | Your server |
 
-> [!WARNING]
->
-> Version 1.3 deprecates calling `charge` from your own screens, and version 2.0 removes it. Use `checkout(_:)` or `TapToPayCheckout`.
+`price` and `total` are optional. If you know the amount, give it as a `TapToPayAmount`. Then the checkout shows the amount before Whop replies.
 
-To move a `charge` call, replace it with `checkout`. The Whop checkout then shows the reader, the result, and the receipt:
-
-| 1.2 call, deprecated in 1.3 | 1.3 call |
-| - | - |
-| `charge(variantID: "plan_…", email: email, metadata: metadata)` | `checkout(.variant(id: "plan_…"), email: email, metadata: metadata)` |
-| `charge(5, currency: "usd", email: email, metadata: metadata)` | `checkout(.amount(5, currency: "usd"), email: email, metadata: metadata)` |
-| `charge(paymentID: "pay_…")` | `checkout(.payment(id: "pay_…"))` |
-
-To build your own screens, call `charge` on `TapToPay` directly. Two conditions apply:
-
-* **Whop's footer must be on the screen when you call `charge`.** Put `WhopTapToPayFooter()` on that screen. It must be in a window, not hidden, not transparent, and not off the screen. If it is not, `charge` throws `.brandingNotShown`, and Whop does not create a payment. `TapToPayCheckout` shows the footer, so it never throws this error.
-* **Your screens must follow the Apple guidelines for Tap to Pay on iPhone.** Open the Apple screen as soon as the charge starts, show progress while Whop authorizes the payment, offer a receipt, and offer a different way to pay after a failure. Refer to [Build the payment screen](https://docs.whop.com/tap-to-pay/payment-screen.md).
-
-`charge` creates the payment on Whop, or uses a payment that your server created. If the reader of the iPhone is not connected, `charge` connects it. Then `charge` waits for the card of the buyer. It returns when Whop has the result.
-
-| | Charge a variant | Charge a custom amount | Charge a payment from your server |
-| - | - | - | - |
-| **Call** | `charge(variantID:)` | `charge(_:currency:)` | `charge(paymentID:)` |
-| **Source of the price** | The variant on Whop | Your app | Your server |
-| **The buyer receives** | The access that the variant gives, for example a membership | A one-time payment without a product | The variant or one-time payment that your server sold |
-| **Use for** | A fixed list of items or passes | Tips, custom prices, amounts that are not fixed | Sales that your server must approve before the tap |
-
-## Charge a variant
+### Sell a variant
 
 Give the ID of the variant. Whop charges the price of the variant.
 
 ```swift theme={null}
-let payment = try await tapToPay.charge(variantID: "plan_xxxxxxxxxxxxx")
+TapToPayCheckout(tapToPay, sale: .variant(id: "plan_xxxxxxxxxxxxx")) { outcome in }
 ```
 
 Find variant IDs in the dashboard or with [List Variants](https://docs.whop.com/api-reference/variants/list-variants.md). The variant must be part of the account that you gave to `TapToPay`. Its price must be in the currency of the country of the business address of the account. Whop refuses a variant with a different currency with `.requestFailed`.
 
-## Charge a custom amount
+### Sell a custom amount
 
 Give the amount as a `Decimal` in major units. Also give a three-letter currency code:
 
 ```swift theme={null}
-let payment = try await tapToPay.charge(Decimal(string: "49.99")!, currency: "usd")
+TapToPayCheckout(tapToPay, sale: .amount(Decimal(string: "49.99")!, currency: "usd")) { outcome in }
 ```
 
 > [!WARNING]
 >
-> Make amounts with cents from a string, as in this example, or from integers. `Decimal(49.99)` uses a `Double`, and the result can be `49.990000000000002`. Literals are safe for whole numbers: `charge(25, currency: "usd")`. The SDK sends the amount in the whole minor units of the currency. It removes a smaller fraction and does not round up.
+> Make amounts with cents from a string, as in this example, or from integers. `Decimal(49.99)` uses a `Double`, and the result can be `49.990000000000002`. Literals are safe for whole numbers: `.amount(25, currency: "usd")`. The SDK sends the amount in the whole minor units of the currency. It removes a smaller fraction and does not round up.
 
-The currency code can be in upper case or lower case. Charge in the currency of the country of the business address of the account, as shown in [Supported countries](https://docs.whop.com/tap-to-pay/supported-countries.md). Whop refuses other currencies with `.requestFailed`.
+The currency code can be in upper case or lower case. Use the currency of the country of the business address of the account, as shown in [Supported countries](https://docs.whop.com/tap-to-pay/supported-countries.md). Whop refuses other currencies with `.requestFailed`.
 
-## Charge a payment from your server
+### Sell a payment from your server
 
-Use this method when your server must examine a sale before the buyer taps. For example, your server makes sure that the seller can sell that amount. Your server creates the payment. Then the app gives the payment ID to `charge(paymentID:)`, and the SDK reads the card.
+Use this sale when your server must examine a sale before the buyer taps. For example, your server makes sure that the seller can sell that amount. Your server creates the payment. Then the app gives the payment ID to the checkout, and the SDK reads the card.
 
 **1. Your server creates the payment**
 
@@ -154,45 +132,134 @@ export async function createTapToPayPayment(accountId, orderId) {
 
 Your server returns the payment ID, `pay_…`, to the app.
 
-**2. The app charges the payment**
+**2. The app shows the checkout for the payment**
 
 ```swift theme={null}
 let paymentID = try await yourServer.createPayment(orderID: "ord_1042")
-let payment = try await tapToPay.charge(paymentID: paymentID)
+let outcome = await tapToPay.checkout(.payment(id: paymentID))
 ```
 
 **3. Your server examines the result**
 
 Read the payment with [Retrieve Payment](https://docs.whop.com/api-reference/payments/retrieve-payment.md), or use the `payment.succeeded` webhook.
 
-The payment must be part of the account that you gave to `TapToPay`. If it is not, `charge(paymentID:)` throws `.invalidPayment` before the reader starts. The method also throws `.invalidPayment` if the payment does not wait for a card. In these two conditions, the SDK does not change the payment.
+The payment must be part of the account that you gave to `TapToPay`, and it must wait for a card. If not, the checkout fails with `.invalidPayment` before the reader starts. In this condition, the SDK does not change the payment.
 
-Your server sets the email and the metadata when it creates the payment. Thus, `charge(paymentID:)` has no `email` or `metadata` parameters, and `canAttachBuyer` is always `false`. To attach a buyer after the payment, call [Attach a buyer to an in-person payment](https://docs.whop.com/api-reference/payments/attach-a-buyer-to-an-in-person-payment.md) from your server.
+Your server sets the email and the metadata when it creates the payment. Thus, the checkout ignores `email` and `metadata` for a `.payment` sale, and it does not offer a receipt. To attach a buyer after the payment, call [Attach a buyer to an in-person payment](https://docs.whop.com/api-reference/payments/attach-a-buyer-to-an-in-person-payment.md) from your server.
 
-## Know the buyer's email
+## Send a receipt
 
-If you know the email of the buyer, give it to `charge`. Whop attaches the purchase to that buyer. Whop also sends a receipt to the buyer by email:
+If you know the email of the buyer before the tap, give it to the checkout. Whop attaches the purchase to that buyer and sends a receipt by email:
 
-```swift Variant theme={null}
-let payment = try await tapToPay.charge(
-    variantID: "plan_xxxxxxxxxxxxx",
+```swift theme={null}
+TapToPayCheckout(
+    tapToPay,
+    sale: .variant(id: "plan_xxxxxxxxxxxxx"),
     email: "buyer@example.com"
-)
+) { outcome in }
 ```
 
-```swift Custom amount theme={null}
-let payment = try await tapToPay.charge(
-    120,
-    currency: "usd",
-    email: "buyer@example.com"
-)
+If you do not give an email, the paid screen shows **Email receipt**. The seller types the email of the buyer. Then Whop attaches the purchase to that buyer and sends the receipt. If the request fails, the checkout shows the error, and the seller can try again. If you give an email, or if the sale is a `.payment`, the checkout does not show this button. An empty string is the same as no email.
+
+## Add metadata
+
+`metadata` is a `[String: String]` dictionary that Whop saves on the payment:
+
+```swift theme={null}
+TapToPayCheckout(
+    tapToPay,
+    sale: .variant(id: "plan_xxxxxxxxxxxxx"),
+    metadata: ["order_id": "ord_1042", "location": "east-austin-van"]
+) { outcome in }
 ```
 
-If the email is an empty string, Whop does not use an email.
+Whop returns it as `metadata` on the payment from [Retrieve Payment](https://docs.whop.com/api-reference/payments/retrieve-payment.md). Use it to find the sale in your records. For a `.payment` sale, your server gives `metadata` when it creates the payment.
 
-## Send a receipt after the payment
+## Read the result
 
-Frequently, buyers give their email only after they pay. Charge without an email. Then call `attachBuyer(email:to:)` with the payment that `charge` returned:
+`.paid` contains a `TapToPayPayment`. The checkout returns it only when Whop has the result of the payment. If the issuer declines the card or a different failure occurs, the checkout shows the failure screen. Refer to [Handle errors](https://docs.whop.com/tap-to-pay/errors.md).
+
+| Property | Type | Meaning |
+| - | - | - |
+| `id` | `String` | The Whop payment ID, `pay_…`. Use it with the [Payments API](https://docs.whop.com/api-reference/payments/retrieve-payment.md). |
+| `status` | `TapToPayPayment.Status` | `.succeeded`: Whop collected the payment. `.requiresCapture`: the card authorization holds the funds, and the payment must have a capture. Payments from the SDK usually return `.succeeded`. |
+| `total` | `TapToPayAmount?` | The amount of the payment. `amount` is a `Decimal`, and `currency` is an upper-case code, for example `USD`. The value is `nil` if Whop did not return an amount. |
+| `canAttachBuyer` | `Bool` | `true` if the payment has no buyer and the checkout can send a receipt. |
+| `card` | `TapToPayCard?` | The card that the buyer tapped: `brandName`, for example `Visa`, and `last4`. The value is `nil` if the reader did not report it. |
+
+```swift theme={null}
+if case let .paid(payment) = outcome, let total = payment.total {
+    print("Paid \(total.amount.formatted(.currency(code: total.currency)))")
+}
+```
+
+## Present the checkout from code
+
+A view controller, or other code, shows the same checkout with one call. `checkout` shows the checkout full screen over the view controller that you give. If you do not give one, it uses the top view controller of the key window. It returns the outcome after the checkout closes:
+
+```swift theme={null}
+switch await tapToPay.checkout(.variant(id: "plan_…"), from: self) {
+case let .paid(payment): showReceipt(for: payment)
+case .cancelled: break
+case let .failed(error): showError(error)
+}
+```
+
+* `checkout` takes the same `sale`, `email`, `metadata`, and `appearance` as `TapToPayCheckout`.
+* Only one checkout shows at a time. A second call returns `.failed` with `.busy`.
+* If no view controller is available, `checkout` returns `.failed` with `.unknown`.
+* If you cancel the `Task` that called `checkout`, the sale stops, and `checkout` returns `.cancelled`. If the buyer already paid, `checkout` returns `.paid`.
+
+## What happens during a sale
+
+**1. Whop creates the payment**
+
+Whop creates the payment for the variant or amount that you gave. The payment contains your email and metadata. For a `.payment` sale, your server did this step, and the SDK makes sure that the payment is part of the account.
+
+**2. The reader connects**
+
+This step occurs only on the first sale, or after the reader disconnects. On the first sale on a device, iOS tells the seller to accept the Apple terms for Tap to Pay on iPhone. The reader can also install an update at this time.
+
+**3. The buyer taps**
+
+iOS shows its Tap to Pay screen. iOS reads the card, phone, or watch.
+
+**4. Whop confirms the result**
+
+The SDK waits until Whop records the result. Then the checkout shows the result.
+
+Sometimes a sale stops before the reader gets the card. For example, the seller cancels, the `Task` ends, or an error occurs. Then the SDK voids the payment. This is also true for a payment that your server created, after the SDK starts to read the card. Thus, the payment does not stay open, and it does not keep the stock of the variant.
+
+## Build your own screens (deprecated)
+
+> [!WARNING]
+>
+> Version 1.3 deprecates `charge` on your own screens, and version 2.0 removes it. Use `checkout(_:)` or `TapToPayCheckout`.
+
+To move a `charge` call, replace it with `checkout`. The Whop checkout then shows the reader, the result, and the receipt:
+
+| 1.2 call, deprecated in 1.3 | 1.3 call |
+| - | - |
+| `charge(variantID: "plan_…", email: email, metadata: metadata)` | `checkout(.variant(id: "plan_…"), email: email, metadata: metadata)` |
+| `charge(5, currency: "usd", email: email, metadata: metadata)` | `checkout(.amount(5, currency: "usd"), email: email, metadata: metadata)` |
+| `charge(paymentID: "pay_…")` | `checkout(.payment(id: "pay_…"))` |
+
+Until version 2.0, you can call `charge` on `TapToPay` from your own screens. Two conditions apply:
+
+* **Whop's footer must be on the screen when you call `charge`.** Put `WhopTapToPayFooter()` on that screen. It must be in a window, not hidden, not transparent, and not off the screen. If it is not, `charge` throws `.brandingNotShown`, and Whop does not create a payment. `TapToPayCheckout` shows the footer. Thus, the checkout never fails with this error.
+* **Your screens must follow the Apple guidelines for Tap to Pay on iPhone.** Open the Apple screen immediately when the sale starts. Show progress while Whop authorizes the payment. Offer a receipt. After a failure, offer a different way to pay. Refer to [Build the payment screen](https://docs.whop.com/tap-to-pay/payment-screen.md).
+
+| `checkout` sale | Deprecated call |
+| - | - |
+| `.variant(id:)` | `charge(variantID:email:metadata:)` |
+| `.amount(_:currency:)` | `charge(_:currency:email:metadata:)` |
+| `.payment(id:)` | `charge(paymentID:)` |
+
+Each `charge` method returns a `TapToPayPayment` when Whop has the result. If the payment fails, it throws a `TapToPayError`. Only one charge can run on a device at a time. A second `charge` throws `.busy`.
+
+### Send a receipt after the payment
+
+On your own screens, call `attachBuyer(email:to:)` with the payment that `charge` returned:
 
 ```swift theme={null}
 let payment = try await tapToPay.charge(variantID: "plan_xxxxxxxxxxxxx")
@@ -208,8 +275,8 @@ Whop gives the purchase to the buyer with that email. Whop also sends the receip
 >
 > You can attach a buyer one time for each payment. You can do this only when these conditions are true:
 >
-> * You charged the payment without an email. Thus, `canAttachBuyer` is `true`.
-> * The same `TapToPay` instance charged the payment, in the same app session.
+> * The payment has no email. Thus, `canAttachBuyer` is `true`.
+> * The same `TapToPay` instance took the payment, in the same app session.
 >
 > In all other conditions, the SDK throws `.invalidPayment`. The instance keeps its attachable payments only in memory. Thus, the instance loses them when the app stops. If the request fails, for example with `.network`, the payment stays attachable. Then you can call `attachBuyer` again.
 
@@ -217,62 +284,11 @@ Whop gives the purchase to the buyer with that email. Whop also sends the receip
 >
 > The SDK calls [Attach a buyer to an in-person payment](https://docs.whop.com/api-reference/payments/attach-a-buyer-to-an-in-person-payment.md). Your server can also call this endpoint with the payment ID. Do this if the email comes to a location that is not the app.
 
-## Add metadata
-
-`charge(variantID:)` and `charge(_:currency:)` accept `metadata`. This is a `[String: String]` dictionary that Whop saves on the payment:
-
-```swift theme={null}
-let payment = try await tapToPay.charge(
-    variantID: "plan_xxxxxxxxxxxxx",
-    metadata: ["order_id": "ord_1042", "location": "east-austin-van"]
-)
-```
-
-Whop returns it as `metadata` on the payment from [Retrieve Payment](https://docs.whop.com/api-reference/payments/retrieve-payment.md). Use it to find the sale in your records. For `charge(paymentID:)`, your server gives `metadata` when it creates the payment.
-
-## Read the result
-
-`charge` returns a `TapToPayPayment` only when Whop has the result of the payment. If the issuer declines the card or a different failure occurs, `charge` throws a `TapToPayError`. Refer to [Handle errors](https://docs.whop.com/tap-to-pay/errors.md).
-
-| Property | Type | Meaning |
-| - | - | - |
-| `id` | `String` | The Whop payment ID, `pay_…`. Use it with the [Payments API](https://docs.whop.com/api-reference/payments/retrieve-payment.md). |
-| `status` | `TapToPayPayment.Status` | `.succeeded`: Whop collected the payment. `.requiresCapture`: the card authorization holds the funds, and the payment must have a capture. Charges from the SDK usually return `.succeeded`. |
-| `total` | `TapToPayAmount?` | The amount of the charge. `amount` is a `Decimal`, and `currency` is an upper-case code, for example `USD`. The value is `nil` if Whop did not return an amount. |
-| `canAttachBuyer` | `Bool` | `true` if you can call `attachBuyer` for this payment. |
-| `card` | `TapToPayCard?` | The card that the buyer tapped: `brandName`, for example `Visa`, and `last4`. The value is `nil` if the reader did not report it. |
-
-```swift theme={null}
-if let total = payment.total {
-    print("Charged \(total.amount.formatted(.currency(code: total.currency)))")
-}
-```
-
-## What happens during a charge
-
-**1. Whop creates the payment**
-
-Whop creates the payment for the variant or amount that you gave. The payment contains your email and metadata. With `charge(paymentID:)`, your server did this step, and the SDK makes sure that the payment is part of the account.
-
-**2. The reader connects**
-
-This occurs only on the first charge or after the reader disconnects. On the first charge on a device, iOS tells the seller to accept the Apple terms for Tap to Pay on iPhone. The reader can also install an update at this time.
-
-**3. The buyer taps**
-
-iOS shows its Tap to Pay screen. iOS reads the card, phone, or watch.
-
-**4. Whop confirms the result**
-
-The SDK waits until Whop records the result. Then the SDK returns the payment or throws an error.
-
-Sometimes a charge stops before the reader gets the card. For example, you call `cancel()`, the `Task` ends, or an error occurs. Then the SDK voids the payment. This is also true for a payment that your server created, after the SDK starts to read the card. Thus, the payment does not stay open or keep the stock of the variant. Only one charge can run on a device at a time. If you start a second `charge` while a charge runs, it throws `.busy`.
-
 ## Next steps
 
 > [card] [Build the payment screen](https://docs.whop.com/tap-to-pay/payment-screen.md)
 >
-> Show the progress and let the seller cancel.
+> Prepare the reader, examine the account, and show the Apple guide.
 
 > [card] [Handle errors](https://docs.whop.com/tap-to-pay/errors.md)
 >
@@ -283,4 +299,4 @@ Sometimes a charge stops before the reader gets the card. For example, you call 
 
 - [Build the Tap to Pay Payment Screen](https://docs.whop.com/tap-to-pay/payment-screen.md)
 - [Tap to Pay SDK Reference](https://docs.whop.com/tap-to-pay/reference.md)
-- [Accept Payments](https://docs.whop.com/developer/guides/accept-payments.md)
+- [Onboard Accounts to Tap to Pay](https://docs.whop.com/tap-to-pay/onboarding.md)
