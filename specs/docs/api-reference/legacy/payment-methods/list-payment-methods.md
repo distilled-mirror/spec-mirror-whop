@@ -27,7 +27,7 @@ agent:
 
 > [!NOTE]
 >
-> This page documents the Legacy API, which is still supported. Before you start a new integration, check [API Stability](https://docs.whop.com/api-reference/stability.md) to see whether a newer version of this resource exists.
+> This page documents the Legacy API. For new integrations, use [List payment methods](https://docs.whop.com/api-reference/payment-methods/list-payment-methods.md).
 
 Required permissions:
 

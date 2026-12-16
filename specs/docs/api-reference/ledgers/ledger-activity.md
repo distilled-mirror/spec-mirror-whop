@@ -351,6 +351,11 @@ Source of this ledger activity. Platform markup fees use object `platform_fee` a
 >
 > Lowercase currency code converted from (swap sources only).
 >
+> **has\_more\_payment\_ids** `boolean`
+>
+> Whether the settlement moved more payments than `payment_ids` lists. Present
+> only on settlement sources in `financial_activity.funds_available`.
+>
 > **notes** `string | null`
 >
 > Memo attached to the transfer, payout, or bank\_deposit source, or null when
@@ -387,6 +392,12 @@ Source of this ledger activity. Platform markup fees use object `platform_fee` a
 > > **display\_decimals** `integer` *required*
 > >
 > > How many decimal places to SHOW. Usually equal to `decimals`, and deliberately not always: COP is charged in centavos but written in whole pesos, so it is `2` and `0`. Format the number in your own locale using this.
+>
+> **payment\_ids** `string[]`
+>
+> IDs of the payments whose funds this settlement moved to the available
+> balance, prefixed `pay_`, up to 1,000. Present only on settlement sources in
+> `financial_activity.funds_available`.
 >
 > **payment\_method\_type** `string | null`
 >

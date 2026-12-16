@@ -183,6 +183,7 @@ These methods aren't supported in the sandbox yet:
 >
 > The following features aren't available in the sandbox:
 
+* [Buyer recognition](https://docs.whop.com/developer/guides/whop-pay.md#check-buyer-recognition). You can [test the Whop Pay button](https://docs.whop.com/developer/guides/whop-pay-button.md#test-it) in the sandbox.
 * Payouts
 * Crypto deposits and on-chain transfers
 * Discord direct messages and role sync

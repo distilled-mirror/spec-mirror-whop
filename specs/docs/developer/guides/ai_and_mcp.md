@@ -119,5 +119,5 @@ If you have no MCP client, [docs.whop.com/llms.txt](https://docs.whop.com/llms.t
 ## Related topics
 
 - [Whop CLI Agent Mode](https://docs.whop.com/cli/agent-mode.md)
+- [Whop Shipping](https://docs.whop.com/developer/guides/shipping.md)
 - [Whop Plugin for Claude Code](https://docs.whop.com/developer/guides/plugins/claude-code.md)
-- [Whop Plugin for Grok Build](https://docs.whop.com/developer/guides/plugins/grok.md)

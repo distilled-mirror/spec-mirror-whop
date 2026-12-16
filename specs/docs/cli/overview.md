@@ -159,4 +159,4 @@ Standalone installs on macOS and Linux update themselves in the background. Set 
 
 - [Whop CLI Commands](https://docs.whop.com/cli/commands.md)
 - [Whop CLI Agent Mode](https://docs.whop.com/cli/agent-mode.md)
-- [Build a Website with the CLI](https://docs.whop.com/developer/websites/quickstart.md)
+- [Whop Shipping](https://docs.whop.com/developer/guides/shipping.md)

@@ -23,7 +23,7 @@ agent:
 
 # Create PayPal Link Session
 
-> Starts a Log in with PayPal session so PayPal itself can confirm the account holder owns a verified PayPal account. Send the holder to `authorize_url`. After they log in, PayPal returns them to Whop, and Whop redirects the browser to your `return_url`. The redirect adds a `paypal_link_token` query parameter to pass to `POST /payouts/methods`. If the login fails or is canceled, `return_url` receives an `error` query parameter (`paypal_login_canceled` or `paypal_login_failed`) instead. The payout method saved this way pays the email on the PayPal account. Its holder name must match the name on the account's payout setup.
+> Starts a Log in with PayPal session so PayPal itself can confirm the account holder owns a verified PayPal account. Send the holder to `authorize_url`. After they log in, PayPal returns them to Whop, and Whop redirects the browser to your `return_url`. The redirect adds a `paypal_link_token` query parameter to pass to `POST /payouts/methods`. If the login fails or is canceled, `return_url` receives an `error` query parameter (`paypal_login_canceled` or `paypal_login_failed`) instead. The payout method sends funds to the confirmed PayPal email address. Personal balances always require a name match. For business accounts, set `name_match` to require a match for the session. Omitting `name_match` skips the name check.
 
 
 
@@ -34,5 +34,5 @@ agent:
 ## Related topics
 
 - [Payouts API](https://docs.whop.com/api-reference/payouts/payout.md)
+- [Versioning](https://docs.whop.com/developer/api/versioning.md)
 - [Connect a PayPal Payout Method](https://docs.whop.com/developer/guides/connect-paypal-payout-method.md)
-- [CheckoutSession](https://docs.whop.com/elements/latest/checkout/checkoutSession.md)

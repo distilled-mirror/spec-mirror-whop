@@ -23,13 +23,13 @@ agent:
 
 # Local Payment Methods
 
-> Let customers pay with local options like bank transfers, iDEAL, and crypto, which appear at checkout with no setup.
+> Check which local payment methods your customers can use and what your account needs to accept bank transfers, iDEAL, and crypto.
 
-Beyond card payments, Whop supports a wide range of local payment methods, so customers can pay using the options most common in their region. You don't need to do anything to enable these — eligible options appear automatically at checkout.
+Whop shows eligible local payment methods at checkout based on the customer's region, your account setup, and what you sell.
 
-> [card] No setup required
+> [card] Account eligibility
 >
-> All eligible payment methods appear automatically at checkout.
+> Some methods, including bank wires, require a verified account.
 
 > [card] Customer location
 >
@@ -70,6 +70,8 @@ ACH, SEPA Debit, iDEAL, Cash App, and PayPal support one-time payments and recur
 ¹ Needs Whop to enable it for your account.
 
 ### Bank transfers and debits
+
+[Set up payouts](https://docs.whop.com/manage-your-business/manage-payouts/set-up-payouts.md) and verify your identity if prompted. Eligible accounts can accept US and international bank wires for one-time purchases in USD. Wires aren't available for items with limited stock, waitlists, or limited-use promo codes.
 
 | Method | Countries | Currency | Minimum–maximum | Fee |
 | - | - | - | - | - |
@@ -152,6 +154,7 @@ Buy now, pay later methods have no fixed fee unless one is listed. See [Financin
 | **Splitit** ¹ | US, UK, AU, CA, CH, HK, NO, EU | USD, GBP | Varies by country | 15% |
 | **SeQura** ¹ | ES | EUR | €50–€5k | 3% |
 | **Oney (Pay in 3, Pay in 4)** ¹ | FR | EUR | €100–€3k | 15% + \$0.30 |
+| **Alma (Pay in 3, Pay in 4)** ¹ | FR, BE, NL, LU, IT, ES, PT (Pay in 4 not in BE) | EUR | €50–€2k | 15% |
 | **Tabby** ¹ | AE | AED | AED 2–20k | 15% |
 | **Tamara** ¹ | SA, AE | SAR, AED | 1–5k | 15% |
 | **Addi** ¹ | CO | COP | COP 100–100M | 15% + \$0.30 |

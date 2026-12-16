@@ -588,6 +588,7 @@ def fulfill_order(payment):
 ## Next steps
 
 * [Payment elements reference](https://docs.whop.com/elements/latest/payments/overview): every option, event, and method on the Payments handle.
+* [Whop Pay and Buyer Recognition](https://docs.whop.com/developer/guides/whop-pay.md) shows how Whop Elements fill the form before the buyer enters an email address.
 * [Express checkout](https://docs.whop.com/developer/guides/express-checkout.md): add one-press Apple Pay and Google Pay next to the form.
 * [Save payment methods](https://docs.whop.com/developer/guides/save-payment-methods.md): save a method without charging it, then charge it later from your server.
 * [Embed a checkout](https://docs.whop.com/developer/guides/embed-checkout.md): skip the form and drop in Whop's whole checkout instead.

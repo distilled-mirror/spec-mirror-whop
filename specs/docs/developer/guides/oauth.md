@@ -418,5 +418,5 @@ Common error codes:
 ## Related topics
 
 - [Build Whop Apps](https://docs.whop.com/developer/apps/overview.md)
+- [Add a Whop Pay Button](https://docs.whop.com/developer/guides/whop-pay-button.md)
 - [Connect the Whop MCP Server](https://docs.whop.com/developer/guides/ai_and_mcp.md)
-- [Whop CLI Agent Mode](https://docs.whop.com/cli/agent-mode.md)

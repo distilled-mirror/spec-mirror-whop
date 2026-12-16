@@ -511,4 +511,4 @@ Generate shell completion script.
 
 - [Whop CLI](https://docs.whop.com/cli/overview.md)
 - [Whop CLI Agent Mode](https://docs.whop.com/cli/agent-mode.md)
-- [Build a Website with the CLI](https://docs.whop.com/developer/websites/quickstart.md)
+- [Whop Shipping](https://docs.whop.com/developer/guides/shipping.md)

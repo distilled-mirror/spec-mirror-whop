@@ -33,6 +33,6 @@ agent:
 
 ## Related topics
 
+- [List Payment Methods](https://docs.whop.com/api-reference/payment-methods/list-payment-methods.md)
 - [List Payment Rules](https://docs.whop.com/api-reference/payment-rules/list-payment-rules.md)
 - [List Payment Fees](https://docs.whop.com/api-reference/payments/list-payment-fees.md)
-- [List Payments (Legacy API)](https://docs.whop.com/api-reference/legacy/payments/list-payments.md)

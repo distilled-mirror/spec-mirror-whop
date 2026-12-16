@@ -3,7 +3,7 @@
     "https://docs.whop.com/llms.txt",
     "https://docs.whop.com/sitemap.xml"
   ],
-  "count": 1219,
+  "count": 1226,
   "pages": [
     {
       "page": "https://docs.whop.com/account-settings/account-security/delete-your-account",
@@ -5255,6 +5255,38 @@
       ]
     },
     {
+      "page": "https://docs.whop.com/api-reference/payment-methods/delete-payment-method",
+      "markdown": "https://docs.whop.com/api-reference/payment-methods/delete-payment-method.md",
+      "file": "api-reference/payment-methods/delete-payment-method.md",
+      "indexes": [
+        "sitemap"
+      ]
+    },
+    {
+      "page": "https://docs.whop.com/api-reference/payment-methods/list-payment-methods",
+      "markdown": "https://docs.whop.com/api-reference/payment-methods/list-payment-methods.md",
+      "file": "api-reference/payment-methods/list-payment-methods.md",
+      "indexes": [
+        "sitemap"
+      ]
+    },
+    {
+      "page": "https://docs.whop.com/api-reference/payment-methods/payment-method",
+      "markdown": "https://docs.whop.com/api-reference/payment-methods/payment-method.md",
+      "file": "api-reference/payment-methods/payment-method.md",
+      "indexes": [
+        "sitemap"
+      ]
+    },
+    {
+      "page": "https://docs.whop.com/api-reference/payment-methods/retrieve-payment-method",
+      "markdown": "https://docs.whop.com/api-reference/payment-methods/retrieve-payment-method.md",
+      "file": "api-reference/payment-methods/retrieve-payment-method.md",
+      "indexes": [
+        "sitemap"
+      ]
+    },
+    {
       "page": "https://docs.whop.com/api-reference/payment-quotes/create-payment-quote",
       "markdown": "https://docs.whop.com/api-reference/payment-quotes/create-payment-quote.md",
       "file": "api-reference/payment-quotes/create-payment-quote.md",
@@ -7734,6 +7766,14 @@
       ]
     },
     {
+      "page": "https://docs.whop.com/developer/guides/shipping",
+      "markdown": "https://docs.whop.com/developer/guides/shipping.md",
+      "file": "developer/guides/shipping.md",
+      "indexes": [
+        "sitemap"
+      ]
+    },
+    {
       "page": "https://docs.whop.com/developer/guides/stats",
       "markdown": "https://docs.whop.com/developer/guides/stats.md",
       "file": "developer/guides/stats.md",
@@ -7778,6 +7818,22 @@
       "page": "https://docs.whop.com/developer/guides/webhooks",
       "markdown": "https://docs.whop.com/developer/guides/webhooks.md",
       "file": "developer/guides/webhooks.md",
+      "indexes": [
+        "sitemap"
+      ]
+    },
+    {
+      "page": "https://docs.whop.com/developer/guides/whop-pay",
+      "markdown": "https://docs.whop.com/developer/guides/whop-pay.md",
+      "file": "developer/guides/whop-pay.md",
+      "indexes": [
+        "sitemap"
+      ]
+    },
+    {
+      "page": "https://docs.whop.com/developer/guides/whop-pay-button",
+      "markdown": "https://docs.whop.com/developer/guides/whop-pay-button.md",
+      "file": "developer/guides/whop-pay-button.md",
       "indexes": [
         "sitemap"
       ]

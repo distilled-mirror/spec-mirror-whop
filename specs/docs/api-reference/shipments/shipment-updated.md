@@ -40,4 +40,4 @@ Required permissions:
 
 - [Shipment Updated (Legacy API)](https://docs.whop.com/api-reference/legacy/shipments/shipment-updated.md)
 - [Update Shipment](https://docs.whop.com/api-reference/shipments/update-shipment.md)
-- [Look Up Shipment](https://docs.whop.com/api-reference/shipments/look-up-shipment.md)
+- [Whop Shipping](https://docs.whop.com/developer/guides/shipping.md)

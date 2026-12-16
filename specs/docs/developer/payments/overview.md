@@ -47,7 +47,7 @@ Pick by how much of the checkout you want to own. Every option on your own site 
 
 | | Checkout link | [Checkout element](https://docs.whop.com/developer/guides/embed-checkout.md) | [Payment elements](https://docs.whop.com/developer/guides/payment-elements.md) | [Express checkout](https://docs.whop.com/developer/guides/express-checkout.md) | [Payment request](https://docs.whop.com/developer/guides/payment-request.md) |
 | - | - | - | - | - | - |
-| **What you get** | A Whop-hosted checkout page | Whop's whole checkout on your page | PCI-isolated fields for a form you design | Apple Pay and Google Pay buttons for a variant | The wallet sheet behind your own button |
+| **What you get** | A Whop-hosted checkout page | Whop's whole checkout on your page | PCI-isolated fields for a form you design | [Whop Pay](https://docs.whop.com/developer/guides/whop-pay-button.md), Apple Pay, Google Pay, and PayPal buttons | The wallet sheet behind your own button |
 | **Effort** | Low | Low | High | Low | High |
 | **Customization** | Branding | Theme and layout | Your own form and pay button | Wallets and layout | Everything but the sheet |
 | **Price** | From the variant | From one or more variants | From one or more variants, or an amount you pass | From one or more variants | An amount you pass |
@@ -68,6 +68,10 @@ Two rules hold for every option. Fulfill from the [`payment.succeeded` webhook](
 > [card] [Build your own checkout](https://docs.whop.com/developer/guides/payment-elements.md)
 >
 > Design the form yourself and charge from your server.
+
+> [card] [Whop Pay and Buyer Recognition](https://docs.whop.com/developer/guides/whop-pay.md)
+>
+> Whop can fill the checkout form on the first visit to your store.
 
 > [card] [Add Apple Pay and Google Pay buttons](https://docs.whop.com/developer/guides/express-checkout.md)
 >

@@ -30,9 +30,3 @@ agent:
 ## OpenAPI
 
 <!-- OpenAPI source: `get /stats/{metric}/cohorts`, docs.whop.com/openapi/api-v1-native.json (inlined by docs.whop.com; stripped on download; see specs/openapi.json) -->
-
-## Related topics
-
-- [Versioning](https://docs.whop.com/developer/api/versioning.md)
-- [Stats API Reference](https://docs.whop.com/api-reference/stats/stats.md)
-- [Build Report](https://docs.whop.com/api-reference/stats/build-report.md)

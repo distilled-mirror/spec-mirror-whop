@@ -30,9 +30,3 @@ agent:
 ## OpenAPI
 
 <!-- OpenAPI source: `get /users/me/passkeys`, docs.whop.com/openapi/api-v1-native.json (inlined by docs.whop.com; stripped on download; see specs/openapi.json) -->
-
-## Related topics
-
-- [Users API](https://docs.whop.com/api-reference/users/user.md)
-- [Delete Passkey](https://docs.whop.com/api-reference/users/delete.md)
-- [List Articles](https://docs.whop.com/api-reference/articles/list-articles.md)

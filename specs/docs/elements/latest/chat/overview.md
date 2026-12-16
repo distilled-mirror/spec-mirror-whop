@@ -142,6 +142,6 @@ The elements this group mounts. Each has its own page:
 
 ## Related topics
 
-- [Chat Authentication](https://docs.whop.com/developer/guides/chat/authentication.md)
 - [Chat Element](https://docs.whop.com/developer/guides/chat/chat-element.md)
 - [Chat Quickstart](https://docs.whop.com/developer/guides/chat/quickstart.md)
+- [Chat Authentication](https://docs.whop.com/developer/guides/chat/authentication.md)

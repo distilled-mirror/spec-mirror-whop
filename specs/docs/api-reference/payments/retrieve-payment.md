@@ -35,4 +35,4 @@ agent:
 
 - [Retrieve Payment Quote](https://docs.whop.com/api-reference/payment-quotes/retrieve-payment-quote.md)
 - [Retrieve Payment Status](https://docs.whop.com/api-reference/payments/retrieve-payment-status.md)
-- [Retrieve Payment Summary](https://docs.whop.com/api-reference/payments/retrieve-payment-summary.md)
+- [Retrieve Payment Method](https://docs.whop.com/api-reference/payment-methods/retrieve-payment-method.md)

@@ -27,7 +27,7 @@ agent:
 
 > [!NOTE]
 >
-> This page documents the Legacy API, which is still supported. Before you start a new integration, check [API Stability](https://docs.whop.com/api-reference/stability.md) to see whether a newer version of this resource exists.
+> This page documents the Legacy API. For new integrations, use [Delete payment method](https://docs.whop.com/api-reference/payment-methods/delete-payment-method.md).
 
 Required permissions:
 
@@ -41,5 +41,5 @@ Required permissions:
 ## Related topics
 
 - [Payment Method (Legacy API)](https://docs.whop.com/api-reference/legacy/payment-methods/payment-method.md)
-- [Payment (Legacy API)](https://docs.whop.com/api-reference/legacy/payments/payment.md)
-- [List Payment Methods (Legacy API)](https://docs.whop.com/api-reference/legacy/payment-methods/list-payment-methods.md)
+- [Delete Payment Method](https://docs.whop.com/api-reference/payment-methods/delete-payment-method.md)
+- [Payment Methods API](https://docs.whop.com/api-reference/payment-methods/payment-method.md)

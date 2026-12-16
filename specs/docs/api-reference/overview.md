@@ -115,6 +115,7 @@ Accept payments from buyers and handle what comes after.
 | [In Person Payments](https://docs.whop.com/api-reference/in-person-payments/in-person-payment) | What a seller's phone needs to take a card in person. |
 | [Payment Quotes](https://docs.whop.com/api-reference/payment-quotes/payment-quote) | A purchase priced before it is paid: its lines, promo code and tax. |
 | [Setup Intents](https://docs.whop.com/api-reference/setup-intents/setup-intent) | Saving a buyer's payment method without charging it. |
+| [Payment Methods](https://docs.whop.com/api-reference/payment-methods/payment-method) | A buyer's saved cards, bank accounts, and wallets. |
 | [Refunds](https://docs.whop.com/api-reference/refunds/refund) | Money returned to a buyer from a payment. |
 | [Resolution Center Cases](https://docs.whop.com/api-reference/resolution-center-cases/resolution-center-case) | File or respond to a case against a payment, as the buyer or the merchant. |
 | [Dispute Alerts](https://docs.whop.com/api-reference/dispute-alerts/dispute-alert) | Issuer warnings that arrive before a chargeback does. |

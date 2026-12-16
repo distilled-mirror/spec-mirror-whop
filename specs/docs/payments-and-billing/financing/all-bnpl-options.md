@@ -51,8 +51,9 @@ After Whop approves your business for financing, all eligible options automatica
 | Afterpay / ClearPay | USA, UK, Australia | \$4k | 12 months | Around 600 |
 | Klarna | USA, EU, UK, Canada, Australia | \$10k | 24 months | Around 600 |
 | Sezzle | USA, Canada | \$2.5k | 24 months | Around 550 |
-| Splitit | USA, International | \$20k | 6 months | No credit score required |
+| Splitit | USA, UK | \$20k | 6 months | No credit score required |
 | Scalapay | Italy, France, Spain, Portugal | €5k | 4 months | No credit score required |
+| Alma | France, Belgium, Netherlands, Luxembourg, Italy, Spain, Portugal | €2k | 4 months | — |
 | ClarityPay | US, Puerto Rico | \$30k | 36 months | Around 550–600 |
 | PayPal | US, UK (Pay in 4 also in EU, AU) | \$10k (PayPal Credit) / \$1.5k (Pay in 4) | 48 months | Around 670 for PayPal Credit; soft check for Pay in 4 |
 | Tamara | UAE, Saudi Arabia | AED 5k | 4 months | No credit score required |
@@ -81,6 +82,7 @@ Learn more about Whop's financing options below:
 
 **Overview:** Splitit is a buy now, pay later option for higher-priced plans and international customers. It doesn't require a customer credit check. Unlike most BNPL options, Splitit uses a customer's existing credit card and available credit limit to divide purchases into monthly installments. Splitit doesn't require another application or external credit check. Buyers can use monthly, interest-free installments as long as they have available credit on their card.
 
+* **Business location:** USA or UK only. Your default payout account must be in one of these countries to offer Splitit.
 * **Supported countries:** Australia, Canada, every European Union member state, Hong Kong, Norway, Switzerland, UK, and USA. Checkout only offers Splitit when the billing address is in one of these countries.
 * **Maximum amount:** \$20,000 (up to \$40,000 with approval)
 * **Maximum term length:** 6 months (up to 12 months with approval)

@@ -23,9 +23,11 @@ agent:
 
 # Connect a PayPal Payout Method
 
-> Add PayPal as a payout method by having the account holder log in to PayPal, so payouts only go to a verified account in their name.
+> Add PayPal as a payout method by having the account holder log in to PayPal, so payouts only go to an account they control.
 
-Make sure payouts only reach a PayPal account the holder owns. The holder logs in to PayPal instead of typing an email, and Whop saves PayPal's email once its name matches their payout setup.
+Make sure payouts only reach a PayPal account the holder owns. The holder logs in to PayPal instead of typing an email, and Whop saves PayPal's email.
+
+PayPal login requires a confirmed email for every account and a name match for personal balances. For business accounts, you can require a name match when you create each PayPal link session.
 
 | | Log in with PayPal (this guide) | Typed email |
 | - | - | - |
@@ -39,7 +41,7 @@ Make sure payouts only reach a PayPal account the holder owns. The holder logs i
 >
 > * An API key with the `payout:destination:read` and `payout:create_destination` scopes.
 > * PayPal login enabled on the account. Contact Whop to turn it on. Until then, `supports_paypal_login` is `false` and step 2 returns `403`.
-> * A completed [payout setup](https://docs.whop.com/developer/verification/overview.md). Whop matches the name on it to the PayPal account.
+> * A completed [payout setup](https://docs.whop.com/developer/verification/overview.md).
 > * An `https` page for PayPal to send the holder back to, on a domain added to the account or its platform. Add it with [Create Domain](https://docs.whop.com/api-reference/domains/create-domain.md) and `verification: {}`. It doesn't need to finish verifying. `https://localhost` works for testing.
 > * Whop SDK 2.5.0 or later, if you use an SDK.
 
@@ -51,7 +53,7 @@ It all happens in the holder's browser, in one tab. You never call PayPal direct
 2. The holder's browser goes there, and they log in and approve.
 3. PayPal returns the browser to Whop, which reads the account's email, name, and verification status.
 4. Whop sends the browser to your `return_url` with `?paypal_link_token=…` or `?error=…`.
-5. Your server passes the token to Whop, which checks the name and saves the method.
+5. Your server passes the token to Whop, which saves the method.
 
 ## 1. Find the payout method
 
@@ -159,6 +161,8 @@ curl "https://api.whop.com/api/v1/payouts/supported_methods?account_id=biz_xxxxx
 ## 2. Start the login
 
 [Create a PayPal link session](https://docs.whop.com/api-reference/payouts/create-paypal-link-session.md) and redirect the holder to its `authorize_url`. The session expires in 15 minutes, at `expires_at`.
+
+For a business account, set `name_match` to `{"on_mismatch": "reject"}` to require a match. Use `{"on_mismatch": "accept"}` or omit `name_match` to skip the name check. With `reject`, you can also set `minimum_similarity` from `0` to `1`. The default is `0.70`, and higher values require a closer match.
 
 ```typescript TypeScript theme={null}
 const session = await client.payouts.paypalLinkSessions.create({
@@ -316,7 +320,7 @@ You can now [send a payout](https://docs.whop.com/developer/platforms/manual-pay
 
 ### If Whop refuses the account
 
-Whop answers `400` with a `message` for the holder, such as a name mismatch. Show it as is.
+Whop answers `400` with a `message` for the holder. This includes name mismatches when the payout method requires a match. Show the message as is.
 
 * **The token survives a refusal**, so retry a temporary error with the same token.
 * **If the message says to connect PayPal again**, start a new session once the holder fixes the problem.

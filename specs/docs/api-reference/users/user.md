@@ -618,6 +618,18 @@ The social accounts and websites on the user's public profile. Empty when the us
 The user's state or region, derived from their IP address. `null` when unknown
 or the user turned off location sharing.
 
+**suspended** `boolean | null` *required*
+
+Whether Whop suspended the user's account. The API refuses most writes from a
+suspended user. Populated only on the self view (retrieved with the reserved
+id `me`) for callers with the `user:email:read` scope. `null` otherwise.
+
+**suspension\_code** `string | null` *required*
+
+Why Whop suspended the user's account. Populated only on the self view (retrieved with the reserved id `me`) for callers with the `user:email:read` scope. `null` otherwise, when the account is not suspended, or when the suspension has no current code.
+
+Available options: `fraudulent_activity`, `unauthorized_payments`, `previous_fraud_suspension`, `prohibited_business_category`, `unverifiable_business`, `unverifiable_fulfillment`, `sanctions`, `unsupported_jurisdiction`, `prohibited_content`, `intellectual_property_infringement`, `scamming_or_deceptive_practices`, `excessive_dispute_rate`, `tax_authority_order`, `platform_request`, `former_employee`
+
 **total\_usd** `string | null` *required*
 
 Total USD value of the user's personal holdings in `balances`, across those
@@ -1510,6 +1522,8 @@ program and suspended users.
 	"city": "Austin",
 	"state": "Texas",
 	"country": "US",
+	"suspended": false,
+	"suspension_code": null,
 	"cards": {
 		"kind": "individual",
 		"status": "approved",

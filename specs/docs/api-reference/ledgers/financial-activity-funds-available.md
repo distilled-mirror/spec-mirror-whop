@@ -23,7 +23,7 @@ agent:
 
 # Financial activity funds available
 
-> Sent when a settlement moves one release date's pending funds into the account's available balance. Each release date that cleared sends one event, carrying that settlement's ledger line. Its posted_at is the release date at midnight UTC, the same value as settlement_time_at on every payment it clears
+> Sent when a settlement moves one release date's pending funds into the account's available balance. Each release date that cleared sends one event, carrying that settlement's ledger line. Its posted_at is the release date at midnight UTC, the same value as settlement_time_at on every payment it clears. Its source lists the IDs of the payments it cleared in payment_ids
 
 Required permissions:
 

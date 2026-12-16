@@ -43,4 +43,4 @@ To change a domain you already have, update it instead. Adding a domain this acc
 
 - [Domains API](https://docs.whop.com/api-reference/domains/domain.md)
 - [Enable Apple Pay and Google Pay](https://docs.whop.com/payments/apple-pay.md)
-- [Domain created](https://docs.whop.com/api-reference/domains/domain-created.md)
+- [Connect a PayPal Payout Method](https://docs.whop.com/developer/guides/connect-paypal-payout-method.md)

@@ -58,6 +58,24 @@ When upgrading, review every entry after your current pin through your target ve
 
 The TypeScript SDK releases listed below use the API version in that entry by default. Overriding `apiVersionDate` changes the response version, but not the SDK types.
 
+**2026-12-16-2**
+
+PayPal payout name matching is set per session
+
+Set `name_match` on [Create PayPal Link Session](https://docs.whop.com/api-reference/payouts/create-paypal-link-session.md) to choose whether to require a match and set the minimum match score. Account preferences no longer include `require_paypal_payout_name_match` in this version. Earlier versions return `false` for the retired preference and return a `400` with instructions to use the session option if you try to update it.
+
+**2026-12-16-1**
+
+API version update
+
+This version has no changes to public endpoints. You can keep your current version.
+
+**2026-12-15**
+
+Saved payment methods become a native resource
+
+The native API now serves `GET /payment_methods`, `GET /payment_methods/{id}`, and `DELETE /payment_methods/{id}`. A payment method keeps the shape that earlier versions return. `DELETE` returns the `id` of the payment method and `deleted: true`, not a bare `true`. `DELETE` takes `member_id`, or nothing to delete one of your own payment methods. It refuses `account_id` with a `400`. Without `first`, the list returns 20 payment methods, not 100. `created_before` and `created_after` take ISO 8601 timestamps only. The list also takes `order`, which sorts by `created_at`.
+
 **2026-12-14**
 
 Chat message webhooks deliver the message

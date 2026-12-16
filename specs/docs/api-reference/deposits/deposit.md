@@ -94,7 +94,7 @@ Available deposit methods for destination.
 > > >
 > > > Active deposit rails for this currency.
 > > >
-> > > Available options: `ach`, `wire`, `sepa`, `fps`, `chaps`, `swift`
+> > > Available options: `ach`, `wire`, `sepa`, `fps`, `chaps`, `swift`, `spei`
 > > >
 > > > **routing\_number** `string | null` *required*
 > > >

@@ -35,4 +35,4 @@ agent:
 
 - [Automation Steps API](https://docs.whop.com/api-reference/automation-steps/automation-step.md)
 - [Create Automation](https://docs.whop.com/api-reference/automations/create-automation.md)
-- [List Automation Steps](https://docs.whop.com/api-reference/automation-steps/list-automation-steps.md)
+- [Preview Automation Step](https://docs.whop.com/api-reference/automation-steps/preview-automation-step.md)

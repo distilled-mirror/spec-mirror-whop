@@ -653,4 +653,4 @@ Three skeleton rows until the method matrix lands, then the tiles. Selecting a t
 
 - [Payments](https://docs.whop.com/elements/latest/payments/overview.md)
 - [CardElement](https://docs.whop.com/elements/latest/payments/card.md)
-- [Getting Started with Elements](https://docs.whop.com/elements/latest/getting-started.md)
+- [Whop Pay and Buyer Recognition](https://docs.whop.com/developer/guides/whop-pay.md)

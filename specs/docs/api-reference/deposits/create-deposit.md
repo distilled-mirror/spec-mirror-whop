@@ -41,7 +41,7 @@ info:
   termsOfService: https://whop.com/tos-developer-api/
   title: Whop API
   version: 1.0.0
-  x-api-version-date: '2026-12-14'
+  x-api-version-date: 2026-12-16-2
 servers:
   - description: Production Whop API
     url: https://api.whop.com/api/v1
@@ -249,6 +249,21 @@ tags:
       `payment_method_id` names the saved method and Create Payment charges it.
     name: Setup Intents
     x-whop-summary: Saving a buyer's payment method without charging it.
+  - description: >
+      A Payment Method is a card, bank account, or wallet that a buyer saved to
+      pay with again.
+
+
+      Each payment method is in a wallet. A member's wallet holds the methods
+      that the member saved with one account. A user's own wallet holds every
+      method that the user saved.
+
+
+      Use the Payment Methods API to list a wallet, retrieve one payment method,
+      or delete one. To save a new payment method, [create a setup
+      intent](/api-reference/setup-intents/create-setup-intent).
+    name: Payment Methods
+    x-whop-summary: A buyer's saved cards, bank accounts, and wallets.
   - description: >
       A Refund is one full or partial reversal of a payment, issued with [Refund
       Payment](/api-reference/payments/refund-payment). It records how much
@@ -1184,12 +1199,13 @@ paths:
                   default: usd
                   description: >-
                     Bank account currency to set up for the destination. A USD
-                    account is always set up. Pass `cad` once to also set up a
-                    CAD account. After that, every request returns the details
-                    of all set-up currencies.
+                    account is always set up. Pass `cad` or `mxn` once to also
+                    set up an account in that currency. After that, every
+                    request returns the details of all set-up currencies.
                   enum:
                     - usd
                     - cad
+                    - mxn
                   example: usd
                   type: string
                 destination:
@@ -1323,6 +1339,7 @@ paths:
                                       - fps
                                       - chaps
                                       - swift
+                                      - spei
                                     example: wire
                                     type: string
                                   type: array
@@ -1537,7 +1554,7 @@ components:
       name: Api-Version-Date
       required: false
       schema:
-        example: '2026-12-14'
+        example: 2026-12-16-2
         type: string
     IdempotencyKey:
       description: >-

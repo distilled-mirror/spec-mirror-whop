@@ -34,5 +34,5 @@ agent:
 ## Related topics
 
 - [Automation Steps API](https://docs.whop.com/api-reference/automation-steps/automation-step.md)
-- [List Automation Steps](https://docs.whop.com/api-reference/automation-steps/list-automation-steps.md)
-- [Delete Automation Step](https://docs.whop.com/api-reference/automation-steps/delete-automation-step.md)
+- [Update Automation Step](https://docs.whop.com/api-reference/automation-steps/update-automation-step.md)
+- [Create Automation Step](https://docs.whop.com/api-reference/automation-steps/create-automation-step.md)
