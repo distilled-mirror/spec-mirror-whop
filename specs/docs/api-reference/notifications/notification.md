@@ -215,10 +215,3 @@ Topic category the notification belongs to, used for grouping and preference man
 	"attachment_url": "https://ui-avatars.com/api/?name=Tanya+Cole"
 }
 ```
-
-
-## Related topics
-
-- [Create Notification (Legacy API)](https://docs.whop.com/api-reference/legacy/notifications/create-notification.md)
-- [List Notifications](https://docs.whop.com/api-reference/notifications/list-notifications.md)
-- [Send Notification](https://docs.whop.com/api-reference/notifications/send-notification.md)

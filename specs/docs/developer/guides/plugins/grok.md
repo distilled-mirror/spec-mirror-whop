@@ -100,10 +100,3 @@ reversible — then it stops and waits.
 > [card] [Test in sandbox](https://docs.whop.com/developer/guides/sandbox.md)
 >
 > Test with sandbox API keys before going live. The MCP server only reaches production.
-
-
-## Related topics
-
-- [Whop Plugin for Claude Code](https://docs.whop.com/developer/guides/plugins/claude-code.md)
-- [Build with Your Coding Agent](https://docs.whop.com/developer/ai/overview.md)
-- [Connect the Whop MCP Server](https://docs.whop.com/developer/guides/ai_and_mcp.md)

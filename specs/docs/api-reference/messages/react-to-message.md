@@ -30,9 +30,3 @@ agent:
 ## OpenAPI
 
 <!-- OpenAPI source: `post /messages/{id}/react`, docs.whop.com/openapi/api-v1-native.json (inlined by docs.whop.com; stripped on download; see specs/openapi.json) -->
-
-## Related topics
-
-- [Messages API](https://docs.whop.com/api-reference/messages/message.md)
-- [List Message Reactions](https://docs.whop.com/api-reference/messages/list-message-reactions.md)
-- [Remove Reaction from Message](https://docs.whop.com/api-reference/messages/remove-reaction-from-message.md)

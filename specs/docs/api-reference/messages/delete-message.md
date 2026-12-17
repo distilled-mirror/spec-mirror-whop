@@ -30,9 +30,3 @@ agent:
 ## OpenAPI
 
 <!-- OpenAPI source: `delete /messages/{id}`, docs.whop.com/openapi/api-v1-native.json (inlined by docs.whop.com; stripped on download; see specs/openapi.json) -->
-
-## Related topics
-
-- [Delete Message (Legacy API)](https://docs.whop.com/api-reference/legacy/messages/delete-message.md)
-- [Messages API](https://docs.whop.com/api-reference/messages/message.md)
-- [Delete Review](https://docs.whop.com/api-reference/reviews/delete-review.md)

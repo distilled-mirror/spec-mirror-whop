@@ -140,10 +140,3 @@ See the `moderation` field of [Update Channel](https://docs.whop.com/api-referen
 > [card] [Authentication](https://docs.whop.com/developer/guides/chat/authentication.md)
 >
 > Mint tokens with the scopes needed to read and send channel messages.
-
-
-## Related topics
-
-- [Create Channel](https://docs.whop.com/api-reference/channels/create-channel.md)
-- [Create AI Chat (Legacy API)](https://docs.whop.com/api-reference/legacy/ai-chats/create-ai-chat.md)
-- [Chat Quickstart](https://docs.whop.com/developer/guides/chat/quickstart.md)

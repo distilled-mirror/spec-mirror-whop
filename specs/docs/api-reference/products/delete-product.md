@@ -30,9 +30,3 @@ agent:
 ## OpenAPI
 
 <!-- OpenAPI source: `delete /products/{id}`, docs.whop.com/openapi/api-v1-native.json (inlined by docs.whop.com; stripped on download; see specs/openapi.json) -->
-
-## Related topics
-
-- [Delete Product (Legacy API)](https://docs.whop.com/api-reference/legacy/products/delete-product.md)
-- [Products API](https://docs.whop.com/api-reference/products/product.md)
-- [Migrate from Previous Versions](https://docs.whop.com/developer/api/migrate-from-previous-versions.md)

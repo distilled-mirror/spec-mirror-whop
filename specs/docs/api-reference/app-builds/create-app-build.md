@@ -35,4 +35,4 @@ agent:
 
 - [App Builds API](https://docs.whop.com/api-reference/app-builds/app-build.md)
 - [Create App](https://docs.whop.com/api-reference/apps/create-app.md)
-- [Build Whop Apps with React Native](https://docs.whop.com/developer/guides/react-native.md)
+- [Create App (Legacy API)](https://docs.whop.com/api-reference/legacy/apps/create-app.md)

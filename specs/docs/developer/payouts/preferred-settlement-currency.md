@@ -167,10 +167,3 @@ To match a payment to an order in your system, compare `presentment_total`. The 
 > [card] [Adaptive pricing](https://docs.whop.com/payments-and-billing/fees/adaptive-pricing.md)
 >
 > Show buyers prices in their local currency at checkout.
-
-
-## Related topics
-
-- [How Payouts Work on Whop](https://docs.whop.com/developer/payouts/overview.md)
-- [Sell Multiple Items in One Checkout](https://docs.whop.com/developer/payments/sell-multiple-items.md)
-- [SettlementElement](https://docs.whop.com/elements/latest/wallet/balances-settlement.md)

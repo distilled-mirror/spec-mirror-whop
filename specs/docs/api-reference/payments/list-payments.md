@@ -30,9 +30,3 @@ agent:
 ## OpenAPI
 
 <!-- OpenAPI source: `get /payments`, docs.whop.com/openapi/api-v1-native.json (inlined by docs.whop.com; stripped on download; see specs/openapi.json) -->
-
-## Related topics
-
-- [List Payment Methods](https://docs.whop.com/api-reference/payment-methods/list-payment-methods.md)
-- [List Payment Rules](https://docs.whop.com/api-reference/payment-rules/list-payment-rules.md)
-- [List Payment Fees](https://docs.whop.com/api-reference/payments/list-payment-fees.md)

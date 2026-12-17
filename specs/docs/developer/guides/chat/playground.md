@@ -25,10 +25,3 @@ agent:
 
 > Try Whop's embedded chat in a live demo on the page before you add it to your app.
 
-
-
-## Related topics
-
-- [Sync Users to Embedded Chat](https://docs.whop.com/developer/guides/chat/sync-users.md)
-- [Chat Authentication](https://docs.whop.com/developer/guides/chat/authentication.md)
-- [Chat OAuth](https://docs.whop.com/developer/guides/chat/oauth.md)

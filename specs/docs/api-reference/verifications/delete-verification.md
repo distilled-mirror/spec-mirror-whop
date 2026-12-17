@@ -30,9 +30,3 @@ agent:
 ## OpenAPI
 
 <!-- OpenAPI source: `delete /verifications/{id}`, docs.whop.com/openapi/api-v1-native.json (inlined by docs.whop.com; stripped on download; see specs/openapi.json) -->
-
-## Related topics
-
-- [Verifications API](https://docs.whop.com/api-reference/verifications/verification.md)
-- [Verification (Legacy API)](https://docs.whop.com/api-reference/legacy/verifications/verification.md)
-- [Update or Delete a Verification](https://docs.whop.com/developer/verification/manage.md)

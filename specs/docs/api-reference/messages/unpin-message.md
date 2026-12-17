@@ -30,9 +30,3 @@ agent:
 ## OpenAPI
 
 <!-- OpenAPI source: `post /messages/{id}/unpin`, docs.whop.com/openapi/api-v1-native.json (inlined by docs.whop.com; stripped on download; see specs/openapi.json) -->
-
-## Related topics
-
-- [Messages API](https://docs.whop.com/api-reference/messages/message.md)
-- [Unpin Livestream](https://docs.whop.com/api-reference/livestreams/unpin-livestream.md)
-- [Unpin Channel](https://docs.whop.com/api-reference/channels/unpin-channel.md)

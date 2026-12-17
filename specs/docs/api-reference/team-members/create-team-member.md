@@ -30,9 +30,3 @@ agent:
 ## OpenAPI
 
 <!-- OpenAPI source: `post /team_members`, docs.whop.com/openapi/api-v1-native.json (inlined by docs.whop.com; stripped on download; see specs/openapi.json) -->
-
-## Related topics
-
-- [Team Members API](https://docs.whop.com/api-reference/team-members/team-member.md)
-- [Versioning](https://docs.whop.com/developer/api/versioning.md)
-- [Create Member](https://docs.whop.com/api-reference/members/create-member.md)

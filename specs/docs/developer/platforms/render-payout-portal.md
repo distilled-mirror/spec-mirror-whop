@@ -378,10 +378,3 @@ After creating the account link, redirect the user to the `url` returned in the 
 > [card] [Pay subaccounts](https://docs.whop.com/developer/platforms/collect-payments-for-subaccounts.md)
 >
 > Transfer funds to subaccounts
-
-
-## Related topics
-
-- [How Payouts Work on Whop](https://docs.whop.com/developer/payouts/overview.md)
-- [Pay Out Sellers](https://docs.whop.com/developer/platforms/manual-payouts.md)
-- [Onboard Sellers as Subaccounts](https://docs.whop.com/developer/platforms/enroll-subaccounts.md)

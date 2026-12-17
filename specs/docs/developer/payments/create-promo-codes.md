@@ -246,10 +246,3 @@ Each promo code has `uses`, the number of memberships that used it. To find thos
 > [card] [Sell a product](https://docs.whop.com/developer/payments/sell-a-product.md)
 >
 > Create the product and variant a code discounts.
-
-
-## Related topics
-
-- [Create Promo Code](https://docs.whop.com/api-reference/promo-codes/create-promo-code.md)
-- [Create Promo Code (Legacy API)](https://docs.whop.com/api-reference/legacy/promo-codes/create-promo-code.md)
-- [Promo Codes API](https://docs.whop.com/api-reference/promo-codes/promo-code.md)

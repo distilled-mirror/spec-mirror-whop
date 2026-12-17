@@ -30,9 +30,3 @@ agent:
 ## OpenAPI
 
 <!-- OpenAPI source: `delete /payment_methods/{id}`, docs.whop.com/openapi/api-v1-native.json (inlined by docs.whop.com; stripped on download; see specs/openapi.json) -->
-
-## Related topics
-
-- [Delete Payment Method (Legacy API)](https://docs.whop.com/api-reference/legacy/payment-methods/delete-payment-method.md)
-- [Payment Methods API](https://docs.whop.com/api-reference/payment-methods/payment-method.md)
-- [Versioning](https://docs.whop.com/developer/api/versioning.md)

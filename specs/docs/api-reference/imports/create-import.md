@@ -34,5 +34,5 @@ agent:
 ## Related topics
 
 - [Imports API](https://docs.whop.com/api-reference/imports/import.md)
-- [Chat Quickstart](https://docs.whop.com/developer/guides/chat/quickstart.md)
 - [Chat Authentication](https://docs.whop.com/developer/guides/chat/authentication.md)
+- [Chat Quickstart](https://docs.whop.com/developer/guides/chat/quickstart.md)

@@ -139,10 +139,3 @@ Use [List Channel Members](https://docs.whop.com/api-reference/channel-members/l
 > [card] [Sync your users](https://docs.whop.com/developer/guides/chat/sync-users.md)
 >
 > Create or map Whop users before creating DM channels.
-
-
-## Related topics
-
-- [Add Support Chats](https://docs.whop.com/developer/guides/chat/support-chats.md)
-- [Messages API](https://docs.whop.com/api-reference/messages/message.md)
-- [Versioning](https://docs.whop.com/developer/api/versioning.md)

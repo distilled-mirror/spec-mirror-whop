@@ -295,10 +295,3 @@ Check each of these before you go live:
 > [card] [Handle refunds and disputes](https://docs.whop.com/developer/guides/refunds-and-disputes.md)
 >
 > Refund a payment after the sale.
-
-
-## Related topics
-
-- [Sell a Product](https://docs.whop.com/developer/payments/sell-a-product.md)
-- [Checkout](https://docs.whop.com/elements/latest/checkout/overview.md)
-- [Create Promo Codes](https://docs.whop.com/developer/payments/create-promo-codes.md)

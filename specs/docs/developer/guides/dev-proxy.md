@@ -166,10 +166,3 @@ Options:
 > [card] [Request permissions](https://docs.whop.com/developer/guides/permissions.md)
 >
 > Configure the scopes your app needs before publishing.
-
-
-## Related topics
-
-- [Check What a User Can Access](https://docs.whop.com/developer/guides/authentication.md)
-- [Request App Permissions](https://docs.whop.com/developer/guides/permissions.md)
-- [Build Whop Apps with React Native](https://docs.whop.com/developer/guides/react-native.md)

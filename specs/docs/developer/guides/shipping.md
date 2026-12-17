@@ -213,10 +213,3 @@ The [Whop CLI](https://docs.whop.com/cli/overview.md) adds tracking numbers and 
 > [card] [Whop CLI](https://docs.whop.com/cli/overview.md)
 >
 > Install the CLI and sign in.
-
-
-## Related topics
-
-- [Shipping address changed](https://docs.whop.com/api-reference/payments/shipping-address-changed.md)
-- [Whop Pay and Buyer Recognition](https://docs.whop.com/developer/guides/whop-pay.md)
-- [PaymentRequest](https://docs.whop.com/elements/latest/payments/paymentRequest.md)

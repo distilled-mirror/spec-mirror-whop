@@ -43,9 +43,3 @@ Required permissions:
 ## OpenAPI
 
 <!-- OpenAPI source: `webhook payment.failed`, docs.whop.com/openapi/api-v1-native.json (inlined by docs.whop.com; stripped on download; see specs/openapi.json) -->
-
-## Related topics
-
-- [Payments](https://docs.whop.com/developer/payments/overview.md)
-- [Retry Failed Ads Payments](https://docs.whop.com/api-reference/accounts/retry-failed-ads-payments.md)
-- [Payment Failed (Legacy API)](https://docs.whop.com/api-reference/legacy/payments/payment-failed.md)

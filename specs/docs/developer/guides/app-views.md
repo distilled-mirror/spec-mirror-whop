@@ -129,7 +129,6 @@ See [Authentication - Customer app](https://docs.whop.com/developer/guides/authe
 ### Examples
 
 * [Next.js](https://github.com/whopio/whop-nextjs-app-template/blob/main/app/experiences/%5BexperienceId%5D/page.tsx)
-* [React Native](https://github.com/whopio/whop-sdk-ts/blob/main/packages/create-react-native/template/src/views/experience-view.tsx)
 
 ## Dashboard view
 
@@ -221,7 +220,6 @@ See [Authentication - Dashboard app](https://docs.whop.com/developer/guides/auth
 ### Examples
 
 * [Next.js](https://github.com/whopio/whop-nextjs-app-template/blob/main/app/dashboard/%5BcompanyId%5D/page.tsx)
-* [React Native](https://github.com/whopio/whop-sdk-ts/blob/main/packages/create-react-native/template/src/views/dashboard-view.tsx)
 
 ## Choosing the right views
 
@@ -232,10 +230,3 @@ You can configure multiple views for your app depending on its functionality:
 * **Hybrid apps**: Use both views to serve both members and creators
 
 Configure your views in the Hosting section of your app dashboard to get started.
-
-
-## Related topics
-
-- [List Your App on the App Store](https://docs.whop.com/developer/apps/listing-requirements.md)
-- [Build Whop Apps](https://docs.whop.com/developer/apps/overview.md)
-- [Take Your First Payment](https://docs.whop.com/developer/guides/accept-payments.md)

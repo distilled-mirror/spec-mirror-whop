@@ -532,6 +532,14 @@ The quote this draft was emailed as: when it was sent and signed, its deposit, a
 
 Invoice email recipients, independent of the billed customer.
 
+**reminders\_enabled** `boolean` *required*
+
+Whether past due reminders are on for this invoice. Whop sends them to the
+customer from the day after the due date up to 60 days after it. `true` by
+default. `false` stops them, including ones already scheduled. Reminders go
+out only while this and the account's `invoice_reminder_emails` preference are
+both `true`. The invoice itself is still sent.
+
 **scheduled\_charge\_at** `string | null` *required*
 
 When the invoice's saved payment method will be charged, as an ISO 8601
@@ -549,6 +557,20 @@ Available options: `charge_automatically`, `send_invoice`
 
 **scheduled\_send\_at** `string | null` *required*
 
+**scheduled\_send\_error** `object | null` *required*
+
+Why a scheduled draft could not be sent. Null without invoice read permission, before failure, after issuance, or after scheduling it again.
+
+> [accordion] Properties
+>
+> **code** `string` *required*
+>
+> Code for the failed send.
+>
+> **message** `string` *required*
+>
+> Why the send failed, in the language of the request.
+
 **sends\_on\_due\_date** `boolean` *required*
 
 Whether this draft is issued automatically when its `due_at` arrives. Issuing
@@ -556,7 +578,8 @@ it charges its `payment_method_id`, or emails its payment link to its
 `recipient_emails`. `false` for an invoice that is not a draft, for a draft
 with a scheduled send, and for a draft sent as a quote. `false` while sending
 the draft would fail for missing recipients or an unavailable payment link.
-`false` for a draft that had no future `due_at` when it was last saved.
+`false` after a scheduled send fails, until you send the draft or schedule it
+again. `false` for a draft that had no future `due_at` when it was last saved.
 `false` for a draft created before 2026-11-12T22:00:00Z.
 
 **status** `string` *required*
@@ -673,6 +696,7 @@ Available options: `estimated`, `final`
 	"due_at": "2026-11-30T00:00:00.000Z",
 	"subscription_starts_at": null,
 	"charge_at_subscription_start": false,
+	"scheduled_send_error": null,
 	"scheduled_send_at": null,
 	"scheduled_charge_at": null,
 	"scheduled_collection_method": "send_invoice",
@@ -760,6 +784,7 @@ Available options: `estimated`, `final`
 	"payment_method_configuration": null,
 	"memo": "Thanks for booking with Shine Time.",
 	"time_zone": "America/New_York",
+	"reminders_enabled": true,
 	"metadata": {
 		"booking_id": "BK-2291"
 	},

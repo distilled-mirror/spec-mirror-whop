@@ -152,10 +152,3 @@ Two rules hold for every option. Fulfill from the [`payment.succeeded` webhook](
 * [Format tax IDs](https://docs.whop.com/developer/guides/tax-ids.md)
 * [Core concepts](https://docs.whop.com/developer/concepts.md): product, variant, checkout configuration, payment, and membership
 * [Payments API reference](https://docs.whop.com/api-reference/payments/payment)
-
-
-## Related topics
-
-- [Payments](https://docs.whop.com/elements/latest/payments/overview.md)
-- [Payments API](https://docs.whop.com/api-reference/payments/payment.md)
-- [Void Payment](https://docs.whop.com/api-reference/payments/void-payment.md)

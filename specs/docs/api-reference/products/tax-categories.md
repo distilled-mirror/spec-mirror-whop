@@ -75,10 +75,3 @@ Whop can add values to this list. Your integration must accept a value that is n
 | `in_person_social` | Entry to an in-person social event, party, concert or show. |
 | `physical` | A physical item that the seller ships to buyers, or that buyers pick up. |
 | `physical_bundle` | A physical item sold together with digital access, such as a community or course. |
-
-
-## Related topics
-
-- [Product Tax Codes](https://docs.whop.com/api-reference/products/tax-codes.md)
-- [Update Product](https://docs.whop.com/api-reference/products/update-product.md)
-- [Create Product](https://docs.whop.com/api-reference/products/create-product.md)

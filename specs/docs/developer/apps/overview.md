@@ -60,10 +60,3 @@ App, OAuth grant, permission, app view. Each is defined in [Core Concepts](https
 > [card] [Listing requirements](https://docs.whop.com/developer/apps/listing-requirements.md)
 >
 > What Whop checks before your app appears in the App Store.
-
-
-## Related topics
-
-- [Build Whop Apps with React Native](https://docs.whop.com/developer/guides/react-native.md)
-- [List Your App on the App Store](https://docs.whop.com/developer/apps/listing-requirements.md)
-- [What You Can Build with Whop](https://docs.whop.com/developer/start.md)

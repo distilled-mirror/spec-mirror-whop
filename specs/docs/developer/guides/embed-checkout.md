@@ -381,10 +381,3 @@ def fulfill_order(payment):
 * [Build a checkout with payment elements](https://docs.whop.com/developer/guides/payment-elements.md): design the form yourself and confirm the payment from your server.
 * [Webhooks](https://docs.whop.com/developer/guides/webhooks.md): create the endpoint, store the signing secret, and handle retries.
 * [Test in the sandbox](https://docs.whop.com/developer/guides/sandbox.md): run a test charge with cards that succeed, fail, and require action.
-
-
-## Related topics
-
-- [Sell Multiple Items in One Checkout](https://docs.whop.com/developer/payments/sell-multiple-items.md)
-- [Payments](https://docs.whop.com/developer/payments/overview.md)
-- [Take Your First Payment](https://docs.whop.com/developer/guides/accept-payments.md)

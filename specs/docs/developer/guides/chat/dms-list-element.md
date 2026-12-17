@@ -236,10 +236,3 @@ Pass an event callback to listen for channel selections.
 >     .navigationTitle(channel.name)
 > }
 > ```
-
-
-## Related topics
-
-- [ChannelListElement](https://docs.whop.com/elements/latest/chat/channelList.md)
-- [List Channels](https://docs.whop.com/api-reference/channels/list-channels.md)
-- [Chat](https://docs.whop.com/elements/latest/chat/overview.md)

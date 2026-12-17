@@ -30,9 +30,3 @@ agent:
 ## OpenAPI
 
 <!-- OpenAPI source: `get /payment_methods`, docs.whop.com/openapi/api-v1-native.json (inlined by docs.whop.com; stripped on download; see specs/openapi.json) -->
-
-## Related topics
-
-- [List Payment Methods (Legacy API)](https://docs.whop.com/api-reference/legacy/payment-methods/list-payment-methods.md)
-- [Payment Methods API](https://docs.whop.com/api-reference/payment-methods/payment-method.md)
-- [Add Funds to Your Balance](https://docs.whop.com/developer/platforms/add-funds-to-your-balance.md)

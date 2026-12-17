@@ -41,6 +41,7 @@ Use the Memberships API to list an account's memberships or your own, retrieve o
 | - | - |
 | [List Memberships](https://docs.whop.com/api-reference/memberships/list-memberships.md) | GET `/memberships` |
 | [Retrieve Membership](https://docs.whop.com/api-reference/memberships/retrieve-membership.md) | GET `/memberships/{id}` |
+| [Create Membership](https://docs.whop.com/api-reference/memberships/create-membership.md) | POST `/memberships` |
 | [Apply Promo Code to Membership](https://docs.whop.com/api-reference/memberships/apply-promo-code-to-membership.md) | POST `/memberships/{id}/apply_promo_code` |
 | [Assign Affiliate to Membership](https://docs.whop.com/api-reference/memberships/assign-affiliate-to-membership.md) | POST `/memberships/{id}/assign_affiliate` |
 | [Cancel Membership](https://docs.whop.com/api-reference/memberships/cancel-membership.md) | POST `/memberships/{id}/cancel` |

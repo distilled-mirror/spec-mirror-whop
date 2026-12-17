@@ -53,10 +53,3 @@ Payments, checkout, and webhooks run in the [sandbox](https://docs.whop.com/deve
 > [card] [Core Concepts](https://docs.whop.com/developer/concepts.md)
 >
 > The objects behind every row, and how they connect.
-
-
-## Related topics
-
-- [Onboard Sellers as Subaccounts](https://docs.whop.com/developer/platforms/enroll-subaccounts.md)
-- [Take a Platform Fee](https://docs.whop.com/developer/platforms/fee-markups.md)
-- [AddressElement](https://docs.whop.com/elements/latest/payments/address.md)

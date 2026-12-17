@@ -30,9 +30,3 @@ agent:
 ## OpenAPI
 
 <!-- OpenAPI source: `post /memberships/{id}/transfer`, docs.whop.com/openapi/api-v1-native.json (inlined by docs.whop.com; stripped on download; see specs/openapi.json) -->
-
-## Related topics
-
-- [Memberships API](https://docs.whop.com/api-reference/memberships/membership.md)
-- [Transfers](https://docs.whop.com/api-reference/legacy/transfers/transfer.md)
-- [Transfer Account Ownership](https://docs.whop.com/api-reference/accounts/transfer-account-ownership.md)

@@ -34,5 +34,5 @@ agent:
 ## Related topics
 
 - [App Builds API](https://docs.whop.com/api-reference/app-builds/app-build.md)
-- [Build Whop Apps with React Native](https://docs.whop.com/developer/guides/react-native.md)
 - [Retrieve App Build](https://docs.whop.com/api-reference/app-builds/retrieve-app-build.md)
+- [Create App Build](https://docs.whop.com/api-reference/app-builds/create-app-build.md)

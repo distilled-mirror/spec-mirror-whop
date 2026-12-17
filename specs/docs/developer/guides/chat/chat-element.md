@@ -271,10 +271,3 @@ Pass event callbacks to listen for profile selections, link selections, and sent
 >     }
 > )
 > ```
-
-
-## Related topics
-
-- [Chat](https://docs.whop.com/elements/latest/chat/overview.md)
-- [ChatElement](https://docs.whop.com/elements/latest/chat/chat.md)
-- [Chat Authentication](https://docs.whop.com/developer/guides/chat/authentication.md)

@@ -30,9 +30,3 @@ agent:
 ## OpenAPI
 
 <!-- OpenAPI source: `get /recommended_actions`, docs.whop.com/openapi/api-v1-native.json (inlined by docs.whop.com; stripped on download; see specs/openapi.json) -->
-
-## Related topics
-
-- [List Recommended Actions](https://docs.whop.com/api-reference/users/list-recommended-actions.md)
-- [Recommended Actions API](https://docs.whop.com/api-reference/recommended-actions/recommended-action.md)
-- [Generate Recommended Actions](https://docs.whop.com/api-reference/recommended-actions/generate-recommended-actions.md)

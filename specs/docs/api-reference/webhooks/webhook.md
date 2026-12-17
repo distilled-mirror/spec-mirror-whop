@@ -156,10 +156,3 @@ API keys and OAuth apps.
 	"webhook_secret": null
 }
 ```
-
-
-## Related topics
-
-- [Webhooks](https://docs.whop.com/developer/guides/webhooks.md)
-- [Webhook (Legacy API)](https://docs.whop.com/api-reference/legacy/webhooks/webhook.md)
-- [Update Webhook (Legacy API)](https://docs.whop.com/api-reference/legacy/webhooks/update-webhook.md)

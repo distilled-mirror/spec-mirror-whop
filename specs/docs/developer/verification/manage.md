@@ -111,10 +111,3 @@ Use a credential with the `identity:write` permission for the account you want t
 | `401` | — | Missing or invalid API key |
 | `403` | — | API key lacks `identity:write` scope |
 | `404` | `Verification not found` | The `idpf_` ID doesn't exist or isn't visible |
-
-
-## Related topics
-
-- [Update Verification](https://docs.whop.com/api-reference/verifications/update-verification.md)
-- [Delete Verification](https://docs.whop.com/api-reference/verifications/delete-verification.md)
-- [Verifications API](https://docs.whop.com/api-reference/verifications/verification.md)

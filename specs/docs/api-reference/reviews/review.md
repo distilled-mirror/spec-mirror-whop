@@ -211,10 +211,3 @@ The user account of the person who wrote this review.
 	}
 }
 ```
-
-
-## Related topics
-
-- [Review (Legacy API)](https://docs.whop.com/api-reference/legacy/reviews/review.md)
-- [Review Reports API](https://docs.whop.com/api-reference/review-reports/review-report.md)
-- [List Reviews (Legacy API)](https://docs.whop.com/api-reference/legacy/reviews/list-reviews.md)

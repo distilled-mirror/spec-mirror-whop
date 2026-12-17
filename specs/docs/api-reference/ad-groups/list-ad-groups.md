@@ -34,5 +34,5 @@ agent:
 ## Related topics
 
 - [Ad Groups API](https://docs.whop.com/api-reference/ad-groups/ad-group.md)
+- [Retrieve Metric Time Series](https://docs.whop.com/api-reference/stats/retrieve-metric-time-series.md)
 - [List Ad Campaigns](https://docs.whop.com/api-reference/ad-campaigns/list-ad-campaigns.md)
-- [Ad Groups](https://docs.whop.com/api-reference/legacy/ad-groups/ad-group.md)

@@ -4806,6 +4806,14 @@
       ]
     },
     {
+      "page": "https://docs.whop.com/api-reference/memberships/create-membership",
+      "markdown": "https://docs.whop.com/api-reference/memberships/create-membership.md",
+      "file": "api-reference/memberships/create-membership.md",
+      "indexes": [
+        "sitemap"
+      ]
+    },
+    {
       "page": "https://docs.whop.com/api-reference/memberships/extend-membership",
       "markdown": "https://docs.whop.com/api-reference/memberships/extend-membership.md",
       "file": "api-reference/memberships/extend-membership.md",
@@ -7720,14 +7728,6 @@
       "page": "https://docs.whop.com/developer/guides/plugins/grok",
       "markdown": "https://docs.whop.com/developer/guides/plugins/grok.md",
       "file": "developer/guides/plugins/grok.md",
-      "indexes": [
-        "sitemap"
-      ]
-    },
-    {
-      "page": "https://docs.whop.com/developer/guides/react-native",
-      "markdown": "https://docs.whop.com/developer/guides/react-native.md",
-      "file": "developer/guides/react-native.md",
       "indexes": [
         "sitemap"
       ]

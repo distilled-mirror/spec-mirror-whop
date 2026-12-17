@@ -55,10 +55,3 @@ Payout, transfer, deposit, swap, card, ledger. Each is defined in [Core Concepts
 > [card] [Settle in one currency](https://docs.whop.com/developer/payouts/preferred-settlement-currency.md)
 >
 > Convert every new sale into the currency you pay out in.
-
-
-## Related topics
-
-- [How Marketplaces Work on Whop](https://docs.whop.com/developer/marketplaces/overview.md)
-- [Take a Platform Fee](https://docs.whop.com/developer/platforms/fee-markups.md)
-- [How Website Hosting Works](https://docs.whop.com/developer/websites/hosting.md)

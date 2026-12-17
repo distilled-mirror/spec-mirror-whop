@@ -146,10 +146,3 @@ Before a credential reaches production:
 > [card] [Test in the sandbox](https://docs.whop.com/developer/guides/sandbox.md)
 >
 > Try credentials against test data first.
-
-
-## Related topics
-
-- [Update API Key](https://docs.whop.com/api-reference/api-keys/update-api-key.md)
-- [Create API Key](https://docs.whop.com/api-reference/api-keys/create-api-key.md)
-- [Update App Permissions](https://docs.whop.com/api-reference/apps/update-app-permissions.md)

@@ -30,9 +30,3 @@ agent:
 ## OpenAPI
 
 <!-- OpenAPI source: `get /payment_methods/{id}`, docs.whop.com/openapi/api-v1-native.json (inlined by docs.whop.com; stripped on download; see specs/openapi.json) -->
-
-## Related topics
-
-- [Retrieve Payment Method (Legacy API)](https://docs.whop.com/api-reference/legacy/payment-methods/retrieve-payment-method.md)
-- [Payment Methods API](https://docs.whop.com/api-reference/payment-methods/payment-method.md)
-- [Retrieve Payment](https://docs.whop.com/api-reference/payments/retrieve-payment.md)

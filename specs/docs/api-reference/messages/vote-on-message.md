@@ -30,9 +30,3 @@ agent:
 ## OpenAPI
 
 <!-- OpenAPI source: `post /messages/{id}/vote`, docs.whop.com/openapi/api-v1-native.json (inlined by docs.whop.com; stripped on download; see specs/openapi.json) -->
-
-## Related topics
-
-- [Messages API](https://docs.whop.com/api-reference/messages/message.md)
-- [Send and Read Messages from Your Server](https://docs.whop.com/developer/guides/chat.md)
-- [Versioning](https://docs.whop.com/developer/api/versioning.md)

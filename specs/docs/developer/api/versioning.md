@@ -250,15 +250,13 @@ Audiences no longer return `platform_audience_ids` or `match_rates`. [Create Aud
 
 **2026-11-23**
 
-Lifetime budgets have ended
+Lifetime budgets
 
-New ad campaigns and ad groups can't use a lifetime budget. This applies to every API version, not only this one.
+This version ended lifetime budgets on new ad campaigns and ad groups. On every version, lifetime budgets are available again.
 
-[Create an Ad Campaign](https://docs.whop.com/api-reference/ad-campaigns/create-an-ad-campaign.md), [Create an Ad Group](https://docs.whop.com/api-reference/ad-groups/create-an-ad-group.md), and [Create an Ad](https://docs.whop.com/api-reference/ads/create-an-ad.md) reject `budget_type: lifetime` with a `400` whose `code` is `lifetime_budgets_retired`. An update can't switch a daily budget to lifetime either. Leave out `budget_type`, or send `daily`.
+[Create an Ad Campaign](https://docs.whop.com/api-reference/ad-campaigns/create-an-ad-campaign.md), [Create an Ad Group](https://docs.whop.com/api-reference/ad-groups/create-an-ad-group.md), and [Create an Ad](https://docs.whop.com/api-reference/ads/create-an-ad.md) accept `budget_type: lifetime`. The budget is one total for the full run, and it needs an `ends_at` before launch. You can duplicate campaigns and ad groups that have a lifetime budget.
 
-[Duplicate an Ad Campaign](https://docs.whop.com/api-reference/ad-campaigns/duplicate-an-ad-campaign.md) refuses a campaign with a lifetime budget, or with an ad group on one. [Duplicate an Ad Group](https://docs.whop.com/api-reference/ad-groups/duplicate-an-ad-group.md) refuses an ad group with a lifetime budget. Both return a `400` whose `code` is `lifetime_budget_duplicate_unavailable`.
-
-Campaigns and ad groups that already have a lifetime budget keep it, still return `budget_type: lifetime`, and can still change their `budget_amount`.
+You can change `budget_type` on a draft. After launch, a daily budget can't switch to lifetime.
 
 **2026-11-22-1**
 

@@ -413,10 +413,3 @@ Common error codes:
 > [card] [Request permissions](https://docs.whop.com/developer/guides/permissions.md)
 >
 > Configure the OAuth scopes your app actually needs.
-
-
-## Related topics
-
-- [Build Whop Apps](https://docs.whop.com/developer/apps/overview.md)
-- [Add a Whop Pay Button](https://docs.whop.com/developer/guides/whop-pay-button.md)
-- [Connect the Whop MCP Server](https://docs.whop.com/developer/guides/ai_and_mcp.md)

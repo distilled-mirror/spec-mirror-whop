@@ -1595,10 +1595,3 @@ present at checkout, or without the member:basic:read permission.
 	"checkout_origin": "https://store.example.com"
 }
 ```
-
-
-## Related topics
-
-- [Payments](https://docs.whop.com/developer/payments/overview.md)
-- [Payment (Legacy API)](https://docs.whop.com/api-reference/legacy/payments/payment.md)
-- [In Person Payments API](https://docs.whop.com/api-reference/in-person-payments/in-person-payment.md)

@@ -30,9 +30,3 @@ agent:
 ## OpenAPI
 
 <!-- OpenAPI source: `post /payments/{id}/retry`, docs.whop.com/openapi/api-v1-native.json (inlined by docs.whop.com; stripped on download; see specs/openapi.json) -->
-
-## Related topics
-
-- [Retry Payment (Legacy API)](https://docs.whop.com/api-reference/legacy/payments/retry-payment.md)
-- [Payments API](https://docs.whop.com/api-reference/payments/payment.md)
-- [Versioning](https://docs.whop.com/developer/api/versioning.md)

@@ -106,7 +106,7 @@ ACH, SEPA Debit, iDEAL, Cash App, and PayPal support one-time payments and recur
 | **MobilePay** | DK, FI | DKK, EUR | kr 0.50–40k / €0.50–€5k | 2.7% + \$0.30 |
 | **UPI** | IN | INR | ₹1–₹100k | 2.9% + \$0.30 |
 | **AlipayHK** | HK | HKD, USD, EUR, AUD | From 0.10 | 3.9% + \$0.30 |
-| **WeChat Pay** | CN, HK | CNY, GBP, AUD | From 0.01 (CNY up to ¥300k) | 3.9% + \$0.30 |
+| **WeChat Pay** | CN, HK | CNY, GBP | From 0.01 (CNY up to ¥300k) | 3.9% + \$0.30 |
 | **GCash** | PH | PHP | ₱1–₱100M | 3.9% + \$0.30 |
 | **GrabPay** | SG, MY | SGD, MYR | S$0.01–S$5k / From RM5 | 3.9% + \$0.30 |
 | **ShopeePay** | MY | MYR | From RM5 | 3.9% + \$0.30 |

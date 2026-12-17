@@ -442,10 +442,3 @@ When `platform_covers_fees` is `true`, the subaccount receives the full payout a
 > [card] [Render payout portal](https://docs.whop.com/developer/platforms/render-payout-portal.md)
 >
 > Let your users withdraw their funds
-
-
-## Related topics
-
-- [Pay Out Cashback](https://docs.whop.com/api-reference/cashback-rules/pay-out-cashback.md)
-- [How Marketplaces Work on Whop](https://docs.whop.com/developer/marketplaces/overview.md)
-- [Collect Payments for Sellers](https://docs.whop.com/developer/platforms/collect-payments-for-subaccounts.md)

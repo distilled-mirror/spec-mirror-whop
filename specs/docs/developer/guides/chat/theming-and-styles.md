@@ -163,10 +163,3 @@ Choose between Discord-style or iMessage-style chat. iMessage style (bubble chat
 >     style: .discord
 > )
 > ```
-
-
-## Related topics
-
-- [Chat OAuth](https://docs.whop.com/developer/guides/chat/oauth.md)
-- [Chat Quickstart](https://docs.whop.com/developer/guides/chat/quickstart.md)
-- [Chat Authentication](https://docs.whop.com/developer/guides/chat/authentication.md)

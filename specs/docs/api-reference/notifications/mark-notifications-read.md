@@ -30,9 +30,3 @@ agent:
 ## OpenAPI
 
 <!-- OpenAPI source: `post /notifications/mark_read`, docs.whop.com/openapi/api-v1-native.json (inlined by docs.whop.com; stripped on download; see specs/openapi.json) -->
-
-## Related topics
-
-- [Notifications API](https://docs.whop.com/api-reference/notifications/notification.md)
-- [Mark Channel Read](https://docs.whop.com/api-reference/channels/mark-channel-read.md)
-- [Whop CLI Commands](https://docs.whop.com/cli/commands.md)

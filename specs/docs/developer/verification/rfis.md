@@ -401,10 +401,3 @@ A document requested to verify a payout destination names the document itself. U
 | `anything_else` | `text` or `files` | Anything else the review team should know |
 | `accept_tos` | `text` | Confirmation that the user accepts the terms of service |
 | `signature` | `files` | Signature image for an agreement |
-
-
-## Related topics
-
-- [VerificationElement](https://docs.whop.com/elements/latest/dashboard/verification.md)
-- [CapabilitiesElement](https://docs.whop.com/elements/latest/verifications/capabilities.md)
-- [DepositElement](https://docs.whop.com/elements/latest/wallet/deposit.md)

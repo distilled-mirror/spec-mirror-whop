@@ -30,9 +30,3 @@ agent:
 ## OpenAPI
 
 <!-- OpenAPI source: `get /notifications`, docs.whop.com/openapi/api-v1-native.json (inlined by docs.whop.com; stripped on download; see specs/openapi.json) -->
-
-## Related topics
-
-- [List Notification Topics](https://docs.whop.com/api-reference/notifications/list-notification-topics.md)
-- [List Notification Badges](https://docs.whop.com/api-reference/notifications/list-notification-badges.md)
-- [Notifications API](https://docs.whop.com/api-reference/notifications/notification.md)

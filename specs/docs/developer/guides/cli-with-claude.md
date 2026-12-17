@@ -85,10 +85,3 @@ Use `whop apps deploy --preview` to upload without promoting, then promote later
 > [card] [Whop CLI](https://docs.whop.com/cli/overview.md)
 >
 > The full command surface.
-
-
-## Related topics
-
-- [Whop CLI](https://docs.whop.com/cli/overview.md)
-- [Build with Your Coding Agent](https://docs.whop.com/developer/ai/overview.md)
-- [Whop CLI Agent Mode](https://docs.whop.com/cli/agent-mode.md)

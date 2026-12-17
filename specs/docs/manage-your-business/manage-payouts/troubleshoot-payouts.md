@@ -34,10 +34,9 @@ agent:
 
 ## Payout timing and processing delays
 
-**Standard timing:**
+**Before you withdraw:** Card payments can settle on different dates, even for sales made on the same day. Some take 14 business days to settle depending on where and how Whop processes the payment. A later date alone doesn't mean there's a hold on your account.
 
-* When you make a sale, the money will be available for withdrawal in 1–4 business days
-* After a withdrawal, wait up to 10 business days for Whop and your bank to process the payout
+**After you withdraw:** Open the payout to check its estimated arrival. If the estimate has passed, check the timeline for a trace code you can share with your bank.
 
 **If a payout fails:**
 
@@ -66,15 +65,11 @@ You can also select the payout to see more information on the payout timeline an
 
 ## If a payout says "Completed" but money hasn't arrived
 
-This means Whop completed payout processing.
-
-1. Wait up to 5 business days (excluding weekends and bank holidays) for your bank to process it
-2. If it takes longer, select the payout to see the payout timeline. The timeline provides a Trace ID
+Whop sent the payout, but your bank may still be processing it. Wait up to 5 business days. Weekends and bank holidays don't count.
 
 ### To track or trace your payout
 
-1. Contact your bank's customer service
-2. Share the Trace ID, payout date, amount, and payer name (Whop)
+Give your bank the payout date, amount, and trace code if one appears on the timeline. Not every payout has a trace code. If the bank can't locate the transfer, contact Whop support with the payout ID.
 
 ## Withdraw affiliate earnings
 

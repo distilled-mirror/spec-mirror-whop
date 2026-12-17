@@ -503,10 +503,3 @@ Add these from the [Permissions guide](https://docs.whop.com/developer/guides/pe
 > [card] [Embed chat in your app](https://docs.whop.com/developer/guides/chat/quickstart.md)
 >
 > Drop-in Whop chat UI for your frontend (separate product).
-
-
-## Related topics
-
-- [Build a Custom Wallet Button](https://docs.whop.com/developer/guides/payment-request.md)
-- [Send Server-Side Events](https://docs.whop.com/developer/ads/events-api.md)
-- [Send Message](https://docs.whop.com/api-reference/messages/send-message.md)

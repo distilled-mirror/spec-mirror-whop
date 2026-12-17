@@ -609,10 +609,3 @@ Add these to your app's permission list from the [Permissions guide](https://doc
 > [card] [Upload files](https://docs.whop.com/developer/guides/upload-files.md)
 >
 > Attach images and videos to posts.
-
-
-## Related topics
-
-- [Run a Bounty Program](https://docs.whop.com/developer/bounties/run-a-bounty-program.md)
-- [Add Chat and Community to Your Product](https://docs.whop.com/developer/communities/overview.md)
-- [Run Code on a Schedule](https://docs.whop.com/developer/guides/scheduled-runs.md)
