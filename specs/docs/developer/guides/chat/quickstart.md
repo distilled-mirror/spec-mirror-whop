@@ -23,7 +23,9 @@ agent:
 
 # Chat Quickstart
 
-> Add Whop chat to your web or iOS app, from creating an API key to rendering your first conversation.
+> Render your first chat on web or iOS.
+
+Put a live chat in your app. Your server mints a token for one of your users, and the page renders the chat element with it.
 
 1
 Create an API key
@@ -51,7 +53,7 @@ Install the SDK in your backend:
 
 > [tab] cURL
 >
-> You can also check [the API reference](https://docs.whop.com/developer/quickstart.md) if you prefer to make the requests yourself.
+> To make the request yourself, see [Create Account](https://docs.whop.com/api-reference/accounts/create-account.md).
 
 Install the elements packages in your frontend:
 
@@ -132,7 +134,7 @@ Enroll your own users as subaccounts before minting chat tokens. This creates a 
 >   }'
 > ```
 
-Save the resulting Whop user ID (`owner_user.id` in the response) on your side and pass it as `user_id` when you create chat access tokens.
+Save the resulting Whop user ID (`owner.id` in the response) on your side and pass it as `user_id` when you create chat access tokens.
 
 See [account-specific profiles](https://docs.whop.com/developer/guides/chat/sync-users.md#2-set-an-account-specific-name-and-profile-picture) for more details on how to update users avatars and display names.
 
@@ -230,26 +232,14 @@ Add an endpoint that calls `POST https://api.whop.com/api/v1/access_tokens` with
 > ```
 
 5
-Create or fetch a channel, DM, or support chat
+Create or fetch a channel
 
-All chat types use real-time messaging and can render in the Chat element. Pick the type based on your needs:
-
-> [card] [Channels](https://docs.whop.com/developer/guides/chat/channels.md)
->
-> A shared chat for public or large group conversations. Rooms with moderation, read-only options, and no fixed member cap.
-
-> [card] [Direct messages](https://docs.whop.com/developer/guides/chat/direct-messages.md)
->
-> A private conversation between users. They show in the channel list and can include up to 50 members.
-
-> [card] [Support chat](https://docs.whop.com/developer/guides/chat/support-chats.md)
->
-> A one-on-one support conversation between a user and your account. Customers see them like DMs. Admins manage them through a support inbox instead of the channel list.
+Create a community, private, or support channel. [Compare the chat types](https://docs.whop.com/developer/communities/overview.md#compare-the-chat-types) to pick one.
 
 Before rendering chat, get the channel ID you want to open.
 
-* [**Channels**](https://docs.whop.com/developer/guides/chat/channels.md) IDs start with `chat_feed_`.
-* [**DMs**](https://docs.whop.com/developer/guides/chat/direct-messages.md) and [**support chats**](https://docs.whop.com/developer/guides/chat/support-chats.md) IDs start with `feed_`.
+* [**Community**](https://docs.whop.com/developer/guides/chat/channels.md) channel IDs start with `chat_feed_`.
+* [**Private**](https://docs.whop.com/developer/guides/chat/direct-messages.md) and [**support**](https://docs.whop.com/developer/guides/chat/support-chats.md) channel IDs start with `feed_`.
 
 6
 Render chat in your app
@@ -372,6 +362,13 @@ This uses the token endpoint you created to fetch a token and render the chat el
 > }
 > ```
 
+7
+Check it works
+
+Load the page. The chat shows the channel's messages. Send one, and it appears in the list.
+
+If the chat stays empty, the token is the usual cause. See [Chat authentication](https://docs.whop.com/developer/guides/chat/authentication.md) for what a token request needs.
+
 ## Next steps
 
 > [card] [Authentication](https://docs.whop.com/developer/guides/chat/authentication.md)
@@ -388,4 +385,4 @@ This uses the token endpoint you created to fetch a token and render the chat el
 
 > [card] [Channel list](https://docs.whop.com/developer/guides/chat/dms-list-element.md)
 >
-> Show a list of a user's direct message conversations.
+> List a user's private channels and support channels.

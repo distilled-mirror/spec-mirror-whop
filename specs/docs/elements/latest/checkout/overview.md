@@ -226,3 +226,10 @@ The elements this group mounts. Each has its own page:
 > [card] [ExpressCheckoutElement](https://docs.whop.com/elements/latest/checkout/expressCheckout.md)
 >
 > One-press Apple Pay, Google Pay and PayPal buttons for a checkout — the wallet collects whatever the session still needs (the buyer's email, a shipping address for physical goods, a phone number where the seller collects one in Apple Pay and Google Pay, and in Apple Pay a promo code where the seller offers entry) and one press finishes the purchase. It shares the checkout's entry slot with the full checkout element, so a handle mounts exactly one of the two: this button alone where the purchase is simple enough for a sheet to finish, or the full checkout surface for everything else. Renders only the wallets the buyer's device can actually pay with — and the checkout's own payment method configuration allows — using the served button art, and renders nothing where no wallet is available. PayPal appears where the seller accepts it, opens in its own window, and saves the buyer's PayPal account with the purchase, so a renewal, a free trial and later charges the seller makes work like a saved card. All three wallets require Apple Pay on the page's domain: first-party whop.com pages are pre-approved, and any other site must add Apple Pay to its domain through the [Domains API](https://docs.whop.com/api-reference/beta/domains/domain) before any of these buttons renders there. Offering Google Pay on your own site is subject to the Google Pay API Terms of Service. A checkout the sheet cannot honestly finish — a waitlist join, a transfer, a form question only a page can ask — refuses loudly instead of rendering a doomed button.
+
+
+## Related topics
+
+- [Checkout Configurations API](https://docs.whop.com/api-reference/checkout-configurations/checkout-configuration.md)
+- [CheckoutSession](https://docs.whop.com/elements/latest/checkout/checkoutSession.md)
+- [CheckoutElement](https://docs.whop.com/elements/latest/checkout/checkout.md)

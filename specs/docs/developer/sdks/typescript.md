@@ -106,3 +106,10 @@ Pagination, typed errors, retries, and per-request options work the same way in 
 > [card] [API reference](https://docs.whop.com/api-reference/overview.md)
 >
 > The request and response fields of every resource and method.
+
+
+## Related topics
+
+- [Ruby SDK](https://docs.whop.com/developer/sdks/ruby.md)
+- [Python SDK](https://docs.whop.com/developer/sdks/python.md)
+- [Versioning](https://docs.whop.com/developer/api/versioning.md)

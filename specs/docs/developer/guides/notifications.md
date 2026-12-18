@@ -23,7 +23,7 @@ agent:
 
 # Send Push Notifications
 
-> Send push notifications to users in your app, scoped by experience or account.
+> Send a push notification from your app, with a deep link.
 
 Send push notifications to users in your app. Notifications appear in the Whop mobile app and web interface.
 
@@ -38,11 +38,11 @@ Send push notifications to users in your app. Notifications appear in the Whop m
 
 > [!NOTE]
 >
-> Sending notifications requires the `notification:create` permission. Add it from the [Permissions guide](https://docs.whop.com/developer/guides/permissions.md). The experience must belong to your app, or the account must have your app installed.
+> Send notifications with an app API key. An account API key is rejected. A credential that acts for your app, such as a user token, also needs the `notification:create` permission. Add it from the [Permissions guide](https://docs.whop.com/developer/guides/permissions.md). The experience must belong to your app, or the account must have your app installed.
 
-## Send to everyone in an experience
+## Send a notification
 
-Send notifications to all users with access to an experience:
+Pass `experience_id` to notify everyone with access to an experience:
 
 ```typescript TypeScript theme={null}
 const result = await client.notifications.create({
@@ -111,142 +111,9 @@ if err != nil {
 fmt.Println(result.Success) // true
 ```
 
-> [!NOTE]
->
-> **Example use case:** If you're building a fitness tracking app, you could
-> send a notification to everyone when a new workout program is released. You
-> could also send targeted notifications to users who completed a 7-day streak
-> to celebrate their achievement.
+### Notify some of an account's team
 
-## Send to specific users
-
-Use the `user_ids` parameter to send notifications only to specific users. These users must also have access to the experience.
-
-```typescript TypeScript theme={null}
-const result = await client.notifications.create({
-  experience_id: 'exp_xxxxxxxxxxxxxx',
-  title: 'Complete your daily workout',
-  content: 'You\'re 50% of the way to your goal. Finish strong!',
-  user_ids: ['user_abc123', 'user_def456'],
-});
-```
-
-```python Python theme={null}
-result = client.notifications.create(
-    experience_id="exp_xxxxxxxxxxxxxx",
-    title="Complete your daily workout",
-    content="You're 50% of the way to your goal. Finish strong!",
-    user_ids=["user_abc123", "user_def456"],
-)
-```
-
-```ruby Ruby theme={null}
-result = client.notifications.create(
-  experience_id: "exp_xxxxxxxxxxxxxx",
-  title: "Complete your daily workout",
-  content: "You're 50% of the way to your goal. Finish strong!",
-  user_ids: ["user_abc123", "user_def456"]
-)
-```
-
-```rust Rust theme={null}
-client
-    .notifications
-    .create(
-        &CreateNotificationsRequest {
-            experience_id: Some("exp_xxxxxxxxxxxxxx".to_string()),
-            title: "Complete your daily workout".to_string(),
-            content: "You're 50% of the way to your goal. Finish strong!".to_string(),
-            user_ids: Some(vec!["user_abc123".to_string(), "user_def456".to_string()]),
-            ..Default::default()
-        },
-        None,
-    )
-    .await?;
-```
-
-```go Go theme={null}
-_, err := client.Notifications.Create(context.TODO(), &whopsdk.CreateNotificationsRequest{
-    ExperienceID: whopsdk.String("exp_xxxxxxxxxxxxxx"),
-    Title:        "Complete your daily workout",
-    Content:      "You're 50% of the way to your goal. Finish strong!",
-    UserIDs:      []string{"user_abc123", "user_def456"},
-})
-if err != nil {
-    log.Fatal(err)
-}
-```
-
-## Send to account team members
-
-Send notifications to all team members of an account (dashboard app users):
-
-```typescript TypeScript theme={null}
-const result = await client.notifications.create({
-  account_id: 'biz_xxxxxxxxxxxxxx',
-  title: 'Monthly Report Ready',
-  subtitle: 'October 2024',
-  content: 'Your monthly analytics report has been generated and is ready to view.',
-});
-```
-
-```python Python theme={null}
-result = client.notifications.create(
-    account_id="biz_xxxxxxxxxxxxxx",
-    title="Monthly Report Ready",
-    subtitle="October 2024",
-    content="Your monthly analytics report has been generated and is ready to view.",
-)
-```
-
-```ruby Ruby theme={null}
-result = client.notifications.create(
-  account_id: "biz_xxxxxxxxxxxxxx",
-  title: "Monthly Report Ready",
-  subtitle: "October 2024",
-  content: "Your monthly analytics report has been generated and is ready to view."
-)
-```
-
-```rust Rust theme={null}
-let result = client
-    .notifications
-    .create(
-        &CreateNotificationsRequest {
-            account_id: Some("biz_xxxxxxxxxxxxxx".to_string()),
-            title: "Monthly Report Ready".to_string(),
-            subtitle: Some("October 2024".to_string()),
-            content: "Your monthly analytics report has been generated and is ready to view."
-                .to_string(),
-            ..Default::default()
-        },
-        None,
-    )
-    .await?;
-```
-
-```go Go theme={null}
-_, err := client.Notifications.Create(context.TODO(), &whopsdk.CreateNotificationsRequest{
-    AccountID: whopsdk.String("biz_xxxxxxxxxxxxxx"),
-    Title:     "Monthly Report Ready",
-    Subtitle:  whopsdk.String("October 2024"),
-    Content:   "Your monthly analytics report has been generated and is ready to view.",
-})
-if err != nil {
-    log.Fatal(err)
-}
-```
-
-> [!NOTE]
->
-> **Example use case:** If you're building a tax filing dashboard, you could
-> send notifications to all team members when a filing deadline is approaching.
-> You could also send targeted reminders to specific users who still need to
-> complete steps in the filing process.
-
-## Send to specific team members
-
-Use the `user_ids` parameter to send notifications only to specific team members. These users must also be team members of the account.
+Pass `account_id` in place of `experience_id` to notify an account's team. Add `user_ids` to reach only some people. Each one must be a team member of the account, or have access to the experience.
 
 ```typescript TypeScript theme={null}
 const result = await client.notifications.create({
@@ -312,7 +179,7 @@ Direct users to specific pages in your app when they tap a notification using th
 First, configure your app path in the dashboard to handle the dynamic route parameter:
 
 1. Go to your app settings in the [developer dashboard](https://whop.com/dashboard/developer)
-2. In the hosting section, update your "App path" to include `[restPath]`
+2. In the hosting section, update your **Experience path** or **Dashboard path** to include `[restPath]`
 
 **For experience apps:**
 
@@ -328,7 +195,7 @@ First, configure your app path in the dashboard to handle the dynamic route para
 
 ## Sending notifications with deep links
 
-Add the `rest_path` parameter to your notification. Whop appends it to your app's base URL.
+Add the `rest_path` parameter to your notification. Whop opens your app inside Whop and fills `[restPath]` in your app path with it.
 
 ```typescript TypeScript theme={null}
 // Experience app: Direct to a specific workout
@@ -453,7 +320,7 @@ If you host your app at `https://your-app.com` and send:
 rest_path: "/posts/post_123";
 ```
 
-The user will open:
+The user opens:
 
 ```
 https://your-app.com/experiences/exp_xxxxxxxxxxxxxx/posts/post_123
@@ -481,7 +348,7 @@ rest_path: "?action=review&id=123";
 
 ## Custom notification icons
 
-By default, notifications display your experience avatar, account avatar, or both. Customize the icon by providing the Whop user ID of the profile picture you want to use.
+Notifications display your experience avatar or your account avatar unless you set an icon. Customize the icon by providing the Whop user ID of the profile picture you want to use.
 
 ```typescript TypeScript theme={null}
 await client.notifications.create({
@@ -547,7 +414,7 @@ This is useful for social features where you want to show who performed an actio
 
 ## Next steps
 
-> [card] [Build a chatbot](https://docs.whop.com/developer/guides/chat.md)
+> [card] [Send and read messages](https://docs.whop.com/developer/guides/chat.md)
 >
 > Pair notifications with in-app messages so users get pinged regardless of where they are.
 

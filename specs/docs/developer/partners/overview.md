@@ -23,87 +23,52 @@ agent:
 
 # Refer Businesses as a Partner
 
-> Refer businesses onto Whop and earn on their activity, with a referral link and earnings you can read from the API.
+> Earn by referring businesses to Whop.
 
-You earn for as long as the referral lasts, on four separate income sources. One call enrolls you and returns your link. Everything else reports what you've referred and what you've earned.
+Refer a business to Whop and you earn on its activity for as long as the referral lasts. The Partners API enrolls you, creates your referral links, and reports what each referred business earns you.
 
 ## What you can build
 
 * **A referral program you run yourself**, sharing your own link with your own audience.
-* **Reporting on what you referred**: which businesses and users are still active, and what each produces.
+* **Reporting on what you referred**: which businesses are still active, and what each produces.
 * **Earnings statements** itemized to the transaction and rate behind every line.
-* **A public standings page** from the partner leaderboard.
+* **A public standings page** from the partner leaderboard. Other partners appear by country and city, without names.
 
 ## Core objects
 
-Partner, referred business, partner earning. Each is defined in [Core Concepts](https://docs.whop.com/developer/concepts.md).
+The program has three objects: the partner, the referred business, and the partner earning. [Core Concepts](https://docs.whop.com/developer/concepts.md) defines each.
 
 ## Enrolling
 
-[`POST /partners`](https://docs.whop.com/api-reference/partners/enroll-as-a-whop-partner) enrolls the calling user and makes their partner businesses eligible for earnings. It returns `referral_link`, the URL you share to get credited, and `whop_partner_enabled_at`. Enrolling again keeps the original enrollment time rather than resetting it, which is what makes the call safe to repeat.
+[`POST /partners`](https://docs.whop.com/api-reference/partners/enroll-as-a-whop-partner) enrolls the calling user and makes their partner businesses eligible for earnings. [Become a Whop Partner](https://docs.whop.com/developer/partners/become-a-partner.md) walks through it.
 
-Requires the `partner:create` permission. Reading referrals and earnings requires `partner:basic:read`, and listing referred businesses also accepts `referral:basic:read`. See [Permissions](https://docs.whop.com/developer/guides/permissions.md).
+* **Credential.** The call needs a user OAuth token with `partner:create`. An account API key can't enroll.
+* **Response.** It returns `whop_partner_enabled_at` and `referral_link`, the user's partner link.
+* **Credit.** Whop credits a signup only through a saved referral link. The `referral_link` you get back is one. [Create more](https://docs.whop.com/developer/partners/refer-a-business.md#share-a-referral-link) to tell campaigns apart.
+* **Repeat calls.** The call is safe to repeat. Enrolling again keeps the original enrollment time.
+
+Reading referrals and earnings needs `partner:basic:read` or `referral:basic:read`. See [Permissions](https://docs.whop.com/developer/guides/permissions.md).
 
 ## What you earn on
 
-`payout_percentages` on a referred business gives your rate per income source as a fraction, so `0.3` means 30%. Three of the four are a share of Whop's gross profit. Ad spend is the exception, and it's a share of the spend itself.
+You earn on product sales, Whop Ads spend, balance transfers, card interchange, and withdrawals. Ad spend pays a share of the spend itself. The other four pay a share of Whop's profit.
 
-| `income_source` | Your share is of |
-| - | - |
-| `sales` | Whop's profit on the business's product sales |
-| `ad_spend` | The business's Whop Ads spend |
-| `transfer` | Whop's profit from platform balance transfers |
-| `card_interchange` | Whop's profit from card interchange |
-
-On a business closed for a partner business, that rate belongs to the team. [`GET /partners/businesses/:id`](https://docs.whop.com/api-reference/partners/retrieve-a-referred-business) also returns `my_payout_percentages`, your own cut of each rate. It's the whole rate when you referred the business yourself. On a partner business's deal it's your team share of the rate. A manager earns their share minus the share of the person below them, and a deal participant earns their cut. It's `null` when you earn nothing on the business.
-
-[`GET /partners/businesses`](https://docs.whop.com/api-reference/partners/list-referred-businesses) lists everything you've referred, newest first. Each partner business carries a `coma_` ID, a `status` of `active` or `removed`, and `referral_started_at` and `referral_expires_at`.
-
-`earnings_usd` and `volume_usd` are objects rather than single numbers. `earnings_usd` breaks into `completed`, `pending`, and `total`. `volume_usd` breaks into `attributed`, `awaiting_settlement`, and `settled`.
-
-## Reading earnings
-
-[`GET /partners/businesses/{id}/earnings`](https://docs.whop.com/api-reference/partners/list-referred-business-earnings) itemizes what Whop pays you for one business. Each earning names its `income_source`, the `transaction_amount_usd` it came from, and your `payout_percentage`.
-
-Earnings settle before they pay. Both `commission_amount_usd` and `payout_percentage` are `null` until they do.
-
-| `status` | Meaning |
-| - | - |
-| `awaiting_settlement` | The underlying transaction hasn't settled yet |
-| `pending` | Settled, not yet paid out |
-| `completed` | Paid out |
-| `canceled` | Voided before payout, with `cancelation_reason` |
-| `reversed` | Clawed back after the fact, with `cancelation_reason` |
-
-Where the data exists, `financial_activity` breaks out the income and cost lines behind the commission. It's `null` for earnings that settled before Whop recorded that detail.
-
-## The leaderboard
-
-[`GET /partners/leaderboard`](https://docs.whop.com/api-reference/partners/retrieve-the-leaderboard) ranks referrers by partner earnings. The `period` parameter takes `day`, `month`, `year`, `last_30_days`, or `all_time`, and defaults to `all_time`.
-
-Authentication is optional. Anonymous callers get the rankings in `leaders`, and authenticated callers also get their own standing in `me`, which is `null` when you have no referral earnings yet.
+[Read partner earnings](https://docs.whop.com/developer/partners/read-partner-earnings.md) covers the rate for each source, the status of every earning, and the leaderboard.
 
 ## Where to go next
 
-> [card] [Enroll as a partner](https://docs.whop.com/api-reference/partners/enroll-as-a-whop-partner.md)
+> [card] [Become a Whop Partner](https://docs.whop.com/developer/partners/become-a-partner.md)
 >
-> One call to join and get your referral link.
+> Enroll and get your referral link.
 
-> [card] [List your referrals](https://docs.whop.com/api-reference/partners/list-referred-businesses.md)
+> [card] [Refer a business](https://docs.whop.com/developer/partners/refer-a-business.md)
 >
-> Every business you brought on, with earnings.
+> Send a referral request or share a link, and track its status.
 
-> [card] [Affiliates](https://docs.whop.com/developer/guides/affiliates.md)
+> [card] [Read partner earnings](https://docs.whop.com/developer/partners/read-partner-earnings.md)
 >
-> Referral tracking inside your own products.
+> Your referred businesses, what each earned, and the leaderboard.
 
 > [card] [Partners reference](https://docs.whop.com/api-reference/partners/partner)
 >
 > Every partner endpoint, with a playground.
-
-
-## Related topics
-
-- [Delete a Partner Business](https://docs.whop.com/api-reference/partners/delete-a-partner-business.md)
-- [Partners API](https://docs.whop.com/api-reference/partners/partner.md)
-- [List Referred Businesses](https://docs.whop.com/api-reference/partners/list-referred-businesses.md)

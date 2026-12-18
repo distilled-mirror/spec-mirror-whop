@@ -36,6 +36,6 @@ Required permissions:
 
 ## Related topics
 
+- [Pay Contractors and Prize Winners](https://docs.whop.com/developer/payouts/pay-contractors-and-prize-winners.md)
 - [Webhooks](https://docs.whop.com/developer/guides/webhooks.md)
 - [Update Webhook (Legacy API)](https://docs.whop.com/api-reference/legacy/webhooks/update-webhook.md)
-- [Create Webhook (Legacy API)](https://docs.whop.com/api-reference/legacy/webhooks/create-webhook.md)

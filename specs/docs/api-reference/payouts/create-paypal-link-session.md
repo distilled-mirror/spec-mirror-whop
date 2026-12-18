@@ -30,3 +30,9 @@ agent:
 ## OpenAPI
 
 <!-- OpenAPI source: `post /payouts/paypal_link_sessions`, docs.whop.com/openapi/api-v1-native.json (inlined by docs.whop.com; stripped on download; see specs/openapi.json) -->
+
+## Related topics
+
+- [Payouts API](https://docs.whop.com/api-reference/payouts/payout.md)
+- [Versioning](https://docs.whop.com/developer/api/versioning.md)
+- [Connect a PayPal Payout Method](https://docs.whop.com/developer/guides/connect-paypal-payout-method.md)

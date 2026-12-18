@@ -505,3 +505,10 @@ Register the CLI as an MCP server with your agent.
 Generate shell completion script.
 
 `whop completions <bash|fish|nushell|zsh>`
+
+
+## Related topics
+
+- [Whop CLI](https://docs.whop.com/cli/overview.md)
+- [Whop CLI Agent Mode](https://docs.whop.com/cli/agent-mode.md)
+- [Whop Shipping](https://docs.whop.com/developer/guides/shipping.md)

@@ -351,6 +351,6 @@ Every object carries a prefixed ID. When you are staring at a payload, this tabl
 
 ## Related topics
 
-- [How Marketplaces Work on Whop](https://docs.whop.com/developer/marketplaces/overview.md)
-- [How Payouts Work on Whop](https://docs.whop.com/developer/payouts/overview.md)
+- [Marketplace or Payouts Platform](https://docs.whop.com/developer/payouts/marketplace-or-payouts-platform.md)
 - [Whop Pay and Buyer Recognition](https://docs.whop.com/developer/guides/whop-pay.md)
+- [Whop CLI](https://docs.whop.com/cli/overview.md)

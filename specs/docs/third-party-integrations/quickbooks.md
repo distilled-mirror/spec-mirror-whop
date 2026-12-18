@@ -113,10 +113,3 @@ Go to **Connection** and select **Disconnect QuickBooks**. The app keeps your sy
 > [card] [Pricing and fees](https://docs.whop.com/fees.md)
 >
 > See the fees that appear on your payouts.
-
-
-## Related topics
-
-- [Xero](https://docs.whop.com/third-party-integrations/xero.md)
-- [Chat Quickstart](https://docs.whop.com/developer/guides/chat/quickstart.md)
-- [Whop API Quickstart](https://docs.whop.com/developer/quickstart.md)

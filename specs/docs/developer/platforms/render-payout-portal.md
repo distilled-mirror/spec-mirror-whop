@@ -25,9 +25,124 @@ agent:
 
 > Let your subaccounts manage their own payouts with Whop Elements or a hosted portal
 
-Let your subaccounts complete Know Your Customer (KYC) verification, add payout methods, and withdraw their funds on their own. You can mount the [Whop Elements](https://docs.whop.com/elements/latest/getting-started.md) wallet surfaces directly in your app or redirect users to a Whop-hosted portal.
+Let your subaccounts complete Know Your Customer (KYC) verification, add payout methods, and withdraw their funds on their own. Redirect them to a Whop-hosted portal, or mount the [Whop Elements](https://docs.whop.com/elements/latest/getting-started.md) wallet surfaces in your own app.
+
+## Hosted payout portal
+
+The hosted portal is the fastest way to start. Whop hosts the page, so you build no UI.
+
+Create an account link and redirect the user to the returned URL:
+
+```typescript TypeScript theme={null}
+import { WhopClient } from "@whop/sdk";
+
+const client = new WhopClient({
+	token: "Account API Key",
+});
+
+const accountLink = await client.accountLinks.create({
+	account_id: "biz_xxxxxxxxxxxxx",
+	use_case: "payouts_portal",
+	return_url: "https://yourapp.com/payouts/complete",
+	refresh_url: "https://yourapp.com/payouts/refresh",
+});
+
+// Redirect the user to the hosted portal
+console.log(accountLink.url);
+```
+
+```python Python theme={null}
+from whop_sdk import Whop
+
+client = Whop(
+    token="Account API Key",
+)
+
+account_link = client.account_links.create(
+    account_id="biz_xxxxxxxxxxxxx",
+    use_case="payouts_portal",
+    return_url="https://yourapp.com/payouts/complete",
+    refresh_url="https://yourapp.com/payouts/refresh",
+)
+
+# Redirect the user to the hosted portal
+print(account_link.url)
+```
+
+```rust Rust theme={null}
+use whop_sdk::prelude::*;
+
+let config = ClientConfig {
+    token: Some("Account API Key".to_string()),
+    ..Default::default()
+};
+let client = Whop::new(config).expect("Failed to build client");
+
+let account_link = client
+    .account_links
+    .create(
+        &CreateAccountLinksRequest {
+            account_id: "biz_xxxxxxxxxxxxx".to_string(),
+            use_case: AccountLinkUseCases::PayoutsPortal,
+            return_url: "https://yourapp.com/payouts/complete".to_string(),
+            refresh_url: "https://yourapp.com/payouts/refresh".to_string(),
+        },
+        None,
+    )
+    .await?;
+
+// Redirect the user to the hosted portal
+println!("{}", account_link.url);
+```
+
+```go Go theme={null}
+import (
+    "context"
+    "fmt"
+    "log"
+
+    whopsdk "github.com/whopio/whopsdk-go/v2"
+    "github.com/whopio/whopsdk-go/v2/client"
+    "github.com/whopio/whopsdk-go/v2/option"
+)
+
+client := client.NewWhop(option.WithToken("Account API Key"))
+
+accountLink, err := client.AccountLinks.Create(context.TODO(), &whopsdk.CreateAccountLinksRequest{
+    AccountID:  "biz_xxxxxxxxxxxxx",
+    UseCase:    whopsdk.AccountLinkUseCasesPayoutsPortal,
+    ReturnURL:  "https://yourapp.com/payouts/complete",
+    RefreshURL: "https://yourapp.com/payouts/refresh",
+})
+if err != nil {
+    log.Fatal(err)
+}
+
+// Redirect the user to the hosted portal
+fmt.Println(accountLink.URL)
+```
+
+In this example:
+
+* `account_id` is the platform or subaccount
+* `use_case` specifies the portal type
+* `return_url` is where Whop redirects the user when they want to return to your site
+* `refresh_url` is where Whop redirects the user if the session expires
+
+Both URLs must start with `https://`. A `http://localhost` URL returns a `400`, so use a tunnel to test from your machine.
+
+### Available use cases
+
+| Use case | Description |
+| - | - |
+| `account_onboarding` | KYC and identity verification |
+| `payouts_portal` | Payouts, payout methods, KYC, and identity verification |
+
+After creating the account link, redirect the user to the `url` returned in the response. The user completes the payout flow on the Whop-hosted portal, then Whop redirects them to your `return_url`.
 
 ## Embedded payout portal
+
+To keep sellers inside your own app, mount the wallet elements instead.
 
 ### Server side implementation
 
@@ -132,7 +247,7 @@ pnpm add @whop/elements-react @whop/elements
 
 ## Client side implementation
 
-Create one `Wallet` handle for the subaccount and mount the surfaces you need under it. The handle sends its access token to every element beneath it, so mint one token that carries every scope those elements read.
+Create one `Wallet` handle for the subaccount and mount the surfaces you need under it. The handle passes its access token to the elements beneath it, so mint one token that carries every scope those elements read. The balance element is the exception: pass it the token directly, as the samples do.
 
 ```tsx React theme={null}
 "use client";
@@ -163,7 +278,7 @@ export function PayoutPortal({ accountId }: { accountId: string }) {
 		<WhopElements elements={loadWhop()}>
 			<Wallet accountId={accountId} accessToken={accessToken}>
 				<Balances>
-					<BalanceElement />
+					<BalanceElement accessToken={accessToken} />
 				</Balances>
 				<WithdrawElement />
 				<ActivityElement />
@@ -183,7 +298,7 @@ export function PayoutPortal({ accountId }: { accountId: string }) {
   const { token } = await (await fetch(`/api/token?accountId=${accountId}`)).json();
 
   const wallet = window.WhopElements().wallet.create({ accountId, accessToken: token });
-  wallet.create("balances").create("balance").mount("#balance");
+  wallet.create("balances").create("balance", { accessToken: token }).mount("#balance");
   wallet.create("withdraw").mount("#withdraw");
   wallet.create("activity").mount("#activity");
 </script>
@@ -199,7 +314,7 @@ export function PayoutPortal({ accountId }: { accountId: string }) {
 
 ### Identity verification
 
-A subaccount must verify its identity before it can withdraw. Mount the [KYC element](https://docs.whop.com/elements/latest/verifications/kyc.md) for the full in-page flow, which collects the details, runs the hosted provider session, and reports the result. Or mount the [RequiredActions element](https://docs.whop.com/elements/latest/dashboard/required-actions.md) to show every outstanding action, verification included, and let the user start each one.
+A subaccount must verify its identity before it can withdraw. Until it does, it has no payout methods to choose from, and the Withdraw element says none are available for its country. Mount the [KYC element](https://docs.whop.com/elements/latest/verifications/kyc.md) for the full in-page flow, which collects the details, runs the hosted provider session, and reports the result. Or mount the [RequiredActions element](https://docs.whop.com/elements/latest/dashboard/required-actions.md) to show every outstanding action, verification included, and let the user start each one.
 
 ```tsx React theme={null}
 import { WhopElements, Verifications, KycElement } from "@whop/elements-react";
@@ -238,8 +353,8 @@ Every option, event, and method is listed on the [Wallet reference](https://docs
 
 The elements read with the token you mint, so grant every scope they need on that one token:
 
-* [Balances](https://docs.whop.com/elements/latest/wallet/balances) and [Activity](https://docs.whop.com/elements/latest/wallet/activity.md) read `company:balance:read`.
-* [Withdraw](https://docs.whop.com/elements/latest/wallet/withdraw.md) needs `payout:withdraw_funds`, `payout:destination:read`, and `payout:create_destination` to add a bank.
+* [Balances](https://docs.whop.com/elements/latest/wallet/balances) and [Activity](https://docs.whop.com/elements/latest/wallet/activity.md) read `company:balance:read`. The balance chart also needs `stats:read`.
+* [Withdraw](https://docs.whop.com/elements/latest/wallet/withdraw.md) needs `payout:withdraw_funds`, `payout:destination:read`, and `payout:withdrawal:read`. Add `payout:create_destination` to let the seller add a bank.
 * [KYC](https://docs.whop.com/elements/latest/verifications/kyc.md) needs `identity:read` and `identity:write`.
 
 A token created without `scoped_actions` inherits every permission of your API key.
@@ -258,117 +373,6 @@ In React, pass the new value as the `accessToken` prop.
 >
 > `accessToken` is a value you set, not a callback the SDK calls. `Verifications` is the exception: it takes a `getToken` callback and calls it before the element mounts.
 
-## Hosted payout portal
-
-Instead of embedding the payout portal in your app, you can redirect users to a Whop-hosted payout portal. This is useful when you don't want to build a custom UI or need a quick integration.
-
-Create an account link and redirect the user to the returned URL:
-
-```typescript TypeScript theme={null}
-import { WhopClient } from "@whop/sdk";
-
-const client = new WhopClient({
-	token: "Account API Key",
-});
-
-const accountLink = await client.accountLinks.create({
-	account_id: "biz_xxxxxxxxxxxxx",
-	use_case: "payouts_portal",
-	return_url: "https://yourapp.com/payouts/complete",
-	refresh_url: "https://yourapp.com/payouts/refresh",
-});
-
-// Redirect the user to the hosted portal
-console.log(accountLink.url);
-```
-
-```python Python theme={null}
-from whop_sdk import Whop
-
-client = Whop(
-    token="Account API Key",
-)
-
-account_link = client.account_links.create(
-    account_id="biz_xxxxxxxxxxxxx",
-    use_case="payouts_portal",
-    return_url="https://yourapp.com/payouts/complete",
-    refresh_url="https://yourapp.com/payouts/refresh",
-)
-
-# Redirect the user to the hosted portal
-print(account_link.url)
-```
-
-```rust Rust theme={null}
-use whop_sdk::prelude::*;
-
-let config = ClientConfig {
-    token: Some("Account API Key".to_string()),
-    ..Default::default()
-};
-let client = Whop::new(config).expect("Failed to build client");
-
-let account_link = client
-    .account_links
-    .create(
-        &CreateAccountLinksRequest {
-            account_id: "biz_xxxxxxxxxxxxx".to_string(),
-            use_case: AccountLinkUseCases::PayoutsPortal,
-            return_url: "https://yourapp.com/payouts/complete".to_string(),
-            refresh_url: "https://yourapp.com/payouts/refresh".to_string(),
-        },
-        None,
-    )
-    .await?;
-
-// Redirect the user to the hosted portal
-println!("{}", account_link.url);
-```
-
-```go Go theme={null}
-import (
-    "context"
-    "fmt"
-    "log"
-
-    whopsdk "github.com/whopio/whopsdk-go/v2"
-    "github.com/whopio/whopsdk-go/v2/client"
-    "github.com/whopio/whopsdk-go/v2/option"
-)
-
-client := client.NewWhop(option.WithToken("Account API Key"))
-
-accountLink, err := client.AccountLinks.Create(context.TODO(), &whopsdk.CreateAccountLinksRequest{
-    AccountID:  "biz_xxxxxxxxxxxxx",
-    UseCase:    whopsdk.AccountLinkUseCasesPayoutsPortal,
-    ReturnURL:  "https://yourapp.com/payouts/complete",
-    RefreshURL: "https://yourapp.com/payouts/refresh",
-})
-if err != nil {
-    log.Fatal(err)
-}
-
-// Redirect the user to the hosted portal
-fmt.Println(accountLink.URL)
-```
-
-In this example:
-
-* `account_id` is the platform or subaccount
-* `use_case` specifies the portal type
-* `return_url` is where Whop redirects the user when they want to return to your site
-* `refresh_url` is where Whop redirects the user if the session expires
-
-### Available use cases
-
-| Use case | Description |
-| - | - |
-| `account_onboarding` | KYC and identity verification |
-| `payouts_portal` | Payouts, payout methods, KYC, and identity verification |
-
-After creating the account link, redirect the user to the `url` returned in the response. The user completes the payout flow on the Whop-hosted portal, then Whop redirects them to your `return_url`.
-
 ## Related resources
 
 > [card] [Wallet elements](https://docs.whop.com/elements/latest/wallet/overview)
@@ -378,3 +382,10 @@ After creating the account link, redirect the user to the `url` returned in the 
 > [card] [Pay subaccounts](https://docs.whop.com/developer/platforms/collect-payments-for-subaccounts.md)
 >
 > Transfer funds to subaccounts
+
+
+## Related topics
+
+- [Marketplace or Payouts Platform](https://docs.whop.com/developer/payouts/marketplace-or-payouts-platform.md)
+- [Run a Marketplace That Takes a Cut](https://docs.whop.com/developer/platforms/quickstart.md)
+- [Pay Contractors and Prize Winners](https://docs.whop.com/developer/payouts/pay-contractors-and-prize-winners.md)

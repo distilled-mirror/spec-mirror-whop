@@ -34,5 +34,5 @@ agent:
 ## Related topics
 
 - [Ad Groups API](https://docs.whop.com/api-reference/ad-groups/ad-group.md)
+- [Launch Your First Ad Campaign](https://docs.whop.com/developer/ads/launch-your-first-campaign.md)
 - [Unpause an Ad](https://docs.whop.com/api-reference/ads/unpause-an-ad.md)
-- [Unpause an Ad Campaign](https://docs.whop.com/api-reference/ad-campaigns/unpause-an-ad-campaign.md)

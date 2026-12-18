@@ -267,3 +267,10 @@ paymentButton.addEventListener(
 > For a complete guide on setting up in-app purchases including creating
 > checkout configurations, handling webhooks, and validating payments, see the
 > [Accept payments documentation](https://docs.whop.com/developer/guides/accept-payments.md).
+
+
+## Related topics
+
+- [Frosted UI](https://docs.whop.com/developer/guides/frosted_ui.md)
+- [Check What a User Can Access](https://docs.whop.com/developer/guides/authentication.md)
+- [API Keys and Permissions](https://docs.whop.com/developer/guides/auth-scoping.md)

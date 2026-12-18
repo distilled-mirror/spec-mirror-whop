@@ -21,51 +21,25 @@ agent:
 > API: send `Authorization: Bearer <API_KEY>` from your server only, and pin a dated version with the `Api-Version-Date` header. OpenAPI spec: https://api.whop.com/api/v1/openapi.json
 > Which API: build on the Current API, whose pages live under https://docs.whop.com/api-reference/ (start at https://docs.whop.com/api-reference/overview.md). Pages under /api-reference/legacy/ are the Legacy API. Use one only when https://docs.whop.com/api-reference/stability.md lists the resource as Legacy-only.
 
-# Create Chat Channels
+# Create Community Channels
 
-> Use channels for shared chat rooms connected to products and memberships
+> A room for everyone who bought a product.
 
-Channels provide shared chat rooms for many users. Use them for communities, cohorts, event rooms, member-only announcements, or any conversation where access should follow a product membership.
+Community channels provide shared chat rooms for many users. Use them for communities, cohorts, event rooms, member-only announcements, or any conversation where access should follow a product membership.
 
 A Chat experience powers each channel. Customers can access the channel when they have access to a product that contains that experience.
 
-## When to use channels
+Use a channel for a room that belongs to a product, not a private conversation between a few users. [Compare the chat types](https://docs.whop.com/developer/communities/overview.md#compare-the-chat-types) shows how it differs from a private channel and a support channel.
 
-Use a channel when you want a room that belongs to a product or community, not a private conversation between a few users.
-
-Examples:
-
-* A paid community's main chat room
-* A course cohort discussion room
-* An announcements channel where only admins can post
-* A premium room attached to a higher-tier product
-* A live event chat for members who bought access
-
-### What makes channels different
-
-Channels are the chat type for product-backed rooms and communities.
-
-* Chat experiences power them, and you can attach them to products.
-* Access follows product membership, so everyone with access to the product can participate.
-* They support large rooms and communities without the 50-member cap that applies to DMs.
-* They include moderation controls for media, links, reactions, blocked words, posting permissions, and posting cooldowns.
-* You can make them read-only or announcement-style by limiting posting to admins.
-
-### Constraints
-
-* Users need access to the product that contains the Chat experience before they can participate.
-* Channels don't appear in the channel list. Render them directly with the [Chat element](https://docs.whop.com/developer/guides/chat/chat-element.md).
-* Channels aren't for private user-to-user or small group conversations. Use [direct messages](https://docs.whop.com/developer/guides/chat/direct-messages.md) for that.
-* Channels don't include a support inbox or open/resolved workflow. Use [support chats](https://docs.whop.com/developer/guides/chat/support-chats.md) for customer support.
+Community channels have moderation controls for media, links, reactions, blocked words, who can post, and posting cooldowns. Limit posting to admins to make a channel read-only.
 
 ## Access model
 
-Channels are usually membership-gated:
+Community channels are usually membership-gated:
 
-1. Create a Chat experience.
-2. Attach the experience to a product.
-3. Give users access to the product through checkout or a free membership.
-4. Render the channel with the `ChatElement` using the channel ID.
+1. Create a community channel on a product.
+2. Give users access to the product through checkout or a free membership.
+3. Render the channel with the `ChatElement` using the channel ID.
 
 > [!NOTE]
 >
@@ -77,65 +51,31 @@ Channels are usually membership-gated:
 
 Create the product that should grant access to the channel. Users get access to channel experiences through products and memberships.
 
-**2. Create a Chat experience**
+**2. Create the channel**
 
-Create an experience for the Chat app. In the dashboard, this is the Chat app you add to a product. Through the API, use [Create Experience](https://docs.whop.com/api-reference/legacy/experiences/create-experience.md).
+Call [Create Channel](https://docs.whop.com/api-reference/channels/create-channel.md) with `kind` set to `community`, your `account_id`, and the `product_id`. Whop creates the Chat experience and attaches it to the product in one call. The credential needs the `experience:create` and `experience:attach` permissions. In the dashboard, this is the Chat app you add to a product.
 
-**3. Attach the experience to the product**
-
-Attach the experience with [Attach Experience](https://docs.whop.com/api-reference/legacy/experiences/attach-experience.md). This makes the channel available to customers with access to that product.
-
-**4. Grant users access**
+**3. Grant users access**
 
 Let users buy the product through checkout, or [invite them to a membership](https://docs.whop.com/api-reference/memberships/invite-to-a-membership.md) if you are giving access through a free variant.
 
-**5. Render the channel**
+**4. Render the channel**
 
 Pass the channel ID to the [Chat element](https://docs.whop.com/developer/guides/chat/chat-element.md). If you only have the experience ID, pass it to [Retrieve Channel](https://docs.whop.com/api-reference/channels/retrieve-channel.md) to get the channel.
 
-> [tab] React
->
-> ```tsx theme={null}
-> <Chat accessToken={accessToken} channelId="chat_feed_XXXXXXXXXXXXXX">
->   <ChatElement style={{ height: "100dvh", width: "100%" }} />
-> </Chat>
-> ```
+The [Chat element](https://docs.whop.com/developer/guides/chat/chat-element.md) page has the render code for React, plain HTML, and Swift.
 
-> [tab] Vanilla JS
->
-> ```html theme={null}
-> <div id="chat-chat" style="height: 100dvh"></div>
-> <script src="https://cdn.whop.com/elements/amber/elements.js" data-whop-elements></script>
-> <script type="module">
->   const chat = window.WhopElements().chat.create({
->     accessToken,
->     channelId: "chat_feed_XXXXXXXXXXXXXX",
->   });
->
->   chat.create("chat").mount("#chat-chat");
-> </script>
-> ```
+## Manage community channels
 
-> [tab] Swift
->
-> ```swift theme={null}
-> WhopChatView(
->     channelId: "chat_feed_XXXXXXXXXXXXXX",
->     style: .imessage
-> )
-> ```
+Community channels support moderation tools for controlling who can participate and what members can post. For example, you can make an announcements channel where only admins can send messages, limit media or links, block words, or slow down noisy conversations with posting cooldowns.
 
-## Manage channels
-
-Channels support moderation tools for controlling who can participate and what members can post. For example, you can make an announcements channel where only admins can send messages, limit media or links, block words, or slow down noisy conversations with posting cooldowns.
-
-See the `moderation` field of [Update Channel](https://docs.whop.com/api-reference/channels/update-channel.md) for the full list of moderation options.
+See the `moderation` field of [Update Channel](https://docs.whop.com/api-reference/channels/update-channel.md) for the full list of moderation options. Changing them needs the `chat:moderate` permission.
 
 ## Next steps
 
 > [card] [Chat element](https://docs.whop.com/developer/guides/chat/chat-element.md)
 >
-> Render a channel, DM, or support chat in your app.
+> Render a community, private, or support channel in your app.
 
 > [card] [Authentication](https://docs.whop.com/developer/guides/chat/authentication.md)
 >

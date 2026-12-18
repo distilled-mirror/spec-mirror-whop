@@ -174,3 +174,10 @@ An account can have one of each — an individual KYC and a business KYB.
 > [card] [API Reference](https://docs.whop.com/api-reference/verifications/verification)
 >
 > Full field reference for the verification object.
+
+
+## Related topics
+
+- [Marketplace or Payouts Platform](https://docs.whop.com/developer/payouts/marketplace-or-payouts-platform.md)
+- [Pay Contractors and Prize Winners](https://docs.whop.com/developer/payouts/pay-contractors-and-prize-winners.md)
+- [Verifications](https://docs.whop.com/elements/latest/verifications/overview.md)

@@ -33,6 +33,6 @@ agent:
 
 ## Related topics
 
+- [Add Support Channels](https://docs.whop.com/developer/guides/chat/support-chats.md)
 - [Channels API](https://docs.whop.com/api-reference/channels/channel.md)
-- [Add Support Chats](https://docs.whop.com/developer/guides/chat/support-chats.md)
 - [Reopen Support Channel](https://docs.whop.com/api-reference/channels/reopen-support-channel.md)

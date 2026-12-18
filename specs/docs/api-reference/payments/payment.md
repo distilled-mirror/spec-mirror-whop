@@ -678,6 +678,54 @@ The instrument shaped for display: a buyer-facing name, the standard icon set, a
 >
 > The payment method type identifier, e.g. `card`, `klarna`, `apple_pay`.
 
+**payment\_method\_details** `object`
+
+Card facts for the payment method and the charge's 3D Secure result. Included when you retrieve the payment. Omitted when you read the payment as its buyer. Omitted from list responses.
+
+> [accordion] Properties
+>
+> **card\_issuer\_currency** `string | null` *required*
+>
+> The issuing bank's currency, as an ISO 4217 code. Null when it is not known.
+>
+> **card\_prepaid** `boolean | null` *required*
+>
+> Whether the card is prepaid. Null when it is not known.
+>
+> **card\_regulated** `boolean | null` *required*
+>
+> Whether the card's interchange fees are regulated. Null when it is not known.
+>
+> **card\_sca\_required** `boolean | null` *required*
+>
+> Whether the issuer requires Strong Customer Authentication. Null when it is
+> not known.
+>
+> **card\_segment** `string | null` *required*
+>
+> The card product segment, such as consumer or commercial. Null when it is not
+> known.
+>
+> **liability\_shifted** `boolean | null` *required*
+>
+> Whether 3D Secure shifted fraud liability to the issuer, based on the PARes
+> status and then the electronic commerce indicator for the card network. Null
+> when the result is unknown, such as an unfinished challenge (PARes `C`).
+>
+> **three\_ds\_electronic\_commerce\_indicator** `string | null` *required*
+>
+> The 3D Secure electronic commerce indicator, such as `05` or `06`. Null when
+> the processor did not return one.
+>
+> **three\_ds\_pares\_status** `string | null` *required*
+>
+> The 3D Secure PARes status of the charge, such as `Y` or `N`. Null when the
+> processor did not return one.
+>
+> **three\_ds\_version** `string | null` *required*
+>
+> The 3D Secure version of the charge. Null when the processor did not return one.
+
 **payment\_method\_id** `string | null` *required*
 
 The stored payment method that was charged, prefixed `payt_`. Null when the
@@ -835,6 +883,78 @@ link. Its membership must be `active`, `trialing`, or `past_due`, or the
 payment must be a failed first payment on a `drafted` membership. Its one
 manual retry must not be used up. A retry can still be refused when the
 account cannot currently accept payments.
+
+**risk\_analysis** `object`
+
+This payment's customer and location risk facts for the account. Included when you retrieve the payment. Omitted when you read the payment as its buyer. Omitted from list responses.
+
+> [accordion] Properties
+>
+> **authorization\_rate** `number | null` *required*
+>
+> Share of this buyer's charge attempts at this account that succeeded, from 0
+> to 100. An attempt is a payment at this account whose status is succeeded or
+> failed. Null when this buyer has no such attempt here. Payments at other
+> accounts are not included.
+>
+> **billing\_country\_matches\_ip** `boolean | null` *required*
+>
+> True when the billing address country and the checkout IP country are the
+> same. Null when either country is unknown.
+>
+> **ip\_address** `string | null` *required*
+>
+> IP address Whop captured from the buyer's browser at checkout. Null when the
+> buyer was not present, or when the merchant's server supplied the address.
+>
+> **ip\_city** `string | null` *required*
+>
+> City derived from the checkout IP. Null when it was not resolved.
+>
+> **ip\_country** `string | null` *required*
+>
+> Country derived from the checkout IP, as an ISO 3166-1 alpha-2 code. Null when
+> it was not resolved.
+>
+> **ip\_latitude** `number | null` *required*
+>
+> Latitude of the checkout IP. Taken from the edge capture when it has one,
+> otherwise from the local IP geolocation file for this browser IP. Null when
+> neither has coordinates.
+>
+> **ip\_longitude** `number | null` *required*
+>
+> Longitude of the checkout IP. Taken from the edge capture when it has one,
+> otherwise from the local IP geolocation file for this browser IP. Null when
+> neither has coordinates.
+>
+> **ip\_region** `string | null` *required*
+>
+> Region or state derived from the checkout IP. Null when it was not resolved.
+>
+> **name\_email\_similarity** `number | null` *required*
+>
+> How closely this buyer's name matches the local part of their email, from 0 to
+>
+> 1. 1 means the letters and digits are the same string, using edit distance.
+>    Computed only from this payment. Null when the payment has no name or no
+>    email.
+>
+> **related\_customers\_count** `integer | null` *required*
+>
+> How many other buyers at this account paid with the same card as this payment.
+> Capped at 100, which means 100 or more. Buyers at other accounts are not
+> included.
+>
+> **related\_payments\_count** `integer | null` *required*
+>
+> How many other payments at this account share this customer account or card.
+> Capped at 100, which means 100 or more. Payments at other accounts are not
+> included.
+>
+> **shipping\_country\_matches\_ip** `boolean | null` *required*
+>
+> True when the shipping address country and the checkout IP country are the same. Null when the payment has no shipping address, or when either country is unknown.
 
 **risk\_score** `number | null` *required*
 
@@ -1595,3 +1715,10 @@ present at checkout, or without the member:basic:read permission.
 	"checkout_origin": "https://store.example.com"
 }
 ```
+
+
+## Related topics
+
+- [Payments](https://docs.whop.com/developer/payments/overview.md)
+- [Payment (Legacy API)](https://docs.whop.com/api-reference/legacy/payments/payment.md)
+- [In Person Payments API](https://docs.whop.com/api-reference/in-person-payments/in-person-payment.md)

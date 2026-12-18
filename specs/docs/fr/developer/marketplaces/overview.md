@@ -21,44 +21,44 @@ agent:
 > API: send `Authorization: Bearer <API_KEY>` from your server only, and pin a dated version with the `Api-Version-Date` header. OpenAPI spec: https://api.whop.com/api/v1/openapi.json
 > Which API: build on the Current API, whose pages live under https://docs.whop.com/api-reference/ (start at https://docs.whop.com/api-reference/overview.md). Pages under /api-reference/legacy/ are the Legacy API. Use one only when https://docs.whop.com/api-reference/stability.md lists the resource as Legacy-only.
 
-# How Marketplaces Work on Whop
+# Marketplaces et plateformes
 
-> Build on Whop's payment and payout rails: subaccounts, affiliates, and identity verification.
+> Développez sur l'infrastructure de paiement et de versement de Whop : sous-comptes, affiliés et vérification d'identité.
 
-Marketplaces and platforms sit between buyers and sellers on Whop's payment and payout rails: taking payments in, paying multiple parties out, and verifying the people involved.
+Les marketplaces et les plateformes se placent entre acheteurs et vendeurs sur l'infrastructure de paiement et de versement de Whop : elles encaissent des paiements, versent des fonds à plusieurs parties et vérifient l'identité des personnes impliquées.
 
-## What you can build
+## Ce que vous pouvez créer
 
-* **Run a marketplace** on Whop's payment and payout infrastructure.
-* **Enroll subaccounts** and collect payments on their behalf.
-* **Pay affiliates** with per-variant or revenue-share commission.
-* **Verify identity** for the people transacting on your platform.
+* **Gérer une marketplace** sur l'infrastructure de paiement et de versement de Whop.
+* **Inscrire des sous-comptes** et encaisser des paiements en leur nom.
+* **Rémunérer des affiliés** avec une commission par variante ou un partage des revenus.
+* **Vérifier l'identité** des personnes qui effectuent des transactions sur votre plateforme.
 
-## Core objects
+## Objets principaux
 
-Subaccount, affiliate, verification. Each is defined in [Core Concepts](https://docs.whop.com/developer/concepts.md).
+Sous-compte, affilié, vérification. Chacun est défini dans [Concepts clés](https://docs.whop.com/fr/developer/concepts.md).
 
-## Where to go next
+## Pour aller plus loin
 
-> [card] [Platform quickstart](https://docs.whop.com/developer/platforms/quickstart.md)
+> [card] [Démarrage rapide de plateforme](https://docs.whop.com/fr/developer/platforms/quickstart.md)
 >
-> Build a marketplace on Whop's rails.
+> Créez une marketplace sur l'infrastructure de Whop.
 
-> [card] [Enroll subaccounts](https://docs.whop.com/developer/platforms/enroll-subaccounts.md)
+> [card] [Inscrire des sous-comptes](https://docs.whop.com/fr/developer/platforms/enroll-subaccounts.md)
 >
-> Onboard the sellers you pay out.
+> Intégrez les vendeurs auxquels vous versez des fonds.
 
-> [card] [Verification](https://docs.whop.com/developer/verification/overview.md)
+> [card] [Vérification](https://docs.whop.com/fr/developer/verification/overview.md)
 >
-> Verify identity before money moves.
+> Vérifiez l'identité avant que l'argent ne circule.
 
-> [card] [Affiliates](https://docs.whop.com/developer/guides/affiliates.md)
+> [card] [Affiliés](https://docs.whop.com/fr/developer/guides/affiliates.md)
 >
-> Assign and pay commissions.
+> Attribuez et versez des commissions.
 
 
 ## Related topics
 
-- [How Payouts Work on Whop](https://docs.whop.com/developer/payouts/overview.md)
-- [Connect a PayPal Payout Method](https://docs.whop.com/developer/guides/connect-paypal-payout-method.md)
-- [How Whop Is Organized](https://docs.whop.com/developer/concepts.md)
+- [Devise de règlement préférée](https://docs.whop.com/fr/developer/payouts/preferred-settlement-currency.md)
+- [Démarrage rapide de plateforme](https://docs.whop.com/fr/developer/platforms/quickstart.md)
+- [Majorations de frais et subventions](https://docs.whop.com/fr/developer/platforms/fee-markups.md)

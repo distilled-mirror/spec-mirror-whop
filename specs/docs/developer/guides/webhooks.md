@@ -315,3 +315,10 @@ Event names have the format `resource.action`. Each event in the table links to 
 > [card] [Webhooks API reference](https://docs.whop.com/api-reference/webhooks/webhook)
 >
 > All endpoints and fields: create, update, test, deliveries.
+
+
+## Related topics
+
+- [Webhooks API](https://docs.whop.com/api-reference/webhooks/webhook.md)
+- [Delete Webhook](https://docs.whop.com/api-reference/webhooks/delete-webhook.md)
+- [Retrieve Webhook](https://docs.whop.com/api-reference/webhooks/retrieve-webhook.md)

@@ -43,7 +43,7 @@ Create a checkout configuration with a subaccount's ID to charge customers direc
 
 ### Example
 
-Create an inline variant using the compatibility input named `plan`.
+Create a checkout configuration with an inline `variant`.
 
 ```typescript TypeScript theme={null}
 import { WhopClient } from "@whop/sdk";
@@ -57,6 +57,7 @@ const checkoutConfig = await client.checkoutConfigurations.create({
 	variant: {
 		initial_price: 10.0,
 		billing_type: "one_time",
+		currency: "usd",
 		application_fee_amount: 1.23,
 	},
 });
@@ -76,6 +77,7 @@ checkout_config = client.checkout_configurations.create(
     variant={
         "initial_price": 10.0,
         "billing_type": "one_time",
+        "currency": "usd",
         "application_fee_amount": 1.23,
     },
 )
@@ -144,8 +146,16 @@ In this example:
 
 * `account_id` is the subaccount's ID where Whop will create the charge
 * `variant.initial_price` is the variant's total payment amount (10.00 United States dollars)
+* `variant.currency` is required for an inline variant
 * `variant.application_fee_amount` is the fee your platform collects (1.23 United States dollars)
 * The subaccount receives 8.77 United States dollars (10.00 - 1.23)
+
+### Confirm the charge and your fee
+
+The payment happens on the subaccount, so a webhook on your platform account doesn't receive it by default.
+
+* **Get the event.** [Create a webhook](https://docs.whop.com/api-reference/webhooks/create-webhook.md) on your platform account with `child_resource_events` set to `true`. It then receives your subaccounts' events too.
+* **Read the fee.** The payment has no application fee field. [List the payment's fees](https://docs.whop.com/api-reference/payments/list-payment-fees.md) and find the line whose `origin` is `application_fee`. The call needs `payment:basic:read`.
 
 ### Limitations
 
@@ -197,13 +207,15 @@ client = Whop(
 )
 
 transfer = client.transfers.create(
-    type="balance",
-    amount=90.0,
-    currency="usd",
-    origin_id="biz_yyyyyyyyyyyyy",  # Platform's account ID
-    destination_id="biz_xxxxxxxxxxxxx",  # Subaccount's ID
-    metadata={
-        "order_id": "order_12345",
+    request={
+        "type": "balance",
+        "amount": 90.0,
+        "currency": "usd",
+        "origin_id": "biz_yyyyyyyyyyyyy",  # Platform's account ID
+        "destination_id": "biz_xxxxxxxxxxxxx",  # Subaccount's ID
+        "metadata": {
+            "order_id": "order_12345",
+        },
     },
 )
 
@@ -278,7 +290,7 @@ In this example:
 
 ### Handle transfer failures
 
-Transfers fail if the origin account isn't verified, the origin balance is too low, or the destination account can't receive funds yet. Fix the underlying cause before retrying. Don't retry failed transfers without reviewing the cause.
+The API rejects a transfer with a `400` if the origin account isn't verified or the origin balance is too low. No transfer is created, so fix the cause and send it again. A transfer that was created and later has status `failed` was returned after review. Read its `failure_code` before you retry.
 
 ### Common uses
 
@@ -298,7 +310,7 @@ Use transfers when your backend controls payout timing and amount. Use direct ch
 
 ## API reference
 
-> [card] [Create Checkout Configuration](https://docs.whop.com/api-reference/legacy/checkout-configurations/create-checkout-configuration.md)
+> [card] [Create Checkout Configuration](https://docs.whop.com/api-reference/checkout-configurations/create-a-checkout-configuration.md)
 >
 > Create checkout configurations with application fees
 
@@ -319,6 +331,6 @@ Use transfers when your backend controls payout timing and amount. Use direct ch
 
 ## Related topics
 
-- [Onboard Sellers as Subaccounts](https://docs.whop.com/developer/platforms/enroll-subaccounts.md)
-- [Payments](https://docs.whop.com/developer/payments/overview.md)
-- [Create Payment Quote](https://docs.whop.com/api-reference/payment-quotes/create-payment-quote.md)
+- [Send Your First Payment](https://docs.whop.com/developer/payouts/pay-people-you-owe.md)
+- [Marketplace or Payouts Platform](https://docs.whop.com/developer/payouts/marketplace-or-payouts-platform.md)
+- [Pay Contractors and Prize Winners](https://docs.whop.com/developer/payouts/pay-contractors-and-prize-winners.md)

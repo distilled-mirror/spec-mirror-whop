@@ -30,3 +30,9 @@ agent:
 ## OpenAPI
 
 <!-- OpenAPI source: `get /partners/leaderboard`, docs.whop.com/openapi/api-v1-native.json (inlined by docs.whop.com; stripped on download; see specs/openapi.json) -->
+
+## Related topics
+
+- [Partners API](https://docs.whop.com/api-reference/partners/partner.md)
+- [Whop CLI Commands](https://docs.whop.com/cli/commands.md)
+- [Retrieve Article](https://docs.whop.com/api-reference/articles/retrieve-article.md)

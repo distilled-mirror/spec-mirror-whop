@@ -30,3 +30,9 @@ agent:
 ## OpenAPI
 
 <!-- OpenAPI source: `post /messages/{id}/vote`, docs.whop.com/openapi/api-v1-native.json (inlined by docs.whop.com; stripped on download; see specs/openapi.json) -->
+
+## Related topics
+
+- [Messages API](https://docs.whop.com/api-reference/messages/message.md)
+- [Versioning](https://docs.whop.com/developer/api/versioning.md)
+- [Create Message (Legacy API)](https://docs.whop.com/api-reference/legacy/messages/create-message.md)

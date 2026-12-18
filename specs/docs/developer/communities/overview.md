@@ -23,42 +23,61 @@ agent:
 
 # Add Chat and Community to Your Product
 
-> Send messages, run channels and forums, and push notifications inside any Whop community.
+> Embed chat, and run forums and notifications from your server.
 
-Communities and chat let your app read and write inside a Whop community: chat messages, forum threads, and notifications. You can build engagement, moderation, and messaging into Whop's social layer.
+This tab covers two jobs:
 
-## What you can build
+* **Embed chat in your own product.** Whop hosts the messages and the UI. You create users, mint a token for each one, and render the chat element on web or iOS.
+* **Act inside a Whop community from your server.** A Whop app sends messages, runs a forum, and sends push notifications to the members of a business that installed it.
 
-* **A help desk or concierge flow** on 1:1 support channels between a member and the account.
-* **An engagement surface** that posts to channels, reacts to what members say, and runs off chat events.
-* **A forum** where members start threads and reply inside your app.
-* **Re-engagement** with push notifications scoped to one experience or one user.
+## Compare the chat types
 
-## Core objects
+Embedded chat has three kinds of channel. All three render in the same [Chat element](https://docs.whop.com/developer/guides/chat/chat-element.md).
 
-Chat channel, message, forum, forum post, notification. Each is defined in [Core Concepts](https://docs.whop.com/developer/concepts.md).
+| | [Community](https://docs.whop.com/developer/guides/chat/channels.md) | [Private](https://docs.whop.com/developer/guides/chat/direct-messages.md) | [Support](https://docs.whop.com/developer/guides/chat/support-chats.md) |
+| - | - | - | - |
+| **Use it for** | A community room, a cohort, announcements | Buyer-to-seller messages, coaching, small groups | A help inbox between a customer and your team |
+| **Who is in it** | Everyone with access to the product | The members you add, up to 50 | One customer and your team |
+| **How access changes** | With product membership | You add or remove members | Team members and moderators answer |
+| **Moderation** | Read-only mode, blocked words, cooldowns, and link and media rules | None | Each channel is `unresolved` or `resolved` |
+| **In the channel list** | No | Yes | For the customer, not for your team |
+| **ID starts with** | `chat_feed_` | `feed_` | `feed_` |
 
-## Where to go next
+## Embed chat in your product
 
 > [card] [Chat quickstart](https://docs.whop.com/developer/guides/chat/quickstart.md)
 >
-> Send your first message.
+> Render your first chat on web or iOS.
 
-> [card] [Try the playground](https://docs.whop.com/developer/guides/chat/playground.md)
+> [card] [Chat authentication](https://docs.whop.com/developer/guides/chat/authentication.md)
 >
-> Run chat calls without writing code.
+> Choose how a user gets a chat token.
+
+> [card] [Chat element](https://docs.whop.com/developer/guides/chat/chat-element.md)
+>
+> Props, events, and deep links.
+
+> [card] [Match chat to your design](https://docs.whop.com/developer/guides/chat/theming-and-styles.md)
+>
+> Set the theme and message style.
+
+## Act in a community from your server
+
+> [card] [Messages](https://docs.whop.com/developer/guides/chat.md)
+>
+> Send, read, and react.
 
 > [card] [Forums](https://docs.whop.com/developer/guides/forums.md)
 >
-> Create posts and threads.
+> Create posts and comments.
 
 > [card] [Push notifications](https://docs.whop.com/developer/guides/notifications.md)
 >
-> Notify users in your app.
+> Notify members or a team.
 
 
 ## Related topics
 
-- [Add Direct Messages](https://docs.whop.com/developer/guides/chat/direct-messages.md)
-- [Add Support Chats](https://docs.whop.com/developer/guides/chat/support-chats.md)
+- [Add Private Channels](https://docs.whop.com/developer/guides/chat/direct-messages.md)
+- [Create Community Channels](https://docs.whop.com/developer/guides/chat/channels.md)
 - [Chat Quickstart](https://docs.whop.com/developer/guides/chat/quickstart.md)

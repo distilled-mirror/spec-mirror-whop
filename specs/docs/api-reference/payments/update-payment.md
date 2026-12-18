@@ -23,10 +23,16 @@ agent:
 
 # Update Payment
 
-> Updates a payment's `shipping_address`, `return_url`, `line_items` or `metadata`. On a paid payment with a shipping address, a line can move to another variant of the same product at the same price. The charge doesn't change. The shipping address and lines can change only in the 30 minutes after the membership's first paid payment.
+> Updates a payment's `shipping_address`, `return_url`, `line_items` or `metadata`. On a paid payment with a shipping address, a line can move to another variant of the same product at the same price. The charge doesn't change. The shipping address and lines can change only in the 30 minutes after the membership's first paid payment. An in-person payment that the reader has not collected adds new text `metadata` keys, such as the file of the buyer's signature, with only `payment:charge`.
 
 
 
 ## OpenAPI
 
 <!-- OpenAPI source: `patch /payments/{id}`, docs.whop.com/openapi/api-v1-native.json (inlined by docs.whop.com; stripped on download; see specs/openapi.json) -->
+
+## Related topics
+
+- [Update Payment Return URL](https://docs.whop.com/api-reference/payments/update-payment-return-url.md)
+- [Payments API](https://docs.whop.com/api-reference/payments/payment.md)
+- [Refund Payment](https://docs.whop.com/api-reference/payments/refund-payment.md)

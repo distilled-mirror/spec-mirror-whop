@@ -71,3 +71,10 @@ This section covers everything except the AI path. For that one, open **Websites
 > [card] [Accept payments](https://docs.whop.com/developer/guides/accept-payments.md)
 >
 > Add checkout to the site you just shipped.
+
+
+## Related topics
+
+- [How Website Hosting Works](https://docs.whop.com/developer/websites/hosting.md)
+- [Websites](https://docs.whop.com/elements/latest/websites/overview.md)
+- [WebsitesElement](https://docs.whop.com/elements/latest/websites/websites.md)

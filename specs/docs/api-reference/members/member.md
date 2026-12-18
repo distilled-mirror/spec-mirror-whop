@@ -27,7 +27,7 @@ agent:
 
 It tracks whether they have joined or left, their access level, and when they last opened the account's content.
 
-Use the Members API to list and search an account's members, retrieve a single member, and read a member's activity log. Member rows are created and maintained by the membership lifecycle; to grant or revoke access, work with memberships instead.
+Use the Members API to list, search and retrieve an account's members, read a member's activity log, and ban or unban a member. The membership lifecycle creates and maintains member rows. To grant or revoke access, work with memberships instead.
 
 > [!NOTE]
 >
@@ -44,7 +44,9 @@ Use the Members API to list and search an account's members, retrieve a single m
 | [List Member Logs](https://docs.whop.com/api-reference/members/list-member-logs.md) | GET `/members/{id}/logs` |
 | [List Member Notes](https://docs.whop.com/api-reference/members/list-member-notes.md) | GET `/members/{member_id}/notes` |
 | [Create Member](https://docs.whop.com/api-reference/members/create-member.md) | POST `/members` |
+| [Ban Member](https://docs.whop.com/api-reference/members/ban-member.md) | POST `/members/{id}/ban` |
 | [Create Member Note](https://docs.whop.com/api-reference/members/create-member-note.md) | POST `/members/{member_id}/notes` |
+| [Unban Member](https://docs.whop.com/api-reference/members/unban-member.md) | POST `/members/{id}/unban` |
 | [Unsubscribe Member](https://docs.whop.com/api-reference/members/unsubscribe-member.md) | POST `/members/{id}/unsubscribe` |
 | [Update Member](https://docs.whop.com/api-reference/members/update-member.md) | PATCH `/members/{id}` |
 | [Delete Member Note](https://docs.whop.com/api-reference/members/delete-member-note.md) | DELETE `/members/{member_id}/notes/{id}` |
@@ -64,6 +66,24 @@ Available options: `no_access`, `admin`, `customer`
 **account\_id** `string` *required*
 
 The account this member belongs to, prefixed `biz_`.
+
+**ban\_reason** `string | null` *required*
+
+Why the account banned this member. `null` when `banned_at` is `null`.
+
+Available options: `spamming`, `harassment`, `botting_content_rewards`, `botting_negative_reviews`, `other`, `control_center_blocked_country`
+
+**banned\_at** `string | null` *required*
+
+When the account banned this member, as an ISO 8601 timestamp. `null` when the
+member is not banned from the whole account. A ban from one product does not
+set it.
+
+**banned\_product\_ids** `string[]` *required*
+
+The products this member is banned from, prefixed `prod_`. Empty when the
+member has no product bans. A ban from the whole account is shown by
+`banned_at`, not here.
 
 **buyer\_account\_id** `string | null` *required*
 
@@ -359,7 +379,10 @@ The user behind this member. `null` when the buyer is another business rather th
 				"type": "verified_partner"
 			}
 		]
-	}
+	},
+	"banned_at": null,
+	"ban_reason": null,
+	"banned_product_ids": []
 }
 ```
 

@@ -35,4 +35,4 @@ agent:
 
 - [Retrieve Channel Member](https://docs.whop.com/api-reference/channel-members/retrieve-channel-member.md)
 - [Channels API](https://docs.whop.com/api-reference/channels/channel.md)
-- [Channel Members API](https://docs.whop.com/api-reference/channel-members/channel-member.md)
+- [Add Support Channels](https://docs.whop.com/developer/guides/chat/support-chats.md)

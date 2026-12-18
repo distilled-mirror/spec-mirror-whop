@@ -164,3 +164,10 @@ Buyer recognition works only in production. In the [sandbox](https://docs.whop.c
 > Keep all address fields in the same form. If the buyer enters a different address, Whop keeps that address. If a list excludes the country or state, Whop leaves all address fields unchanged.
 >
 > When Whop fills a field, Whop sends `input` and `change` events. Use your event handlers to calculate shipping costs and tax again.
+
+
+## Related topics
+
+- [Build Your Own Checkout](https://docs.whop.com/developer/guides/payment-elements.md)
+- [Payments](https://docs.whop.com/developer/payments/overview.md)
+- [Add a Whop Pay Button](https://docs.whop.com/developer/guides/whop-pay-button.md)

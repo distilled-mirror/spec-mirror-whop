@@ -103,7 +103,7 @@ ACH, SEPA Debit, iDEAL, Cash App, and PayPal support one-time payments and recur
 | **PayPal** | Global | USD + 18 more | No set limits | 2.9% + \$0.30 |
 | **Cash App** | US | USD | $0.50–$1M | 2.7% + \$0.30 |
 | **Klarna Pay Now** ¹ | AT, BE, CH, DE, FI, NL, SE | EUR, SEK, CHF | €1–€10k / kr 10–150k / CHF 1–10k | 2.7% + \$0.30 |
-| **MobilePay** | DK, FI | DKK, EUR | kr 0.50–40k / €0.50–€5k | 2.7% + \$0.30 |
+| **MobilePay** | DK, FI, GL, FO | DKK, EUR | kr 0.50–40k / €0.50–€5k | 2.7% + \$0.30 |
 | **UPI** | IN | INR | ₹1–₹100k | 2.9% + \$0.30 |
 | **AlipayHK** | HK | HKD, USD, EUR, AUD | From 0.10 | 3.9% + \$0.30 |
 | **WeChat Pay** | CN, HK | CNY, GBP | From 0.01 (CNY up to ¥300k) | 3.9% + \$0.30 |
@@ -237,9 +237,9 @@ SEPA Direct Debit lets EU customers pay from their bank account over European ba
 
 MobilePay is a leading mobile wallet in Denmark and Finland. Payments go through app-based banking links.
 
-* **Countries:** Denmark (DK), Finland (FI)
+* **Countries:** Denmark (DK), Finland (FI), Greenland (GL), Faroe Islands (FO)
 * **Currencies:** DKK, EUR
-* **Minimum–maximum amount:** DK: kr 0.50 – 40k | FI: €0.50 – €5k
+* **Minimum–maximum amount:** DKK: kr 0.50 – 40k | EUR (Denmark and Finland only): €0.50 – €5k
 * **Fees:** 2.7% + \$0.30 (the \$0.30 is charged in DKK or EUR at the current exchange rate)
 * **Payment support:** One-time payments only
 * **Settlement:** Standard payout for Denmark and Finland (e.g. 3 business days).

@@ -30,3 +30,9 @@ agent:
 ## OpenAPI
 
 <!-- OpenAPI source: `get /messages/{id}/reactions`, docs.whop.com/openapi/api-v1-native.json (inlined by docs.whop.com; stripped on download; see specs/openapi.json) -->
+
+## Related topics
+
+- [Messages API](https://docs.whop.com/api-reference/messages/message.md)
+- [List Messages](https://docs.whop.com/api-reference/messages/list-messages.md)
+- [List Reactions (Legacy API)](https://docs.whop.com/api-reference/legacy/reactions/list-reactions.md)

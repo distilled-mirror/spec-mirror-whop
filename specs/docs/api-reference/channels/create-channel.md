@@ -33,6 +33,6 @@ agent:
 
 ## Related topics
 
+- [Create Community Channels](https://docs.whop.com/developer/guides/chat/channels.md)
+- [Add Private Channels](https://docs.whop.com/developer/guides/chat/direct-messages.md)
 - [Channels API](https://docs.whop.com/api-reference/channels/channel.md)
-- [Embed the Channel List Element](https://docs.whop.com/developer/guides/chat/dms-list-element.md)
-- [Add Direct Messages](https://docs.whop.com/developer/guides/chat/direct-messages.md)

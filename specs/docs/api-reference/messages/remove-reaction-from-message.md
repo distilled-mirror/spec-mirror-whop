@@ -30,3 +30,9 @@ agent:
 ## OpenAPI
 
 <!-- OpenAPI source: `post /messages/{id}/unreact`, docs.whop.com/openapi/api-v1-native.json (inlined by docs.whop.com; stripped on download; see specs/openapi.json) -->
+
+## Related topics
+
+- [Messages API](https://docs.whop.com/api-reference/messages/message.md)
+- [List Message Reactions](https://docs.whop.com/api-reference/messages/list-message-reactions.md)
+- [Delete Reaction (Legacy API)](https://docs.whop.com/api-reference/legacy/reactions/delete-reaction.md)

@@ -33,6 +33,6 @@ agent:
 
 ## Related topics
 
+- [Add Private Channels](https://docs.whop.com/developer/guides/chat/direct-messages.md)
 - [Channel Members API](https://docs.whop.com/api-reference/channel-members/channel-member.md)
-- [Add Direct Messages](https://docs.whop.com/developer/guides/chat/direct-messages.md)
-- [Remove Channel Member](https://docs.whop.com/api-reference/channel-members/remove-channel-member.md)
+- [Add Support Channels](https://docs.whop.com/developer/guides/chat/support-chats.md)

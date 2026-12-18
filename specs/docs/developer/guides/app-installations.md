@@ -151,3 +151,10 @@ If the business installs the app again, you get another `app_installation.create
 > [card] [Permissions](https://docs.whop.com/developer/guides/permissions.md)
 >
 > Declare the permissions your app requests at install.
+
+
+## Related topics
+
+- [List Your App on the App Store](https://docs.whop.com/developer/apps/listing-requirements.md)
+- [App installation deleted](https://docs.whop.com/api-reference/app-installations/app-installation-deleted.md)
+- [App installation created](https://docs.whop.com/api-reference/app-installations/app-installation-created.md)

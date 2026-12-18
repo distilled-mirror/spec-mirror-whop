@@ -30,3 +30,9 @@ agent:
 ## OpenAPI
 
 <!-- OpenAPI source: `post /partners`, docs.whop.com/openapi/api-v1-native.json (inlined by docs.whop.com; stripped on download; see specs/openapi.json) -->
+
+## Related topics
+
+- [Partners API](https://docs.whop.com/api-reference/partners/partner.md)
+- [Become a Whop Partner](https://docs.whop.com/developer/partners/become-a-partner.md)
+- [Refer Businesses as a Partner](https://docs.whop.com/developer/partners/overview.md)

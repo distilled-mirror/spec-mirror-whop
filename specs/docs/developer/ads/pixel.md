@@ -245,6 +245,16 @@ These fields can be attached to any event type and are optional. Send only the f
 >
 > **Don't track Whop checkouts, subscriptions, or trials.** Whop records every checkout view, purchase, subscription, and trial start on its own checkout server-side with zero configuration. The pixel won't accept duplicates. Only send events Whop can't see: leads and bookings on your own infrastructure, and [sales on your own checkout](#track-sales-on-your-own-checkout).
 
+## Use a Meta or TikTok pixel too
+
+The Whop Pixel is all you need for Whop Ads. If you also run ads from your own ad account, connect that pixel in the dashboard, and Whop sends it the events from Whop's hosted checkout.
+
+1. Open your **Dashboard** and select **Settings**.
+2. Under **Analytics**, select the platform.
+3. Enter the pixel ID and any API key the platform asks for.
+
+[Tracking Integrations](https://docs.whop.com/manage-your-business/growth-marketing/tracking-integrations.md) lists each platform and where to find its ID.
+
 
 ## Related topics
 

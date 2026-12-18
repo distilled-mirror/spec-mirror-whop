@@ -23,9 +23,9 @@ agent:
 
 # Send and Read Messages from Your Server
 
-> Send and read chat messages in a Whop community from your server, and manage its channels.
+> Post, read, and react from your server.
 
-Use the Chat API to send messages, manage channels, open support conversations, and read reactions. Identify channels by `experience_id` or `channel_id`.
+Use the Chat API to send messages, manage channels, open support conversations, and read reactions. Identify a channel with `channel_id`, which takes a channel ID or a Chat experience ID that starts with `exp_`. Send messages with an app API key or a user token. An account API key can read messages but can't send them.
 
 > [!TIP]
 >
@@ -141,7 +141,7 @@ for await (const message of messages) {
   console.log(message);
 }
 
-const single = await client.messages.retrieve({ id: "msg_xxxxxxxxxxxxx" });
+const single = await client.messages.retrieve({ id: "post_xxxxxxxxxxxxxxxxxxxxxx" });
 ```
 
 ```python Python theme={null}
@@ -152,7 +152,7 @@ for message in client.messages.list(
 ):
     print(message)
 
-single = client.messages.retrieve("msg_xxxxxxxxxxxxx")
+single = client.messages.retrieve("post_xxxxxxxxxxxxxxxxxxxxxx")
 ```
 
 ```rust Rust theme={null}
@@ -175,7 +175,7 @@ for message in messages.data {
 
 let single = client
     .messages
-    .retrieve(&"msg_xxxxxxxxxxxxx".to_string(), None)
+    .retrieve(&"post_xxxxxxxxxxxxxxxxxxxxxx".to_string(), None)
     .await?;
 ```
 
@@ -198,7 +198,7 @@ if err := iter.Err(); err != nil {
 }
 
 single, err := client.Messages.Retrieve(context.TODO(), &whopsdk.RetrieveMessagesRequest{
-    ID: "msg_xxxxxxxxxxxxx",
+    ID: "post_xxxxxxxxxxxxxxxxxxxxxx",
 })
 if err != nil {
     log.Fatal(err)
@@ -317,41 +317,24 @@ curl -G https://api.whop.com/api/v1/channels \
 ## React to a message
 
 ```typescript TypeScript theme={null}
-await client.reactions.create({
-  resource_id: "msg_xxxxxxxxxxxxx",
+await client.messages.react({
+  id: "post_xxxxxxxxxxxxxxxxxxxxxx",
   emoji: "😀", // Unicode or ':heart:' shortcode
 });
 ```
 
 ```python Python theme={null}
-client.reactions.create(
-    resource_id="msg_xxxxxxxxxxxxx",
+client.messages.react(
+    "post_xxxxxxxxxxxxxxxxxxxxxx",
     emoji="😀",
 )
 ```
 
-```rust Rust theme={null}
-client
-    .reactions
-    .create(
-        &CreateReactionsRequest {
-            resource_id: "msg_xxxxxxxxxxxxx".to_string(),
-            emoji: Some("😀".to_string()), // Unicode or ':heart:' shortcode
-            ..Default::default()
-        },
-        None,
-    )
-    .await?;
-```
-
-```go Go theme={null}
-_, err := client.Reactions.Create(context.TODO(), &whopsdk.CreateReactionsRequest{
-    ResourceID: "msg_xxxxxxxxxxxxx",
-    Emoji:      whopsdk.String("😀"), // Unicode or ':heart:' shortcode
-})
-if err != nil {
-    log.Fatal(err)
-}
+```bash cURL theme={null}
+curl -X POST https://api.whop.com/api/v1/messages/post_xxxxxxxxxxxxxxxxxxxxxx/react \
+  -H "Authorization: Bearer $WHOP_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"emoji": "😀"}'
 ```
 
 ## Support channels
@@ -461,30 +444,12 @@ Add these from the [Permissions guide](https://docs.whop.com/developer/guides/pe
 | - | - |
 | `chat:read` | Reading messages, channels, reactions |
 | `chat:message:create` | Posting messages |
-| `chat:moderate` | Updating channel settings |
+| `chat:moderate` | Changing a channel's `moderation` settings |
 | `support_chat:create` | Opening support channels |
 | `support_chat:read` | Reading support channels |
+| `support_chat:message:create` | Posting in a support channel |
 
-> [accordion] Message object shape
->
-> ```typescript theme={null}
-> {
->   id: string;
->   content: string | null;
->   created_at: string;
->   is_edited: boolean;
->   is_pinned: boolean;
->   message_type: "text" | "image" | "video" | "poll";
->   poll: { options: Array<{ id: string; text: string }> | null } | null;
->   poll_votes: Array<{ count: number; option_id: string | null }>;
->   reaction_counts: Array<{ count: number; emoji: string | null }>;
->   replying_to_message_id: string | null;
->   updated_at: string;
->   user: { id: string; name: string | null; username: string };
-> }
-> ```
->
-> Full schema: see the [Messages API reference](https://docs.whop.com/api-reference/legacy/messages/message.md).
+Message IDs start with `post_`. For every field, see the [Message object](https://docs.whop.com/api-reference/messages/message).
 
 ## Next steps
 
@@ -503,3 +468,10 @@ Add these from the [Permissions guide](https://docs.whop.com/developer/guides/pe
 > [card] [Embed chat in your app](https://docs.whop.com/developer/guides/chat/quickstart.md)
 >
 > Drop-in Whop chat UI for your frontend (separate product).
+
+
+## Related topics
+
+- [Build a Custom Wallet Button](https://docs.whop.com/developer/guides/payment-request.md)
+- [Send Push Notifications](https://docs.whop.com/developer/guides/notifications.md)
+- [Add Chat and Community to Your Product](https://docs.whop.com/developer/communities/overview.md)

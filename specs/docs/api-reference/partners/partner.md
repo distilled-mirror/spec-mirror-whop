@@ -289,3 +289,10 @@ if not verified.
 	]
 }
 ```
+
+
+## Related topics
+
+- [Become a Whop Partner](https://docs.whop.com/developer/partners/become-a-partner.md)
+- [Refer Businesses as a Partner](https://docs.whop.com/developer/partners/overview.md)
+- [Partner Referral Requests API](https://docs.whop.com/api-reference/partner-referral-requests/partner-referral-request.md)

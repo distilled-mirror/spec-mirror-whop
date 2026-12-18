@@ -30,3 +30,9 @@ agent:
 ## OpenAPI
 
 <!-- OpenAPI source: `post /payouts/{id}/cancel`, docs.whop.com/openapi/api-v1-native.json (inlined by docs.whop.com; stripped on download; see specs/openapi.json) -->
+
+## Related topics
+
+- [Payouts API](https://docs.whop.com/api-reference/payouts/payout.md)
+- [Common Payout and Verification Errors](https://docs.whop.com/developer/payouts/common-payout-and-verification-errors.md)
+- [Run a Bounty Program](https://docs.whop.com/developer/bounties/run-a-bounty-program.md)

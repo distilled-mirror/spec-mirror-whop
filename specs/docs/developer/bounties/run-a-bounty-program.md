@@ -238,3 +238,10 @@ Four rules the request schema can't express. Each returns an error even though t
 > [card] [Bounty submissions reference](https://docs.whop.com/api-reference/bounty-submissions/retrieve-bounty-submission.md)
 >
 > The submission object and its filters.
+
+
+## Related topics
+
+- [Bounties](https://docs.whop.com/developer/bounties/overview.md)
+- [Pay Contractors and Prize Winners](https://docs.whop.com/developer/payouts/pay-contractors-and-prize-winners.md)
+- [Marketplace or Payouts Platform](https://docs.whop.com/developer/payouts/marketplace-or-payouts-platform.md)

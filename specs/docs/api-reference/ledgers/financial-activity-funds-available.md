@@ -36,6 +36,6 @@ Required permissions:
 
 ## Related topics
 
+- [Common Payout and Verification Errors](https://docs.whop.com/developer/payouts/common-payout-and-verification-errors.md)
 - [Webhooks](https://docs.whop.com/developer/guides/webhooks.md)
 - [Update Webhook (Legacy API)](https://docs.whop.com/api-reference/legacy/webhooks/update-webhook.md)
-- [Create Webhook (Legacy API)](https://docs.whop.com/api-reference/legacy/webhooks/create-webhook.md)

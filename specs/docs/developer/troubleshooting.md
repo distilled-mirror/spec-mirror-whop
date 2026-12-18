@@ -238,3 +238,10 @@ Include as much of the following as you can:
 > [card] [Test in sandbox](https://docs.whop.com/developer/guides/sandbox.md)
 >
 > Test API calls and checkout flows without touching production.
+
+
+## Related topics
+
+- [Common Payment Errors](https://docs.whop.com/developer/payments/common-payment-errors.md)
+- [Common Payout and Verification Errors](https://docs.whop.com/developer/payouts/common-payout-and-verification-errors.md)
+- [Pay Contractors and Prize Winners](https://docs.whop.com/developer/payouts/pay-contractors-and-prize-winners.md)

@@ -23,9 +23,16 @@ agent:
 
 # Pay Out Sellers
 
-> Send payouts to subaccounts from your platform balance: onboard them through KYC, add a payout method, get the default method, and create a payout.
+> Pay a subaccount from its Whop balance to its bank or wallet.
 
-Send payouts directly to your subaccounts from your platform balance. Subaccounts must complete identity verification and add a payout method before they can receive funds.
+A payout moves money from a subaccount's Whop balance to its bank or wallet. The balance comes from [direct charges](https://docs.whop.com/developer/platforms/collect-payments-for-subaccounts.md#direct-charges) on the subaccount, or from [transfers](https://docs.whop.com/developer/platforms/collect-payments-for-subaccounts.md#transfers) you send it. A payout doesn't draw on your platform's balance, so fund the subaccount first.
+
+## Before you begin
+
+* **An API key** with `payout:withdraw_funds` to quote and create payouts, and `payout:destination:read` to list payout methods. See [Permissions](https://docs.whop.com/developer/guides/permissions.md).
+* **A verified subaccount.** Until it passes identity verification, it has no payout methods, and the list of supported methods comes back empty.
+* **A verified platform**, if you fund subaccounts with transfers. Your own account must pass identity verification before it can transfer.
+* **`https` URLs** for the onboarding link. `return_url` and `refresh_url` must start with `https://`.
 
 **1. Complete KYC verification**
 
@@ -286,13 +293,11 @@ client = Whop(
 )
 
 payout = client.payouts.create(
-    request={
-        "account_id": "biz_xxxxxxxxxxxxx",
-        "amount": 100.0,
-        "currency": "usd",
-        "payout_method_id": "potk_xxxxxxxxxxxxx",
-        "quote_token": "QUOTE_TOKEN_FROM_RESPONSE",
-    },
+    account_id="biz_xxxxxxxxxxxxx",
+    amount=100.0,
+    currency="usd",
+    payout_method_id="potk_xxxxxxxxxxxxx",
+    quote_token="QUOTE_TOKEN_FROM_RESPONSE",
 )
 
 print(payout.id)
@@ -381,14 +386,12 @@ const payout = await client.payouts.create({
 
 ```python Python theme={null}
 payout = client.payouts.create(
-    request={
-        "account_id": "biz_xxxxxxxxxxxxx",
-        "amount": 100.0,
-        "currency": "usd",
-        "payout_method_id": "potk_xxxxxxxxxxxxx",
-        "quote_token": "QUOTE_TOKEN_FROM_RESPONSE",
-        "platform_covers_fees": True,
-    },
+    account_id="biz_xxxxxxxxxxxxx",
+    amount=100.0,
+    currency="usd",
+    payout_method_id="potk_xxxxxxxxxxxxx",
+    quote_token="QUOTE_TOKEN_FROM_RESPONSE",
+    platform_covers_fees=True,
 )
 ```
 
@@ -442,3 +445,10 @@ When `platform_covers_fees` is `true`, the subaccount receives the full payout a
 > [card] [Render payout portal](https://docs.whop.com/developer/platforms/render-payout-portal.md)
 >
 > Let your users withdraw their funds
+
+
+## Related topics
+
+- [Pay Contractors and Prize Winners](https://docs.whop.com/developer/payouts/pay-contractors-and-prize-winners.md)
+- [Marketplace or Payouts Platform](https://docs.whop.com/developer/payouts/marketplace-or-payouts-platform.md)
+- [Go Live with Payouts](https://docs.whop.com/developer/payouts/go-live-with-payouts.md)

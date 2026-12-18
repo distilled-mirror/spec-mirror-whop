@@ -23,9 +23,13 @@ agent:
 
 # Run Forums
 
-> Create forum posts, fetch threads, and add comments or reactions inside any Whop community.
+> Create posts, comments, and likes with the API.
 
 Use the Forums API to publish posts, comment on existing threads, and react to posts inside a Whop community's forum experience. The `experience_id` scopes forum content, so each forum tile in a community sidebar is a separate experience.
+
+> [!NOTE]
+>
+> Forums are on the Legacy API. The Current API has no forum endpoints yet.
 
 ## Initialize the SDK
 
@@ -69,16 +73,15 @@ client := client.NewWhop(option.WithToken(os.Getenv("WHOP_API_KEY")))
 
 ## Create a post
 
-Posts support Markdown. Optional fields let you pin the post, paywall it, or mark it as a mention.
+Posts support Markdown. Optional fields let you pin the post or paywall it. `is_mention` defaults to `true`, which notifies everyone in the experience, so pass `false` for an ordinary post.
 
 ```typescript TypeScript theme={null}
 const post = await client.forumPosts.create({
   experience_id: "exp_xxxxxxxxxxxxx",
   content: "This is the post body in **Markdown**.",
-  title: "Optional title for paywalled posts",
+  title: "Optional title",
   pinned: false,
   is_mention: false,
-  paywall_amount: 0, // cents; 500 = $5.00
 });
 ```
 
@@ -86,10 +89,9 @@ const post = await client.forumPosts.create({
 post = client.forum_posts.create(
     experience_id="exp_xxxxxxxxxxxxx",
     content="This is the post body in **Markdown**.",
-    title="Optional title for paywalled posts",
+    title="Optional title",
     pinned=False,
     is_mention=False,
-    paywall_amount=0,
 )
 ```
 
@@ -100,10 +102,9 @@ let post = client
         &CreateForumPostsRequest {
             experience_id: "exp_xxxxxxxxxxxxx".to_string(),
             content: Some("This is the post body in **Markdown**.".to_string()),
-            title: Some("Optional title for paywalled posts".to_string()),
+            title: Some("Optional title".to_string()),
             pinned: Some(false),
             is_mention: Some(false),
-            paywall_amount: Some(0.0), // cents; 500 = $5.00
             ..Default::default()
         },
         None,
@@ -115,10 +116,9 @@ let post = client
 post, err := client.ForumPosts.Create(context.TODO(), &whopsdk.CreateForumPostsRequest{
     ExperienceID:  "exp_xxxxxxxxxxxxx",
     Content:       whopsdk.String("This is the post body in **Markdown**."),
-    Title:         whopsdk.String("Optional title for paywalled posts"),
+    Title:         whopsdk.String("Optional title"),
     Pinned:        whopsdk.Bool(false),
     IsMention:     whopsdk.Bool(false),
-    PaywallAmount: whopsdk.Float64(0), // cents; 500 = $5.00
 })
 if err != nil {
     log.Fatal(err)
@@ -304,7 +304,7 @@ if err := iter.Err(); err != nil {
 
 > [!NOTE]
 >
-> Forum reactions are always `:heart:`. Chat messages accept any emoji, but forum reactions ignore other values.
+> A forum reaction is always a like. The API ignores `emoji` on a forum post.
 
 ```typescript TypeScript theme={null}
 await client.reactions.create({
@@ -436,14 +436,15 @@ if err != nil {
 
 ### Paywalled posts
 
-`paywall_amount` is in cents. Readers must pay to see the full content.
+Readers must pay to see the full content. `paywall_amount` is in the currency's main unit, so `5.0` with `usd` is \$5.00, and `500` is \$500. Send `paywall_currency` with it, or the API rejects the post.
 
 ```typescript TypeScript theme={null}
 await client.forumPosts.create({
   experience_id: "exp_xxxxxxxxxxxxx",
   title: "Premium post",
   content: "Exclusive content here",
-  paywall_amount: 500, // $5.00
+  paywall_amount: 5.0, // $5.00
+  paywall_currency: "usd",
 });
 ```
 
@@ -452,36 +453,9 @@ client.forum_posts.create(
     experience_id="exp_xxxxxxxxxxxxx",
     title="Premium post",
     content="Exclusive content here",
-    paywall_amount=500,
+    paywall_amount=5.0,  # $5.00
+    paywall_currency="usd",
 )
-```
-
-```rust Rust theme={null}
-client
-    .forum_posts
-    .create(
-        &CreateForumPostsRequest {
-            experience_id: "exp_xxxxxxxxxxxxx".to_string(),
-            title: Some("Premium post".to_string()),
-            content: Some("Exclusive content here".to_string()),
-            paywall_amount: Some(500.0), // $5.00
-            ..Default::default()
-        },
-        None,
-    )
-    .await?;
-```
-
-```go Go theme={null}
-_, err := client.ForumPosts.Create(context.TODO(), &whopsdk.CreateForumPostsRequest{
-    ExperienceID:  "exp_xxxxxxxxxxxxx",
-    Title:         whopsdk.String("Premium post"),
-    Content:       whopsdk.String("Exclusive content here"),
-    PaywallAmount: whopsdk.Float64(500), // $5.00
-})
-if err != nil {
-    log.Fatal(err)
-}
 ```
 
 ### Pagination with cursors
@@ -568,9 +542,8 @@ Add these to your app's permission list from the [Permissions guide](https://doc
 
 | Permission | Needed for |
 | - | - |
-| `forum:read` | Reading posts and comments |
+| `forum:read` | Reading posts and comments, and liking a post |
 | `forum:post:create` | Creating posts and comments |
-| `chat:read` | Creating and reading reactions |
 
 > [accordion] Post object shape
 >
@@ -594,13 +567,13 @@ Add these to your app's permission list from the [Permissions guide](https://doc
 
 ## Next steps
 
-> [card] [Build a chatbot](https://docs.whop.com/developer/guides/chat.md)
+> [card] [Send and read messages](https://docs.whop.com/developer/guides/chat.md)
 >
 > Pair forum posts with live chat messages in the same community.
 
 > [card] [Listen to events with webhooks](https://docs.whop.com/developer/guides/webhooks.md)
 >
-> React to forum posts and comments in realtime on your server.
+> Get chat and membership events on your server.
 
 > [card] [Send notifications](https://docs.whop.com/developer/guides/notifications.md)
 >
@@ -609,3 +582,10 @@ Add these to your app's permission list from the [Permissions guide](https://doc
 > [card] [Upload files](https://docs.whop.com/developer/guides/upload-files.md)
 >
 > Attach images and videos to posts.
+
+
+## Related topics
+
+- [Add Chat and Community to Your Product](https://docs.whop.com/developer/communities/overview.md)
+- [Run a Bounty Program](https://docs.whop.com/developer/bounties/run-a-bounty-program.md)
+- [Run Code on a Schedule](https://docs.whop.com/developer/guides/scheduled-runs.md)

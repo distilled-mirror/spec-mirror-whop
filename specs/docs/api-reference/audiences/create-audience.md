@@ -96,9 +96,9 @@ tags:
       account's content.
 
 
-      Use the Members API to list and search an account's members, retrieve a
-      single member, and read a member's activity log. Member rows are created
-      and maintained by the membership lifecycle; to grant or revoke access,
+      Use the Members API to list, search and retrieve an account's members,
+      read a member's activity log, and ban or unban a member. The membership
+      lifecycle creates and maintains member rows. To grant or revoke access,
       work with memberships instead.
     name: Members
     x-whop-summary: One buyer's relationship with an account, across all their purchases.

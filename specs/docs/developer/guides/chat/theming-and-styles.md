@@ -23,7 +23,7 @@ agent:
 
 # Match Chat to Your Design
 
-> Match the chat elements to your app with a theme on web or in Swift, and pick a Discord or iMessage chat style.
+> Theme colors and message styles on web and Swift.
 
 ## Theming
 
@@ -118,9 +118,11 @@ Customize the appearance of chat elements with a theme. On web, pass a `theme` t
 
 ### Available colors
 
-Color properties accept these tints. Use strings on web, such as `"blue"`, and enum values on Swift, such as `.blue`.
+On Swift, every color property accepts these tints as enum values, such as `.blue`. On web, `accentColor` accepts them as strings, such as `"blue"`.
 
 `amber` · `blue` · `bronze` · `brown` · `crimson` · `cyan` · `gold` · `grass` · `gray` · `green` · `indigo` · `iris` · `jade` · `lemon` · `lime` · `magenta` · `mint` · `orange` · `pink` · `plum` · `purple` · `red` · `ruby` · `sky` · `teal` · `tomato` · `violet` · `yellow`
+
+On web, the other properties accept fewer values, and a value outside the list is ignored. [Appearance](https://docs.whop.com/elements/latest/appearance.md) lists the values for each one.
 
 ## Chat styles
 
@@ -163,3 +165,10 @@ Choose between Discord-style or iMessage-style chat. iMessage style (bubble chat
 >     style: .discord
 > )
 > ```
+
+
+## Related topics
+
+- [Add Chat and Community to Your Product](https://docs.whop.com/developer/communities/overview.md)
+- [Chat OAuth](https://docs.whop.com/developer/guides/chat/oauth.md)
+- [Chat Quickstart](https://docs.whop.com/developer/guides/chat/quickstart.md)

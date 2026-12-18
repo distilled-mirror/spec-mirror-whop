@@ -34,5 +34,5 @@ agent:
 ## Related topics
 
 - [List Channel Members](https://docs.whop.com/api-reference/channel-members/list-channel-members.md)
+- [Add Private Channels](https://docs.whop.com/developer/guides/chat/direct-messages.md)
 - [Channels API](https://docs.whop.com/api-reference/channels/channel.md)
-- [Channel Members API](https://docs.whop.com/api-reference/channel-members/channel-member.md)

@@ -23,95 +23,34 @@ agent:
 
 # Embed the Channel List Element
 
-> Show a user's direct message conversations next to the chat element and open the one they select.
+> List a user's conversations and open the one they pick.
 
-The channel list element renders a navigable list of the user's direct message conversations. It picks up the same [theme](https://docs.whop.com/developer/guides/chat/theming-and-styles.md) as the rest of your chat elements. For every option it takes on the web, see the [`ChannelListElement` reference](https://docs.whop.com/elements/latest/chat/channelList).
+The channel list element shows a user's private channels and support channels, and opens the one they pick. It uses the same [theme](https://docs.whop.com/developer/guides/chat/theming-and-styles.md) as the chat element.
 
-### Basic usage
+On web, the [ChannelListElement reference](https://docs.whop.com/elements/latest/chat/channelList.md) lists every prop, event, and method. This page covers the common tasks and the Swift view, which the reference doesn't.
+
+## Show the list next to a chat
+
+Put both elements inside one `Chat`. When the user picks a conversation, the chat element switches to it.
 
 > [tab] React
 >
 > ```tsx theme={null}
-> "use client";
->
-> import { useEffect, useState } from "react";
-> import { WhopElements, Chat, ChannelListElement, ChatElement } from "@whop/elements-react";
-> import { loadWhop } from "@whop/elements";
->
-> const REFRESH_INTERVAL = 45 * 60 * 1000;
->
-> async function fetchToken() {
->   const res = await fetch("https://your-server.com/api/chat/token", { method: "POST" });
->   const data = await res.json();
->   return data.token;
-> }
->
-> export function ChannelListView() {
->   const [accessToken, setAccessToken] = useState<string | null>(null);
->
->   useEffect(() => {
->     let ignore = false;
->
->     async function refreshToken() {
->       const token = await fetchToken();
->       if (!ignore) {
->         setAccessToken(token);
->       }
->     }
->
->     refreshToken();
->     const interval = setInterval(refreshToken, REFRESH_INTERVAL);
->
->     return () => {
->       ignore = true;
->       clearInterval(interval);
->     };
->   }, []);
->
->   if (!accessToken) return null;
->
->   return (
->     <WhopElements elements={loadWhop()}>
->       <Chat accessToken={accessToken}>
->         <div style={{ display: "flex", height: "100dvh" }}>
->           <ChannelListElement style={{ height: "100%", width: "400px" }} />
->           <ChatElement style={{ height: "100%", flex: 1 }} />
->         </div>
->       </Chat>
->     </WhopElements>
->   );
-> }
+> <Chat accessToken={accessToken}>
+>   <div style={{ display: "flex", height: "100dvh" }}>
+>     <ChannelListElement style={{ height: "100%", width: "400px" }} />
+>     <ChatElement style={{ height: "100%", flex: 1 }} />
+>   </div>
+> </Chat>
 > ```
 
 > [tab] Vanilla JS
 >
-> ```html theme={null}
-> <div style="display: flex; height: 100vh">
->   <div id="chat-channelList" style="height: 100%; width: 400px"></div>
->   <div id="chat-chat" style="height: 100%; flex: 1"></div>
-> </div>
+> ```typescript theme={null}
+> const chat = window.WhopElements().chat.create({ accessToken });
 >
-> <script src="https://cdn.whop.com/elements/amber/elements.js" data-whop-elements></script>
-> <script type="module">
->   const REFRESH_INTERVAL = 45 * 60 * 1000;
->
->   async function fetchToken() {
->     const res = await fetch("https://your-server.com/api/chat/token", { method: "POST" });
->     const data = await res.json();
->     return data.token;
->   }
->
->   const chat = window.WhopElements().chat.create({
->     accessToken: await fetchToken(),
->   });
->
->   chat.create("channelList").mount("#chat-channelList");
->   chat.create("chat").mount("#chat-chat");
->
->   setInterval(async () => {
->     chat.update({ accessToken: await fetchToken() });
->   }, REFRESH_INTERVAL);
-> </script>
+> chat.create("channelList").mount("#chat-channelList");
+> chat.create("chat").mount("#chat-chat");
 > ```
 
 > [tab] Swift
@@ -141,9 +80,11 @@ The channel list element renders a navigable list of the user's direct message c
 > }
 > ```
 
-### Account scoping
+The [Chat quickstart](https://docs.whop.com/developer/guides/chat/quickstart.md) has the code that gets `accessToken` and refreshes it.
 
-Filter the channel list to only show conversations belonging to a specific account by passing an `accountId`. To create a DM from your server, call [Create Channel](https://docs.whop.com/api-reference/channels/create-channel.md) with `kind` set to `private`. Pass the same account ID as `account_id` so the DM appears in the scoped list.
+## Show only your account's conversations
+
+Pass your account ID to show only the conversations your account owns. The list leaves out conversations from other businesses, and conversations that belong to no account. To create a private channel from your server, call [Create Channel](https://docs.whop.com/api-reference/channels/create-channel.md) with `kind` set to `private` and the other members in `participant_user_ids`. With an account API key, also pass `sender_user_id`. Pass the same account ID as `account_id` so the private channel appears in the scoped list.
 
 > [tab] React
 >
@@ -164,6 +105,8 @@ Filter the channel list to only show conversations belonging to a specific accou
 
 > [tab] Swift
 >
+> On Swift, the parameter is `companyId`.
+>
 > ```swift theme={null}
 > WhopDMsListView(
 >     companyId: "biz_xxxx",
@@ -176,63 +119,19 @@ Filter the channel list to only show conversations belonging to a specific accou
 > )
 > ```
 
-### Event handling
+## Know which conversation is open
 
-Pass an event callback to listen for channel selections.
+On web, `onChannelChange` on `Chat` runs when the active conversation changes. Its payload has `channelId`, and `focusMessageId` when the conversation opens at a message.
 
-> [tab] React
+```tsx theme={null}
+<Chat
+	accessToken={accessToken}
+	onChannelChange={({ channelId }) => {
+		console.log("Channel selected:", channelId);
+	}}
 >
-> | Event | Payload | Description |
-> | - | - | - |
-> | `onChannelChange` | `{ channelId: string, focusMessageId?: string }` | Emitted when the active channel changes |
->
-> ```tsx theme={null}
-> <Chat
-> 	accessToken={accessToken}
-> 	onChannelChange={({ channelId }) => {
-> 		console.log("Channel selected:", channelId);
-> 	}}
-> >
-> 	<ChannelListElement />
-> </Chat>
-> ```
+	<ChannelListElement />
+</Chat>
+```
 
-> [tab] Vanilla JS
->
-> | Event | Payload | Description |
-> | - | - | - |
-> | `onChannelChange` | `{ channelId: string, focusMessageId?: string }` | Emitted when the active channel changes |
->
-> ```typescript theme={null}
-> const chat = window.WhopElements().chat.create({
-> 	accessToken,
-> 	onChannelChange: ({ channelId }) => {
-> 		console.log("Channel selected:", channelId);
-> 	},
-> });
-> ```
-
-> [tab] Swift
->
-> | Event | Detail | Description |
-> | - | - | - |
-> | `.channelSelected` | `channel: DMChannel` | Emitted when the user taps a channel |
->
-> ```swift theme={null}
-> WhopDMsListView(
->     onEvent: { event in
->         switch event {
->         case let .channelSelected(channel):
->             selectedChannel = channel
->         }
->     }
-> )
-> .navigationDestination(item: $selectedChannel) { channel in
->     WhopChatView(
->         channelId: channel.id,
->         style: .imessage
->     )
->     .navigationBarTitleDisplayMode(.inline)
->     .navigationTitle(channel.name)
-> }
-> ```
+On Swift, `WhopDMsListView` sends `.channelSelected` with a `DMChannel`, as in the first example.

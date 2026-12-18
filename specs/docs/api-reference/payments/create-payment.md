@@ -30,3 +30,9 @@ agent:
 ## OpenAPI
 
 <!-- OpenAPI source: `post /payments`, docs.whop.com/openapi/api-v1-native.json (inlined by docs.whop.com; stripped on download; see specs/openapi.json) -->
+
+## Related topics
+
+- [Create Payment Quote](https://docs.whop.com/api-reference/payment-quotes/create-payment-quote.md)
+- [Create Payment (Legacy API)](https://docs.whop.com/api-reference/legacy/payments/create-payment.md)
+- [Payments API](https://docs.whop.com/api-reference/payments/payment.md)

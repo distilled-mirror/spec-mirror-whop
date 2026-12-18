@@ -21,37 +21,14 @@ agent:
 > API: send `Authorization: Bearer <API_KEY>` from your server only, and pin a dated version with the `Api-Version-Date` header. OpenAPI spec: https://api.whop.com/api/v1/openapi.json
 > Which API: build on the Current API, whose pages live under https://docs.whop.com/api-reference/ (start at https://docs.whop.com/api-reference/overview.md). Pages under /api-reference/legacy/ are the Legacy API. Use one only when https://docs.whop.com/api-reference/stability.md lists the resource as Legacy-only.
 
-# How Payouts Work on Whop
+# Playground til indlejret chat
 
-> Pay out users, move money between accounts, and read balances and ledgers.
+> Prøv Whops indlejrede chat i en live demo på siden, før du tilføjer den til din app.
 
-Payouts is the other side of the money path: sending money out and moving it between accounts. Pay creators, run a marketplace, issue cards, and read every balance and transaction from one ledger.
 
-## What you can build
 
-* **Pay out users** to their connected payout method.
-* **Move money** between accounts with transfers, deposits, and swaps.
-* **Issue cards** and read card transactions.
-* **Read the ledger**: balances and pending amounts for reconciliation and reporting.
+## Related topics
 
-## Core objects
-
-Payout, transfer, deposit, swap, card, ledger. Each is defined in [Core Concepts](https://docs.whop.com/developer/concepts.md).
-
-## Where to go next
-
-> [card] [Send payouts](https://docs.whop.com/developer/platforms/manual-payouts.md)
->
-> Pay users from your balance.
-
-> [card] [Embed the payout portal](https://docs.whop.com/developer/platforms/render-payout-portal.md)
->
-> Let users manage their own payout methods.
-
-> [card] [Add funds](https://docs.whop.com/developer/platforms/add-funds-to-your-balance.md)
->
-> Top up the balance you pay out from.
-
-> [card] [Settle in one currency](https://docs.whop.com/developer/payouts/preferred-settlement-currency.md)
->
-> Convert every new sale into the currency you pay out in.
+- [Synkroniser brugere til indlejret chat](https://docs.whop.com/da/developer/guides/chat/sync-users.md)
+- [Temaer og stilarter til indlejret chat](https://docs.whop.com/da/developer/guides/chat/theming-and-styles.md)
+- [Kanaler i indlejret chat](https://docs.whop.com/da/developer/guides/chat/channels.md)

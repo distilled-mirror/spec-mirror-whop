@@ -78,5 +78,5 @@ agent:
 ## Related topics
 
 - [Request the Tap to Pay on iPhone Entitlement](https://docs.whop.com/tap-to-pay/entitlement.md)
+- [Go Live with Payouts](https://docs.whop.com/developer/payouts/go-live-with-payouts.md)
 - [Onboard Accounts to Tap to Pay](https://docs.whop.com/tap-to-pay/onboarding.md)
-- [Start with Tap to Pay](https://docs.whop.com/tap-to-pay/getting-started.md)

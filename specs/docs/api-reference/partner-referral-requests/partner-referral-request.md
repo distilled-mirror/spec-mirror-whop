@@ -215,6 +215,11 @@ The partner's member record this referral was created for, prefixed `mber_`,
 when their role on that business is held on their member record. `null`
 otherwise.
 
+**message** `string | null` *required*
+
+Message from the partner to the business owner, sent with an attribution
+request. `null` when the partner sent no message.
+
 **name** `string | null` *required*
 
 Name of the referral link, up to 255 characters. `null` when the link has no
@@ -420,6 +425,7 @@ The user an attribution request was sent to. Deprecated: requests to a user have
 	"code": null,
 	"name": null,
 	"max_redemptions": null,
+	"message": "I set up your checkout and ran your launch ads.",
 	"account": {
 		"id": "biz_xxxxxxxxxxxxxx",
 		"title": "Shine Time Auto Detailing",
@@ -473,3 +479,10 @@ The user an attribution request was sent to. Deprecated: requests to a user have
 	"expires_at": null
 }
 ```
+
+
+## Related topics
+
+- [Retrieve a Partner Referral Request](https://docs.whop.com/api-reference/partner-referral-requests/retrieve-a-partner-referral-request.md)
+- [List Partner Referral Requests](https://docs.whop.com/api-reference/partner-referral-requests/list-partner-referral-requests.md)
+- [Create a Partner Referral Request](https://docs.whop.com/api-reference/partner-referral-requests/create-a-partner-referral-request.md)

@@ -37,5 +37,5 @@ agent:
 ## Related topics
 
 - [Deposits API](https://docs.whop.com/api-reference/deposits/deposit.md)
+- [Common Payout and Verification Errors](https://docs.whop.com/developer/payouts/common-payout-and-verification-errors.md)
 - [Deposit succeeded](https://docs.whop.com/api-reference/deposits/deposit-succeeded.md)
-- [Create Deposit](https://docs.whop.com/api-reference/deposits/create-deposit.md)

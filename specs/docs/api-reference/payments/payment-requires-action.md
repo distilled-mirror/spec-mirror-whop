@@ -43,3 +43,9 @@ Required permissions:
 ## OpenAPI
 
 <!-- OpenAPI source: `webhook payment.requires_action`, docs.whop.com/openapi/api-v1-native.json (inlined by docs.whop.com; stripped on download; see specs/openapi.json) -->
+
+## Related topics
+
+- [Payment Requires Action (Legacy API)](https://docs.whop.com/api-reference/legacy/payments/payment-requires-action.md)
+- [Common Payment Errors](https://docs.whop.com/developer/payments/common-payment-errors.md)
+- [Go Live with Payments](https://docs.whop.com/developer/payments/go-live-with-payments.md)

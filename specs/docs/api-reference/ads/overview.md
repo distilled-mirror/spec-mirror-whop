@@ -137,5 +137,5 @@ Every gate is a `400` whose message says what to fix:
 ## Related topics
 
 - [Advertise with Whop Ads](https://docs.whop.com/developer/ads/overview.md)
+- [Launch Your First Ad Campaign](https://docs.whop.com/developer/ads/launch-your-first-campaign.md)
 - [Whop API Overview](https://docs.whop.com/api-reference/overview.md)
-- [Ads API](https://docs.whop.com/api-reference/ads/ad.md)

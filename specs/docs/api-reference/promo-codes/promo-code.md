@@ -226,3 +226,10 @@ Memberships that used the promo code.
 	"updated_at": "2026-09-01T12:00:00.000Z"
 }
 ```
+
+
+## Related topics
+
+- [Promo Code (Legacy API)](https://docs.whop.com/api-reference/legacy/promo-codes/promo-code.md)
+- [Create Promo Codes](https://docs.whop.com/developer/payments/create-promo-codes.md)
+- [Delete Promo Code](https://docs.whop.com/api-reference/promo-codes/delete-promo-code.md)

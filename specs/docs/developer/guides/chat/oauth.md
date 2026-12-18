@@ -23,7 +23,7 @@ agent:
 
 # Chat OAuth
 
-> Authenticate embedded chat users with Whop OAuth and SDK-managed sign-in.
+> Sign-in with Whop for embedded chat.
 
 With OAuth, users sign in to Whop themselves through a sign-in page or an iOS webview. Your app receives Whop user tokens that can authenticate embedded chat and act on behalf of the signed-in user.
 
@@ -56,8 +56,7 @@ Use OAuth when your app needs access to the user's Whop account, or when you don
 >   ],
 > });
 >
-> console.log(app.id);            // App ID
-> console.log(app.client_secret); // Client Secret
+> console.log(app.id); // App ID
 > ```
 >
 > Update redirect URIs later with the [Update App](https://docs.whop.com/api-reference/apps/update-app.md) endpoint.
@@ -87,8 +86,8 @@ Your OAuth configuration should include these scopes:
 | - | - |
 | `openid`, `profile`, `email` | Basic profile info |
 | `chat:message:create`, `chat:read` | Channels |
-| `dms:read`, `dms:message:manage`, `dms:channel:manage` | Direct messages |
-| `support_chat:read`, `support_chat:message:create` | Support chats |
+| `dms:read`, `dms:message:manage`, `dms:channel:manage` | Private channels |
+| `support_chat:read`, `support_chat:message:create` | Support channels |
 
 ## Web token endpoint
 
@@ -96,7 +95,7 @@ Your server needs a token endpoint that returns a valid OAuth token with the req
 
 ```typescript theme={null}
 async function getToken() {
-  const response = await fetch("/api/token");
+  const response = await fetch("/api/chat/token");
   const data = await response.json();
   return data.token;
 }
@@ -106,7 +105,7 @@ See the [OAuth guide](https://docs.whop.com/developer/guides/oauth.md) for imple
 
 ## Software development kit-managed OAuth on iOS
 
-Call `configureWithOAuth` on app launch. The SDK handles the entire flow: showing a sign-in webview, obtaining tokens, and refreshing them automatically.
+Call `configureWithOAuth` on app launch. The SDK handles the entire flow: opening a browser sign-in, obtaining tokens, and refreshing them automatically.
 
 ```swift theme={null}
 .task {

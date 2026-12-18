@@ -30,3 +30,9 @@ agent:
 ## OpenAPI
 
 <!-- OpenAPI source: `post /variants`, docs.whop.com/openapi/api-v1-native.json (inlined by docs.whop.com; stripped on download; see specs/openapi.json) -->
+
+## Related topics
+
+- [Variants API](https://docs.whop.com/api-reference/variants/variant.md)
+- [Versioning](https://docs.whop.com/developer/api/versioning.md)
+- [Variant created](https://docs.whop.com/api-reference/variants/variant-created.md)

@@ -134,3 +134,10 @@ Whop doesn't offer identity verification to people in these countries and declin
 > [!NOTE]
 >
 > This table reflects Whop's verification configuration as of July 2026. Country acceptance is applied during review, so a document type that isn't valid for the person's country fails with a `rejection_reason` rather than an upfront error.
+
+
+## Related topics
+
+- [Verification Request Reference](https://docs.whop.com/developer/verification/request-reference.md)
+- [Answer a Verification Request](https://docs.whop.com/developer/verification/rfis.md)
+- [Versioning](https://docs.whop.com/developer/api/versioning.md)

@@ -23,92 +23,27 @@ agent:
 
 # Chat Element
 
-> Render a real-time chat for a channel, DM, or support chat on your site with the chat element from @whop/elements.
+> Render a chat, open it at a message, and handle events.
 
-The chat element renders a real-time chat UI connected to a specific channel. Its colors and message layout follow the [theme and chat style](https://docs.whop.com/developer/guides/chat/theming-and-styles.md) you set. For every option it takes on the web, see the [`ChatElement` reference](https://docs.whop.com/elements/latest/chat/chat).
+The chat element renders one conversation: a community, private, or support channel. Its colors and message layout follow the [theme and chat style](https://docs.whop.com/developer/guides/chat/theming-and-styles.md).
 
-### Basic usage
+On web, the [ChatElement reference](https://docs.whop.com/elements/latest/chat/chat.md) lists every prop, event, and method. This page covers the common tasks and the Swift view, which the reference doesn't.
 
-Pass a `channelId` to connect to a specific channel, DM, or support chat.
+## Render a chat
 
-> [tab] React
+Pass the ID of the conversation as `channelId`.
+
+> [tab] Web
+>
+> The [Chat quickstart](https://docs.whop.com/developer/guides/chat/quickstart.md) has the full React and HTML code, including the token refresh. The part that renders the chat is:
 >
 > ```tsx theme={null}
-> "use client";
->
-> import { useEffect, useState } from "react";
-> import { WhopElements, Chat, ChatElement } from "@whop/elements-react";
-> import { loadWhop } from "@whop/elements";
->
-> const REFRESH_INTERVAL = 45 * 60 * 1000;
->
-> async function fetchToken() {
->   const res = await fetch("https://your-server.com/api/chat/token", { method: "POST" });
->   const data = await res.json();
->   return data.token;
-> }
->
-> export function ChatView() {
->   const [accessToken, setAccessToken] = useState<string | null>(null);
->
->   useEffect(() => {
->     let ignore = false;
->
->     async function refreshToken() {
->       const token = await fetchToken();
->       if (!ignore) {
->         setAccessToken(token);
->       }
->     }
->
->     refreshToken();
->     const interval = setInterval(refreshToken, REFRESH_INTERVAL);
->
->     return () => {
->       ignore = true;
->       clearInterval(interval);
->     };
->   }, []);
->
->   if (!accessToken) return null;
->
->   return (
->     <WhopElements elements={loadWhop()}>
->       <Chat accessToken={accessToken} channelId="chat_feed_XXXXXXXXXXXXXX">
->         <ChatElement style={{ height: "100dvh", width: "100%" }} />
->       </Chat>
->     </WhopElements>
->   );
-> }
+> <Chat accessToken={accessToken} channelId="chat_feed_XXXXXXXXXXXXXX">
+>   <ChatElement style={{ height: "100dvh", width: "100%" }} />
+> </Chat>
 > ```
-
-> [tab] Vanilla JS
 >
-> ```html theme={null}
-> <div id="chat-chat" style="height: 100vh"></div>
->
-> <script src="https://cdn.whop.com/elements/amber/elements.js" data-whop-elements></script>
-> <script type="module">
->   const REFRESH_INTERVAL = 45 * 60 * 1000;
->
->   async function fetchToken() {
->     const res = await fetch("https://your-server.com/api/chat/token", { method: "POST" });
->     const data = await res.json();
->     return data.token;
->   }
->
->   const chat = window.WhopElements().chat.create({
->     accessToken: await fetchToken(),
->     channelId: "chat_feed_XXXXXXXXXXXXXX",
->   });
->
->   chat.create("chat").mount("#chat-chat");
->
->   setInterval(async () => {
->     chat.update({ accessToken: await fetchToken() });
->   }, REFRESH_INTERVAL);
-> </script>
-> ```
+> The element fills the space you give it, so set a height.
 
 > [tab] Swift
 >
@@ -126,36 +61,25 @@ Pass a `channelId` to connect to a specific channel, DM, or support chat.
 > }
 > ```
 
-### Deep linking to messages
+## Open at a message
+
+To scroll to a message and highlight it, pass its ID. Message IDs start with `post_`.
 
 > [tab] React
 >
-> To scroll to and highlight a specific message, pass `focusMessageId`. The view will automatically navigate to that message.
->
 > ```tsx theme={null}
-> <Chat accessToken={accessToken} channelId="chat_feed_XXXXXXXXXXXXXX">
-> 	<ChatElement
-> 		focusMessageId="post_XXXXXXXXXXXXXX"
-> 		style={{ height: "100dvh", width: "100%" }}
-> 	/>
-> </Chat>
+> <ChatElement focusMessageId="post_XXXXXXXXXXXXXX" />
 > ```
 
 > [tab] Vanilla JS
 >
-> To scroll to and highlight a specific message, pass `focusMessageId`. The view will automatically navigate to that message.
->
 > ```typescript theme={null}
-> const chatElement = chat.create("chat", {
-> 	focusMessageId: "post_XXXXXXXXXXXXXX",
-> });
->
-> chatElement.mount("#chat-chat");
+> chat.create("chat", { focusMessageId: "post_XXXXXXXXXXXXXX" }).mount("#chat-chat");
 > ```
 
 > [tab] Swift
 >
-> To scroll to and highlight a specific message, pass `deeplinkToPostId`. The view will automatically navigate to that message.
+> On Swift, the parameter is `deeplinkToPostId`.
 >
 > ```swift theme={null}
 > struct ChatView: View {
@@ -171,89 +95,32 @@ Pass a `channelId` to connect to a specific channel, DM, or support chat.
 > }
 > ```
 
-### Event handling
+## Handle events
 
-Pass event callbacks to listen for profile selections, link selections, and sent messages.
-
-> [tab] React
+> [tab] Web
 >
-> | Event | Payload | Description |
-> | - | - | - |
-> | `onMessageSent` | `{ messageId: string, content: string, channelId: string }` | Emitted when the user sends a message |
-> | `onMessageDeleted` | `{ messageId: string }` | Emitted when the user deletes a message |
-> | `onProfileClick` | `{ userId: string }` | Emitted when the user selects a profile |
-> | `onLinkClick` | `{ url: string }` | Emitted when the user selects a link |
-> | `onExperienceMentionClick` | `{ experienceId: string }` | Emitted when the user selects an experience mention |
-> | `onAttachmentClick` | `{ messageId: string, attachments: Attachment[] }` | Emitted when the user selects an attachment |
+> Pass a callback as a prop in React, or in the options to `chat.create("chat", ...)`. The element has `onMessageSent`, `onMessageDeleted`, `onProfileClick`, `onLinkClick`, `onExperienceMentionClick`, and `onAttachmentClick`. The [reference](https://docs.whop.com/elements/latest/chat/chat.md#events) has each payload.
 >
 > ```tsx theme={null}
-> <Chat accessToken={accessToken} channelId="chat_feed_XXXXXXXXXXXXXX">
-> 	<ChatElement
-> 		onMessageSent={({ messageId, content, channelId }) => {
-> 			console.log("Message sent:", messageId, content, channelId);
-> 		}}
-> 		onMessageDeleted={({ messageId }) => {
-> 			console.log("Message deleted:", messageId);
-> 		}}
-> 		onProfileClick={({ userId }) => {
-> 			console.log("Profile clicked:", userId);
-> 		}}
-> 		onLinkClick={({ url }) => {
-> 			console.log("Link clicked:", url);
-> 		}}
-> 		onExperienceMentionClick={({ experienceId }) => {
-> 			console.log("Experience clicked:", experienceId);
-> 		}}
-> 		onAttachmentClick={({ messageId, attachments }) => {
-> 			console.log("Attachment clicked:", messageId, attachments);
-> 		}}
-> 	/>
-> </Chat>
-> ```
-
-> [tab] Vanilla JS
->
-> | Event | Payload | Description |
-> | - | - | - |
-> | `onMessageSent` | `{ messageId: string, content: string, channelId: string }` | Emitted when the user sends a message |
-> | `onMessageDeleted` | `{ messageId: string }` | Emitted when the user deletes a message |
-> | `onProfileClick` | `{ userId: string }` | Emitted when the user selects a profile |
-> | `onLinkClick` | `{ url: string }` | Emitted when the user selects a link |
-> | `onExperienceMentionClick` | `{ experienceId: string }` | Emitted when the user selects an experience mention |
-> | `onAttachmentClick` | `{ messageId: string, attachments: Attachment[] }` | Emitted when the user selects an attachment |
->
-> ```typescript theme={null}
-> const chatElement = chat.create("chat", {
-> 	onMessageSent: ({ messageId, content, channelId }) => {
-> 		console.log("Message sent:", messageId, content, channelId);
-> 	},
-> 	onMessageDeleted: ({ messageId }) => {
-> 		console.log("Message deleted:", messageId);
-> 	},
-> 	onProfileClick: ({ userId }) => {
-> 		console.log("Profile clicked:", userId);
-> 	},
-> 	onLinkClick: ({ url }) => {
-> 		console.log("Link clicked:", url);
-> 	},
-> 	onExperienceMentionClick: ({ experienceId }) => {
-> 		console.log("Experience clicked:", experienceId);
-> 	},
-> 	onAttachmentClick: ({ messageId, attachments }) => {
-> 		console.log("Attachment clicked:", messageId, attachments);
-> 	},
-> });
->
-> chatElement.mount("#chat-chat");
+> <ChatElement
+>   onMessageSent={({ messageId, content, channelId }) => {
+>     console.log("Message sent:", messageId, content, channelId);
+>   }}
+>   onProfileClick={({ userId }) => {
+>     console.log("Profile selected:", userId);
+>   }}
+> />
 > ```
 
 > [tab] Swift
 >
 > | Event | Detail | Description |
 > | - | - | - |
-> | `.profileTap` | `username: String` | Emitted when the user taps on a profile |
-> | `.urlTap` | `url: String` | Emitted when the user taps on a link |
+> | `.profileTap` | `userId: String` | Emitted when the user taps on a profile |
+> | `.urlTap` | `url: URL` | Emitted when the user taps on a link |
 > | `.messageSent` | `content: String, messageId: String` | Emitted when the user sends a message |
+>
+> `ChatEvent` also has `.experienceTap`, `.threadOpened`, `.messageDeleted`, and `.error`, so end the `switch` with `default`.
 >
 > ```swift theme={null}
 > WhopChatView(
@@ -261,12 +128,14 @@ Pass event callbacks to listen for profile selections, link selections, and sent
 >     style: .imessage,
 >     onEvent: { event in
 >         switch event {
->         case let .profileTap(username):
->             print("Profile tapped: \(username)")
+>         case let .profileTap(userId):
+>             print("Profile tapped: \(userId)")
 >         case let .urlTap(url):
 >             print("URL tapped: \(url)")
 >         case let .messageSent(content, messageId):
 >             print("Message sent: \(messageId) - \(content)")
+>         default:
+>             break
 >         }
 >     }
 > )

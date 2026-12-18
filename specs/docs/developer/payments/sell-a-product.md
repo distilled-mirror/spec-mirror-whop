@@ -244,3 +244,10 @@ For webhook signature failures and duplicate deliveries, see [Troubleshoot webho
 > [card] [Sell a subscription](https://docs.whop.com/developer/payments/sell-a-subscription.md)
 >
 > Bill the customer on a schedule instead of once.
+
+
+## Related topics
+
+- [Sell a Subscription](https://docs.whop.com/developer/payments/sell-a-subscription.md)
+- [Sell Software with License Keys](https://docs.whop.com/developer/payments/sell-software-with-license-keys.md)
+- [Sell Multiple Items in One Checkout](https://docs.whop.com/developer/payments/sell-multiple-items.md)

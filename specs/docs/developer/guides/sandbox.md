@@ -189,3 +189,10 @@ These methods aren't supported in the sandbox yet:
 * Discord direct messages and role sync
 * Up-to-date search results
 * Some scheduled and background jobs that run in production, such as fraud reviews and digest emails
+
+
+## Related topics
+
+- [Fix Common Integration Errors](https://docs.whop.com/developer/troubleshooting.md)
+- [Whop API Quickstart](https://docs.whop.com/developer/quickstart.md)
+- [Test Tap to Pay in Sandbox](https://docs.whop.com/tap-to-pay/testing.md)

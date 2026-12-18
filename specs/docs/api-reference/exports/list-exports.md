@@ -35,4 +35,4 @@ agent:
 
 - [Exports API](https://docs.whop.com/api-reference/exports/export.md)
 - [Create Export](https://docs.whop.com/api-reference/exports/create-export.md)
-- [Embed the Channel List Element](https://docs.whop.com/developer/guides/chat/dms-list-element.md)
+- [List Webhooks](https://docs.whop.com/api-reference/webhooks/list-webhooks.md)

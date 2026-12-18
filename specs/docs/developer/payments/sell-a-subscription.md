@@ -241,3 +241,10 @@ Then follow [Go live with payments](https://docs.whop.com/developer/payments/go-
 > [card] [Common payment errors](https://docs.whop.com/developer/payments/common-payment-errors.md)
 >
 > Why a payment failed and what to do about it.
+
+
+## Related topics
+
+- [Sell a Product](https://docs.whop.com/developer/payments/sell-a-product.md)
+- [Sell Software with License Keys](https://docs.whop.com/developer/payments/sell-software-with-license-keys.md)
+- [Payments](https://docs.whop.com/developer/payments/overview.md)

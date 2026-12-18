@@ -303,3 +303,10 @@ Du behøver ikke at opdatere manuelt.
 > [card] [API-reference](https://docs.whop.com/da/developer/guides/ios/checkout-reference.md)
 >
 > Udforsk alle tilgængelige metoder og egenskaber
+
+
+## Related topics
+
+- [iOS Checkout SDK](https://docs.whop.com/da/developer/guides/ios/overview.md)
+- [Byg en iOS-betalingsmur](https://docs.whop.com/da/developer/guides/ios/build-a-paywall.md)
+- [Reference til iOS Checkout SDK](https://docs.whop.com/da/developer/guides/ios/checkout-reference.md)

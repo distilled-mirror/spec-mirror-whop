@@ -331,3 +331,10 @@ The bank codes, country, and last four IBAN digits of the account. Only when `ty
 	"has_payer_document": false
 }
 ```
+
+
+## Related topics
+
+- [Payment Method (Legacy API)](https://docs.whop.com/api-reference/legacy/payment-methods/payment-method.md)
+- [Payments API](https://docs.whop.com/api-reference/payments/payment.md)
+- [Delete Payment Method](https://docs.whop.com/api-reference/payment-methods/delete-payment-method.md)

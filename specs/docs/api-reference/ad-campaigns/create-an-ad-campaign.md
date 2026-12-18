@@ -34,5 +34,5 @@ agent:
 ## Related topics
 
 - [Ad Campaigns API](https://docs.whop.com/api-reference/ad-campaigns/ad-campaign.md)
+- [Launch Your First Ad Campaign](https://docs.whop.com/developer/ads/launch-your-first-campaign.md)
 - [Versioning](https://docs.whop.com/developer/api/versioning.md)
-- [Ads API Overview](https://docs.whop.com/api-reference/ads/overview.md)

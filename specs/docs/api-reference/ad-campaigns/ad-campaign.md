@@ -681,5 +681,5 @@ Whop pixel-attributed view-content events, last-click.
 ## Related topics
 
 - [Ad Campaigns](https://docs.whop.com/api-reference/legacy/ad-campaigns/ad-campaign.md)
+- [Why a Campaign Isn't Delivering](https://docs.whop.com/developer/ads/why-a-campaign-isnt-delivering.md)
 - [Delete an Ad Campaign](https://docs.whop.com/api-reference/ad-campaigns/delete-an-ad-campaign.md)
-- [Create an Ad Campaign](https://docs.whop.com/api-reference/ad-campaigns/create-an-ad-campaign.md)

@@ -129,7 +129,8 @@ In this example:
 
 * `email` is the subaccount's email address. Whop uses it to identify the subaccount and send important notifications.
 * The Account API key determines which platform account owns the subaccount.
-* `title` is the required display name for the subaccount.
+* In production, the email must be a real inbox. Whop rejects an address that can't receive mail. The sandbox skips this check.
+* `title` is the display name for the subaccount. If you leave it out, Whop uses the `external_id`, then the email.
 * `external_id` is your platform's own ID for this subaccount, for example your store ID. Each ID maps to one subaccount, and you can look the account up by it later.
 * `metadata` contains custom key-value pairs, such as `seller_tier`, a classification or tier level for the subaccount (e.g., "bronze," "silver," or "gold").
 * The response includes an `account.id` that you can use to reference this subaccount in future API calls
@@ -294,6 +295,6 @@ After creating an Account for a subaccount:
 
 ## Related topics
 
-- [Pay Out Sellers](https://docs.whop.com/developer/platforms/manual-payouts.md)
-- [Collect Payments for Sellers](https://docs.whop.com/developer/platforms/collect-payments-for-subaccounts.md)
-- [How Marketplaces Work on Whop](https://docs.whop.com/developer/marketplaces/overview.md)
+- [Run a Marketplace That Takes a Cut](https://docs.whop.com/developer/platforms/quickstart.md)
+- [Marketplace or Payouts Platform](https://docs.whop.com/developer/payouts/marketplace-or-payouts-platform.md)
+- [Pay Contractors and Prize Winners](https://docs.whop.com/developer/payouts/pay-contractors-and-prize-winners.md)

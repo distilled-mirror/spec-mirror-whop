@@ -703,3 +703,10 @@ Each override includes a `total_referral_earnings_usd` field that reflects cumul
 > [card] [Affiliates API reference](https://docs.whop.com/api-reference/legacy/affiliates/affiliate.md)
 >
 > Full resource. Endpoints, fields, and override schemas.
+
+
+## Related topics
+
+- [Grow Sales with Whop](https://docs.whop.com/developer/growth/overview.md)
+- [Marketplace or Payouts Platform](https://docs.whop.com/developer/payouts/marketplace-or-payouts-platform.md)
+- [Assign Affiliate to Membership](https://docs.whop.com/api-reference/memberships/assign-affiliate-to-membership.md)

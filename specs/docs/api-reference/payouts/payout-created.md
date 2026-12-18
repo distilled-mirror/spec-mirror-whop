@@ -33,3 +33,9 @@ Required permissions:
 ## OpenAPI
 
 <!-- OpenAPI source: `webhook payout.created`, docs.whop.com/openapi/api-v1-native.json (inlined by docs.whop.com; stripped on download; see specs/openapi.json) -->
+
+## Related topics
+
+- [Pay Contractors and Prize Winners](https://docs.whop.com/developer/payouts/pay-contractors-and-prize-winners.md)
+- [Create Payout](https://docs.whop.com/api-reference/payouts/create-payout.md)
+- [Webhooks](https://docs.whop.com/developer/guides/webhooks.md)

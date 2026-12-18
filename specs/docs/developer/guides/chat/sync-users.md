@@ -23,9 +23,9 @@ agent:
 
 # Sync Users to Embedded Chat
 
-> Enroll your platform users as subaccounts before minting chat tokens, then set an account-specific name and profile picture with Update user.
+> Give each of your users a Whop user ID.
 
-Sync users before you mint account-scoped user tokens for embedded chat. The user you pass as `user_id` must exist on Whop, and you can provide an account-specific name and profile picture that appears for that user in chat.
+Sync users before you mint account-scoped user tokens for embedded chat. The user you pass as `user_id` must be a member of your account, or own one of its subaccounts. You can provide an account-specific name and profile picture that appears for that user in chat.
 
 > [!NOTE]
 >
@@ -33,7 +33,7 @@ Sync users before you mint account-scoped user tokens for embedded chat. The use
 
 ## 1. Enroll users as subaccounts
 
-Create a subaccount for each user on your platform. This is the same flow used by the [payouts SDK](https://docs.whop.com/developer/platforms/render-payout-portal.md) — see the [Enroll subaccounts](https://docs.whop.com/developer/platforms/enroll-subaccounts.md) guide for the full walkthrough.
+Create a subaccount for each user on your platform. The [payouts SDK](https://docs.whop.com/developer/platforms/render-payout-portal.md) uses the same flow. [Enroll subaccounts](https://docs.whop.com/developer/platforms/enroll-subaccounts.md) has the full walkthrough.
 
 ```typescript theme={null}
 import { WhopClient } from "@whop/sdk";
@@ -51,7 +51,7 @@ Save the resulting user ID on your side. You'll pass it when minting account-sco
 
 ## 2. Set an account-specific name and profile picture
 
-Call the [Update user](https://docs.whop.com/api-reference/users/update-user.md) endpoint with your account ID to define overrides shown for that user in the context of your account. Without an account ID, the fields update the user's global profile instead.
+Call the [Update user](https://docs.whop.com/api-reference/users/update-user.md) endpoint with your account ID to define overrides shown for that user in the context of your account. An API key must pass the account ID.
 
 Upload avatars through the [Create file](https://docs.whop.com/api-reference/files/create-file.md) endpoint, then pass the returned file ID as the profile picture.
 
@@ -59,7 +59,7 @@ Call this whenever a user's profile changes on your platform so Whop stays in sy
 
 > [!NOTE]
 >
-> The Update user endpoint requires the `user:profile:update` permission on the API key making the request. Use an account API key with **owner-level** access, or a key that includes the `user:profile:update` scope.
+> The Update user endpoint requires the `user:profile:update` permission on the API key making the request. Add that permission to the API key.
 
 ## Next steps
 
@@ -78,3 +78,10 @@ Call this whenever a user's profile changes on your platform so Whop stays in sy
 > [card] [Enroll subaccounts](https://docs.whop.com/developer/platforms/enroll-subaccounts.md)
 >
 > Learn the full subaccount enrollment flow.
+
+
+## Related topics
+
+- [Chat Quickstart](https://docs.whop.com/developer/guides/chat/quickstart.md)
+- [Chat Authentication](https://docs.whop.com/developer/guides/chat/authentication.md)
+- [Chat OAuth](https://docs.whop.com/developer/guides/chat/oauth.md)

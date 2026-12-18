@@ -35,4 +35,4 @@ agent:
 
 - [Audiences API](https://docs.whop.com/api-reference/audiences/audience.md)
 - [Whop CLI Commands](https://docs.whop.com/cli/commands.md)
-- [People API](https://docs.whop.com/api-reference/people/person.md)
+- [Add Funds to Your Balance](https://docs.whop.com/developer/platforms/add-funds-to-your-balance.md)

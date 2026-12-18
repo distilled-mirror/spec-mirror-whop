@@ -3,7 +3,7 @@
     "https://docs.whop.com/llms.txt",
     "https://docs.whop.com/sitemap.xml"
   ],
-  "count": 1226,
+  "count": 1258,
   "pages": [
     {
       "page": "https://docs.whop.com/account-settings/account-security/delete-your-account",
@@ -4678,6 +4678,14 @@
       ]
     },
     {
+      "page": "https://docs.whop.com/api-reference/members/ban-member",
+      "markdown": "https://docs.whop.com/api-reference/members/ban-member.md",
+      "file": "api-reference/members/ban-member.md",
+      "indexes": [
+        "sitemap"
+      ]
+    },
+    {
       "page": "https://docs.whop.com/api-reference/members/create-member",
       "markdown": "https://docs.whop.com/api-reference/members/create-member.md",
       "file": "api-reference/members/create-member.md",
@@ -4753,6 +4761,14 @@
       "page": "https://docs.whop.com/api-reference/members/retrieve-member",
       "markdown": "https://docs.whop.com/api-reference/members/retrieve-member.md",
       "file": "api-reference/members/retrieve-member.md",
+      "indexes": [
+        "sitemap"
+      ]
+    },
+    {
+      "page": "https://docs.whop.com/api-reference/members/unban-member",
+      "markdown": "https://docs.whop.com/api-reference/members/unban-member.md",
+      "file": "api-reference/members/unban-member.md",
       "indexes": [
         "sitemap"
       ]
@@ -7178,6 +7194,14 @@
       ]
     },
     {
+      "page": "https://docs.whop.com/da/developer/guides/chat/playground",
+      "markdown": "https://docs.whop.com/da/developer/guides/chat/playground.md",
+      "file": "da/developer/guides/chat/playground.md",
+      "indexes": [
+        "sitemap"
+      ]
+    },
+    {
       "page": "https://docs.whop.com/da/developer/guides/ios/accept-one-time-payments",
       "markdown": "https://docs.whop.com/da/developer/guides/ios/accept-one-time-payments.md",
       "file": "da/developer/guides/ios/accept-one-time-payments.md",
@@ -7226,9 +7250,33 @@
       ]
     },
     {
+      "page": "https://docs.whop.com/da/developer/marketplaces/overview",
+      "markdown": "https://docs.whop.com/da/developer/marketplaces/overview.md",
+      "file": "da/developer/marketplaces/overview.md",
+      "indexes": [
+        "sitemap"
+      ]
+    },
+    {
+      "page": "https://docs.whop.com/da/developer/payouts/overview",
+      "markdown": "https://docs.whop.com/da/developer/payouts/overview.md",
+      "file": "da/developer/payouts/overview.md",
+      "indexes": [
+        "sitemap"
+      ]
+    },
+    {
       "page": "https://docs.whop.com/developer/ads/events-api",
       "markdown": "https://docs.whop.com/developer/ads/events-api.md",
       "file": "developer/ads/events-api.md",
+      "indexes": [
+        "sitemap"
+      ]
+    },
+    {
+      "page": "https://docs.whop.com/developer/ads/launch-your-first-campaign",
+      "markdown": "https://docs.whop.com/developer/ads/launch-your-first-campaign.md",
+      "file": "developer/ads/launch-your-first-campaign.md",
       "indexes": [
         "sitemap"
       ]
@@ -7322,6 +7370,14 @@
       ]
     },
     {
+      "page": "https://docs.whop.com/developer/ads/why-a-campaign-isnt-delivering",
+      "markdown": "https://docs.whop.com/developer/ads/why-a-campaign-isnt-delivering.md",
+      "file": "developer/ads/why-a-campaign-isnt-delivering.md",
+      "indexes": [
+        "sitemap"
+      ]
+    },
+    {
       "page": "https://docs.whop.com/developer/ai/overview",
       "markdown": "https://docs.whop.com/developer/ai/overview.md",
       "file": "developer/ai/overview.md",
@@ -7398,6 +7454,30 @@
       "page": "https://docs.whop.com/developer/concepts",
       "markdown": "https://docs.whop.com/developer/concepts.md",
       "file": "developer/concepts.md",
+      "indexes": [
+        "sitemap"
+      ]
+    },
+    {
+      "page": "https://docs.whop.com/developer/growth/overview",
+      "markdown": "https://docs.whop.com/developer/growth/overview.md",
+      "file": "developer/growth/overview.md",
+      "indexes": [
+        "sitemap"
+      ]
+    },
+    {
+      "page": "https://docs.whop.com/developer/growth/pull-revenue-numbers",
+      "markdown": "https://docs.whop.com/developer/growth/pull-revenue-numbers.md",
+      "file": "developer/growth/pull-revenue-numbers.md",
+      "indexes": [
+        "sitemap"
+      ]
+    },
+    {
+      "page": "https://docs.whop.com/developer/growth/see-what-drove-a-sale",
+      "markdown": "https://docs.whop.com/developer/growth/see-what-drove-a-sale.md",
+      "file": "developer/growth/see-what-drove-a-sale.md",
       "indexes": [
         "sitemap"
       ]
@@ -7519,14 +7599,6 @@
       "page": "https://docs.whop.com/developer/guides/chat/oauth",
       "markdown": "https://docs.whop.com/developer/guides/chat/oauth.md",
       "file": "developer/guides/chat/oauth.md",
-      "indexes": [
-        "sitemap"
-      ]
-    },
-    {
-      "page": "https://docs.whop.com/developer/guides/chat/playground",
-      "markdown": "https://docs.whop.com/developer/guides/chat/playground.md",
-      "file": "developer/guides/chat/playground.md",
       "indexes": [
         "sitemap"
       ]
@@ -7871,9 +7943,9 @@
       ]
     },
     {
-      "page": "https://docs.whop.com/developer/marketplaces/overview",
-      "markdown": "https://docs.whop.com/developer/marketplaces/overview.md",
-      "file": "developer/marketplaces/overview.md",
+      "page": "https://docs.whop.com/developer/partners/become-a-partner",
+      "markdown": "https://docs.whop.com/developer/partners/become-a-partner.md",
+      "file": "developer/partners/become-a-partner.md",
       "indexes": [
         "sitemap"
       ]
@@ -7882,6 +7954,22 @@
       "page": "https://docs.whop.com/developer/partners/overview",
       "markdown": "https://docs.whop.com/developer/partners/overview.md",
       "file": "developer/partners/overview.md",
+      "indexes": [
+        "sitemap"
+      ]
+    },
+    {
+      "page": "https://docs.whop.com/developer/partners/read-partner-earnings",
+      "markdown": "https://docs.whop.com/developer/partners/read-partner-earnings.md",
+      "file": "developer/partners/read-partner-earnings.md",
+      "indexes": [
+        "sitemap"
+      ]
+    },
+    {
+      "page": "https://docs.whop.com/developer/partners/refer-a-business",
+      "markdown": "https://docs.whop.com/developer/partners/refer-a-business.md",
+      "file": "developer/partners/refer-a-business.md",
       "indexes": [
         "sitemap"
       ]
@@ -7951,9 +8039,41 @@
       ]
     },
     {
-      "page": "https://docs.whop.com/developer/payouts/overview",
-      "markdown": "https://docs.whop.com/developer/payouts/overview.md",
-      "file": "developer/payouts/overview.md",
+      "page": "https://docs.whop.com/developer/payouts/common-payout-and-verification-errors",
+      "markdown": "https://docs.whop.com/developer/payouts/common-payout-and-verification-errors.md",
+      "file": "developer/payouts/common-payout-and-verification-errors.md",
+      "indexes": [
+        "sitemap"
+      ]
+    },
+    {
+      "page": "https://docs.whop.com/developer/payouts/go-live-with-payouts",
+      "markdown": "https://docs.whop.com/developer/payouts/go-live-with-payouts.md",
+      "file": "developer/payouts/go-live-with-payouts.md",
+      "indexes": [
+        "sitemap"
+      ]
+    },
+    {
+      "page": "https://docs.whop.com/developer/payouts/marketplace-or-payouts-platform",
+      "markdown": "https://docs.whop.com/developer/payouts/marketplace-or-payouts-platform.md",
+      "file": "developer/payouts/marketplace-or-payouts-platform.md",
+      "indexes": [
+        "sitemap"
+      ]
+    },
+    {
+      "page": "https://docs.whop.com/developer/payouts/pay-contractors-and-prize-winners",
+      "markdown": "https://docs.whop.com/developer/payouts/pay-contractors-and-prize-winners.md",
+      "file": "developer/payouts/pay-contractors-and-prize-winners.md",
+      "indexes": [
+        "sitemap"
+      ]
+    },
+    {
+      "page": "https://docs.whop.com/developer/payouts/pay-people-you-owe",
+      "markdown": "https://docs.whop.com/developer/payouts/pay-people-you-owe.md",
+      "file": "developer/payouts/pay-people-you-owe.md",
       "indexes": [
         "sitemap"
       ]
@@ -8010,6 +8130,14 @@
       "page": "https://docs.whop.com/developer/platforms/manual-payouts",
       "markdown": "https://docs.whop.com/developer/platforms/manual-payouts.md",
       "file": "developer/platforms/manual-payouts.md",
+      "indexes": [
+        "sitemap"
+      ]
+    },
+    {
+      "page": "https://docs.whop.com/developer/platforms/payout-portal-quickstart",
+      "markdown": "https://docs.whop.com/developer/platforms/payout-portal-quickstart.md",
+      "file": "developer/platforms/payout-portal-quickstart.md",
       "indexes": [
         "sitemap"
       ]
@@ -8115,6 +8243,14 @@
       "page": "https://docs.whop.com/developer/verification/overview",
       "markdown": "https://docs.whop.com/developer/verification/overview.md",
       "file": "developer/verification/overview.md",
+      "indexes": [
+        "sitemap"
+      ]
+    },
+    {
+      "page": "https://docs.whop.com/developer/verification/request-reference",
+      "markdown": "https://docs.whop.com/developer/verification/request-reference.md",
+      "file": "developer/verification/request-reference.md",
       "indexes": [
         "sitemap"
       ]
@@ -8681,6 +8817,14 @@
       ]
     },
     {
+      "page": "https://docs.whop.com/es/developer/guides/chat/playground",
+      "markdown": "https://docs.whop.com/es/developer/guides/chat/playground.md",
+      "file": "es/developer/guides/chat/playground.md",
+      "indexes": [
+        "sitemap"
+      ]
+    },
+    {
       "page": "https://docs.whop.com/es/developer/guides/ios/accept-one-time-payments",
       "markdown": "https://docs.whop.com/es/developer/guides/ios/accept-one-time-payments.md",
       "file": "es/developer/guides/ios/accept-one-time-payments.md",
@@ -8729,9 +8873,33 @@
       ]
     },
     {
+      "page": "https://docs.whop.com/es/developer/marketplaces/overview",
+      "markdown": "https://docs.whop.com/es/developer/marketplaces/overview.md",
+      "file": "es/developer/marketplaces/overview.md",
+      "indexes": [
+        "sitemap"
+      ]
+    },
+    {
+      "page": "https://docs.whop.com/es/developer/payouts/overview",
+      "markdown": "https://docs.whop.com/es/developer/payouts/overview.md",
+      "file": "es/developer/payouts/overview.md",
+      "indexes": [
+        "sitemap"
+      ]
+    },
+    {
       "page": "https://docs.whop.com/fees",
       "markdown": "https://docs.whop.com/fees.md",
       "file": "fees.md",
+      "indexes": [
+        "sitemap"
+      ]
+    },
+    {
+      "page": "https://docs.whop.com/fr/developer/guides/chat/playground",
+      "markdown": "https://docs.whop.com/fr/developer/guides/chat/playground.md",
+      "file": "fr/developer/guides/chat/playground.md",
       "indexes": [
         "sitemap"
       ]
@@ -8785,6 +8953,22 @@
       ]
     },
     {
+      "page": "https://docs.whop.com/fr/developer/marketplaces/overview",
+      "markdown": "https://docs.whop.com/fr/developer/marketplaces/overview.md",
+      "file": "fr/developer/marketplaces/overview.md",
+      "indexes": [
+        "sitemap"
+      ]
+    },
+    {
+      "page": "https://docs.whop.com/fr/developer/payouts/overview",
+      "markdown": "https://docs.whop.com/fr/developer/payouts/overview.md",
+      "file": "fr/developer/payouts/overview.md",
+      "indexes": [
+        "sitemap"
+      ]
+    },
+    {
       "page": "https://docs.whop.com/get-help/whop-support",
       "markdown": "https://docs.whop.com/get-help/whop-support.md",
       "file": "get-help/whop-support.md",
@@ -8796,6 +8980,14 @@
       "page": "https://docs.whop.com/get-started",
       "markdown": "https://docs.whop.com/get-started.md",
       "file": "get-started.md",
+      "indexes": [
+        "sitemap"
+      ]
+    },
+    {
+      "page": "https://docs.whop.com/ko/developer/guides/chat/playground",
+      "markdown": "https://docs.whop.com/ko/developer/guides/chat/playground.md",
+      "file": "ko/developer/guides/chat/playground.md",
       "indexes": [
         "sitemap"
       ]
@@ -8844,6 +9036,22 @@
       "page": "https://docs.whop.com/ko/developer/guides/ios/overview",
       "markdown": "https://docs.whop.com/ko/developer/guides/ios/overview.md",
       "file": "ko/developer/guides/ios/overview.md",
+      "indexes": [
+        "sitemap"
+      ]
+    },
+    {
+      "page": "https://docs.whop.com/ko/developer/marketplaces/overview",
+      "markdown": "https://docs.whop.com/ko/developer/marketplaces/overview.md",
+      "file": "ko/developer/marketplaces/overview.md",
+      "indexes": [
+        "sitemap"
+      ]
+    },
+    {
+      "page": "https://docs.whop.com/ko/developer/payouts/overview",
+      "markdown": "https://docs.whop.com/ko/developer/payouts/overview.md",
+      "file": "ko/developer/payouts/overview.md",
       "indexes": [
         "sitemap"
       ]
@@ -9169,6 +9377,14 @@
       ]
     },
     {
+      "page": "https://docs.whop.com/nl/developer/guides/chat/playground",
+      "markdown": "https://docs.whop.com/nl/developer/guides/chat/playground.md",
+      "file": "nl/developer/guides/chat/playground.md",
+      "indexes": [
+        "sitemap"
+      ]
+    },
+    {
       "page": "https://docs.whop.com/nl/developer/guides/ios/accept-one-time-payments",
       "markdown": "https://docs.whop.com/nl/developer/guides/ios/accept-one-time-payments.md",
       "file": "nl/developer/guides/ios/accept-one-time-payments.md",
@@ -9212,6 +9428,22 @@
       "page": "https://docs.whop.com/nl/developer/guides/ios/overview",
       "markdown": "https://docs.whop.com/nl/developer/guides/ios/overview.md",
       "file": "nl/developer/guides/ios/overview.md",
+      "indexes": [
+        "sitemap"
+      ]
+    },
+    {
+      "page": "https://docs.whop.com/nl/developer/marketplaces/overview",
+      "markdown": "https://docs.whop.com/nl/developer/marketplaces/overview.md",
+      "file": "nl/developer/marketplaces/overview.md",
+      "indexes": [
+        "sitemap"
+      ]
+    },
+    {
+      "page": "https://docs.whop.com/nl/developer/payouts/overview",
+      "markdown": "https://docs.whop.com/nl/developer/payouts/overview.md",
+      "file": "nl/developer/payouts/overview.md",
       "indexes": [
         "sitemap"
       ]
@@ -9641,6 +9873,14 @@
       ]
     },
     {
+      "page": "https://docs.whop.com/tr/developer/guides/chat/playground",
+      "markdown": "https://docs.whop.com/tr/developer/guides/chat/playground.md",
+      "file": "tr/developer/guides/chat/playground.md",
+      "indexes": [
+        "sitemap"
+      ]
+    },
+    {
       "page": "https://docs.whop.com/tr/developer/guides/ios/accept-one-time-payments",
       "markdown": "https://docs.whop.com/tr/developer/guides/ios/accept-one-time-payments.md",
       "file": "tr/developer/guides/ios/accept-one-time-payments.md",
@@ -9684,6 +9924,22 @@
       "page": "https://docs.whop.com/tr/developer/guides/ios/overview",
       "markdown": "https://docs.whop.com/tr/developer/guides/ios/overview.md",
       "file": "tr/developer/guides/ios/overview.md",
+      "indexes": [
+        "sitemap"
+      ]
+    },
+    {
+      "page": "https://docs.whop.com/tr/developer/marketplaces/overview",
+      "markdown": "https://docs.whop.com/tr/developer/marketplaces/overview.md",
+      "file": "tr/developer/marketplaces/overview.md",
+      "indexes": [
+        "sitemap"
+      ]
+    },
+    {
+      "page": "https://docs.whop.com/tr/developer/payouts/overview",
+      "markdown": "https://docs.whop.com/tr/developer/payouts/overview.md",
+      "file": "tr/developer/payouts/overview.md",
       "indexes": [
         "sitemap"
       ]

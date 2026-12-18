@@ -21,7 +21,14 @@ agent:
 > API: send `Authorization: Bearer <API_KEY>` from your server only, and pin a dated version with the `Api-Version-Date` header. OpenAPI spec: https://api.whop.com/api/v1/openapi.json
 > Which API: build on the Current API, whose pages live under https://docs.whop.com/api-reference/ (start at https://docs.whop.com/api-reference/overview.md). Pages under /api-reference/legacy/ are the Legacy API. Use one only when https://docs.whop.com/api-reference/stability.md lists the resource as Legacy-only.
 
-# Embedded Chat Playground
+# Bac à sable du chat intégré
 
-> Try Whop's embedded chat in a live demo on the page before you add it to your app.
+> Essayez le chat intégré de Whop dans une démo en direct sur cette page avant de l'ajouter à votre application.
 
+
+
+## Related topics
+
+- [Canaux du chat intégré](https://docs.whop.com/fr/developer/guides/chat/channels.md)
+- [Messages privés du chat intégré](https://docs.whop.com/fr/developer/guides/chat/direct-messages.md)
+- [Thème et style du chat intégré](https://docs.whop.com/fr/developer/guides/chat/theming-and-styles.md)

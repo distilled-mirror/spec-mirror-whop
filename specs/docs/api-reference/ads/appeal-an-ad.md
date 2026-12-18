@@ -34,5 +34,5 @@ agent:
 ## Related topics
 
 - [Ads API](https://docs.whop.com/api-reference/ads/ad.md)
+- [Why a Campaign Isn't Delivering](https://docs.whop.com/developer/ads/why-a-campaign-isnt-delivering.md)
 - [Ad updated](https://docs.whop.com/api-reference/ads/ad-updated.md)
-- [Pause an Ad](https://docs.whop.com/api-reference/ads/pause-an-ad.md)

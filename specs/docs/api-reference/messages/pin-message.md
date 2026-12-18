@@ -30,3 +30,9 @@ agent:
 ## OpenAPI
 
 <!-- OpenAPI source: `post /messages/{id}/pin`, docs.whop.com/openapi/api-v1-native.json (inlined by docs.whop.com; stripped on download; see specs/openapi.json) -->
+
+## Related topics
+
+- [Messages API](https://docs.whop.com/api-reference/messages/message.md)
+- [Update Message](https://docs.whop.com/api-reference/messages/update-message.md)
+- [Pin Channel](https://docs.whop.com/api-reference/channels/pin-channel.md)

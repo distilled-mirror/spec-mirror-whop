@@ -30,3 +30,9 @@ agent:
 ## OpenAPI
 
 <!-- OpenAPI source: `patch /messages/{id}`, docs.whop.com/openapi/api-v1-native.json (inlined by docs.whop.com; stripped on download; see specs/openapi.json) -->
+
+## Related topics
+
+- [Update Message (Legacy API)](https://docs.whop.com/api-reference/legacy/messages/update-message.md)
+- [Messages API](https://docs.whop.com/api-reference/messages/message.md)
+- [Update Member](https://docs.whop.com/api-reference/members/update-member.md)

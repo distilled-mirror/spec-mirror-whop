@@ -30,3 +30,9 @@ agent:
 ## OpenAPI
 
 <!-- OpenAPI source: `post /partner_referral_requests/{id}/accept`, docs.whop.com/openapi/api-v1-native.json (inlined by docs.whop.com; stripped on download; see specs/openapi.json) -->
+
+## Related topics
+
+- [Partner Referral Requests API](https://docs.whop.com/api-reference/partner-referral-requests/partner-referral-request.md)
+- [Refer a Business to Whop](https://docs.whop.com/developer/partners/refer-a-business.md)
+- [Check Permissions](https://docs.whop.com/api-reference/permissions/check-permissions.md)

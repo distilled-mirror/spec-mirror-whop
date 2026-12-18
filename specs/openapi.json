@@ -4873,7 +4873,8 @@
               "enable_two_factor_authentication",
               "respond_to_abuse_report",
               "update_external_account",
-              "negative_balance_repayment"
+              "negative_balance_repayment",
+              "review_sales_tax_thresholds"
             ],
             "example": "verify_identity",
             "type": "string"
@@ -8207,7 +8208,7 @@
           },
           "message": {
             "description": "What the account running the campaign reads for the issue.",
-            "example": "Your ad was rejected in ad review for misleading claims. Edit the ad's text or creative to follow advertising policies, then resubmit.",
+            "example": "Some claims in this ad may be misleading.",
             "type": "string"
           },
           "policy": {
@@ -8405,7 +8406,7 @@
           },
           "title": {
             "description": "A short, creator-facing title for the issue: the rule a content-review rejection names, or a generic label.",
-            "example": "Ad issue",
+            "example": "Content review",
             "type": "string"
           }
         },
@@ -27842,6 +27843,10 @@
             "example": false,
             "type": "boolean"
           },
+          "discount_amount": {
+            "$ref": "#/components/schemas/Money",
+            "description": "The invoice's own discount, as written with `discount_amount`, before it is shared across the line items. Each line item's `item_discount_amount` is taken off on top of it. On a renewal invoice, what the subscription's promo code takes off. `0` when there is none."
+          },
           "due_at": {
             "example": null,
             "type": [
@@ -28123,6 +28128,7 @@
           "totals_status",
           "buyer_fee_percentage",
           "subtotal",
+          "discount_amount",
           "buyer_fee_amount",
           "tax_amount",
           "total",
@@ -28606,7 +28612,7 @@
             ]
           },
           "discount_amount": {
-            "description": "The promo discount applied to this item, in the payment's `currency`. Null when no discount was recorded.",
+            "description": "Everything taken off this item, in the payment's `currency`: its `item_discount_amount` plus its share of the invoice's own discount. Null when no discount was recorded.",
             "oneOf": [
               {
                 "$ref": "#/components/schemas/Money"
@@ -28634,6 +28640,10 @@
                 "type": "null"
               }
             ]
+          },
+          "item_discount_amount": {
+            "$ref": "#/components/schemas/Money",
+            "description": "The amount taken off this item by itself, set with the item's `discount_amount` when the invoice was written, in the payment's `currency`. `0` when the item has none."
           },
           "label": {
             "description": "The item's name as shown at checkout (the product title, else the variant title).",
@@ -28717,6 +28727,7 @@
           "initial_price",
           "subtotal",
           "discount_amount",
+          "item_discount_amount",
           "tax_amount",
           "trial_period_days"
         ],
@@ -32548,6 +32559,38 @@
             "example": "biz_xxxxxxxxxxxxxx",
             "type": "string"
           },
+          "ban_reason": {
+            "description": "Why the account banned this member. `null` when `banned_at` is `null`.",
+            "enum": [
+              "spamming",
+              "harassment",
+              "botting_content_rewards",
+              "botting_negative_reviews",
+              "other",
+              "control_center_blocked_country",
+              null
+            ],
+            "example": "spamming",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "banned_at": {
+            "description": "When the account banned this member, as an ISO 8601 timestamp. `null` when the member is not banned from the whole account. A ban from one product does not set it.",
+            "example": "2026-01-01T12:00:00.000Z",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "banned_product_ids": {
+            "items": {
+              "description": "The products this member is banned from, prefixed `prod_`. Empty when the member has no product bans. A ban from the whole account is shown by `banned_at`, not here.",
+              "type": "string"
+            },
+            "type": "array"
+          },
           "buyer_account_id": {
             "description": "The business that bought, prefixed `biz_`. `null` when the buyer is a person.",
             "example": "biz_xxxxxxxxxxxxxx",
@@ -32750,6 +32793,9 @@
           "last_activity_at",
           "last_activity",
           "unsubscribe_status",
+          "banned_at",
+          "ban_reason",
+          "banned_product_ids",
           "metadata",
           "created_at",
           "external_resources",
@@ -36526,6 +36572,14 @@
               "null"
             ]
           },
+          "message": {
+            "description": "Message from the partner to the business owner, sent with an attribution request. `null` when the partner sent no message.",
+            "example": null,
+            "type": [
+              "string",
+              "null"
+            ]
+          },
           "name": {
             "description": "Name of the referral link, up to 255 characters. `null` when the link has no name or the request is not a link.",
             "example": "Prerit's Link 1",
@@ -36621,6 +36675,7 @@
           "code",
           "name",
           "max_redemptions",
+          "message",
           "authorized_user_id",
           "member_id",
           "expires_at",
@@ -37425,6 +37480,10 @@
               }
             ]
           },
+          "payment_method_details": {
+            "$ref": "#/components/schemas/PaymentPaymentMethodDetails",
+            "description": "Card facts for the payment method and the charge's 3D Secure result. Included when you retrieve the payment. Omitted when you read the payment as its buyer. Omitted from list responses."
+          },
           "payment_method_id": {
             "description": "The stored payment method that was charged, prefixed `payt_`. Null when the method was not saved.",
             "example": "payt_xxxxxxxxxxxxxx",
@@ -37563,6 +37622,10 @@
             "description": "True when the payment can be retried by hand with `POST /payments/{id}/retry`. The payment must be `open` and not paid through an invoice payment link. Its membership must be `active`, `trialing`, or `past_due`, or the payment must be a failed first payment on a `drafted` membership. Its one manual retry must not be used up. A retry can still be refused when the account cannot currently accept payments.",
             "example": true,
             "type": "boolean"
+          },
+          "risk_analysis": {
+            "$ref": "#/components/schemas/PaymentRiskAnalysis",
+            "description": "This payment's customer and location risk facts for the account. Included when you retrieve the payment. Omitted when you read the payment as its buyer. Omitted from list responses."
           },
           "risk_score": {
             "description": "Whop's published risk index from 0 (lowest) to 100 (highest), including enforced decision floors. This is not a fraud probability. Null when no score is available or you read the payment as its buyer.",
@@ -42648,6 +42711,94 @@
         ],
         "type": "object"
       },
+      "PaymentPaymentMethodDetails": {
+        "properties": {
+          "card_issuer_currency": {
+            "description": "The issuing bank's currency, as an ISO 4217 code. Null when it is not known.",
+            "example": null,
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "card_prepaid": {
+            "description": "Whether the card is prepaid. Null when it is not known.",
+            "example": null,
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "card_regulated": {
+            "description": "Whether the card's interchange fees are regulated. Null when it is not known.",
+            "example": null,
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "card_sca_required": {
+            "description": "Whether the issuer requires Strong Customer Authentication. Null when it is not known.",
+            "example": null,
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "card_segment": {
+            "description": "The card product segment, such as consumer or commercial. Null when it is not known.",
+            "example": null,
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "liability_shifted": {
+            "description": "Whether 3D Secure shifted fraud liability to the issuer, based on the PARes status and then the electronic commerce indicator for the card network. Null when the result is unknown, such as an unfinished challenge (PARes `C`).",
+            "example": null,
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "three_ds_electronic_commerce_indicator": {
+            "description": "The 3D Secure electronic commerce indicator, such as `05` or `06`. Null when the processor did not return one.",
+            "example": null,
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "three_ds_pares_status": {
+            "description": "The 3D Secure PARes status of the charge, such as `Y` or `N`. Null when the processor did not return one.",
+            "example": null,
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "three_ds_version": {
+            "description": "The 3D Secure version of the charge. Null when the processor did not return one.",
+            "example": null,
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "card_segment",
+          "card_prepaid",
+          "card_issuer_currency",
+          "card_regulated",
+          "card_sca_required",
+          "three_ds_version",
+          "three_ds_pares_status",
+          "three_ds_electronic_commerce_indicator",
+          "liability_shifted"
+        ],
+        "type": "object"
+      },
       "PaymentPdf": {
         "properties": {
           "expires_at": {
@@ -43083,6 +43234,121 @@
           "percentage"
         ],
         "title": "PaymentRegisterDiscountPercentage",
+        "type": "object"
+      },
+      "PaymentRiskAnalysis": {
+        "properties": {
+          "authorization_rate": {
+            "description": "Share of this buyer's charge attempts at this account that succeeded, from 0 to 100. An attempt is a payment at this account whose status is succeeded or failed. Null when this buyer has no such attempt here. Payments at other accounts are not included.",
+            "example": null,
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "billing_country_matches_ip": {
+            "description": "True when the billing address country and the checkout IP country are the same. Null when either country is unknown.",
+            "example": null,
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "ip_address": {
+            "description": "IP address Whop captured from the buyer's browser at checkout. Null when the buyer was not present, or when the merchant's server supplied the address.",
+            "example": null,
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "ip_city": {
+            "description": "City derived from the checkout IP. Null when it was not resolved.",
+            "example": null,
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "ip_country": {
+            "description": "Country derived from the checkout IP, as an ISO 3166-1 alpha-2 code. Null when it was not resolved.",
+            "example": null,
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "ip_latitude": {
+            "description": "Latitude of the checkout IP. Taken from the edge capture when it has one, otherwise from the local IP geolocation file for this browser IP. Null when neither has coordinates.",
+            "example": null,
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "ip_longitude": {
+            "description": "Longitude of the checkout IP. Taken from the edge capture when it has one, otherwise from the local IP geolocation file for this browser IP. Null when neither has coordinates.",
+            "example": null,
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "ip_region": {
+            "description": "Region or state derived from the checkout IP. Null when it was not resolved.",
+            "example": null,
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "name_email_similarity": {
+            "description": "How closely this buyer's name matches the local part of their email, from 0 to 1. 1 means the letters and digits are the same string, using edit distance. Computed only from this payment. Null when the payment has no name or no email.",
+            "example": 1,
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "related_customers_count": {
+            "description": "How many other buyers at this account paid with the same card as this payment. Capped at 100, which means 100 or more. Buyers at other accounts are not included.",
+            "example": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "related_payments_count": {
+            "description": "How many other payments at this account share this customer account or card. Capped at 100, which means 100 or more. Payments at other accounts are not included.",
+            "example": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "shipping_country_matches_ip": {
+            "description": "True when the shipping address country and the checkout IP country are the same. Null when the payment has no shipping address, or when either country is unknown.",
+            "example": null,
+            "type": [
+              "boolean",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "ip_address",
+          "ip_city",
+          "ip_region",
+          "ip_country",
+          "ip_latitude",
+          "ip_longitude",
+          "billing_country_matches_ip",
+          "shipping_country_matches_ip",
+          "name_email_similarity",
+          "authorization_rate",
+          "related_payments_count",
+          "related_customers_count"
+        ],
         "type": "object"
       },
       "PaymentRule": {
@@ -91499,6 +91765,11 @@
                     "example": "1234",
                     "type": "string"
                   },
+                  "pin_token": {
+                    "description": "The ID of a Basis Theory token that holds the new 4-digit PIN. The PIN goes from Basis Theory to the card issuer, so it never passes through your servers. The token's data holds the PIN as `pin` and the second entry of the PIN as `confirmation`. Create the token in a container under `/card-pin/`, with an expiry of 10 minutes or less. Whop deletes the token after it reads it. The same cardholder rule as `pin` applies. Cannot be combined with `pin`.",
+                    "example": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+                    "type": "string"
+                  },
                   "remove_limit": {
                     "description": "Pass `true` to remove the spending limit (make the card unlimited).",
                     "example": true,
@@ -129365,6 +129636,15 @@
                       "null"
                     ]
                   },
+                  "discount_amount": {
+                    "description": "An amount taken off the invoice's items, in their currency. The items share it by what each has left after its own `discount_amount`, and the buyer fee is charged on what is left. It can't be more than the items come to after their own discounts. What is left must be 0, or at least $1.00 in the invoice's currency. It applies to this invoice only, never to renewals. `null` or `0` removes it. Can be updated on drafts. Above 0, requires plan:create. So does keeping it while items are added, removed or come to less, or while the first charge moves, unless the request removes it.",
+                    "example": 25,
+                    "minimum": 0,
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  },
                   "due_at": {
                     "description": "When payment is due, as an ISO 8601 timestamp.",
                     "format": "date-time",
@@ -129410,6 +129690,15 @@
                           "maxLength": 1000,
                           "type": [
                             "string",
+                            "null"
+                          ]
+                        },
+                        "discount_amount": {
+                          "description": "An amount taken off this item, in its currency. It can't be more than the item comes to. The invoice's own `discount_amount` is then shared over what the items have left. It applies to this invoice only, never to renewals. Omitted, `null` or `0` means none. Sending `items` again replaces every item's discount. Setting or raising one requires plan:create. So does keeping one while items are added or removed, on an item that now comes to less, or while the first charge moves.",
+                          "example": 10,
+                          "minimum": 0,
+                          "type": [
+                            "number",
                             "null"
                           ]
                         },
@@ -130168,6 +130457,15 @@
                     "example": true,
                     "type": "boolean"
                   },
+                  "discount_amount": {
+                    "description": "An amount taken off the invoice's items, in their currency. The items share it by what each has left after its own `discount_amount`, and the buyer fee is charged on what is left. It can't be more than the items come to after their own discounts. What is left must be 0, or at least $1.00 in the invoice's currency. It applies to this invoice only, never to renewals. `null` or `0` removes it. Can be updated on drafts. Above 0, requires plan:create. So does keeping it while items are added, removed or come to less, or while the first charge moves, unless the request removes it.",
+                    "example": 25,
+                    "minimum": 0,
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  },
                   "due_at": {
                     "description": "When payment is due, as an ISO 8601 timestamp.",
                     "format": "date-time",
@@ -130205,6 +130503,15 @@
                           "maxLength": 1000,
                           "type": [
                             "string",
+                            "null"
+                          ]
+                        },
+                        "discount_amount": {
+                          "description": "An amount taken off this item, in its currency. It can't be more than the item comes to. The invoice's own `discount_amount` is then shared over what the items have left. It applies to this invoice only, never to renewals. Omitted, `null` or `0` means none. Sending `items` again replaces every item's discount. Setting or raising one requires plan:create. So does keeping one while items are added or removed, on an item that now comes to less, or while the first charge moves.",
+                          "example": 10,
+                          "minimum": 0,
+                          "type": [
+                            "number",
                             "null"
                           ]
                         },
@@ -132948,6 +133255,15 @@
             }
           },
           {
+            "description": "`true` returns only members banned from the whole account. `false` returns only members without such a ban. A ban from one product does not count.",
+            "in": "query",
+            "name": "banned",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
             "description": "Search members by name or username. An exact email address also matches when the credential holds the member:email:read scope.",
             "in": "query",
             "name": "query",
@@ -133423,6 +133739,133 @@
       },
       "x-whop-surface": "native"
     },
+    "/members/{id}/ban": {
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/ApiVersionDate"
+        },
+        {
+          "description": "Member ID, prefixed `mber_`.",
+          "in": "path",
+          "name": "id",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "post": {
+        "description": "Bans a member from the account or from one product. A ban from the account stops the member from buying again and ends their memberships. Their memberships end in the background, so the response can still show `status: joined`. Retrieve the member to see `status` change to `left` once every membership has ended. A ban from one product stops them from buying that product. Team members cannot be banned. Banning a member who is already banned from the account, or from the product named, changes nothing.",
+        "operationId": "banMember",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "examples": {
+                "ban": {
+                  "summary": "Ban a member from the account",
+                  "value": {
+                    "custom_reason": "Posted the same link in every channel.",
+                    "reason": "spamming"
+                  }
+                },
+                "ban_from_product": {
+                  "summary": "Ban a member from one product",
+                  "value": {
+                    "product_id": "prod_xxxxxxxxxxxxx"
+                  }
+                }
+              },
+              "schema": {
+                "additionalProperties": false,
+                "properties": {
+                  "custom_reason": {
+                    "description": "A note about the ban, in your own words.",
+                    "example": "Posted the same link in every channel.",
+                    "maxLength": 1000,
+                    "type": "string"
+                  },
+                  "delete_posts": {
+                    "default": false,
+                    "description": "Whether to delete the member's posts on the account.",
+                    "example": true,
+                    "type": "boolean"
+                  },
+                  "product_id": {
+                    "description": "Ban the member from this product only, prefixed `prod_`. The member keeps their other memberships. Leave it out to ban the member from the whole account.",
+                    "example": "prod_xxxxxxxxxxxxxx",
+                    "pattern": "\\S",
+                    "type": "string"
+                  },
+                  "reason": {
+                    "default": "other",
+                    "description": "Why the member is banned.",
+                    "enum": [
+                      "spamming",
+                      "harassment",
+                      "botting_content_rewards",
+                      "botting_negative_reviews",
+                      "other"
+                    ],
+                    "example": "spamming",
+                    "type": "string"
+                  }
+                },
+                "required": [],
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Member"
+                }
+              }
+            },
+            "description": "member banned"
+          },
+          "400": {
+            "$ref": "#/components/responses/InvalidParameters",
+            "description": "invalid reason"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized",
+            "description": "unauthenticated"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden",
+            "description": "credential lacks member:moderate on the member's account"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound",
+            "description": "unknown member"
+          },
+          "409": {
+            "$ref": "#/components/responses/Conflict"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": [
+              "member:moderate"
+            ]
+          }
+        ],
+        "summary": "Ban Member",
+        "tags": [
+          "Members"
+        ]
+      },
+      "x-whop-surface": "native"
+    },
     "/members/{id}/logs": {
       "get": {
         "description": "Lists activity for a member and all of their memberships that are not `drafted`, most recent first.",
@@ -133607,6 +134050,93 @@
           }
         }
       ],
+      "x-whop-surface": "native"
+    },
+    "/members/{id}/unban": {
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/ApiVersionDate"
+        },
+        {
+          "description": "Member ID, prefixed `mber_`.",
+          "in": "path",
+          "name": "id",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "post": {
+        "description": "Removes a member's bans on the account. The member can buy again. Memberships that the ban ended stay ended.",
+        "operationId": "unbanMember",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "additionalProperties": false,
+                "properties": {
+                  "product_id": {
+                    "description": "Remove only the ban from this product, prefixed `prod_`. Leave it out to remove every ban the member has on the account.",
+                    "example": "prod_xxxxxxxxxxxxxx",
+                    "pattern": "\\S",
+                    "type": "string"
+                  }
+                },
+                "required": [],
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Member"
+                }
+              }
+            },
+            "description": "member unbanned"
+          },
+          "400": {
+            "$ref": "#/components/responses/InvalidParameters",
+            "description": "member bought by a business"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized",
+            "description": "unauthenticated"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden",
+            "description": "credential lacks member:moderate on the member's account"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound",
+            "description": "unknown member"
+          },
+          "409": {
+            "$ref": "#/components/responses/Conflict"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": [
+              "member:moderate"
+            ]
+          }
+        ],
+        "summary": "Unban Member",
+        "tags": [
+          "Members"
+        ]
+      },
       "x-whop-surface": "native"
     },
     "/members/{id}/unsubscribe": {
@@ -135177,7 +135707,7 @@
         }
       ],
       "post": {
-        "description": "Immediately switches an active or trialing membership to another recurring variant on the same account. The new variant must use the same currency and billing period. It must have no initial price and must have unlimited stock. The membership keeps its renewal date and affiliate. A request with charge_now requires payment:charge and a saved card that can be charged without an authentication challenge. Clear any scheduled variant change before using charge_now. A 202 response means a prorated payment was created. Poll the membership to track the outcome in `latest_variant_change`. A higher renewal price without a proration charge requires advance notice. An immediate change with none clears any scheduled change. To switch at renewal, update scheduled_variant_id on the membership.",
+        "description": "Immediately switches an active or trialing membership to another recurring variant on the same account. The new variant must use the same currency and billing period. It must have no initial price and must have unlimited stock. The membership keeps its renewal date and affiliate. A request with charge_now requires payment:charge and a saved card that can be charged without an authentication challenge. Clear any scheduled variant change before using charge_now. For charge_now, an active discount must be a permanent percentage discount that applies to both variants. Whop prorates the difference between discounted prices and keeps the discount at renewal. A 202 response means a prorated payment was created. Poll the membership to track the outcome in `latest_variant_change`. A higher renewal price without a proration charge requires advance notice. An immediate change with none clears any scheduled change. To switch at renewal, update scheduled_variant_id on the membership.",
         "operationId": "changeVariantMembership",
         "parameters": [
           {
@@ -138458,6 +138988,12 @@
                       "member_id": {
                         "description": "Your member record on the business this referral is made for, prefixed `mber_`, when your role there is held on your member record. Send this or `authorized_user_id`, not both.",
                         "type": "string"
+                      },
+                      "message": {
+                        "description": "Message to the business owner, up to 500 characters. The API removes surrounding spaces and saves a blank message as `null`.",
+                        "example": "I set up your checkout and ran your launch.",
+                        "maxLength": 500,
+                        "type": "string"
                       }
                     },
                     "required": [
@@ -138478,6 +139014,12 @@
                       },
                       "member_id": {
                         "description": "Your member record on the business this referral is made for, prefixed `mber_`, when your role there is held on your member record. Send this or `authorized_user_id`, not both.",
+                        "type": "string"
+                      },
+                      "message": {
+                        "description": "Message to the business owner, up to 500 characters. The API removes surrounding spaces and saves a blank message as `null`.",
+                        "example": "I set up your checkout and ran your launch.",
+                        "maxLength": 500,
                         "type": "string"
                       }
                     },
@@ -148625,7 +149167,7 @@
         }
       ],
       "patch": {
-        "description": "Updates a payment's `shipping_address`, `return_url`, `line_items` or `metadata`. On a paid payment with a shipping address, a line can move to another variant of the same product at the same price. The charge doesn't change. The shipping address and lines can change only in the 30 minutes after the membership's first paid payment.",
+        "description": "Updates a payment's `shipping_address`, `return_url`, `line_items` or `metadata`. On a paid payment with a shipping address, a line can move to another variant of the same product at the same price. The charge doesn't change. The shipping address and lines can change only in the 30 minutes after the membership's first paid payment. An in-person payment that the reader has not collected adds new text `metadata` keys, such as the file of the buyer's signature, with only `payment:charge`.",
         "operationId": "updatePayment",
         "parameters": [],
         "requestBody": {
@@ -170927,6 +171469,9 @@
                                   "money",
                                   "count",
                                   "rate",
+                                  "seconds",
+                                  "days",
+                                  "weeks",
                                   "months",
                                   "years"
                                 ],
@@ -171638,6 +172183,9 @@
                                           "money",
                                           "count",
                                           "rate",
+                                          "seconds",
+                                          "days",
+                                          "weeks",
                                           "months",
                                           "years"
                                         ],
@@ -190743,7 +191291,7 @@
       "x-whop-summary": "A person on Whop: profile and connected identities."
     },
     {
-      "description": "A Member is one buyer's relationship with an account: one record per customer, however many memberships they hold. It tracks whether they have joined or left, their access level, and when they last opened the account's content.\n\nUse the Members API to list and search an account's members, retrieve a single member, and read a member's activity log. Member rows are created and maintained by the membership lifecycle; to grant or revoke access, work with memberships instead.\n",
+      "description": "A Member is one buyer's relationship with an account: one record per customer, however many memberships they hold. It tracks whether they have joined or left, their access level, and when they last opened the account's content.\n\nUse the Members API to list, search and retrieve an account's members, read a member's activity log, and ban or unban a member. The membership lifecycle creates and maintains member rows. To grant or revoke access, work with memberships instead.\n",
       "name": "Members",
       "x-whop-summary": "One buyer's relationship with an account, across all their purchases."
     },
@@ -202074,6 +202622,9 @@
                 "data": {
                   "access_level": "customer",
                   "account_id": "biz_xxxxxxxxxxxxxx",
+                  "ban_reason": null,
+                  "banned_at": null,
+                  "banned_product_ids": [],
                   "buyer_account_id": null,
                   "created_at": "2026-01-01T12:00:00.000Z",
                   "display_name": "Marcus Webb",
@@ -202241,6 +202792,9 @@
                 "data": {
                   "access_level": "customer",
                   "account_id": "biz_xxxxxxxxxxxxxx",
+                  "ban_reason": null,
+                  "banned_at": null,
+                  "banned_product_ids": [],
                   "buyer_account_id": null,
                   "created_at": "2026-01-01T12:00:00.000Z",
                   "display_name": "Marcus Webb",

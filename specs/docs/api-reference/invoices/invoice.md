@@ -172,6 +172,30 @@ True when `DELETE /invoices/\{id}` can delete this invoice. A draft qualifies
 unless it is scheduled or bills a subscription. A void invoice qualifies
 unless it collected money or still awaits a bank wire.
 
+**discount\_amount** `object` *required*
+
+The invoice's own discount, as written with `discount_amount`, before it is shared across the line items. Each line item's `item_discount_amount` is taken off on top of it. On a renewal invoice, what the subscription's promo code takes off. `0` when there is none.
+
+> [accordion] Properties
+>
+> **amount** `string` *required*
+>
+> The amount in major units, as an exact decimal string. For example, `"10.00"`
+> is ten dollars. It is a string so that no float rounds it in transit.
+>
+> **currency** `string` *required*
+>
+> Three-letter ISO 4217 currency code, lowercase.
+>
+> **decimals** `integer` *required*
+>
+> How many decimal places the amount carries. This is the precision the charge
+> itself runs at.
+>
+> **display\_decimals** `integer` *required*
+>
+> How many decimal places to SHOW. Usually equal to `decimals`, and deliberately not always: COP is charged in centavos but written in whole pesos, so it is `2` and `0`. Format the number in your own locale using this.
+
 **due\_at** `string | null` *required*
 
 **email\_address** `string | null` *required*
@@ -203,7 +227,7 @@ this field was introduced.
 >
 > **discount\_amount** `object | null` *required*
 >
-> The promo discount applied to this item, in the payment's `currency`. Null when no discount was recorded.
+> Everything taken off this item, in the payment's `currency`: its `item_discount_amount` plus its share of the invoice's own discount. Null when no discount was recorded.
 >
 > > [accordion] Properties
 > >
@@ -228,6 +252,30 @@ this field was introduced.
 > **initial\_price** `object | null` *required*
 >
 > The part of `unit_amount` that is a recurring variant's one-time upfront fee, the variant's `initial_price`, charged on this invoice only. The rest of `unit_amount` is the first billing period. A trial has no first-period charge. Null for one-time items, renewal invoices, items with no upfront fee, and items whose variant prices changed after the invoice was priced.
+>
+> > [accordion] Properties
+> >
+> > **amount** `string` *required*
+> >
+> > The amount in major units, as an exact decimal string. For example, `"10.00"`
+> > is ten dollars. It is a string so that no float rounds it in transit.
+> >
+> > **currency** `string` *required*
+> >
+> > Three-letter ISO 4217 currency code, lowercase.
+> >
+> > **decimals** `integer` *required*
+> >
+> > How many decimal places the amount carries. This is the precision the charge
+> > itself runs at.
+> >
+> > **display\_decimals** `integer` *required*
+> >
+> > How many decimal places to SHOW. Usually equal to `decimals`, and deliberately not always: COP is charged in centavos but written in whole pesos, so it is `2` and `0`. Format the number in your own locale using this.
+>
+> **item\_discount\_amount** `object` *required*
+>
+> The amount taken off this item by itself, set with the item's `discount_amount` when the invoice was written, in the payment's `currency`. `0` when the item has none.
 >
 > > [accordion] Properties
 > >
@@ -724,6 +772,12 @@ Available options: `estimated`, `final`
 		"decimals": 2,
 		"display_decimals": 2
 	},
+	"discount_amount": {
+		"currency": "usd",
+		"amount": "0.00",
+		"decimals": 2,
+		"display_decimals": 2
+	},
 	"buyer_fee_amount": {
 		"currency": "usd",
 		"amount": "0.00",
@@ -773,6 +827,12 @@ Available options: `estimated`, `final`
 				"display_decimals": 2
 			},
 			"discount_amount": null,
+			"item_discount_amount": {
+				"currency": "usd",
+				"amount": "0.00",
+				"decimals": 2,
+				"display_decimals": 2
+			},
 			"tax_amount": {
 				"currency": "usd",
 				"amount": "37.13",

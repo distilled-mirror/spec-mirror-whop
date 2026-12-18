@@ -33,3 +33,9 @@ Required permissions:
 ## OpenAPI
 
 <!-- OpenAPI source: `webhook payout.reversed`, docs.whop.com/openapi/api-v1-native.json (inlined by docs.whop.com; stripped on download; see specs/openapi.json) -->
+
+## Related topics
+
+- [Common Payout and Verification Errors](https://docs.whop.com/developer/payouts/common-payout-and-verification-errors.md)
+- [Go Live with Payouts](https://docs.whop.com/developer/payouts/go-live-with-payouts.md)
+- [Pay Contractors and Prize Winners](https://docs.whop.com/developer/payouts/pay-contractors-and-prize-winners.md)

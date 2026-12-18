@@ -59,3 +59,10 @@ To relist the app after fixing the issue, open it in the [Developer dashboard](h
 > [card] [App views](https://docs.whop.com/developer/guides/app-views.md)
 >
 > Configure where an app appears.
+
+
+## Related topics
+
+- [List Apps](https://docs.whop.com/api-reference/apps/list-apps.md)
+- [List App Categories](https://docs.whop.com/api-reference/apps/list-app-categories.md)
+- [List App Installations](https://docs.whop.com/api-reference/app-installations/list-app-installations.md)

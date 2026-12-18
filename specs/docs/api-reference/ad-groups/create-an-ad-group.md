@@ -35,4 +35,4 @@ agent:
 
 - [Ad Groups API](https://docs.whop.com/api-reference/ad-groups/ad-group.md)
 - [Versioning](https://docs.whop.com/developer/api/versioning.md)
-- [Advertise with Whop Ads](https://docs.whop.com/developer/ads/overview.md)
+- [Why a Campaign Isn't Delivering](https://docs.whop.com/developer/ads/why-a-campaign-isnt-delivering.md)

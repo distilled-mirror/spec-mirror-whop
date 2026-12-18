@@ -145,3 +145,10 @@ Buy your own product with a real card at a low price. Confirm the webhook arrive
 > [card] [Webhooks](https://docs.whop.com/developer/guides/webhooks.md)
 >
 > Delivery rules, retries, and testing your endpoint.
+
+
+## Related topics
+
+- [Payments](https://docs.whop.com/developer/payments/overview.md)
+- [Common Payment Errors](https://docs.whop.com/developer/payments/common-payment-errors.md)
+- [Take Your First Payment](https://docs.whop.com/developer/guides/accept-payments.md)

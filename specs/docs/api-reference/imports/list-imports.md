@@ -34,5 +34,5 @@ agent:
 ## Related topics
 
 - [Imports API](https://docs.whop.com/api-reference/imports/import.md)
-- [Embed the Channel List Element](https://docs.whop.com/developer/guides/chat/dms-list-element.md)
 - [Create Import](https://docs.whop.com/api-reference/imports/create-import.md)
+- [List Articles](https://docs.whop.com/api-reference/articles/list-articles.md)

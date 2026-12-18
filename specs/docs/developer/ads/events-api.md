@@ -307,6 +307,6 @@ The `deduplication_key` identifies one action, not the type of action. Every lea
 
 ## Related topics
 
+- [Grow Sales with Whop](https://docs.whop.com/developer/growth/overview.md)
+- [Launch Your First Ad Campaign](https://docs.whop.com/developer/ads/launch-your-first-campaign.md)
 - [Track Visitors](https://docs.whop.com/developer/websites/tracking.md)
-- [Send and Read Messages from Your Server](https://docs.whop.com/developer/guides/chat.md)
-- [Install the Whop Pixel with Calendly](https://docs.whop.com/developer/ads/platforms/calendly.md)

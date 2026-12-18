@@ -31,10 +31,10 @@ Whop is one API with many products behind it. Each row below is a capability. Ea
 | - | - | - | - | - |
 | **[Payments & checkout](https://docs.whop.com/developer/payments/overview.md)** | [Payments API](https://docs.whop.com/api-reference/overview.md) | [Checkout](https://docs.whop.com/elements/latest/checkout/overview), [card fields](https://docs.whop.com/elements/latest/payments/overview) | Checkout links | [Accept payments](https://docs.whop.com/developer/guides/accept-payments.md) |
 | **Subscriptions & memberships** | [Memberships](https://docs.whop.com/api-reference/memberships/membership), [Variants](https://docs.whop.com/api-reference/variants/variant) | - | - | [Memberships](https://docs.whop.com/developer/guides/memberships.md) |
-| **[Payouts & money movement](https://docs.whop.com/developer/payouts/overview.md)** | [Payouts](https://docs.whop.com/api-reference/payouts/payout), [Transfers](https://docs.whop.com/api-reference/transfers/transfer), [Ledgers](https://docs.whop.com/api-reference/ledgers/ledger-activity) | [Payout portal](https://docs.whop.com/developer/platforms/render-payout-portal.md) | - | [Send payouts](https://docs.whop.com/developer/platforms/manual-payouts.md) |
+| **[Payouts & money movement](https://docs.whop.com/developer/payouts/marketplace-or-payouts-platform.md)** | [Payouts](https://docs.whop.com/api-reference/payouts/payout), [Transfers](https://docs.whop.com/api-reference/transfers/transfer), [Ledgers](https://docs.whop.com/api-reference/ledgers/ledger-activity) | [Payout portal](https://docs.whop.com/developer/platforms/render-payout-portal.md) | - | [Send payouts](https://docs.whop.com/developer/platforms/manual-payouts.md) |
 | **Wallets, cards & swaps** | [Cards](https://docs.whop.com/api-reference/cards/card), [Swaps](https://docs.whop.com/api-reference/swaps/swap), [Deposits](https://docs.whop.com/api-reference/deposits/deposit) | [Wallet](https://docs.whop.com/elements/latest/wallet/overview) | - | - |
 | **Identity & verification** | [Verifications](https://docs.whop.com/api-reference/verifications/verification) | [KYC element](https://docs.whop.com/elements/latest/verifications/kyc.md) | - | [Verification](https://docs.whop.com/developer/verification/overview.md) |
-| **[Marketplaces & subaccounts](https://docs.whop.com/developer/marketplaces/overview.md)** | [Accounts](https://docs.whop.com/api-reference/accounts/account) | - | onboarding flows | [Platforms quickstart](https://docs.whop.com/developer/platforms/quickstart.md) |
+| **[Marketplaces & subaccounts](https://docs.whop.com/developer/payouts/marketplace-or-payouts-platform.md)** | [Accounts](https://docs.whop.com/api-reference/accounts/account) | - | onboarding flows | [Platforms quickstart](https://docs.whop.com/developer/platforms/quickstart.md) |
 | **[Chat, DMs & forums](https://docs.whop.com/developer/communities/overview.md)** | Chat API | [Chat](https://docs.whop.com/developer/guides/chat/chat-element.md), [DMs](https://docs.whop.com/developer/guides/chat/dms-list-element.md) | - | [Chat quickstart](https://docs.whop.com/developer/guides/chat/quickstart.md) |
 | **[Apps on Whop](https://docs.whop.com/developer/apps/overview.md)** | [Apps](https://docs.whop.com/api-reference/apps/app), [Permissions](https://docs.whop.com/api-reference/permissions/permission) | [Frosted UI](https://docs.whop.com/developer/guides/frosted_ui.md) | Whop marketplace | [App views](https://docs.whop.com/developer/guides/app-views.md) |
 | **[Websites](https://docs.whop.com/developer/websites/overview.md)** | [Apps](https://docs.whop.com/api-reference/apps/app), [Domains](https://docs.whop.com/api-reference/domains/domain) | - | `whop.site` hosting | [Websites quickstart](https://docs.whop.com/developer/websites/quickstart.md) |
@@ -53,3 +53,10 @@ Payments, checkout, and webhooks run in the [sandbox](https://docs.whop.com/deve
 > [card] [Core Concepts](https://docs.whop.com/developer/concepts.md)
 >
 > The objects behind every row, and how they connect.
+
+
+## Related topics
+
+- [Take a Platform Fee](https://docs.whop.com/developer/platforms/fee-markups.md)
+- [Marketplace or Payouts Platform](https://docs.whop.com/developer/payouts/marketplace-or-payouts-platform.md)
+- [AddressElement](https://docs.whop.com/elements/latest/payments/address.md)
