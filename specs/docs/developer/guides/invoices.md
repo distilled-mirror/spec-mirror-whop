@@ -459,3 +459,10 @@ Then [fulfill the order from the webhook](#send-your-first-invoice), the same as
 > [card] [Invoice errors and permissions](https://docs.whop.com/developer/invoices/invoice-errors-and-permissions.md)
 >
 > The fix for each error, and the permission each call needs.
+
+
+## Related topics
+
+- [Send Invoice](https://docs.whop.com/api-reference/invoices/send-invoice.md)
+- [Invoices API](https://docs.whop.com/api-reference/invoices/invoice.md)
+- [Invoice a Subscription](https://docs.whop.com/developer/invoices/invoice-a-subscription.md)

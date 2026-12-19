@@ -135,3 +135,10 @@ On web, `onChannelChange` on `Chat` runs when the active conversation changes. I
 ```
 
 On Swift, `WhopDMsListView` sends `.channelSelected` with a `DMChannel`, as in the first example.
+
+
+## Related topics
+
+- [ChannelListElement](https://docs.whop.com/elements/latest/chat/channelList.md)
+- [Chat Element](https://docs.whop.com/developer/guides/chat/chat-element.md)
+- [List Channels](https://docs.whop.com/api-reference/channels/list-channels.md)

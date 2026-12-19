@@ -292,10 +292,3 @@ struct ProductDetailView: View {
 > [card] [API referansı](https://docs.whop.com/tr/developer/guides/ios/checkout-reference.md)
 >
 > Eksiksiz SDK belgeleri
-
-
-## Related topics
-
-- [iOS Checkout SDK](https://docs.whop.com/tr/developer/guides/ios/overview.md)
-- [Ödeme Alın](https://docs.whop.com/tr/developer/guides/accept-payments.md)
-- [Ödemelere Genel Bakış](https://docs.whop.com/tr/developer/payments/overview.md)

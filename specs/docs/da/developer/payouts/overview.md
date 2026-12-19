@@ -55,10 +55,3 @@ Udbetaling, overførsel, indbetaling, swap, kort, hovedbog. Hver enkelt er defin
 > [card] [Afregn i én valuta](https://docs.whop.com/da/developer/payouts/preferred-settlement-currency.md)
 >
 > Omregn hvert nyt salg til den valuta, du udbetaler i.
-
-
-## Related topics
-
-- [Platformkort](https://docs.whop.com/da/developer/platform-map.md)
-- [Aktivér udbetalinger for underkonti](https://docs.whop.com/da/developer/platforms/render-payout-portal.md)
-- [Manuelle udbetalinger til underkonti](https://docs.whop.com/da/developer/platforms/manual-payouts.md)

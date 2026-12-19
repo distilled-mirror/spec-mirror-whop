@@ -49,4 +49,4 @@ Required permissions:
 
 - [Submit Evidence (Legacy API)](https://docs.whop.com/api-reference/legacy/disputes/submit-evidence.md)
 - [Update Webhook (Legacy API)](https://docs.whop.com/api-reference/legacy/webhooks/update-webhook.md)
-- [Update Invoice (Legacy API)](https://docs.whop.com/api-reference/legacy/invoices/update-invoice.md)
+- [Update Override (Legacy API)](https://docs.whop.com/api-reference/legacy/affiliates/update-override.md)

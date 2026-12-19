@@ -282,10 +282,3 @@ struct PaywallView: View {
 > [card] [API referansı](https://docs.whop.com/tr/developer/guides/ios/checkout-reference.md)
 >
 > Mevcut tüm yöntemleri ve özellikleri keşfedin
-
-
-## Related topics
-
-- [Whop API Hızlı Başlangıç](https://docs.whop.com/tr/developer/quickstart.md)
-- [iOS Checkout SDK](https://docs.whop.com/tr/developer/guides/ios/overview.md)
-- [Whop iOS SDK'larını yükleyin](https://docs.whop.com/tr/developer/guides/ios/installation.md)

@@ -36,9 +36,3 @@ Required permissions:
 ## OpenAPI
 
 <!-- OpenAPI source: `webhook setup_intent.succeeded`, docs.whop.com/openapi/api-v1-native.json (inlined by docs.whop.com; stripped on download; see specs/openapi.json) -->
-
-## Related topics
-
-- [Setup Intent Succeeded (Legacy API)](https://docs.whop.com/api-reference/legacy/setup-intents/setup-intent-succeeded.md)
-- [Setup Intent (Legacy API)](https://docs.whop.com/api-reference/legacy/setup-intents/setup-intent.md)
-- [Save a Card and Charge It Later](https://docs.whop.com/developer/guides/save-payment-methods.md)

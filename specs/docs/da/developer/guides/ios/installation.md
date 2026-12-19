@@ -178,10 +178,3 @@ struct YourApp: App {
 > [card] [API-reference](https://docs.whop.com/da/developer/guides/ios/checkout-reference.md)
 >
 > Fuld SDK-dokumentation
-
-
-## Related topics
-
-- [iOS Checkout SDK](https://docs.whop.com/da/developer/guides/ios/overview.md)
-- [Byg en iOS-betalingsmur](https://docs.whop.com/da/developer/guides/ios/build-a-paywall.md)
-- [Reference til iOS Checkout SDK](https://docs.whop.com/da/developer/guides/ios/checkout-reference.md)

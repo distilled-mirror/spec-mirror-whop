@@ -429,3 +429,10 @@ This is useful for social features where you want to show who performed an actio
 > [card] [Request permissions](https://docs.whop.com/developer/guides/permissions.md)
 >
 > Confirm your app's permission setup so notifications send successfully.
+
+
+## Related topics
+
+- [Migrate from Previous Versions](https://docs.whop.com/developer/api/migrate-from-previous-versions.md)
+- [Send Notification](https://docs.whop.com/api-reference/notifications/send-notification.md)
+- [Create Notification (Legacy API)](https://docs.whop.com/api-reference/legacy/notifications/create-notification.md)

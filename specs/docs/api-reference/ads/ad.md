@@ -424,7 +424,7 @@ The number of unique people who saw this.
 
 **reference\_files** `object[]` *required*
 
-Files that give context for the ad, such as a brief, product photos, or brand guidelines, in the order they were sent. They are never shown in the ad.
+Files that give context for the ad, such as product photos, brand guidelines, or example ads, in the order they were sent. They are never shown in the ad.
 
 > [accordion] Properties
 >

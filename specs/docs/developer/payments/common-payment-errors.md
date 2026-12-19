@@ -139,3 +139,10 @@ The [sandbox test cards](https://docs.whop.com/developer/guides/sandbox.md#test-
 > [card] [Payments API](https://docs.whop.com/api-reference/payments/payment)
 >
 > Every field on the payment object.
+
+
+## Related topics
+
+- [Payments](https://docs.whop.com/developer/payments/overview.md)
+- [Go Live with Payments](https://docs.whop.com/developer/payments/go-live-with-payments.md)
+- [Sell a Product](https://docs.whop.com/developer/payments/sell-a-product.md)

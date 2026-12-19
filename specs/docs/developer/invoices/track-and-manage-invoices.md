@@ -252,3 +252,10 @@ The **Invoices** page lists, creates, and sends native invoices. Legacy invoices
 > [card] [Invoices API reference](https://docs.whop.com/api-reference/invoices/create-invoice.md)
 >
 > Every invoice endpoint, parameter, and response field.
+
+
+## Related topics
+
+- [Invoice a Subscription](https://docs.whop.com/developer/invoices/invoice-a-subscription.md)
+- [Send an Invoice](https://docs.whop.com/developer/guides/invoices.md)
+- [Invoice Errors and Permissions](https://docs.whop.com/developer/invoices/invoice-errors-and-permissions.md)

@@ -118,20 +118,20 @@ Control delivery with [`pause`](https://docs.whop.com/api-reference/ads/pause-an
 
 ## Errors
 
-Every gate is a `400` whose message says what to fix:
+Every gate is a `400` whose message says what to fix. Branch on `error.code` when the error carries one, not on the message, whose wording can change:
 
-| Error contains | Fix |
-| - | - |
-| `The Whop pixel was not detected on <url>` | Use your own whop.com store page, or [install the pixel](https://docs.whop.com/developer/ads/pixel.md) on the landing page. |
-| `Connect an ads payment method before launching` | Create with `ad_campaign.status: "draft"`, have the user connect a payment method in the dashboard, then `PATCH` to `active`. |
-| `Include a base creative` | Add a `creatives` entry with no `format`. |
-| `A destination URL is required` | Pass `url`. |
-| `Add a desired cost per result to these ad groups` | Set `desired_cost_per_result` on each ad group that the message names. |
-| `to your business before launching a campaign` | Add the missing `logo` or `banner_image` with [`PATCH /accounts/{id}`](https://docs.whop.com/api-reference/accounts/update-account). Then launch again. |
-| `budget_amount is required` / `can't be set` | Move the budget to the right level (see the earlier field rules). |
-| `Provide either budget_amount (USD) or budget_amount_local` | The two fields named different budgets. Send one. An echoed `GET` body, whose local amount restates the stored one, is fine. |
-| `503` `Exchange rate for <currency> is unavailable` | Whop has no fresh rate for the account's reporting currency right now. Retry in a few minutes. |
-| `402` + `deposit_url` (media) | Send the user to `deposit_url` to top up, then retry. |
+| `error.code` | Message contains | Fix |
+| - | - | - |
+| `ad_pixel_missing` | `The Whop pixel was not detected on <url>` | Use your own whop.com store page, or [install the pixel](https://docs.whop.com/developer/ads/pixel.md) on the landing page. |
+| `ads_payment_method_required` | `Connect an ads payment method before launching` | Create with `ad_campaign.status: "draft"`, have the user connect a payment method in the dashboard, then `PATCH` to `active`. |
+| `ad_base_creative_required` | `Include a base creative` | Add a `creatives` entry with no `format`. |
+| `ad_destination_url_required` | `A destination URL is required` | Pass `url`. |
+| `cost_per_result_required` | `Add a desired cost per result to these ad groups` | Set `desired_cost_per_result` on each ad group that the message names. |
+| `company_branding_required` | `to your business before launching a campaign` | Add the missing `logo` or `banner_image` with [`PATCH /accounts/{id}`](https://docs.whop.com/api-reference/accounts/update-account). Then launch again. |
+| `ad_group_budget_required` / `ad_group_budget_set_by_campaign` | `budget_amount is required` / `can't be set` | Move the budget to the right level (see the earlier field rules). |
+| `budget_amount_conflict` | `Provide either budget_amount (USD) or budget_amount_local` | The two fields named different budgets. Send one. An echoed `GET` body, whose local amount restates the stored one, is fine. |
+| `budget_exchange_rate_unavailable` | `503` `Exchange rate for <currency> is unavailable` | Whop has no fresh rate for the account's reporting currency right now. Retry in a few minutes. |
+| None | `402` + `deposit_url` (media) | Send the user to `deposit_url` to top up, then retry. |
 
 
 ## Related topics

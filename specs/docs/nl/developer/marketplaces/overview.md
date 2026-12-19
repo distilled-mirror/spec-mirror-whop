@@ -55,10 +55,3 @@ Subaccount, affiliate, verificatie. Elk object wordt gedefinieerd in [Kernconcep
 > [card] [Affiliates](https://docs.whop.com/nl/developer/guides/affiliates.md)
 >
 > Wijs commissies toe en betaal ze uit.
-
-
-## Related topics
-
-- [Platform-quickstart](https://docs.whop.com/nl/developer/platforms/quickstart.md)
-- [Bedrijfstypen en branches](https://docs.whop.com/nl/api-reference/accounts/business-types.md)
-- [Platformoverzicht](https://docs.whop.com/nl/developer/platform-map.md)

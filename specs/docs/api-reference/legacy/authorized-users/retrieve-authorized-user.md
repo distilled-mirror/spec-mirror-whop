@@ -43,4 +43,4 @@ Required permissions:
 
 - [Authorized User (Legacy API)](https://docs.whop.com/api-reference/legacy/authorized-users/authorized-user.md)
 - [Create Authorized User (Legacy API)](https://docs.whop.com/api-reference/legacy/authorized-users/create-authorized-user.md)
-- [List Authorized Users (Legacy API)](https://docs.whop.com/api-reference/legacy/authorized-users/list-authorized-users.md)
+- [Delete Authorized User (Legacy API)](https://docs.whop.com/api-reference/legacy/authorized-users/delete-authorized-user.md)

@@ -69,24 +69,27 @@ Ad groups and ads carry their own `delivery_status` and `issues`. When the campa
 
 ## The launch request failed
 
-Setting `status` to `active` returns a `400` when something is missing, and the campaign stays a draft.
+Setting `status` to `active` returns a `400` when something is missing, and the campaign stays a draft. Each refusal below carries an `error.code`: branch on it, not on the message, whose wording can change. A `400` with no code isn't in this table, and its message says what to fix.
 
-| Error contains | Fix |
-| - | - |
-| `Add at least one ad group before launching` | Create an ad group, and an ad in each one. |
-| `Add a creative`, `Add primary text`, or `Add a destination URL to these ads` | Set `creatives`, `primary_texts`, or `url` on each ad named. |
-| `Choose a conversion event`, `Add a budget`, or `Add a desired cost per result to these ad groups` | Set `conversion_event`, `budget_amount`, or `desired_cost_per_result` on each ad group named. |
-| `to your business before launching a campaign` | Add the missing `logo` or `banner_image` with [`PATCH /accounts/{id}`](https://docs.whop.com/api-reference/accounts/update-account). |
-| `Add at least one ad to these ad groups before launching` | Create an ad in each ad group the message names. |
-| `Fix the destination URL on these ads before launching` | Correct `url` on each ad the message names. |
-| `Fix these budgets before launching` | Follow the message. A daily budget is at least \$5. |
-| `Only draft campaigns can be launched` | The campaign was already launched. Unpause it instead. |
-| `Accept the Whop Ads services agreement before launching` | Accept the agreement in your dashboard's Ads settings. |
-| `Account must have an ads payment method configured` | Connect a card or your Whop balance in your dashboard's Ads settings, or set `ads_payment_methods` with `PATCH /accounts/{account_id}/preferences`. |
-| `Your Whop balance or platform credits must cover one day of ad budget` | Add funds, or lower the budgets. |
-| `Your ads payment method is no longer usable` | Connect a different payment method. |
-| `paused due to a failed payment` | Another campaign has an unpaid balance. See [The payment failed](#the-payment-failed). |
-| `We couldn't verify your payment method` | Whop couldn't authorize your card. Update it in the dashboard. |
+| `error.code` | Message contains | Fix |
+| - | - | - |
+| `campaign_launch_ad_group_required` | `Add at least one ad group before launching` | Create an ad group, and an ad in each one. |
+| `campaign_launch_ads_required` | `Add at least one ad to these ad groups before launching` | Create an ad in each ad group the message names. |
+| `campaign_launch_creative_required` | `Add a creative to these ads` | Set `creatives` on each ad named. |
+| `destination_url_required`, `search_url_required` | `Add a destination URL to these ads` | Set `url` on each ad named. |
+| `campaign_launch_destination_url_invalid` | `Fix the destination URL on these ads before launching` | Correct `url` on each ad the message names. |
+| `campaign_launch_conversion_event_required` | `Choose a conversion event for these ad groups` | Set `conversion_event` on each ad group named. |
+| `campaign_launch_budget_required` | `Add a budget to these ad groups` | Set `budget_amount` on each ad group named. |
+| `cost_per_result_required` | `Add a desired cost per result to these ad groups` | Set `desired_cost_per_result` on each ad group named. |
+| `budget_fix_required` | `Fix these budgets before launching` | Follow the message. A daily budget is at least \$5. |
+| `company_branding_required` | `to your business before launching a campaign` | Add the missing `logo` or `banner_image` with [`PATCH /accounts/{id}`](https://docs.whop.com/api-reference/accounts/update-account). |
+| `campaign_launch_requires_draft` | `Only draft campaigns can be launched` | The campaign was already launched. Unpause it instead. |
+| `ads_launch_needs_agreement` | `Accept the Whop Ads services agreement before launching` | Accept the agreement in your dashboard's Ads settings. |
+| `ads_launch_needs_payment_method` | `Account must have an ads payment method configured` | Connect a card or your Whop balance in your dashboard's Ads settings, or set `ads_payment_methods` with `PATCH /accounts/{account_id}/preferences`. |
+| `ads_launch_balance_short` | `Your Whop balance or platform credits must cover one day of ad budget` | Add funds, or lower the budgets. |
+| `ads_payment_method_unusable` | `Your ads payment method is no longer usable` | Connect a different payment method. |
+| `ads_unpaid_campaign` | `paused due to a failed payment` | Another campaign has an unpaid balance. See [The payment failed](#the-payment-failed). |
+| `ads_payment_method_unverified` | `We couldn't verify your payment method` | Whop couldn't authorize your card. Update it in the dashboard. |
 
 Creating an ad fails with `The Whop pixel was not detected on <url>` when the landing page has no pixel. [Install the pixel](https://docs.whop.com/developer/ads/pixel.md) there, or link to your whop.com store page.
 

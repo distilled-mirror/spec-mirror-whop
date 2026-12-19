@@ -92,10 +92,3 @@ Whop may add categories over time.
 > Choose the closest one. If you're unsure, contact Whop support and describe what buyers get.
 
 Developers can assign the category through the API. See [Tax Categories](https://docs.whop.com/api-reference/products/tax-categories.md) in the API reference.
-
-
-## Related topics
-
-- [Sales Tax and VAT](https://docs.whop.com/payments-and-billing/fees/taxes.md)
-- [Manage Products](https://docs.whop.com/manage-your-business/products/manage-products.md)
-- [Apply for Financing](https://docs.whop.com/payments-and-billing/financing/apply.md)

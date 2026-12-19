@@ -292,10 +292,3 @@ struct ProductDetailView: View {
 > [card] [API-reference](https://docs.whop.com/da/developer/guides/ios/checkout-reference.md)
 >
 > Fuld SDK-dokumentation
-
-
-## Related topics
-
-- [Modtag betalinger](https://docs.whop.com/da/developer/guides/accept-payments.md)
-- [Oversigt over betalinger](https://docs.whop.com/da/developer/payments/overview.md)
-- [Kør et bounty-program](https://docs.whop.com/da/developer/bounties/run-a-bounty-program.md)

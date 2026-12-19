@@ -25,10 +25,3 @@ agent:
 
 > Probeer de ingesloten chat van Whop uit in een live demo op de pagina voordat je die aan je app toevoegt.
 
-
-
-## Related topics
-
-- [Kanalen in ingesloten chat](https://docs.whop.com/nl/developer/guides/chat/channels.md)
-- [Directe berichten in ingesloten chat](https://docs.whop.com/nl/developer/guides/chat/direct-messages.md)
-- [Quickstart voor chat](https://docs.whop.com/nl/developer/guides/chat/quickstart.md)

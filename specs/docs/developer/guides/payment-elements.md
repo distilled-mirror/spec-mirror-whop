@@ -592,3 +592,10 @@ def fulfill_order(payment):
 * [Express checkout](https://docs.whop.com/developer/guides/express-checkout.md): add one-press Apple Pay and Google Pay next to the form.
 * [Save payment methods](https://docs.whop.com/developer/guides/save-payment-methods.md): save a method without charging it, then charge it later from your server.
 * [Embed a checkout](https://docs.whop.com/developer/guides/embed-checkout.md): skip the form and drop in Whop's whole checkout instead.
+
+
+## Related topics
+
+- [Sell Multiple Items in One Checkout](https://docs.whop.com/developer/payments/sell-multiple-items.md)
+- [Payments](https://docs.whop.com/developer/payments/overview.md)
+- [Accept Tap to Pay Payments](https://docs.whop.com/tap-to-pay/accept-payments.md)

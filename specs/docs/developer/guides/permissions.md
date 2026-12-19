@@ -145,10 +145,3 @@ Creators can manage granted permissions any time at `Dashboard → Settings → 
 > [card] [Run a local development proxy](https://docs.whop.com/developer/guides/dev-proxy.md)
 >
 > Match the production iframe + cookie setup on localhost.
-
-
-## Related topics
-
-- [Update App Permissions](https://docs.whop.com/api-reference/apps/update-app-permissions.md)
-- [List Your App on the App Store](https://docs.whop.com/developer/apps/listing-requirements.md)
-- [Apps API](https://docs.whop.com/api-reference/apps/app.md)

@@ -42,6 +42,6 @@ Required permissions:
 
 ## Related topics
 
-- [Entry Approved (Legacy API)](https://docs.whop.com/api-reference/legacy/entries/entry-approved.md)
 - [Entry Created (Legacy API)](https://docs.whop.com/api-reference/legacy/entries/entry-created.md)
 - [Entry Deleted (Legacy API)](https://docs.whop.com/api-reference/legacy/entries/entry-deleted.md)
+- [Entry Approved (Legacy API)](https://docs.whop.com/api-reference/legacy/entries/entry-approved.md)

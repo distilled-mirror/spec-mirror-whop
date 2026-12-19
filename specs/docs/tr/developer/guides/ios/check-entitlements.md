@@ -303,10 +303,3 @@ Elle yenilemeniz gerekmez.
 > [card] [API referansı](https://docs.whop.com/tr/developer/guides/ios/checkout-reference.md)
 >
 > Mevcut tüm yöntemleri ve özellikleri keşfedin
-
-
-## Related topics
-
-- [Bir iOS ödeme duvarı oluşturun](https://docs.whop.com/tr/developer/guides/ios/build-a-paywall.md)
-- [iOS Checkout SDK](https://docs.whop.com/tr/developer/guides/ios/overview.md)
-- [iOS Checkout SDK referansı](https://docs.whop.com/tr/developer/guides/ios/checkout-reference.md)

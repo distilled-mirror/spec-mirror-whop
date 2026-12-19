@@ -230,10 +230,3 @@ You can configure multiple views for your app depending on its functionality:
 * **Hybrid apps**: Use both views to serve both members and creators
 
 Configure your views in the Hosting section of your app dashboard to get started.
-
-
-## Related topics
-
-- [List Your App on the App Store](https://docs.whop.com/developer/apps/listing-requirements.md)
-- [Build Whop Apps](https://docs.whop.com/developer/apps/overview.md)
-- [Take Your First Payment](https://docs.whop.com/developer/guides/accept-payments.md)

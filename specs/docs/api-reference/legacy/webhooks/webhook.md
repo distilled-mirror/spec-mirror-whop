@@ -108,6 +108,6 @@ Example: `whsec_abc123def456`
 
 ## Related topics
 
-- [Delete Webhook (Legacy API)](https://docs.whop.com/api-reference/legacy/webhooks/delete-webhook.md)
 - [Update Webhook (Legacy API)](https://docs.whop.com/api-reference/legacy/webhooks/update-webhook.md)
-- [Create Webhook (Legacy API)](https://docs.whop.com/api-reference/legacy/webhooks/create-webhook.md)
+- [Delete Webhook (Legacy API)](https://docs.whop.com/api-reference/legacy/webhooks/delete-webhook.md)
+- [Retrieve Webhook (Legacy API)](https://docs.whop.com/api-reference/legacy/webhooks/retrieve-webhook.md)

@@ -42,4 +42,4 @@ Required permissions:
 
 - [List Affiliates (Legacy API)](https://docs.whop.com/api-reference/legacy/affiliates/list-affiliates.md)
 - [List Memberships (Legacy API)](https://docs.whop.com/api-reference/legacy/memberships/list-memberships.md)
-- [List Reviews (Legacy API)](https://docs.whop.com/api-reference/legacy/reviews/list-reviews.md)
+- [Update Override (Legacy API)](https://docs.whop.com/api-reference/legacy/affiliates/update-override.md)

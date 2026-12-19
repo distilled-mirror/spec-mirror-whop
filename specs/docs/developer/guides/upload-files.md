@@ -462,10 +462,3 @@ client
 | `visibility` | `public` or `private` |
 | `upload_url` | A presigned URL to `PUT` the bytes to. Only present in the `create` response |
 | `upload_headers` | Headers to send with the upload `PUT`. Only present in the `create` response |
-
-
-## Related topics
-
-- [Upload Files Directly](https://docs.whop.com/developer/guides/direct-file-uploads.md)
-- [Upload Dispute Evidence](https://docs.whop.com/api-reference/disputes/upload-dispute-evidence.md)
-- [Update Dispute](https://docs.whop.com/api-reference/disputes/update-dispute.md)

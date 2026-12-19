@@ -25,10 +25,3 @@ agent:
 
 > Essayez le chat intégré de Whop dans une démo en direct sur cette page avant de l'ajouter à votre application.
 
-
-
-## Related topics
-
-- [Canaux du chat intégré](https://docs.whop.com/fr/developer/guides/chat/channels.md)
-- [Messages privés du chat intégré](https://docs.whop.com/fr/developer/guides/chat/direct-messages.md)
-- [Thème et style du chat intégré](https://docs.whop.com/fr/developer/guides/chat/theming-and-styles.md)

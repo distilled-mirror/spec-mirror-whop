@@ -25,10 +25,3 @@ agent:
 
 > Prøv Whops indlejrede chat i en live demo på siden, før du tilføjer den til din app.
 
-
-
-## Related topics
-
-- [Synkroniser brugere til indlejret chat](https://docs.whop.com/da/developer/guides/chat/sync-users.md)
-- [Temaer og stilarter til indlejret chat](https://docs.whop.com/da/developer/guides/chat/theming-and-styles.md)
-- [Kanaler i indlejret chat](https://docs.whop.com/da/developer/guides/chat/channels.md)

@@ -291,10 +291,3 @@ After creating an Account for a subaccount:
 > [card] [Render payout portal](https://docs.whop.com/developer/platforms/render-payout-portal.md)
 >
 > Let subaccounts withdraw their funds
-
-
-## Related topics
-
-- [Run a Marketplace That Takes a Cut](https://docs.whop.com/developer/platforms/quickstart.md)
-- [Marketplace or Payouts Platform](https://docs.whop.com/developer/payouts/marketplace-or-payouts-platform.md)
-- [Pay Contractors and Prize Winners](https://docs.whop.com/developer/payouts/pay-contractors-and-prize-winners.md)

@@ -39,4 +39,4 @@ Required permissions:
 
 - [Product Deleted (Legacy API)](https://docs.whop.com/api-reference/legacy/products/product-deleted.md)
 - [Delete Product](https://docs.whop.com/api-reference/products/delete-product.md)
-- [Webhooks](https://docs.whop.com/developer/guides/webhooks.md)
+- [Update Webhook (Legacy API)](https://docs.whop.com/api-reference/legacy/webhooks/update-webhook.md)

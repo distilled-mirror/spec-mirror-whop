@@ -46,4 +46,4 @@ Required permissions:
 
 - [Mark Paid Invoice (Legacy API)](https://docs.whop.com/api-reference/legacy/invoices/mark-paid-invoice.md)
 - [Void Invoice (Legacy API)](https://docs.whop.com/api-reference/legacy/invoices/void-invoice.md)
-- [Invoice Created (Legacy API)](https://docs.whop.com/api-reference/legacy/invoices/invoice-created.md)
+- [Invoice Voided (Legacy API)](https://docs.whop.com/api-reference/legacy/invoices/invoice-voided.md)

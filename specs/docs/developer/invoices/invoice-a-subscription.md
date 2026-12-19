@@ -80,3 +80,10 @@ To bill a fixed payment plan, such as six monthly payments, set `split_pay_requi
 > [card] [Invoices API reference](https://docs.whop.com/api-reference/invoices/create-invoice.md)
 >
 > Every invoice endpoint, parameter, and response field.
+
+
+## Related topics
+
+- [Send an Invoice](https://docs.whop.com/developer/guides/invoices.md)
+- [Migrate from Legacy Invoices](https://docs.whop.com/developer/guides/migrate-from-legacy-invoices.md)
+- [Track and Manage Invoices](https://docs.whop.com/developer/invoices/track-and-manage-invoices.md)

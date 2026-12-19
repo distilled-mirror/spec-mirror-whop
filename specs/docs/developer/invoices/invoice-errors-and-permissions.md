@@ -130,3 +130,10 @@ Add permissions from the [Permissions guide](https://docs.whop.com/developer/gui
 > [card] [Invoices API reference](https://docs.whop.com/api-reference/invoices/create-invoice.md)
 >
 > Every invoice endpoint, parameter, and response field.
+
+
+## Related topics
+
+- [Send an Invoice](https://docs.whop.com/developer/guides/invoices.md)
+- [Track and Manage Invoices](https://docs.whop.com/developer/invoices/track-and-manage-invoices.md)
+- [Email and Schedule an Invoice](https://docs.whop.com/developer/invoices/email-and-schedule-an-invoice.md)

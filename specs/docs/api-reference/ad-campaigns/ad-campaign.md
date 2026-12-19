@@ -121,6 +121,12 @@ Whop pixel-attributed add-to-cart events, last-click.
 Deprecated: has no effect. An ad that another user adds to this campaign waits
 for the business's approval.
 
+**bid\_type** `string | null`
+
+How a campaign with its own budget bids. `minimum_cost` gets the most results for the budget. `average_target` is a cost cap: it holds the average cost per result to `desired_cost_per_result`. `maximum_target` is a bid cap: it never bids more than `desired_cost_per_result`. `null` when `budget_optimization` is `ad_group`, where each ad group bids by its own `bid_type`.
+
+Available options: `minimum_cost`, `average_target`, `maximum_target`
+
 **budget\_amount** `number | null` *required*
 
 The campaign's budget in USD, which is what it is stored and billed in. `null`
@@ -382,10 +388,9 @@ Available options: `payment_failed`, `rejected`, `draft`, `paused`, `in_review`,
 **desired\_cost\_per\_result** `number | null`
 
 The cost per result, in USD, the advertiser wants this campaign to achieve. A
-target only: it is not a bid, cost cap, or bid cap, and doesn't change how the
-campaign's ads bid. An ad group's own `desired_cost_per_result` overrides it.
-For an `awareness` campaign, it's the cost per 1,000 impressions. `null` when
-no target is set.
+target only, unless `bid_type` makes it a cost cap or a bid cap. An ad group's
+own `desired_cost_per_result` overrides it. For an `awareness` campaign, it's
+the cost per 1,000 impressions. `null` when no target is set.
 
 **ends\_at** `string | null` *required*
 
