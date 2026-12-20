@@ -373,10 +373,3 @@ The SDK sends the version it was built against. If you call the API directly, se
 > [card] [You just want to read the reference](https://docs.whop.com/api-reference/overview.md)
 >
 > Every resource in the Current API, with a playground on each endpoint.
-
-
-## Related topics
-
-- [Python SDK](https://docs.whop.com/developer/sdks/python.md)
-- [Ruby SDK](https://docs.whop.com/developer/sdks/ruby.md)
-- [TypeScript SDK](https://docs.whop.com/developer/sdks/typescript.md)

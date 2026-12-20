@@ -411,6 +411,12 @@ Available options: `self`, `whop`
 
 Product display name shown to customers.
 
+**transferable** `boolean` *required*
+
+Whether customers can transfer their memberships to another user. When
+`false`, buyers cannot create transfer links. Sellers can still transfer on
+their behalf.
+
 **updated\_at** `string` *required*
 
 When the product was last updated, as an ISO 8601 timestamp.
@@ -741,6 +747,7 @@ Weight of one item, excluding packaging, in the supplied unit. `null` if no weig
 		"strike_through_percentage": null
 	},
 	"collect_shipping_address": true,
+	"transferable": true,
 	"created_at": "2023-12-01T05:00:00.401Z",
 	"custom_cta": "get_access",
 	"custom_cta_url": "https://shinetime.example/book",

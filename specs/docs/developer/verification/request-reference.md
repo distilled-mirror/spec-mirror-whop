@@ -154,10 +154,3 @@ When Whop rejects an uploaded document, `code` names what was wrong with it. The
 | `spam` | Whop couldn't process the submission |
 
 Every code here describes a fixable problem with the upload. A rejection that Whop can't attribute to one of them returns no `errors` rather than an unusable code. Always handle an item with no `errors`, and prefer `reason` for user-facing text.
-
-
-## Related topics
-
-- [Answer a Verification Request](https://docs.whop.com/developer/verification/rfis.md)
-- [Common Payout and Verification Errors](https://docs.whop.com/developer/payouts/common-payout-and-verification-errors.md)
-- [Verifications API](https://docs.whop.com/api-reference/verifications/verification.md)

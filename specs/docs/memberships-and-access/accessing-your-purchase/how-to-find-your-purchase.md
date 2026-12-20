@@ -100,10 +100,3 @@ If you have multiple Whop accounts, you can move your memberships to the one acc
 ### Contact Whop support
 
 [Contact the team](https://whop.com) or select the **Get help** icon in the app. Ask the team to transfer your membership.
-
-
-## Related topics
-
-- [WHOP* Charge on Your Card Statement](https://docs.whop.com/memberships-and-access/cancellations-and-refunds/whop-charge-on-card-statement.md)
-- [Duplicate Whop Accounts](https://docs.whop.com/memberships-and-access/accessing-your-purchase/duplicate-whop-accounts.md)
-- [Transfer a Membership](https://docs.whop.com/memberships-and-access/accessing-your-purchase/transfer-a-membership.md)

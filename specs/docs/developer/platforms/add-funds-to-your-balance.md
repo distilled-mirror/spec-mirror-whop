@@ -134,3 +134,10 @@ if (webhookData.type === "payment.failed") {
 > [card] [Render payout portal](https://docs.whop.com/developer/platforms/render-payout-portal.md)
 >
 > Let users withdraw their funds
+
+
+## Related topics
+
+- [Collect Payments for Sellers](https://docs.whop.com/developer/platforms/collect-payments-for-subaccounts.md)
+- [Common Payout and Verification Errors](https://docs.whop.com/developer/payouts/common-payout-and-verification-errors.md)
+- [Send Your First Payment](https://docs.whop.com/developer/payouts/pay-people-you-owe.md)

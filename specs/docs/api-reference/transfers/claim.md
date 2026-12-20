@@ -30,3 +30,9 @@ agent:
 ## OpenAPI
 
 <!-- OpenAPI source: `post /claim_links/{id}/claim`, docs.whop.com/openapi/api-v1-native.json (inlined by docs.whop.com; stripped on download; see specs/openapi.json) -->
+
+## Related topics
+
+- [Retrieve Claim Link](https://docs.whop.com/api-reference/transfers/retrieve-claim-link.md)
+- [Pay Contractors and Prize Winners](https://docs.whop.com/developer/payouts/pay-contractors-and-prize-winners.md)
+- [Whop CLI Commands](https://docs.whop.com/cli/commands.md)

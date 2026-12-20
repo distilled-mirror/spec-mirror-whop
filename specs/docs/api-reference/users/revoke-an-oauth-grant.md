@@ -30,3 +30,9 @@ agent:
 ## OpenAPI
 
 <!-- OpenAPI source: `post /users/me/oauth_grants/{id}/revoke`, docs.whop.com/openapi/api-v1-native.json (inlined by docs.whop.com; stripped on download; see specs/openapi.json) -->
+
+## Related topics
+
+- [Users API](https://docs.whop.com/api-reference/users/user.md)
+- [List OAuth Grants](https://docs.whop.com/api-reference/users/list-oauth-grants.md)
+- [Authorize an App](https://docs.whop.com/api-reference/users/authorize-an-app.md)

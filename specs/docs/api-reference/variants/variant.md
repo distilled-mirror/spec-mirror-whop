@@ -442,4 +442,4 @@ Available options: `visible`, `hidden`, `archived`, `quick_link`
 
 - [Variants](https://docs.whop.com/api-reference/legacy/variants/variant.md)
 - [Delete Variant](https://docs.whop.com/api-reference/variants/delete-variant.md)
-- [Variant deleted](https://docs.whop.com/api-reference/variants/variant-deleted.md)
+- [Variant created](https://docs.whop.com/api-reference/variants/variant-created.md)

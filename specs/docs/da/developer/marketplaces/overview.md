@@ -55,3 +55,10 @@ Underkonto, affiliate, verifikation. Hver enkelt er defineret i [Kernebegreber](
 > [card] [Affiliates](https://docs.whop.com/da/developer/guides/affiliates.md)
 >
 > Tildel og udbetal kommissioner.
+
+
+## Related topics
+
+- [Foretrukken afregningsvaluta](https://docs.whop.com/da/developer/payouts/preferred-settlement-currency.md)
+- [Gebyrtillæg og tilskud](https://docs.whop.com/da/developer/platforms/fee-markups.md)
+- [Tilmeld underkonti](https://docs.whop.com/da/developer/platforms/enroll-subaccounts.md)

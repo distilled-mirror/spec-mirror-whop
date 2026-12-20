@@ -33,3 +33,9 @@ Required permissions:
 ## OpenAPI
 
 <!-- OpenAPI source: `webhook plan.updated`, docs.whop.com/openapi/api-v1-native.json (inlined by docs.whop.com; stripped on download; see specs/openapi.json) -->
+
+## Related topics
+
+- [Update Variant](https://docs.whop.com/api-reference/variants/update-variant.md)
+- [Product updated](https://docs.whop.com/api-reference/products/product-updated.md)
+- [Membership updated](https://docs.whop.com/api-reference/memberships/membership-updated.md)

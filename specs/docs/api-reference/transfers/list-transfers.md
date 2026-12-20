@@ -30,3 +30,9 @@ agent:
 ## OpenAPI
 
 <!-- OpenAPI source: `get /transfers`, docs.whop.com/openapi/api-v1-native.json (inlined by docs.whop.com; stripped on download; see specs/openapi.json) -->
+
+## Related topics
+
+- [List Transfer Recipients](https://docs.whop.com/api-reference/transfers/list-transfer-recipients.md)
+- [Transfers API](https://docs.whop.com/api-reference/transfers/transfer.md)
+- [Pay Contractors and Prize Winners](https://docs.whop.com/developer/payouts/pay-contractors-and-prize-winners.md)

@@ -61,3 +61,10 @@ List the scopes for the chat types your app renders:
 ## OAuth
 
 Use OAuth when users sign in to Whop themselves, or when you don't want your backend to mint user tokens. See [Chat OAuth](https://docs.whop.com/developer/guides/chat/oauth.md) for scopes, redirect URIs, the token endpoint, and sign-in on iOS.
+
+
+## Related topics
+
+- [Chat Quickstart](https://docs.whop.com/developer/guides/chat/quickstart.md)
+- [Add Chat and Community to Your Product](https://docs.whop.com/developer/communities/overview.md)
+- [Chat OAuth](https://docs.whop.com/developer/guides/chat/oauth.md)

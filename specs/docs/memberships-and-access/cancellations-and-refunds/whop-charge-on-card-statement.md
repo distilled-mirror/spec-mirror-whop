@@ -55,3 +55,10 @@ Open a case in the Resolution Center: [Request a refund](https://docs.whop.com/m
 > [!NOTE]
 >
 > If you don't recognize the purchase and can't find it under any of your email addresses, contact [Whop support](https://docs.whop.com/get-help/whop-support.md) before disputing the charge with your bank.
+
+
+## Related topics
+
+- [Whop Cards](https://docs.whop.com/whop-finance/cards.md)
+- [Checkout Branding](https://docs.whop.com/manage-your-business/payment-processing/checkout-branding.md)
+- [How to Find Your Purchase](https://docs.whop.com/memberships-and-access/accessing-your-purchase/how-to-find-your-purchase.md)

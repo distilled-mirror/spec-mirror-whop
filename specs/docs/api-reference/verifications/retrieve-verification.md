@@ -30,3 +30,9 @@ agent:
 ## OpenAPI
 
 <!-- OpenAPI source: `get /verifications/{id}`, docs.whop.com/openapi/api-v1-native.json (inlined by docs.whop.com; stripped on download; see specs/openapi.json) -->
+
+## Related topics
+
+- [Retrieve Verification (Legacy API)](https://docs.whop.com/api-reference/legacy/verifications/retrieve-verification.md)
+- [Verifications API](https://docs.whop.com/api-reference/verifications/verification.md)
+- [Check Verification Status](https://docs.whop.com/developer/verification/retrieve.md)

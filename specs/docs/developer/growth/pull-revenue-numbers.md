@@ -190,3 +190,10 @@ The renewal metrics count each plan at its renewal price before discounts, and t
 > [card] [List payments](https://docs.whop.com/api-reference/payments/list-payments.md)
 >
 > Read each payment behind a total.
+
+
+## Related topics
+
+- [Grow Sales with Whop](https://docs.whop.com/developer/growth/overview.md)
+- [See Which Ad or Link Drove a Sale](https://docs.whop.com/developer/growth/see-what-drove-a-sale.md)
+- [Whop Trends: Revenue & Growth Data on What Sells Online](https://docs.whop.com/developer/guides/trends.md)

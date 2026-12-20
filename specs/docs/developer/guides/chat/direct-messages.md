@@ -76,3 +76,10 @@ Use [List Channel Members](https://docs.whop.com/api-reference/channel-members/l
 > [card] [Sync your users](https://docs.whop.com/developer/guides/chat/sync-users.md)
 >
 > Create or map Whop users before creating private channels.
+
+
+## Related topics
+
+- [Add Support Channels](https://docs.whop.com/developer/guides/chat/support-chats.md)
+- [Add Channel Member](https://docs.whop.com/api-reference/channel-members/add-channel-member.md)
+- [Channel Members API](https://docs.whop.com/api-reference/channel-members/channel-member.md)

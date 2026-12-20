@@ -1988,6 +1988,23 @@
               "py",
               "bo",
               "za",
+              "in",
+              "id",
+              "pk",
+              "ae",
+              "hk",
+              "np",
+              "tr",
+              "bd",
+              "vn",
+              "gh",
+              "ug",
+              "rw",
+              "th",
+              "jp",
+              "sg",
+              "il",
+              "lk",
               null
             ],
             "example": "usa",
@@ -25522,6 +25539,18 @@
             "example": "biz_xxxxxxxxxxxxxx",
             "type": "string"
           },
+          "also_applied_for": {
+            "items": {
+              "description": "Other features this application also applies for. They are reviewed with it. `paypal` is PayPal payments through Whop. `checkout_limit` is a higher maximum price per checkout. Present on individual application responses.",
+              "enum": [
+                "paypal",
+                "checkout_limit"
+              ],
+              "example": "paypal",
+              "type": "string"
+            },
+            "type": "array"
+          },
           "created_at": {
             "description": "When the application was created, as an ISO 8601 timestamp.",
             "example": "2026-01-01T12:00:00.000Z",
@@ -25556,7 +25585,7 @@
               "approved",
               "denied"
             ],
-            "example": "requires_collection",
+            "example": "awaiting_review",
             "type": "string"
           },
           "terms": {
@@ -46859,6 +46888,11 @@
             "example": "Interior Deep Clean",
             "type": "string"
           },
+          "transferable": {
+            "description": "Whether customers can transfer their memberships to another user. When `false`, buyers cannot create transfer links. Sellers can still transfer on their behalf.",
+            "example": true,
+            "type": "boolean"
+          },
           "updated_at": {
             "description": "When the product was last updated, as an ISO 8601 timestamp.",
             "example": "2026-01-01T12:00:00.000Z",
@@ -46931,6 +46965,7 @@
           "average_review_rating",
           "external_identifier",
           "collect_shipping_address",
+          "transferable",
           "weight",
           "dimensions",
           "metadata",
@@ -47621,6 +47656,11 @@
             "example": "Wash Club Tee",
             "type": "string"
           },
+          "transferable": {
+            "description": "Whether customers can transfer their memberships to another user. When `false`, buyers cannot create transfer links. Sellers can still transfer on their behalf.",
+            "example": true,
+            "type": "boolean"
+          },
           "updated_at": {
             "description": "When the product was last updated, as an ISO 8601 timestamp.",
             "example": "2026-01-01T12:00:00.000Z",
@@ -47683,6 +47723,7 @@
           "average_review_rating",
           "external_identifier",
           "collect_shipping_address",
+          "transferable",
           "weight",
           "dimensions",
           "metadata",
@@ -48910,7 +48951,7 @@
             "type": "string"
           },
           "preview": {
-            "description": "The change the action makes when it runs, to show before running it. A website change has `app_id`, a checkout change `plan_id`, an email `html` and a video ad `video_url`. New shapes can be added, so skip a preview you do not recognize. `null` while the action is `preparing`, or when the action has nothing to show.",
+            "description": "The change the action makes when it runs, to show before running it. A website change has `app_id`, a checkout change `plan_id`, an email `html`, a video ad `video_url` and an ad group switching what it optimizes for `previous_conversion_event`. New shapes can be added, so skip a preview you do not recognize. `null` while the action is `preparing`, or when the action has nothing to show.",
             "oneOf": [
               {
                 "$ref": "#/components/schemas/RecommendedActionPreview"
@@ -49019,7 +49060,8 @@
               "add_payment_method",
               "make_checkout_onbrand",
               "create_and_launch_ad_campaign",
-              "refresh_ad_creative"
+              "refresh_ad_creative",
+              "change_ad_conversion_event"
             ],
             "example": "improve_landing_page",
             "type": "string"
@@ -49057,6 +49099,52 @@
           "preview",
           "experiment_id",
           "target_stats"
+        ],
+        "type": "object"
+      },
+      "RecommendedActionAdConversionEventFunnelStep": {
+        "properties": {
+          "count": {
+            "description": "How many of this event the ad group's campaign brought in the window the action was written from.",
+            "type": "integer"
+          },
+          "event": {
+            "description": "The event, by the name the ad group optimizes for, such as `purchase`, `complete_registration` or a custom pixel event's name.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "event",
+          "count"
+        ],
+        "type": "object"
+      },
+      "RecommendedActionAdConversionEventPreview": {
+        "properties": {
+          "ad_group_id": {
+            "description": "The ad group the action changes, prefixed `adgrp_`.",
+            "type": "string"
+          },
+          "conversion_event": {
+            "$ref": "#/components/schemas/ConversionEvent"
+          },
+          "funnel": {
+            "items": {
+              "$ref": "#/components/schemas/RecommendedActionAdConversionEventFunnelStep",
+              "description": "The campaign's events the ad group can optimize for, most frequent first, then `previous_conversion_event` last with its count."
+            },
+            "type": "array"
+          },
+          "previous_conversion_event": {
+            "description": "The event the ad group optimizes for now, such as `purchase`.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "ad_group_id",
+          "previous_conversion_event",
+          "conversion_event",
+          "funnel"
         ],
         "type": "object"
       },
@@ -49294,7 +49382,7 @@
         "type": "object"
       },
       "RecommendedActionPreview": {
-        "description": "The change a recommended action makes when it runs, to show before running it. A website change has `app_id`. A checkout change has `plan_id`. An email has `html`. A member blast has `audience`. A video ad has `video_url`. A new version of an automation has `automation_id`. New shapes can be added, so skip a preview you do not recognize.",
+        "description": "The change a recommended action makes when it runs, to show before running it. A website change has `app_id`. A checkout change has `plan_id`. An email has `html`. A member blast has `audience`. A video ad has `video_url`. A new version of an automation has `automation_id`. An ad group switching the event it optimizes for has `previous_conversion_event`. New shapes can be added, so skip a preview you do not recognize.",
         "oneOf": [
           {
             "$ref": "#/components/schemas/RecommendedActionWebsitePreview"
@@ -49313,6 +49401,9 @@
           },
           {
             "$ref": "#/components/schemas/RecommendedActionAutomationPreview"
+          },
+          {
+            "$ref": "#/components/schemas/RecommendedActionAdConversionEventPreview"
           }
         ]
       },
@@ -57573,6 +57664,81 @@
                       "percentage": null
                     },
                     "source": "default"
+                  },
+                  "gh": {
+                    "default": {
+                      "fixed": null,
+                      "percentage": null
+                    },
+                    "fixed": null,
+                    "maximum": null,
+                    "minimum": null,
+                    "percentage": null,
+                    "reset": {
+                      "fixed": null,
+                      "percentage": null
+                    },
+                    "source": "default"
+                  },
+                  "ke": {
+                    "default": {
+                      "fixed": null,
+                      "percentage": null
+                    },
+                    "fixed": null,
+                    "maximum": null,
+                    "minimum": null,
+                    "percentage": null,
+                    "reset": {
+                      "fixed": null,
+                      "percentage": null
+                    },
+                    "source": "default"
+                  },
+                  "ph": {
+                    "default": {
+                      "fixed": null,
+                      "percentage": null
+                    },
+                    "fixed": null,
+                    "maximum": null,
+                    "minimum": null,
+                    "percentage": null,
+                    "reset": {
+                      "fixed": null,
+                      "percentage": null
+                    },
+                    "source": "default"
+                  },
+                  "rw": {
+                    "default": {
+                      "fixed": null,
+                      "percentage": null
+                    },
+                    "fixed": null,
+                    "maximum": null,
+                    "minimum": null,
+                    "percentage": null,
+                    "reset": {
+                      "fixed": null,
+                      "percentage": null
+                    },
+                    "source": "default"
+                  },
+                  "ug": {
+                    "default": {
+                      "fixed": null,
+                      "percentage": null
+                    },
+                    "fixed": null,
+                    "maximum": null,
+                    "minimum": null,
+                    "percentage": null,
+                    "reset": {
+                      "fixed": null,
+                      "percentage": null
+                    },
+                    "source": "default"
                   }
                 },
                 "reset": {
@@ -57611,7 +57777,577 @@
                 "percentage": null,
                 "region": null,
                 "regions": {
+                  "ae": {
+                    "default": {
+                      "fixed": null,
+                      "percentage": null
+                    },
+                    "fixed": null,
+                    "maximum": null,
+                    "minimum": null,
+                    "percentage": null,
+                    "reset": {
+                      "fixed": null,
+                      "percentage": null
+                    },
+                    "source": "default"
+                  },
+                  "ar": {
+                    "default": {
+                      "fixed": null,
+                      "percentage": null
+                    },
+                    "fixed": null,
+                    "maximum": null,
+                    "minimum": null,
+                    "percentage": null,
+                    "reset": {
+                      "fixed": null,
+                      "percentage": null
+                    },
+                    "source": "default"
+                  },
+                  "au": {
+                    "default": {
+                      "fixed": null,
+                      "percentage": null
+                    },
+                    "fixed": null,
+                    "maximum": null,
+                    "minimum": null,
+                    "percentage": null,
+                    "reset": {
+                      "fixed": null,
+                      "percentage": null
+                    },
+                    "source": "default"
+                  },
+                  "bd": {
+                    "default": {
+                      "fixed": null,
+                      "percentage": null
+                    },
+                    "fixed": null,
+                    "maximum": null,
+                    "minimum": null,
+                    "percentage": null,
+                    "reset": {
+                      "fixed": null,
+                      "percentage": null
+                    },
+                    "source": "default"
+                  },
+                  "bo": {
+                    "default": {
+                      "fixed": null,
+                      "percentage": null
+                    },
+                    "fixed": null,
+                    "maximum": null,
+                    "minimum": null,
+                    "percentage": null,
+                    "reset": {
+                      "fixed": null,
+                      "percentage": null
+                    },
+                    "source": "default"
+                  },
+                  "br": {
+                    "default": {
+                      "fixed": null,
+                      "percentage": null
+                    },
+                    "fixed": null,
+                    "maximum": null,
+                    "minimum": null,
+                    "percentage": null,
+                    "reset": {
+                      "fixed": null,
+                      "percentage": null
+                    },
+                    "source": "default"
+                  },
+                  "ca": {
+                    "default": {
+                      "fixed": null,
+                      "percentage": null
+                    },
+                    "fixed": null,
+                    "maximum": null,
+                    "minimum": null,
+                    "percentage": null,
+                    "reset": {
+                      "fixed": null,
+                      "percentage": null
+                    },
+                    "source": "default"
+                  },
+                  "cl": {
+                    "default": {
+                      "fixed": null,
+                      "percentage": null
+                    },
+                    "fixed": null,
+                    "maximum": null,
+                    "minimum": null,
+                    "percentage": null,
+                    "reset": {
+                      "fixed": null,
+                      "percentage": null
+                    },
+                    "source": "default"
+                  },
                   "co": {
+                    "default": {
+                      "fixed": null,
+                      "percentage": null
+                    },
+                    "fixed": null,
+                    "maximum": null,
+                    "minimum": null,
+                    "percentage": null,
+                    "reset": {
+                      "fixed": null,
+                      "percentage": null
+                    },
+                    "source": "default"
+                  },
+                  "cr": {
+                    "default": {
+                      "fixed": null,
+                      "percentage": null
+                    },
+                    "fixed": null,
+                    "maximum": null,
+                    "minimum": null,
+                    "percentage": null,
+                    "reset": {
+                      "fixed": null,
+                      "percentage": null
+                    },
+                    "source": "default"
+                  },
+                  "do": {
+                    "default": {
+                      "fixed": null,
+                      "percentage": null
+                    },
+                    "fixed": null,
+                    "maximum": null,
+                    "minimum": null,
+                    "percentage": null,
+                    "reset": {
+                      "fixed": null,
+                      "percentage": null
+                    },
+                    "source": "default"
+                  },
+                  "ec": {
+                    "default": {
+                      "fixed": null,
+                      "percentage": null
+                    },
+                    "fixed": null,
+                    "maximum": null,
+                    "minimum": null,
+                    "percentage": null,
+                    "reset": {
+                      "fixed": null,
+                      "percentage": null
+                    },
+                    "source": "default"
+                  },
+                  "eu": {
+                    "default": {
+                      "fixed": null,
+                      "percentage": null
+                    },
+                    "fixed": null,
+                    "maximum": null,
+                    "minimum": null,
+                    "percentage": null,
+                    "reset": {
+                      "fixed": null,
+                      "percentage": null
+                    },
+                    "source": "default"
+                  },
+                  "gh": {
+                    "default": {
+                      "fixed": null,
+                      "percentage": null
+                    },
+                    "fixed": null,
+                    "maximum": null,
+                    "minimum": null,
+                    "percentage": null,
+                    "reset": {
+                      "fixed": null,
+                      "percentage": null
+                    },
+                    "source": "default"
+                  },
+                  "gt": {
+                    "default": {
+                      "fixed": null,
+                      "percentage": null
+                    },
+                    "fixed": null,
+                    "maximum": null,
+                    "minimum": null,
+                    "percentage": null,
+                    "reset": {
+                      "fixed": null,
+                      "percentage": null
+                    },
+                    "source": "default"
+                  },
+                  "hk": {
+                    "default": {
+                      "fixed": null,
+                      "percentage": null
+                    },
+                    "fixed": null,
+                    "maximum": null,
+                    "minimum": null,
+                    "percentage": null,
+                    "reset": {
+                      "fixed": null,
+                      "percentage": null
+                    },
+                    "source": "default"
+                  },
+                  "hn": {
+                    "default": {
+                      "fixed": null,
+                      "percentage": null
+                    },
+                    "fixed": null,
+                    "maximum": null,
+                    "minimum": null,
+                    "percentage": null,
+                    "reset": {
+                      "fixed": null,
+                      "percentage": null
+                    },
+                    "source": "default"
+                  },
+                  "id": {
+                    "default": {
+                      "fixed": null,
+                      "percentage": null
+                    },
+                    "fixed": null,
+                    "maximum": null,
+                    "minimum": null,
+                    "percentage": null,
+                    "reset": {
+                      "fixed": null,
+                      "percentage": null
+                    },
+                    "source": "default"
+                  },
+                  "il": {
+                    "default": {
+                      "fixed": null,
+                      "percentage": null
+                    },
+                    "fixed": null,
+                    "maximum": null,
+                    "minimum": null,
+                    "percentage": null,
+                    "reset": {
+                      "fixed": null,
+                      "percentage": null
+                    },
+                    "source": "default"
+                  },
+                  "in": {
+                    "default": {
+                      "fixed": null,
+                      "percentage": null
+                    },
+                    "fixed": null,
+                    "maximum": null,
+                    "minimum": null,
+                    "percentage": null,
+                    "reset": {
+                      "fixed": null,
+                      "percentage": null
+                    },
+                    "source": "default"
+                  },
+                  "jp": {
+                    "default": {
+                      "fixed": null,
+                      "percentage": null
+                    },
+                    "fixed": null,
+                    "maximum": null,
+                    "minimum": null,
+                    "percentage": null,
+                    "reset": {
+                      "fixed": null,
+                      "percentage": null
+                    },
+                    "source": "default"
+                  },
+                  "ke": {
+                    "default": {
+                      "fixed": null,
+                      "percentage": null
+                    },
+                    "fixed": null,
+                    "maximum": null,
+                    "minimum": null,
+                    "percentage": null,
+                    "reset": {
+                      "fixed": null,
+                      "percentage": null
+                    },
+                    "source": "default"
+                  },
+                  "lk": {
+                    "default": {
+                      "fixed": null,
+                      "percentage": null
+                    },
+                    "fixed": null,
+                    "maximum": null,
+                    "minimum": null,
+                    "percentage": null,
+                    "reset": {
+                      "fixed": null,
+                      "percentage": null
+                    },
+                    "source": "default"
+                  },
+                  "mx": {
+                    "default": {
+                      "fixed": null,
+                      "percentage": null
+                    },
+                    "fixed": null,
+                    "maximum": null,
+                    "minimum": null,
+                    "percentage": null,
+                    "reset": {
+                      "fixed": null,
+                      "percentage": null
+                    },
+                    "source": "default"
+                  },
+                  "my": {
+                    "default": {
+                      "fixed": null,
+                      "percentage": null
+                    },
+                    "fixed": null,
+                    "maximum": null,
+                    "minimum": null,
+                    "percentage": null,
+                    "reset": {
+                      "fixed": null,
+                      "percentage": null
+                    },
+                    "source": "default"
+                  },
+                  "ng": {
+                    "default": {
+                      "fixed": null,
+                      "percentage": null
+                    },
+                    "fixed": null,
+                    "maximum": null,
+                    "minimum": null,
+                    "percentage": null,
+                    "reset": {
+                      "fixed": null,
+                      "percentage": null
+                    },
+                    "source": "default"
+                  },
+                  "np": {
+                    "default": {
+                      "fixed": null,
+                      "percentage": null
+                    },
+                    "fixed": null,
+                    "maximum": null,
+                    "minimum": null,
+                    "percentage": null,
+                    "reset": {
+                      "fixed": null,
+                      "percentage": null
+                    },
+                    "source": "default"
+                  },
+                  "pe": {
+                    "default": {
+                      "fixed": null,
+                      "percentage": null
+                    },
+                    "fixed": null,
+                    "maximum": null,
+                    "minimum": null,
+                    "percentage": null,
+                    "reset": {
+                      "fixed": null,
+                      "percentage": null
+                    },
+                    "source": "default"
+                  },
+                  "ph": {
+                    "default": {
+                      "fixed": null,
+                      "percentage": null
+                    },
+                    "fixed": null,
+                    "maximum": null,
+                    "minimum": null,
+                    "percentage": null,
+                    "reset": {
+                      "fixed": null,
+                      "percentage": null
+                    },
+                    "source": "default"
+                  },
+                  "pk": {
+                    "default": {
+                      "fixed": null,
+                      "percentage": null
+                    },
+                    "fixed": null,
+                    "maximum": null,
+                    "minimum": null,
+                    "percentage": null,
+                    "reset": {
+                      "fixed": null,
+                      "percentage": null
+                    },
+                    "source": "default"
+                  },
+                  "rw": {
+                    "default": {
+                      "fixed": null,
+                      "percentage": null
+                    },
+                    "fixed": null,
+                    "maximum": null,
+                    "minimum": null,
+                    "percentage": null,
+                    "reset": {
+                      "fixed": null,
+                      "percentage": null
+                    },
+                    "source": "default"
+                  },
+                  "sg": {
+                    "default": {
+                      "fixed": null,
+                      "percentage": null
+                    },
+                    "fixed": null,
+                    "maximum": null,
+                    "minimum": null,
+                    "percentage": null,
+                    "reset": {
+                      "fixed": null,
+                      "percentage": null
+                    },
+                    "source": "default"
+                  },
+                  "th": {
+                    "default": {
+                      "fixed": null,
+                      "percentage": null
+                    },
+                    "fixed": null,
+                    "maximum": null,
+                    "minimum": null,
+                    "percentage": null,
+                    "reset": {
+                      "fixed": null,
+                      "percentage": null
+                    },
+                    "source": "default"
+                  },
+                  "tr": {
+                    "default": {
+                      "fixed": null,
+                      "percentage": null
+                    },
+                    "fixed": null,
+                    "maximum": null,
+                    "minimum": null,
+                    "percentage": null,
+                    "reset": {
+                      "fixed": null,
+                      "percentage": null
+                    },
+                    "source": "default"
+                  },
+                  "ug": {
+                    "default": {
+                      "fixed": null,
+                      "percentage": null
+                    },
+                    "fixed": null,
+                    "maximum": null,
+                    "minimum": null,
+                    "percentage": null,
+                    "reset": {
+                      "fixed": null,
+                      "percentage": null
+                    },
+                    "source": "default"
+                  },
+                  "uk": {
+                    "default": {
+                      "fixed": null,
+                      "percentage": null
+                    },
+                    "fixed": null,
+                    "maximum": null,
+                    "minimum": null,
+                    "percentage": null,
+                    "reset": {
+                      "fixed": null,
+                      "percentage": null
+                    },
+                    "source": "default"
+                  },
+                  "uy": {
+                    "default": {
+                      "fixed": null,
+                      "percentage": null
+                    },
+                    "fixed": null,
+                    "maximum": null,
+                    "minimum": null,
+                    "percentage": null,
+                    "reset": {
+                      "fixed": null,
+                      "percentage": null
+                    },
+                    "source": "default"
+                  },
+                  "vn": {
+                    "default": {
+                      "fixed": null,
+                      "percentage": null
+                    },
+                    "fixed": null,
+                    "maximum": null,
+                    "minimum": null,
+                    "percentage": null,
+                    "reset": {
+                      "fixed": null,
+                      "percentage": null
+                    },
+                    "source": "default"
+                  },
+                  "za": {
                     "default": {
                       "fixed": null,
                       "percentage": null
@@ -118274,7 +119010,7 @@
         }
       ],
       "post": {
-        "description": "Starts an asynchronous export of a resource for an account. Returns the export in `pending`. Poll `GET /exports/:id` until `status` is `completed` or `failed`, then check `download_url`. The `tax_reports` resource is not available to all accounts yet.",
+        "description": "Starts an asynchronous export of a resource for an account. Returns the export in `pending`. Poll `GET /exports/:id` until `status` is `completed` or `failed`, then check `download_url`.",
         "operationId": "createExport",
         "parameters": [
           {
@@ -123547,7 +124283,7 @@
                         },
                         "money": {
                           "additionalProperties": false,
-                          "description": "Price answer, such as `max_product_price`. `null` clears the price.",
+                          "description": "Price answer, such as `max_product_price`. At least 2,500 USD, or the same in another currency. `null` clears the price.",
                           "properties": {
                             "amount": {
                               "description": "Positive exact decimal amount in major units, such as 1234.56. At most 12 whole digits and the currency's fractional precision.",
@@ -161243,6 +161979,10 @@
                     "maxLength": 80,
                     "type": "string"
                   },
+                  "transferable": {
+                    "description": "Whether customers can transfer their memberships to another user from their billing portal. Defaults to `true`. When `false`, buyers cannot create transfer links. You can still transfer memberships on their behalf.",
+                    "type": "boolean"
+                  },
                   "visibility": {
                     "description": "Whether the product is visible to customers.",
                     "example": "visible",
@@ -161617,6 +162357,10 @@
                     "example": "Interior Deep Clean",
                     "maxLength": 80,
                     "type": "string"
+                  },
+                  "transferable": {
+                    "description": "Whether customers can transfer their memberships to another user from their billing portal. Defaults to `true`. When `false`, buyers cannot create transfer links. You can still transfer memberships on their behalf.",
+                    "type": "boolean"
                   },
                   "visibility": {
                     "description": "Whether the product is visible to customers.",
@@ -209272,6 +210016,7 @@
                   "tax_category": null,
                   "tax_category_set_by": null,
                   "title": "Ceramic Coating Package",
+                  "transferable": true,
                   "updated_at": "2026-01-01T12:00:00.000Z",
                   "variant_attributes": null,
                   "variants": null,
@@ -209449,6 +210194,7 @@
                   "tax_category": null,
                   "tax_category_set_by": null,
                   "title": "Ceramic Coating Package",
+                  "transferable": true,
                   "updated_at": "2026-01-01T12:00:00.000Z",
                   "variant_attributes": null,
                   "variants": null,
@@ -209626,6 +210372,7 @@
                   "tax_category": null,
                   "tax_category_set_by": null,
                   "title": "Ceramic Coating Package",
+                  "transferable": true,
                   "updated_at": "2026-01-01T12:00:00.000Z",
                   "variant_attributes": null,
                   "variants": null,
@@ -209803,6 +210550,7 @@
                   "tax_category": null,
                   "tax_category_set_by": null,
                   "title": "Ceramic Coating Package",
+                  "transferable": true,
                   "updated_at": "2026-01-01T12:00:00.000Z",
                   "variant_attributes": null,
                   "variants": null,
@@ -209980,6 +210728,7 @@
                   "tax_category": null,
                   "tax_category_set_by": null,
                   "title": "Ceramic Coating Package",
+                  "transferable": true,
                   "updated_at": "2026-01-01T12:00:00.000Z",
                   "variant_attributes": null,
                   "variants": null,

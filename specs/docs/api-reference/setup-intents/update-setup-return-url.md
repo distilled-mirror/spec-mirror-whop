@@ -30,3 +30,9 @@ agent:
 ## OpenAPI
 
 <!-- OpenAPI source: `patch /setup_intents/{setup_intent_id}/return_url`, docs.whop.com/openapi/api-v1-native.json (inlined by docs.whop.com; stripped on download; see specs/openapi.json) -->
+
+## Related topics
+
+- [Setup Intents API](https://docs.whop.com/api-reference/setup-intents/setup-intent.md)
+- [Update Payment Return URL](https://docs.whop.com/api-reference/payments/update-payment-return-url.md)
+- [Checkout](https://docs.whop.com/elements/latest/checkout/overview.md)

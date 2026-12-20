@@ -120,10 +120,3 @@ Requires an Account API key with the `identity:read` scope.
 | `401` | — | Missing or invalid API key |
 | `403` | — | API key lacks `identity:read` scope |
 | `404` | `Account not found` | The `biz_` tag doesn't exist or you don't have access |
-
-
-## Related topics
-
-- [Answer a Verification Request](https://docs.whop.com/developer/verification/rfis.md)
-- [Verify Identities (KYC)](https://docs.whop.com/developer/verification/overview.md)
-- [Verifications API](https://docs.whop.com/api-reference/verifications/verification.md)

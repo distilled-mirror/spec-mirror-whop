@@ -50,6 +50,12 @@ The financing application ID, starting with inrq\_.
 The ID of the merchant account applying for payment financing, starting with
 biz\_.
 
+**also\_applied\_for** `string[]`
+
+Other features this application also applies for. They are reviewed with it. `paypal` is PayPal payments through Whop. `checkout_limit` is a higher maximum price per checkout. Present on individual application responses.
+
+Available options: `paypal`, `checkout_limit`
+
 **created\_at** `string` *required*
 
 When the application was created, as an ISO 8601 timestamp.

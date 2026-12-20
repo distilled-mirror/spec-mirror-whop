@@ -45,4 +45,4 @@ Required permissions:
 
 - [Retrieve Webhook (Legacy API)](https://docs.whop.com/api-reference/legacy/webhooks/retrieve-webhook.md)
 - [Create Invoice (Legacy API)](https://docs.whop.com/api-reference/legacy/invoices/create-invoice.md)
-- [Delete Invoice (Legacy API)](https://docs.whop.com/api-reference/legacy/invoices/delete-invoice.md)
+- [Invoice Paid (Legacy API)](https://docs.whop.com/api-reference/legacy/invoices/invoice-paid.md)

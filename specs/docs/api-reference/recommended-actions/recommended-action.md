@@ -60,9 +60,10 @@ there is none.
 **preview** `object | null` *required*
 
 The change the action makes when it runs, to show before running it. A website
-change has `app_id`, a checkout change `plan_id`, an email `html` and a video
-ad `video_url`. New shapes can be added, so skip a preview you do not
-recognize. `null` while the action is `preparing`, or when the action has
+change has `app_id`, a checkout change `plan_id`, an email `html`, a video ad
+`video_url` and an ad group switching what it optimizes for
+`previous_conversion_event`. New shapes can be added, so skip a preview you do
+not recognize. `null` while the action is `preparing`, or when the action has
 nothing to show.
 
 **reasoning** `string` *required*
@@ -120,7 +121,7 @@ What the action does, written for the account owner.
 
 What kind of change the action makes. New values can be added, so skip an action whose type you do not know.
 
-Available options: `create_message_automation`, `create_email_automation`, `send_message_blast`, `send_email_blast`, `optimize_message_automation`, `optimize_email_automation`, `recover_failed_renewals`, `convert_trials`, `save_cancelling_members`, `cross_sell_after_first_purchase`, `nurture_captured_leads`, `welcome_new_members`, `encourage_lesson_progress`, `follow_up_refunds`, `respond_to_disputes`, `acknowledge_resolution_cases`, `follow_up_decided_cases`, `announce_new_invoices`, `collect_past_due_invoices`, `thank_invoice_payers`, `improve_landing_page`, `fix_broken_website`, `fix_conversion_tracking`, `track_buyer_intent`, `preserve_ad_attribution`, `improve_seo`, `improve_site_speed`, `generate_blog_posts`, `create_website`, `add_seasonal_campaign`, `add_order_bump`, `add_lead_capture`, `add_competitor_comparison`, `add_annual_plan`, `add_payment_plan`, `add_free_trial`, `add_social_proof`, `optimize_checkout`, `add_payment_method`, `make_checkout_onbrand`, `create_and_launch_ad_campaign`, `refresh_ad_creative`
+Available options: `create_message_automation`, `create_email_automation`, `send_message_blast`, `send_email_blast`, `optimize_message_automation`, `optimize_email_automation`, `recover_failed_renewals`, `convert_trials`, `save_cancelling_members`, `cross_sell_after_first_purchase`, `nurture_captured_leads`, `welcome_new_members`, `encourage_lesson_progress`, `follow_up_refunds`, `respond_to_disputes`, `acknowledge_resolution_cases`, `follow_up_decided_cases`, `announce_new_invoices`, `collect_past_due_invoices`, `thank_invoice_payers`, `improve_landing_page`, `fix_broken_website`, `fix_conversion_tracking`, `track_buyer_intent`, `preserve_ad_attribution`, `improve_seo`, `improve_site_speed`, `generate_blog_posts`, `create_website`, `add_seasonal_campaign`, `add_order_bump`, `add_lead_capture`, `add_competitor_comparison`, `add_annual_plan`, `add_payment_plan`, `add_free_trial`, `add_social_proof`, `optimize_checkout`, `add_payment_method`, `make_checkout_onbrand`, `create_and_launch_ad_campaign`, `refresh_ad_creative`, `change_ad_conversion_event`
 
 **updated\_at** `string` *required*
 

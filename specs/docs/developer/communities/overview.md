@@ -74,3 +74,10 @@ Embedded chat has three kinds of channel. All three render in the same [Chat ele
 > [card] [Push notifications](https://docs.whop.com/developer/guides/notifications.md)
 >
 > Notify members or a team.
+
+
+## Related topics
+
+- [Add Private Channels](https://docs.whop.com/developer/guides/chat/direct-messages.md)
+- [Create Community Channels](https://docs.whop.com/developer/guides/chat/channels.md)
+- [Chat Quickstart](https://docs.whop.com/developer/guides/chat/quickstart.md)

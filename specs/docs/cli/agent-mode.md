@@ -86,3 +86,10 @@ For unattended use, pass `--api-key` or set `WHOP_API_KEY`. For OAuth, follow th
 > [card] [AI and MCP](https://docs.whop.com/developer/guides/ai_and_mcp.md)
 >
 > Connect the Whop MCP server.
+
+
+## Related topics
+
+- [Whop CLI](https://docs.whop.com/cli/overview.md)
+- [Whop CLI Commands](https://docs.whop.com/cli/commands.md)
+- [Build with Your Coding Agent](https://docs.whop.com/developer/ai/overview.md)

@@ -30,3 +30,9 @@ agent:
 ## OpenAPI
 
 <!-- OpenAPI source: `post /trades/{id}/cancel`, docs.whop.com/openapi/api-v1-native.json (inlined by docs.whop.com; stripped on download; see specs/openapi.json) -->
+
+## Related topics
+
+- [Trades API](https://docs.whop.com/api-reference/trades/trade.md)
+- [Create Trade](https://docs.whop.com/api-reference/trades/create-trade.md)
+- [Cancel Membership](https://docs.whop.com/api-reference/memberships/cancel-membership.md)

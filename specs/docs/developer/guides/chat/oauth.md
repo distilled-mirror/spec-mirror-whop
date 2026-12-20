@@ -201,3 +201,10 @@ The SDK extracts the token expiration from the JSON Web Token (JWT) and handles 
 > [card] [Embedded chat quickstart](https://docs.whop.com/developer/guides/chat/quickstart.md)
 >
 > Render your first embedded chat experience.
+
+
+## Related topics
+
+- [Chat Authentication](https://docs.whop.com/developer/guides/chat/authentication.md)
+- [Sync Users to Embedded Chat](https://docs.whop.com/developer/guides/chat/sync-users.md)
+- [List OAuth Grants](https://docs.whop.com/api-reference/users/list-oauth-grants.md)

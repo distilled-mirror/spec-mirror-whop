@@ -104,10 +104,3 @@ The same data, keyed by `business_structure` value.
 | `trust` | Trust | `AU`, `NZ` |
 | `unincorporated_association` | Unincorporated association | `AU`, `US` |
 | `unincorporated_non_profit` | Unincorporated non-profit | `DE`, `GB`, `HK`, `US` |
-
-
-## Related topics
-
-- [Check Verification Status](https://docs.whop.com/developer/verification/retrieve.md)
-- [Update or Delete a Verification](https://docs.whop.com/developer/verification/manage.md)
-- [Verification Request Reference](https://docs.whop.com/developer/verification/request-reference.md)

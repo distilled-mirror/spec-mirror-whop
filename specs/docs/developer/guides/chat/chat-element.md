@@ -140,3 +140,10 @@ To scroll to a message and highlight it, pass its ID. Message IDs start with `po
 >     }
 > )
 > ```
+
+
+## Related topics
+
+- [Chat](https://docs.whop.com/elements/latest/chat/overview.md)
+- [ChatElement](https://docs.whop.com/elements/latest/chat/chat.md)
+- [Chat Quickstart](https://docs.whop.com/developer/guides/chat/quickstart.md)

@@ -97,3 +97,10 @@ The Whop CLI emits machine-readable output on every command, so an agent can cal
 > [card] [Quickstart](https://docs.whop.com/developer/quickstart.md)
 >
 > The first API call, for you, or for your agent.
+
+
+## Related topics
+
+- [What You Can Build with Whop](https://docs.whop.com/developer/start.md)
+- [Whop Pay and Buyer Recognition](https://docs.whop.com/developer/guides/whop-pay.md)
+- [Build with the CLI and Claude](https://docs.whop.com/developer/guides/cli-with-claude.md)

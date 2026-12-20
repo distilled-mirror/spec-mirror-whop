@@ -234,3 +234,10 @@ transfer.
 	"tracking_url": "https://whop.com/ctt_xxxxxxxxxxxxxx/"
 }
 ```
+
+
+## Related topics
+
+- [Transfers](https://docs.whop.com/api-reference/legacy/transfers/transfer.md)
+- [Transfer completed](https://docs.whop.com/api-reference/transfers/transfer-completed.md)
+- [Transfer created](https://docs.whop.com/api-reference/transfers/transfer-created.md)
