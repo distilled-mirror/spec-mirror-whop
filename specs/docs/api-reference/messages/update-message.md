@@ -35,4 +35,4 @@ agent:
 
 - [Update Message (Legacy API)](https://docs.whop.com/api-reference/legacy/messages/update-message.md)
 - [Messages API](https://docs.whop.com/api-reference/messages/message.md)
-- [Update Member](https://docs.whop.com/api-reference/members/update-member.md)
+- [Update Channel](https://docs.whop.com/api-reference/channels/update-channel.md)

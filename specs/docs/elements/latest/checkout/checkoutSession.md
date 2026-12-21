@@ -138,3 +138,10 @@ Call it synchronously in your PayPal button's click handler: on desktop it opens
 **id** `string` *required*
 
 **status** `string` *required*
+
+
+## Related topics
+
+- [Checkout](https://docs.whop.com/elements/latest/checkout/overview.md)
+- [Migrate from Previous Versions](https://docs.whop.com/developer/api/migrate-from-previous-versions.md)
+- [ExpressCheckoutElement](https://docs.whop.com/elements/latest/checkout/expressCheckout.md)

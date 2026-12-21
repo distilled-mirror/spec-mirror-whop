@@ -42,4 +42,4 @@ Required permissions:
 
 - [Create Affiliate (Legacy API)](https://docs.whop.com/api-reference/legacy/affiliates/create-affiliate.md)
 - [Create Payment (Legacy API)](https://docs.whop.com/api-reference/legacy/payments/create-payment.md)
-- [Update Override (Legacy API)](https://docs.whop.com/api-reference/legacy/affiliates/update-override.md)
+- [Delete Override (Legacy API)](https://docs.whop.com/api-reference/legacy/affiliates/delete-override.md)

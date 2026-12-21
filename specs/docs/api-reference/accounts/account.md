@@ -518,12 +518,6 @@ Whop Cards application details for the account. Returned on `list`, `retrieve`, 
 >
 > Available options: `approved`, `pending`, `manual_review`, `denied`, `locked`, `canceled`, `needs_verification`, `needs_information`
 
-**collect\_vat\_id** `boolean` *required*
-
-The account's saved preference for offering optional buyer VAT/tax ID entry.
-Checkouts where Whop collects and remits tax offer entry automatically,
-regardless of this preference. Does not require a VAT ID to purchase.
-
 **company\_formation** `object` *required*
 
 Company formation state for the account, managed through [Form Company](https://docs.whop.com/api-reference/accounts/form-company.md). A `draft` `status` until the formation checkout is paid, then filing progress with downloadable documents and signatures awaiting action. Empty when the formation state is temporarily unavailable.
@@ -1430,11 +1424,6 @@ The account's privacy policy document, or `null` if they have not published one.
 >
 > Image or video width in pixels. Null when unavailable or removed by moderation.
 
-**product\_tax\_code** `object | null` *required*
-
-Default tax code for the account's products. `null` when the account has no
-default tax code.
-
 **published\_reviews\_count** `integer` *required*
 
 Published customer reviews across this account's products.
@@ -1969,57 +1958,106 @@ Account store page display configuration.
 
 Target audience for this account.
 
-**tax\_collection\_enabled\_states** `string[]` *required*
+**tax** `object` *required*
 
-US state codes (of the 50 states plus `DC`) where the account collects tax:
-the full set when Whop remits (`tax_remitted_by` `whop`), the configured
-subset when the account self-remits (`self`), and empty when neither. On
-update, send the complete list to replace it (only allowed when `self`).
-
-**tax\_identifiers** `object[]` *required*
-
-Account tax/VAT registrations. Empty when none are set.
+Tax settings and registrations for this account.
 
 > [accordion] Properties
 >
-> **id** `string` *required*
+> **collect\_buyer\_tax\_id** `boolean` *required*
 >
-> Tax identifier ID.
+> The account's saved preference for offering optional buyer VAT/tax ID entry.
+> Checkouts where Whop collects and remits tax offer entry automatically,
+> regardless of this preference. Does not require a VAT ID to purchase. Set it
+> with `collect_vat_id` on update.
 >
-> **tax\_id\_type** `string` *required*
+> **collection\_enabled\_states** `string[]` *required*
 >
-> Tax ID type.
+> US state codes (of the 50 states plus `DC`) where the account collects tax.
+> The full set when Whop remits (`remitted_by` `whop`), the configured subset
+> when the account self-remits (`self`), and empty when neither. To replace it,
+> send the complete list as `tax_collection_enabled_states` on update (only
+> allowed when `self`).
 >
-> Available options: `ad_nrt`, `ao_tin`, `ar_cuit`, `al_tin`, `am_tin`, `aw_tin`, `au_abn`, `au_arn`, `eu_vat`, `az_tin`, `bs_tin`, `bh_vat`, `bd_bin`, `bb_tin`, `by_tin`, `bj_ifu`, `bo_tin`, `ba_tin`, `br_cnpj`, `br_cpf`, `bg_uic`, `bf_ifu`, `kh_tin`, `cm_niu`, `ca_bn`, `ca_gst_hst`, `ca_pst_bc`, `ca_pst_mb`, `ca_pst_sk`, `ca_qst`, `cv_nif`, `cl_tin`, `cn_tin`, `co_nit`, `cd_nif`, `cr_tin`, `hr_oib`, `do_rcn`, `ec_ruc`, `eg_tin`, `sv_nit`, `et_tin`, `eu_oss_vat`, `ge_vat`, `gh_tin`, `de_stn`, `gb_vat`, `gn_nif`, `hk_br`, `hu_tin`, `is_vat`, `in_gst`, `id_npwp`, `il_vat`, `jp_cn`, `jp_rn`, `jp_trn`, `kz_bin`, `ke_pin`, `kg_tin`, `la_tin`, `li_uid`, `li_vat`, `my_frp`, `my_itn`, `my_sst`, `mr_nif`, `mx_rfc`, `md_vat`, `me_pib`, `ma_vat`, `np_pan`, `nz_gst`, `ng_tin`, `mk_vat`, `no_vat`, `no_voec`, `om_vat`, `pe_ruc`, `ph_tin`, `pl_nip`, `ro_tin`, `ru_inn`, `ru_kpp`, `sa_vat`, `sn_ninea`, `rs_pib`, `sg_gst`, `sg_uen`, `si_tin`, `za_vat`, `kr_brn`, `es_cif`, `ch_uid`, `ch_vat`, `tw_vat`, `tj_tin`, `tz_vat`, `th_vat`, `tr_tin`, `ug_tin`, `ua_vat`, `ae_trn`, `us_ein`, `uy_ruc`, `uz_tin`, `uz_vat`, `ve_rif`, `vn_tin`, `zm_tin`, `zw_tin`, `sr_fin`, `xi_vat`
+> **default\_product\_tax\_code** `object | null` *required*
 >
-> **tax\_id\_value** `string` *required*
->
-> Tax ID value, for example `DE123456789`. See the [tax IDs
-> guide](https://docs.whop.com/developer/guides/tax-ids.md).
->
-> **validation** `object` *required*
+> Default tax code for the account's products. Set it with `product_tax_code_id` on update. `null` when the account has no default tax code.
 >
 > > [accordion] Properties
 > >
-> > **reason** `string | null` *required*
+> > **id** `string` *required*
 > >
-> > Available options: `invalid_format`
+> > Product tax code ID, prefixed `ptc_`.
 > >
-> > **status** `string` *required*
+> > **name** `string` *required*
 > >
-> > Available options: `unverified`, `checking`, `verified`, `needs_correction`
-
-**tax\_remitted\_by** `string | null` *required*
-
-Who calculates and remits tax for the account. `whop` means Whop calculates and remits. `self` means Whop calculates, and the account collects and remits. `none` means neither, and the account is responsible. New businesses start on `whop`, and new connected accounts start on `none`. `null` means the account has no setting yet.
-
-Available options: `whop`, `self`, `none`
-
-**tax\_type** `string | null` *required*
-
-How tax is applied to the account's prices: `inclusive` (tax included in the listed price) or `exclusive` (tax added on top). Defaults to `exclusive` when unset; `null` only when the account has no payment connection.
-
-Available options: `inclusive`, `exclusive`
+> > Name of the tax code.
+> >
+> > **product\_type** `string` *required*
+> >
+> > Kind of product the tax code applies to.
+> >
+> > Available options: `physical`, `digital`, `services`
+>
+> **identifiers** `object[]` *required*
+>
+> Account tax/VAT registrations. Change them with `tax_identifiers` on update. Empty when none are set.
+>
+> > [accordion] Properties
+> >
+> > **id** `string` *required*
+> >
+> > Tax identifier ID, prefixed `txid_`.
+> >
+> > **country** `string | null` *required*
+> >
+> > Code of the country that issued the registration, in ISO 3166-1 alpha-2
+> > format. `XI` for a Northern Ireland registration. `null` for an EU OSS
+> > registration, or an EU VAT number without a recognized country prefix.
+> >
+> > **last4** `string` *required*
+> >
+> > Last four letters or digits of the registration number.
+> >
+> > **type** `string` *required*
+> >
+> > Tax ID type.
+> >
+> > Available options: `ad_nrt`, `ao_tin`, `ar_cuit`, `al_tin`, `am_tin`, `aw_tin`, `au_abn`, `au_arn`, `eu_vat`, `az_tin`, `bs_tin`, `bh_vat`, `bd_bin`, `bb_tin`, `by_tin`, `bj_ifu`, `bo_tin`, `ba_tin`, `br_cnpj`, `br_cpf`, `bg_uic`, `bf_ifu`, `kh_tin`, `cm_niu`, `ca_bn`, `ca_gst_hst`, `ca_pst_bc`, `ca_pst_mb`, `ca_pst_sk`, `ca_qst`, `cv_nif`, `cl_tin`, `cn_tin`, `co_nit`, `cd_nif`, `cr_tin`, `hr_oib`, `do_rcn`, `ec_ruc`, `eg_tin`, `sv_nit`, `et_tin`, `eu_oss_vat`, `ge_vat`, `gh_tin`, `de_stn`, `gb_vat`, `gn_nif`, `hk_br`, `hu_tin`, `is_vat`, `in_gst`, `id_npwp`, `il_vat`, `jp_cn`, `jp_rn`, `jp_trn`, `kz_bin`, `ke_pin`, `kg_tin`, `la_tin`, `li_uid`, `li_vat`, `my_frp`, `my_itn`, `my_sst`, `mr_nif`, `mx_rfc`, `md_vat`, `me_pib`, `ma_vat`, `np_pan`, `nz_gst`, `ng_tin`, `mk_vat`, `no_vat`, `no_voec`, `om_vat`, `pe_ruc`, `ph_tin`, `pl_nip`, `ro_tin`, `ru_inn`, `ru_kpp`, `sa_vat`, `sn_ninea`, `rs_pib`, `sg_gst`, `sg_uen`, `si_tin`, `za_vat`, `kr_brn`, `es_cif`, `ch_uid`, `ch_vat`, `tw_vat`, `tj_tin`, `tz_vat`, `th_vat`, `tr_tin`, `ug_tin`, `ua_vat`, `ae_trn`, `us_ein`, `uy_ruc`, `uz_tin`, `uz_vat`, `ve_rif`, `vn_tin`, `zm_tin`, `zw_tin`, `sr_fin`, `xi_vat`
+> >
+> > **validation** `object` *required*
+> >
+> > > [accordion] Properties
+> > >
+> > > **reason** `string | null` *required*
+> > >
+> > > Available options: `invalid_format`
+> > >
+> > > **status** `string` *required*
+> > >
+> > > Available options: `unverified`, `checking`, `verified`, `needs_correction`
+> >
+> > **value** `string | null` *required*
+> >
+> > Full registration number for public registration types only, for example `DE123456789`. See the [tax IDs guide](https://docs.whop.com/developer/guides/tax-ids.md). `null` for other types, which show only `last4`.
+>
+> **price\_behavior** `string | null` *required*
+>
+> How tax is applied to the account's prices: `inclusive` (tax included in the listed price) or `exclusive` (tax added on top). Defaults to `exclusive` when unset. Set it with `tax_type` on update. `null` when the account has no payment connection that supports a tax setting.
+>
+> Available options: `inclusive`, `exclusive`
+>
+> **remitted\_by** `string | null` *required*
+>
+> Who calculates and remits tax for the account. `whop` means Whop calculates and remits. `self` means Whop calculates, and the account collects and remits. `none` means neither, and the account is responsible. New businesses start on `whop`, and new connected accounts start on `none`. Set it with `tax_remitted_by` on update. `null` means the account has no setting yet.
+>
+> Available options: `whop`, `self`, `none`
+>
+> **vat\_registration\_status** `string | null` *required*
+>
+> Whether the business confirmed it is registered for VAT, GST or a similar tax. `unanswered` until someone confirms, and again after a tax ID change contradicts the answer. `null` when the account has no payments setup.
+>
+> Available options: `registered`, `not_registered`, `unanswered`
 
 **terms\_of\_service** `object | null` *required*
 
@@ -3025,7 +3063,6 @@ turns Whop Partner mode on by sending `whop_partner_enabled: true` on update.
 	"require_2fa": true,
 	"dispute_fighter_enabled": false,
 	"orchestration_enabled": true,
-	"collect_vat_id": false,
 	"capabilities": {
 		"accept_card_payments": "active",
 		"accept_card_present_payments": "inactive",
@@ -3280,14 +3317,6 @@ turns Whop Partner mode on by sending `whop_partner_enabled: true` on update.
 	"published_reviews_count": 48,
 	"average_review_rating": 4.8,
 	"target_audience": "Owners of new and enthusiast vehicles in Austin, TX",
-	"tax_collection_enabled_states": ["CA", "NY"],
-	"tax_remitted_by": "whop",
-	"tax_type": "exclusive",
-	"product_tax_code": {
-		"id": "ptc_CzLNn2Z058xEC1",
-		"name": "Services",
-		"product_type": "services"
-	},
 	"business_address": {
 		"line1": "4180 Burnet Rd",
 		"line2": null,
@@ -3297,17 +3326,6 @@ turns Whop Partner mode on by sending `whop_partner_enabled: true` on update.
 		"country": "US"
 	},
 	"business_name": "Shine Time Auto Detailing, LLC",
-	"tax_identifiers": [
-		{
-			"id": "taxid_marcuswebb123",
-			"tax_id_type": "us_ein",
-			"tax_id_value": "12-3456789",
-			"validation": {
-				"status": "unverified",
-				"reason": null
-			}
-		}
-	],
 	"title": "Shine Time Auto Detailing",
 	"total_usd": "1300.50",
 	"use_logo_as_opengraph_image_fallback": true,
@@ -3321,6 +3339,31 @@ turns Whop Partner mode on by sending `whop_partner_enabled: true` on update.
 		"id": "wallet_marcuswebb123",
 		"address": "So11111111111111111111111111111111111111112",
 		"network": "solana"
+	},
+	"tax": {
+		"remitted_by": "whop",
+		"price_behavior": "exclusive",
+		"default_product_tax_code": {
+			"id": "ptc_CzLNn2Z058xEC1",
+			"name": "Services",
+			"product_type": "services"
+		},
+		"collection_enabled_states": ["CA", "NY"],
+		"identifiers": [
+			{
+				"id": "taxid_marcuswebb123",
+				"type": "us_ein",
+				"country": "US",
+				"value": null,
+				"last4": "6789",
+				"validation": {
+					"reason": null,
+					"status": "unverified"
+				}
+			}
+		],
+		"collect_buyer_tax_id": false,
+		"vat_registration_status": "unanswered"
 	}
 }
 ```

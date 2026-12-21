@@ -105,3 +105,9 @@ Zaps built on an older version of the Whop app can use trigger names that no lon
 > [card] [HubSpot](https://docs.whop.com/third-party-integrations/hubspot.md)
 >
 > Sync Whop payments into HubSpot.
+
+
+## Related topics
+
+- [HubSpot](https://docs.whop.com/third-party-integrations/hubspot.md)
+- [Grow Sales with Whop](https://docs.whop.com/developer/growth/overview.md)

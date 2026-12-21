@@ -277,6 +277,11 @@ The user behind this member. `null` when the buyer is another business rather th
 > The user's country as an ISO 3166-1 alpha-2 code, like `US`, derived from
 > their IP address. `null` when unknown or the user turned off location sharing.
 >
+> **locale** `string | null`
+>
+> The user's saved Whop language code, such as `es`. `null` when unset. Omitted
+> in webhooks and without `member:basic:read` on the account.
+>
 > **name** `string | null` *required*
 >
 > Display name.
@@ -295,6 +300,12 @@ The user behind this member. `null` when the buyer is another business rather th
 >
 > The user's state or region code, like `CA`, derived from their IP address.
 > `null` when unknown or the user turned off location sharing.
+>
+> **time\_zone** `string | null`
+>
+> The user's IP-based IANA time zone, such as `America/Costa_Rica`. `null` when
+> unknown or the user hides their location. Omitted in webhooks and without
+> `member:basic:read` on the account.
 >
 > **username** `string` *required*
 >

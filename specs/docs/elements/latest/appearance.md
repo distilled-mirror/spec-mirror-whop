@@ -168,3 +168,10 @@ Find each element's part list in the **Styling** section of its page.
 > `variables` and `classes` are typed `never` here rather than ignored, so an appearance object copied from the web fails to compile at the two keys that cannot travel instead of silently doing nothing.
 
 Reading the theme yourself: `useTheme()` returns the resolved scales and tokens, which is how you match your own surrounding UI to the elements. See [Getting started](https://docs.whop.com/elements/latest/getting-started.md).
+
+
+## Related topics
+
+- [PaymentDetailElement](https://docs.whop.com/elements/latest/dashboard/paymentDetail.md)
+- [PaymentsTableElement](https://docs.whop.com/elements/latest/dashboard/paymentsTable.md)
+- [VerificationElement](https://docs.whop.com/elements/latest/dashboard/verification.md)

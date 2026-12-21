@@ -73,3 +73,10 @@ agent:
 > [card] [Refunds and disputes](https://docs.whop.com/developer/guides/refunds-and-disputes.md)
 >
 > Refund Tap to Pay payments as you refund other Whop payments.
+
+
+## Related topics
+
+- [Request the Tap to Pay on iPhone Entitlement](https://docs.whop.com/tap-to-pay/entitlement.md)
+- [Go Live with Payouts](https://docs.whop.com/developer/payouts/go-live-with-payouts.md)
+- [Onboard Accounts to Tap to Pay](https://docs.whop.com/tap-to-pay/onboarding.md)

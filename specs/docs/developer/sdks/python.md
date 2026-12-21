@@ -137,3 +137,10 @@ asyncio.run(main())
 > [card] [API reference](https://docs.whop.com/api-reference/overview.md)
 >
 > The request and response fields of every resource and method.
+
+
+## Related topics
+
+- [Ruby SDK](https://docs.whop.com/developer/sdks/ruby.md)
+- [TypeScript SDK](https://docs.whop.com/developer/sdks/typescript.md)
+- [Create Promo Codes](https://docs.whop.com/developer/payments/create-promo-codes.md)

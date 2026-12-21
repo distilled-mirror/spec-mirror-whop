@@ -35,4 +35,4 @@ agent:
 
 - [Team Members API](https://docs.whop.com/api-reference/team-members/team-member.md)
 - [Versioning](https://docs.whop.com/developer/api/versioning.md)
-- [Create Member](https://docs.whop.com/api-reference/members/create-member.md)
+- [Create Member Note](https://docs.whop.com/api-reference/members/create-member-note.md)

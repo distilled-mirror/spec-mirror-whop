@@ -58,6 +58,16 @@ When upgrading, review every entry after your current pin through your target ve
 
 The TypeScript SDK releases listed below use the API version in that entry by default. Overriding `apiVersionDate` changes the response version, but not the SDK types.
 
+**2026-12-18**
+
+Accounts group tax settings and registrations
+
+Account responses expose tax settings and registrations only under `tax`. Earlier pins receive the flat fields. The `tax` object is read-only. Updates use the existing flat fields, including `tax_identifiers` for individual registration additions and edits.
+
+The validation object is the same on both API versions.
+
+On every API version, sensitive registration numbers are hidden. They return `null` under `tax`, and earlier pins receive a masked `tax_identifiers[].tax_id_value` such as `•••• 1234`. The new `tax.identifiers[].last4` field identifies a saved number without revealing it in full.
+
 **2026-12-16-2**
 
 PayPal payout name matching is set per session

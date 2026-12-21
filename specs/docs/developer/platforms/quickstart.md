@@ -191,3 +191,10 @@ You charged a buyer on a seller's account and kept a fee. A real marketplace als
 > [card] [Build a marketplace with Next.js](https://docs.whop.com/developer/guides/example-integration.md)
 >
 > Checkout, subaccounts, and payouts in one example app.
+
+
+## Related topics
+
+- [Marketplace or Payouts Platform](https://docs.whop.com/developer/payouts/marketplace-or-payouts-platform.md)
+- [Take a Platform Fee](https://docs.whop.com/developer/platforms/fee-markups.md)
+- [Collect Payments for Sellers](https://docs.whop.com/developer/platforms/collect-payments-for-subaccounts.md)

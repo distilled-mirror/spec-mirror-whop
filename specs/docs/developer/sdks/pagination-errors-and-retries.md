@@ -260,3 +260,10 @@ In Python and Ruby, send the key as an `Idempotency-Key` header through `additio
 > [card] [API reference](https://docs.whop.com/api-reference/overview.md)
 >
 > The request and response fields of every resource and method.
+
+
+## Related topics
+
+- [Python SDK](https://docs.whop.com/developer/sdks/python.md)
+- [Ruby SDK](https://docs.whop.com/developer/sdks/ruby.md)
+- [TypeScript SDK](https://docs.whop.com/developer/sdks/typescript.md)

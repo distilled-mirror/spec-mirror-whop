@@ -138,3 +138,10 @@ Affichez les variantes et gérez les achats. Le SDK utilise automatiquement le c
 * iOS 17.0+
 * Xcode 15.0+
 * Swift 5.10+
+
+
+## Related topics
+
+- [Référence du SDK iOS Checkout](https://docs.whop.com/fr/developer/guides/ios/checkout-reference.md)
+- [Installer les SDK iOS de Whop](https://docs.whop.com/fr/developer/guides/ios/installation.md)
+- [OAuth pour le chat](https://docs.whop.com/fr/developer/guides/chat/oauth.md)

@@ -35,4 +35,4 @@ agent:
 
 - [Unban Member](https://docs.whop.com/api-reference/members/unban-member.md)
 - [Members API](https://docs.whop.com/api-reference/members/member.md)
-- [List Members](https://docs.whop.com/api-reference/members/list-members.md)
+- [Retrieve Member](https://docs.whop.com/api-reference/members/retrieve-member.md)

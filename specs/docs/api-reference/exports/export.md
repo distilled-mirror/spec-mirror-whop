@@ -93,6 +93,6 @@ When the export last changed, as an ISO 8601 timestamp.
 
 ## Related topics
 
-- [Export completed](https://docs.whop.com/api-reference/exports/export-completed.md)
 - [Export failed](https://docs.whop.com/api-reference/exports/export-failed.md)
+- [Export completed](https://docs.whop.com/api-reference/exports/export-completed.md)
 - [Retrieve Export](https://docs.whop.com/api-reference/exports/retrieve-export.md)
