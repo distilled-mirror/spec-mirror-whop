@@ -25,10 +25,3 @@ agent:
 
 > 앱에 추가하기 전에 페이지의 라이브 데모에서 Whop의 임베디드 채팅을 사용해 보세요.
 
-
-
-## Related topics
-
-- [트래킹](https://docs.whop.com/ko/elements/latest/tracking/overview.md)
-- [광고](https://docs.whop.com/ko/elements/latest/ads/overview.md)
-- [Verifications](https://docs.whop.com/ko/elements/latest/verifications/overview.md)

@@ -34,5 +34,5 @@ agent:
 ## Related topics
 
 - [Messages API](https://docs.whop.com/api-reference/messages/message.md)
+- [Retrieve Channel](https://docs.whop.com/api-reference/channels/retrieve-channel.md)
 - [List Message Reactions](https://docs.whop.com/api-reference/messages/list-message-reactions.md)
-- [Remove Reaction from Message](https://docs.whop.com/api-reference/messages/remove-reaction-from-message.md)

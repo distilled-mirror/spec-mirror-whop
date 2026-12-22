@@ -23,7 +23,7 @@ agent:
 
 # Retrieve Channel
 
-> Retrieve a channel.
+> Retrieve a channel. Pass a livestream ID, prefixed `lfeed_`, to retrieve the chat of that livestream. You can send, edit, delete, pin, and react to messages in a livestream channel. You cannot update or delete the channel itself.
 
 
 

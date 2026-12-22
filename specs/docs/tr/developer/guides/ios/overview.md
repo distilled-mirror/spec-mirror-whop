@@ -138,10 +138,3 @@ Varyantları gösterin ve satın almaları yönetin. SDK, ABD'de otomatik olarak
 * iOS 17.0+
 * Xcode 15.0+
 * Swift 5.10+
-
-
-## Related topics
-
-- [iOS Checkout SDK referansı](https://docs.whop.com/tr/developer/guides/ios/checkout-reference.md)
-- [Ödeme Alın](https://docs.whop.com/tr/developer/guides/accept-payments.md)
-- [Whop iOS SDK'larını yükleyin](https://docs.whop.com/tr/developer/guides/ios/installation.md)

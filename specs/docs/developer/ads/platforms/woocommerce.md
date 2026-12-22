@@ -62,10 +62,3 @@ If your store has a form, application, or booking step outside of checkout, add 
 > [!NOTE]
 >
 > **Don't track purchases, subscriptions, or trials.** Whop records every checkout view, purchase, subscription, and trial start server-side with zero configuration. Only send events Whop can't see: leads and bookings.
-
-
-## Related topics
-
-- [Install the Whop Pixel](https://docs.whop.com/developer/ads/pixel.md)
-- [Grow Sales with Whop](https://docs.whop.com/developer/growth/overview.md)
-- [Install the Whop Pixel on Shopify](https://docs.whop.com/developer/ads/platforms/shopify.md)

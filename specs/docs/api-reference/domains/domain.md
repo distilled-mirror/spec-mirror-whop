@@ -274,10 +274,68 @@ Tracking page views on the domain with the Whop pixel, and its latest audit. `nu
 > >
 > > > [accordion] Properties
 > > >
+> > > **action** `object | null` *required*
+> > >
+> > > The change in the ads dashboard that makes the whole fix in one click, while it still applies to the account's campaigns. `null` when the fix is on the site, needs more than one change, or you can't read the account's ad campaigns.
+> > >
+> > > > [accordion] Properties
+> > > >
+> > > > **budget** `object | null` *required*
+> > > >
+> > > > The new daily budget, with `set_daily_budget`. `null` for any other change.
+> > > >
+> > > > > [accordion] Properties
+> > > > >
+> > > > > **amount** `string` *required*
+> > > > >
+> > > > > The amount in major units, as an exact decimal string. For example, `"10.00"`
+> > > > > is ten dollars. It is a string so that no float rounds it in transit.
+> > > > >
+> > > > > **currency** `string` *required*
+> > > > >
+> > > > > Three-letter ISO 4217 currency code, lowercase.
+> > > > >
+> > > > > **decimals** `integer` *required*
+> > > > >
+> > > > > How many decimal places the amount carries. This is the precision the charge
+> > > > > itself runs at.
+> > > > >
+> > > > > **display\_decimals** `integer` *required*
+> > > > >
+> > > > > How many decimal places to SHOW. Usually equal to `decimals`, and deliberately not always: COP is charged in centavos but written in whole pesos, so it is `2` and `0`. Format the number in your own locale using this.
+> > > >
+> > > > **ids** `string[]` *required*
+> > > >
+> > > > The campaigns or ad group the change applies to, prefixed `adcamp_` or
+> > > > `adgrp_`. One for `pause_ad_group` and `set_daily_budget`.
+> > > >
+> > > > **new\_conversion\_event** `string | null` *required*
+> > > >
+> > > > The conversion event the copies optimize for, with
+> > > > `relaunch_with_conversion_event`. `null` for any other change.
+> > > >
+> > > > **old\_conversion\_event** `string | null` *required*
+> > > >
+> > > > The conversion event the affected ad groups optimize for now, with
+> > > > `relaunch_with_conversion_event`. Only copied ad groups on it switch. `null`
+> > > > for any other change.
+> > > >
+> > > > **type** `string` *required*
+> > > >
+> > > > The change. `pause_ad_group`: pause the ad group in `ids`. `set_daily_budget`: set the daily budget of the campaign or ad group in `ids` to `budget`. `relaunch_with_conversion_event`: a launched ad group can't change its event. Duplicate each campaign in `ids`, then set `new_conversion_event` on each copied ad group that optimizes for `old_conversion_event`.
+> > > >
+> > > > Available options: `pause_ad_group`, `set_daily_budget`, `relaunch_with_conversion_event`
+> > >
 > > > **campaign\_ids** `string[]` *required*
 > > >
 > > > The campaigns to change in the ads dashboard, prefixed `adcamp_`. Empty when
 > > > the fix is on the site.
+> > >
+> > > **done** `boolean` *required*
+> > >
+> > > Whether the account's campaigns already have the change `action` makes: the
+> > > daily budget is the recommended amount, or the ad group is paused. A done fix
+> > > has no `action`. `false` when you can't read the account's ad campaigns.
 > > >
 > > > **last\_spend\_date** `string | null` *required*
 > > >

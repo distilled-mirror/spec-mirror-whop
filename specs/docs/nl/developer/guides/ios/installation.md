@@ -178,10 +178,3 @@ struct YourApp: App {
 > [card] [API-referentie](https://docs.whop.com/nl/developer/guides/ios/checkout-reference.md)
 >
 > Volledige SDK-documentatie
-
-
-## Related topics
-
-- [Een checkout insluiten](https://docs.whop.com/nl/developer/guides/embed-checkout.md)
-- [Express Checkout toevoegen](https://docs.whop.com/nl/developer/guides/express-checkout.md)
-- [Bouw een checkout met payment elements](https://docs.whop.com/nl/developer/guides/payment-elements.md)

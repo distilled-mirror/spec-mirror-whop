@@ -206,8 +206,8 @@ sent.
 **author\_is\_team\_member** `boolean` *required*
 
 `true` if the author is a team member of the account that owns this community
-channel. `false` for partners, private and support channels, and deleted
-messages.
+channel. `false` for partners and deleted messages, and in private, support,
+and livestream channels.
 
 **author\_user\_id** `string | null` *required*
 
@@ -629,7 +629,7 @@ Last message change as an ISO 8601 timestamp.
 
 **view\_count** `integer | null` *required*
 
-Experience view count. `null` for DM-backed channels.
+Experience view count. `null` for private, support, and livestream channels.
 
 ```json ChatMessage theme={null}
 {

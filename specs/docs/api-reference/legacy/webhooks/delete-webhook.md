@@ -42,4 +42,4 @@ Required permissions:
 
 - [Webhook (Legacy API)](https://docs.whop.com/api-reference/legacy/webhooks/webhook.md)
 - [Update Webhook (Legacy API)](https://docs.whop.com/api-reference/legacy/webhooks/update-webhook.md)
-- [Create Webhook (Legacy API)](https://docs.whop.com/api-reference/legacy/webhooks/create-webhook.md)
+- [Retrieve Webhook (Legacy API)](https://docs.whop.com/api-reference/legacy/webhooks/retrieve-webhook.md)

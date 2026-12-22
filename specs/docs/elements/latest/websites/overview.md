@@ -154,10 +154,3 @@ The elements this group mounts. Each has its own page:
 > [card] [PixelSetupElement](https://docs.whop.com/elements/latest/websites/pixel-setup.md)
 >
 > Installs the Whop Pixel and wires conversion events: copy the snippet, check a page for it, confirm the events fire. Mount it inline, or inside your own overlay.
-
-
-## Related topics
-
-- [WebsitesElement](https://docs.whop.com/elements/latest/websites/websites.md)
-- [Host a Website on Whop](https://docs.whop.com/developer/websites/overview.md)
-- [Build a Website with the CLI](https://docs.whop.com/developer/websites/quickstart.md)

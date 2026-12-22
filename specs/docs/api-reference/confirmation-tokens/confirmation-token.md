@@ -131,10 +131,12 @@ Display-only preview of the collected method — never the underlying token.
 > >
 > > **fingerprint** `string`
 > >
-> > Uniquely identifies this particular card number. Matches the `fingerprint` on
-> > any payment method saved from this token, so you can recognize a card across
-> > attempts. For a wallet, this identifies the network token rather than the
-> > underlying card.
+> > Identifies the card, so you can recognize it across attempts. For a card, it
+> > matches the `fingerprint` on any payment method saved from this token. For an
+> > Apple Pay wallet, it identifies the account number Apple Pay supplied, so one
+> > card can have more than one value. An Apple Pay value does not match the saved
+> > payment method. Absent for a Google Pay wallet, whose card number is not
+> > readable before the payment.
 > >
 > > **last4** `string`
 > >
@@ -152,10 +154,12 @@ Display-only preview of the collected method — never the underlying token.
 > >
 > > **fingerprint** `string`
 > >
-> > Uniquely identifies this particular card number. Matches the `fingerprint` on
-> > any payment method saved from this token, so you can recognize a card across
-> > attempts. For a wallet, this identifies the network token rather than the
-> > underlying card.
+> > Identifies the card, so you can recognize it across attempts. For a card, it
+> > matches the `fingerprint` on any payment method saved from this token. For an
+> > Apple Pay wallet, it identifies the account number Apple Pay supplied, so one
+> > card can have more than one value. An Apple Pay value does not match the saved
+> > payment method. Absent for a Google Pay wallet, whose card number is not
+> > readable before the payment.
 > >
 > > **last4** `string`
 > >
@@ -183,10 +187,12 @@ Display-only preview of the collected method — never the underlying token.
 > >
 > > **fingerprint** `string`
 > >
-> > Uniquely identifies this particular card number. Matches the `fingerprint` on
-> > any payment method saved from this token, so you can recognize a card across
-> > attempts. For a wallet, this identifies the network token rather than the
-> > underlying card.
+> > Identifies the card, so you can recognize it across attempts. For a card, it
+> > matches the `fingerprint` on any payment method saved from this token. For an
+> > Apple Pay wallet, it identifies the account number Apple Pay supplied, so one
+> > card can have more than one value. An Apple Pay value does not match the saved
+> > payment method. Absent for a Google Pay wallet, whose card number is not
+> > readable before the payment.
 > >
 > > **last4** `string`
 > >
@@ -208,10 +214,12 @@ Display-only preview of the collected method — never the underlying token.
 > >
 > > **fingerprint** `string`
 > >
-> > Uniquely identifies this particular card number. Matches the `fingerprint` on
-> > any payment method saved from this token, so you can recognize a card across
-> > attempts. For a wallet, this identifies the network token rather than the
-> > underlying card.
+> > Identifies the card, so you can recognize it across attempts. For a card, it
+> > matches the `fingerprint` on any payment method saved from this token. For an
+> > Apple Pay wallet, it identifies the account number Apple Pay supplied, so one
+> > card can have more than one value. An Apple Pay value does not match the saved
+> > payment method. Absent for a Google Pay wallet, whose card number is not
+> > readable before the payment.
 > >
 > > **last4** `string`
 > >

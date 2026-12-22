@@ -138,10 +138,3 @@ Vis varianter, og håndter køb. SDK'et bruger automatisk Whop-checkout i USA og
 * iOS 17.0+
 * Xcode 15.0+
 * Swift 5.10+
-
-
-## Related topics
-
-- [Reference til iOS Checkout SDK](https://docs.whop.com/da/developer/guides/ios/checkout-reference.md)
-- [Modtag betalinger](https://docs.whop.com/da/developer/guides/accept-payments.md)
-- [Installér Whops iOS-SDK'er](https://docs.whop.com/da/developer/guides/ios/installation.md)

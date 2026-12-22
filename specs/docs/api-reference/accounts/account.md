@@ -1286,6 +1286,13 @@ The account's default payment methods at checkout. A variant's or checkout confi
 >
 > Whether Whop's default set is the starting point. When `false`, only `enabled` is offered.
 
+**payouts\_enabled** `boolean | null` *required*
+
+Whether money can leave the account now. It is `true` when a payout account is
+set up and no hold, block, or open request stops withdrawals. It does not
+depend on which verification owns the default payout account. Computed on
+`retrieve` and `me` for callers with `payout:account:read`. `null` otherwise.
+
 **platform\_credits** `object[]` *required*
 
 Whop-issued platform credits per currency, read from the balance cache. Credits can only be spent on eligible Whop products such as Whop Ads, can never be withdrawn, and are not included in `balances` or `total_usd`. Empty when the account holds none or `total_usd` is `null`.
@@ -3287,6 +3294,7 @@ turns Whop Partner mode on by sending `whop_partner_enabled: true` on update.
 	"volume_usd": 4250.5,
 	"volume_l30d_usd": 1200,
 	"customers_l30d": 24,
+	"payouts_enabled": true,
 	"level": {
 		"current": 1,
 		"points": 41500,

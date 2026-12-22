@@ -55,10 +55,3 @@ Para çekme, transfer, yatırma, takas, kart, defter. Her biri [Temel Kavramlar]
 > [card] [Tek bir para biriminde mutabakat yapın](https://docs.whop.com/tr/developer/payouts/preferred-settlement-currency.md)
 >
 > Her yeni satışı ödeme yaptığınız para birimine dönüştürün.
-
-
-## Related topics
-
-- [Platform Haritası](https://docs.whop.com/tr/developer/platform-map.md)
-- [Claude Code için Whop eklentisi](https://docs.whop.com/tr/developer/guides/plugins/claude-code.md)
-- [Grok Build için Whop eklentisi](https://docs.whop.com/tr/developer/guides/plugins/grok.md)

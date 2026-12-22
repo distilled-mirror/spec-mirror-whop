@@ -673,6 +673,14 @@
               }
             ]
           },
+          "payouts_enabled": {
+            "description": "Whether money can leave the account now. It is `true` when a payout account is set up and no hold, block, or open request stops withdrawals. It does not depend on which verification owns the default payout account. Computed on `retrieve` and `me` for callers with `payout:account:read`. `null` otherwise.",
+            "example": false,
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
           "platform_credits": {
             "items": {
               "$ref": "#/components/schemas/Money",
@@ -996,6 +1004,7 @@
           "volume_usd",
           "volume_l30d_usd",
           "customers_l30d",
+          "payouts_enabled",
           "ads_spend_usd",
           "dispute_rate",
           "level",
@@ -14790,6 +14799,7 @@
             ]
           },
           "experience_id": {
+            "description": "Experience ID, prefixed `exp_`. Community and livestream channels have one. `null` for private and support channels, and for a livestream without an experience.",
             "example": null,
             "type": [
               "string",
@@ -14805,7 +14815,7 @@
             ]
           },
           "icon": {
-            "description": "The channel icon. Community channels show the experience logo, falling back to the app icon. Support channels show the account logo. Group private channels show their own icon. Null for one-to-one private channels or when no image is set.",
+            "description": "The channel icon. Community and livestream channels show the experience logo, falling back to the app icon. Support channels show the account logo. Group private channels show their own icon. `null` for one-to-one private channels or when the channel has no image.",
             "oneOf": [
               {
                 "$ref": "#/components/schemas/File"
@@ -14824,13 +14834,14 @@
             "enum": [
               "private",
               "community",
-              "support"
+              "support",
+              "livestream"
             ],
             "example": "private",
             "type": "string"
           },
           "last_message_at": {
-            "description": "When the channel last recorded message activity, as an ISO 8601 timestamp. Null when no message activity is recorded.",
+            "description": "When the channel last recorded message activity, as an ISO 8601 timestamp. For livestream channels, it matches the creation time of the message in `last_message_id`. `null` when the channel has no recorded message activity.",
             "example": "2026-01-01T12:00:00.000Z",
             "type": [
               "string",
@@ -14855,6 +14866,7 @@
             ]
           },
           "moderation": {
+            "description": "Moderation settings of a community or livestream channel. `null` for private and support channels.",
             "oneOf": [
               {
                 "$ref": "#/components/schemas/ChannelModeration"
@@ -14865,6 +14877,7 @@
             ]
           },
           "name": {
+            "description": "Channel display name. Community channels use the experience name. For livestream channels, it matches the livestream title. `null` when the channel has no name.",
             "example": "Renamed",
             "type": [
               "string",
@@ -14872,7 +14885,7 @@
             ]
           },
           "notifications_enabled": {
-            "description": "Whether app notifications are on. Webhooks fire either way.",
+            "description": "Whether app notifications are on. In private, support, and community channels, webhooks fire either way. Always `false` for livestream channels, which send no message notifications or webhooks.",
             "example": true,
             "type": "boolean"
           },
@@ -14975,6 +14988,7 @@
             ]
           },
           "experience_id": {
+            "description": "Experience ID, prefixed `exp_`. Community and livestream channels have one. `null` for private and support channels, and for a livestream without an experience.",
             "example": "exp_xxxxxxxxxxxxxx",
             "type": [
               "string",
@@ -14990,7 +15004,7 @@
             ]
           },
           "icon": {
-            "description": "The channel icon. Community channels show the experience logo, falling back to the app icon. Support channels show the account logo. Group private channels show their own icon. Null for one-to-one private channels or when no image is set.",
+            "description": "The channel icon. Community and livestream channels show the experience logo, falling back to the app icon. Support channels show the account logo. Group private channels show their own icon. `null` for one-to-one private channels or when the channel has no image.",
             "oneOf": [
               {
                 "$ref": "#/components/schemas/File"
@@ -15026,7 +15040,7 @@
             ]
           },
           "last_message_at": {
-            "description": "When the channel last recorded message activity, as an ISO 8601 timestamp. Null when no message activity is recorded.",
+            "description": "When the channel last recorded message activity, as an ISO 8601 timestamp. For livestream channels, it matches the creation time of the message in `last_message_id`. `null` when the channel has no recorded message activity.",
             "example": "2026-01-01T12:00:00.000Z",
             "type": [
               "string",
@@ -15058,6 +15072,7 @@
             ]
           },
           "moderation": {
+            "description": "Moderation settings of a community or livestream channel. `null` for private and support channels.",
             "oneOf": [
               {
                 "$ref": "#/components/schemas/ChannelModeration"
@@ -15068,6 +15083,7 @@
             ]
           },
           "name": {
+            "description": "Channel display name. Community channels use the experience name. For livestream channels, it matches the livestream title. `null` when the channel has no name.",
             "example": "Name1",
             "type": [
               "string",
@@ -15075,7 +15091,7 @@
             ]
           },
           "notifications_enabled": {
-            "description": "Whether app notifications are on. Webhooks fire either way.",
+            "description": "Whether app notifications are on. In private, support, and community channels, webhooks fire either way. Always `false` for livestream channels, which send no message notifications or webhooks.",
             "example": true,
             "type": "boolean"
           },
@@ -15360,7 +15376,7 @@
             ]
           },
           "author_is_team_member": {
-            "description": "`true` if the author is a team member of the account that owns this community channel. `false` for partners, private and support channels, and deleted messages.",
+            "description": "`true` if the author is a team member of the account that owns this community channel. `false` for partners and deleted messages, and in private, support, and livestream channels.",
             "example": false,
             "type": "boolean"
           },
@@ -15536,7 +15552,7 @@
             "type": "string"
           },
           "view_count": {
-            "description": "Experience view count. `null` for DM-backed channels.",
+            "description": "Experience view count. `null` for private, support, and livestream channels.",
             "example": 0,
             "type": [
               "integer",
@@ -21888,12 +21904,27 @@
       },
       "DomainPixelAuditFix": {
         "properties": {
+          "action": {
+            "description": "The change in the ads dashboard that makes the whole fix in one click, while it still applies to the account's campaigns. `null` when the fix is on the site, needs more than one change, or you can't read the account's ad campaigns.",
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/DomainPixelAuditFixAction"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "campaign_ids": {
             "items": {
               "description": "The campaigns to change in the ads dashboard, prefixed `adcamp_`. Empty when the fix is on the site.",
               "type": "string"
             },
             "type": "array"
+          },
+          "done": {
+            "description": "Whether the account's campaigns already have the change `action` makes: the daily budget is the recommended amount, or the ad group is paused. A done fix has no `action`. `false` when you can't read the account's ad campaigns.",
+            "type": "boolean"
           },
           "last_spend_date": {
             "description": "The last day those campaigns spent, as an ISO 8601 date. `null` when they spent nothing in the last 30 days.",
@@ -21951,7 +21982,63 @@
           "recording_id",
           "recording_seconds",
           "selector",
-          "campaign_ids"
+          "campaign_ids",
+          "action",
+          "done"
+        ],
+        "type": "object"
+      },
+      "DomainPixelAuditFixAction": {
+        "properties": {
+          "budget": {
+            "description": "The new daily budget, with `set_daily_budget`. `null` for any other change.",
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Money"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "ids": {
+            "items": {
+              "description": "The campaigns or ad group the change applies to, prefixed `adcamp_` or `adgrp_`. One for `pause_ad_group` and `set_daily_budget`.",
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "new_conversion_event": {
+            "description": "The conversion event the copies optimize for, with `relaunch_with_conversion_event`. `null` for any other change.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "old_conversion_event": {
+            "description": "The conversion event the affected ad groups optimize for now, with `relaunch_with_conversion_event`. Only copied ad groups on it switch. `null` for any other change.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "type": {
+            "description": "The change. `pause_ad_group`: pause the ad group in `ids`. `set_daily_budget`: set the daily budget of the campaign or ad group in `ids` to `budget`. `relaunch_with_conversion_event`: a launched ad group can't change its event. Duplicate each campaign in `ids`, then set `new_conversion_event` on each copied ad group that optimizes for `old_conversion_event`.",
+            "enum": [
+              "pause_ad_group",
+              "set_daily_budget",
+              "relaunch_with_conversion_event"
+            ],
+            "example": "pause_ad_group",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "ids",
+          "budget",
+          "new_conversion_event",
+          "old_conversion_event"
         ],
         "type": "object"
       },
@@ -24685,7 +24772,7 @@
             "example": {
               "breakdown_by": "variant",
               "compare_to": "control",
-              "confidence_level": "0.95",
+              "confidence_level": "0.9",
               "conversion_window": "24h",
               "mature_only": "true",
               "steps[1][event]": "experiment.exposure",
@@ -42191,17 +42278,17 @@
         "properties": {
           "brand": {
             "description": "Lowercase card brand, such as `visa` or `mastercard`.",
-            "example": "visa",
+            "example": "discover",
             "type": "string"
           },
           "fingerprint": {
-            "description": "Uniquely identifies this particular card number. Matches the `fingerprint` on any payment method saved from this token, so you can recognize a card across attempts. For a wallet, this identifies the network token rather than the underlying card.",
-            "example": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+            "description": "Identifies the card, so you can recognize it across attempts. For a card, it matches the `fingerprint` on any payment method saved from this token. For an Apple Pay wallet, it identifies the account number Apple Pay supplied, so one card can have more than one value. An Apple Pay value does not match the saved payment method. Absent for a Google Pay wallet, whose card number is not readable before the payment.",
+            "example": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
             "type": "string"
           },
           "last4": {
             "description": "The last four digits of the card.",
-            "example": "4242",
+            "example": "1117",
             "type": "string"
           }
         },
@@ -70312,7 +70399,7 @@
         }
       ],
       "post": {
-        "description": "Claims an ad campaign or the next available budget share of a split campaign for the calling user. Multiple users can hold shares of a split campaign at the same time. Returns the campaign with the caller's held daily budget as `budget_amount`. Requires a user API key with `ad_campaign:update` and active access to the open advertising supply protocol. Returns 404 when the caller lacks access or the campaign is not open to claim. Returns 403 until the caller verifies their identity and adds a phone number and a social account. Returns 409 when no share is available to claim. Calling again while holding a campaign claims another open share when one is available, or returns the current claim unchanged. Returns 429 when the caller claimed the campaign in the last hour, except during a holder priority window.",
+        "description": "Claims an ad campaign or the next available budget share of a split campaign for the calling user. Multiple users can hold shares of a split campaign at the same time. Returns the campaign with the caller's held daily budget as `budget_amount`. Requires a user API key with `ad_campaign:update` and active access to the open advertising supply protocol. Returns 404 when the caller lacks access or the campaign is not open to claim. Returns 403 until the caller verifies their identity, signs the Runner Agreement on Whop, and adds a phone number and a social account. Returns 409 when no share is available to claim. Calling again while holding a campaign claims another open share when one is available, or returns the current claim unchanged. Returns 429 when the caller claimed the campaign in the last hour, except during a holder priority window.",
         "operationId": "claimAdCampaign",
         "parameters": [
           {
@@ -70329,6 +70416,10 @@
               }
             },
             "description": "ad campaign claimed"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden",
+            "description": "runner agreement required"
           },
           "409": {
             "$ref": "#/components/responses/Conflict"
@@ -72576,7 +72667,7 @@
         }
       ],
       "post": {
-        "description": "Records hourly stats for a claimed ad and credits the caller for the reported spend. Send the ad's totals so far for an hour that has started. They replace what the ad held for that hour. Its ad group's and campaign's hours are rebuilt from their ads. The spend can go up but never down. Hours before the caller's first report on the campaign can be reported too. Only an ad with its own image or video can be reported, except on a search campaign. An ad the caller added can be reported once the business approves it. `breakdowns` can split the hour by audience or placement. They show how the hour spent and are never credited on their own. The spend is recorded and credited as sent, with no markup added. Send it with any markup already applied. A day's spend can reach its budget plus 25%. That budget is the ad group's daily budget, or the campaign's when the campaign sets it. On a split campaign, it is the caller's held daily share. A report that would go past it is refused, and the error names the most the ad's hour can hold. Requires a user API key or a user OAuth token with `ad_campaign:update`. A token without that scope gets a 403. Anyone not holding the ad's campaign gets a 404.",
+        "description": "Records hourly stats for a claimed ad and credits the caller for the reported spend. Send the ad's totals so far for an hour that has started. They replace what the ad held for that hour. Its ad group's and campaign's hours are rebuilt from their ads. The spend can go up but never down. Hours before the caller's first report on the campaign can be reported too. Only an ad with its own image or video can be reported, except on a search campaign. An ad the caller added can be reported once the business approves it. `breakdowns` can split the hour by audience or placement. They show how the hour spent and are never credited on their own. Whop credits the spend you report. Reserve your margin within the budget before you spend on ads. The API allows up to 25% above the daily budget for unexpected overages. That budget is the ad group's daily budget, or the campaign's when the campaign sets it. On a split campaign, it is the caller's held daily share. A report that would go past it is refused, and the error names the most the ad's hour can hold. Requires a user API key or a user OAuth token with `ad_campaign:update`. A token without that scope gets a 403. Anyone not holding the ad's campaign gets a 404.",
         "operationId": "createAdStats",
         "parameters": [
           {
@@ -72674,7 +72765,7 @@
                     ]
                   },
                   "spend": {
-                    "description": "The USD to be paid for the ad's hour so far, to the cent: what the ad spent plus any markup, such as 105.00 for 100.00 spent with a 5% markup.",
+                    "description": "Total in USD for this ad so far this hour, to the cent, including your margin. For a 5% margin on a 100.00 daily budget, spend 95.00 on ads and report 100.00 across the day.",
                     "example": 75.5,
                     "type": [
                       "number",
@@ -94564,7 +94655,7 @@
         ]
       },
       "get": {
-        "description": "Retrieve a channel.",
+        "description": "Retrieve a channel. Pass a livestream ID, prefixed `lfeed_`, to retrieve the chat of that livestream. You can send, edit, delete, pin, and react to messages in a livestream channel. You cannot update or delete the channel itself.",
         "operationId": "retrieveChannel",
         "responses": {
           "200": {
@@ -94596,6 +94687,11 @@
           {
             "bearerAuth": [
               "support_chat:read"
+            ]
+          },
+          {
+            "bearerAuth": [
+              "livestream:chat:read"
             ]
           }
         ],
@@ -137399,7 +137495,7 @@
         "operationId": "listMessages",
         "parameters": [
           {
-            "description": "Filter by public channel ID. An experience ID is also accepted for experience chat.",
+            "description": "Filter by public channel ID. An experience ID is also accepted for experience chat. A livestream ID, prefixed `lfeed_`, returns the chat messages of that livestream.",
             "in": "query",
             "name": "channel_id",
             "required": true,
@@ -137662,6 +137758,11 @@
             "bearerAuth": [
               "support_chat:read"
             ]
+          },
+          {
+            "bearerAuth": [
+              "livestream:chat:read"
+            ]
           }
         ],
         "summary": "List Messages",
@@ -137718,7 +137819,7 @@
                     "type": "boolean"
                   },
                   "channel_id": {
-                    "description": "Public channel ID, or an experience ID for experience chat.",
+                    "description": "Public channel ID, or an experience ID for experience chat. A livestream ID, prefixed `lfeed_`, sends the message to the chat of that livestream.",
                     "example": "feed_xxxxxxxxxxxxxxxxxxxxxx",
                     "type": "string"
                   },
@@ -137894,6 +137995,11 @@
           {
             "bearerAuth": [
               "support_chat:message:create"
+            ]
+          },
+          {
+            "bearerAuth": [
+              "livestream:chat:write"
             ]
           }
         ],
@@ -138230,6 +138336,11 @@
             "bearerAuth": [
               "support_chat:message:create"
             ]
+          },
+          {
+            "bearerAuth": [
+              "livestream:chat:write"
+            ]
           }
         ],
         "summary": "Delete Message",
@@ -138287,6 +138398,11 @@
           {
             "bearerAuth": [
               "support_chat:read"
+            ]
+          },
+          {
+            "bearerAuth": [
+              "livestream:chat:read"
             ]
           }
         ],
@@ -138466,6 +138582,11 @@
             "bearerAuth": [
               "support_chat:message:create"
             ]
+          },
+          {
+            "bearerAuth": [
+              "livestream:chat:write"
+            ]
           }
         ],
         "summary": "Update Message",
@@ -138540,6 +138661,11 @@
           {
             "bearerAuth": [
               "support_chat:message:create"
+            ]
+          },
+          {
+            "bearerAuth": [
+              "livestream:chat:write"
             ]
           }
         ],
@@ -138632,6 +138758,11 @@
           {
             "bearerAuth": [
               "support_chat:read"
+            ]
+          },
+          {
+            "bearerAuth": [
+              "livestream:chat:read"
             ]
           }
         ],
@@ -138777,6 +138908,11 @@
             "bearerAuth": [
               "support_chat:read"
             ]
+          },
+          {
+            "bearerAuth": [
+              "livestream:chat:read"
+            ]
           }
         ],
         "summary": "List Message Reactions",
@@ -138867,6 +139003,11 @@
           {
             "bearerAuth": [
               "support_chat:message:create"
+            ]
+          },
+          {
+            "bearerAuth": [
+              "livestream:chat:write"
             ]
           }
         ],
@@ -138960,6 +139101,11 @@
             "bearerAuth": [
               "support_chat:read"
             ]
+          },
+          {
+            "bearerAuth": [
+              "livestream:chat:read"
+            ]
           }
         ],
         "summary": "Remove Reaction from Message",
@@ -139051,6 +139197,11 @@
           {
             "bearerAuth": [
               "support_chat:read"
+            ]
+          },
+          {
+            "bearerAuth": [
+              "livestream:chat:read"
             ]
           }
         ],
@@ -176741,7 +176892,7 @@
                         "type": "string"
                       },
                       "evidence_file_ids": {
-                        "description": "Private file IDs uploaded by the caller, at most 10 MB each.",
+                        "description": "Private file IDs uploaded by the caller, at most 10 MB each. A signed-in caller must include at least one when the context returns receipts.",
                         "items": {
                           "type": "string"
                         },
@@ -176758,7 +176909,7 @@
                         "type": "array"
                       },
                       "proofs": {
-                        "description": "Optional fulfillment proofs for receipts returned by the context. May be empty.",
+                        "description": "Fulfillment proofs for receipts returned by the context. A signed-in caller must include one for every receipt. An API key caller may omit them.",
                         "items": {
                           "properties": {
                             "explanation": {
@@ -192877,6 +193028,7 @@
                     }
                   },
                   "payment_method_configuration": null,
+                  "payouts_enabled": null,
                   "platform_credits": [],
                   "privacy_policy": null,
                   "published_reviews_count": 0,
@@ -193228,6 +193380,7 @@
                     }
                   },
                   "payment_method_configuration": null,
+                  "payouts_enabled": null,
                   "platform_credits": [],
                   "privacy_policy": null,
                   "published_reviews_count": 0,
@@ -193579,6 +193732,7 @@
                     }
                   },
                   "payment_method_configuration": null,
+                  "payouts_enabled": null,
                   "platform_credits": [],
                   "privacy_policy": null,
                   "published_reviews_count": 0,
@@ -194063,6 +194217,7 @@
                     }
                   },
                   "payment_method_configuration": null,
+                  "payouts_enabled": null,
                   "platform_credits": [],
                   "privacy_policy": null,
                   "published_reviews_count": 0,

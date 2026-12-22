@@ -202,10 +202,3 @@ You moved money to a recipient's Whop balance. A real integration also verifies 
 > [card] [Go live with payouts](https://docs.whop.com/developer/payouts/go-live-with-payouts.md)
 >
 > Move from the sandbox to production.
-
-
-## Related topics
-
-- [Pay Contractors and Prize Winners](https://docs.whop.com/developer/payouts/pay-contractors-and-prize-winners.md)
-- [Marketplace or Payouts Platform](https://docs.whop.com/developer/payouts/marketplace-or-payouts-platform.md)
-- [Run a Marketplace That Takes a Cut](https://docs.whop.com/developer/platforms/quickstart.md)

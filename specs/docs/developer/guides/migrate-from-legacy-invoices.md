@@ -203,10 +203,3 @@ Native invoices can also be `authorized`, `pending`, or `unresolved`. Treat thes
 > [card] [Legacy invoice API](https://docs.whop.com/api-reference/legacy/invoices/legacy-invoice.md)
 >
 > The endpoints your current integration calls.
-
-
-## Related topics
-
-- [Send an Invoice](https://docs.whop.com/developer/guides/invoices.md)
-- [Payments](https://docs.whop.com/developer/payments/overview.md)
-- [Legacy Invoice](https://docs.whop.com/api-reference/legacy/invoices/legacy-invoice.md)

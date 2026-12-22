@@ -55,10 +55,3 @@ agent:
 > [card] [단일 통화로 정산](https://docs.whop.com/ko/developer/payouts/preferred-settlement-currency.md)
 >
 > 모든 새 판매를 지급 통화로 변환하세요.
-
-
-## Related topics
-
-- [플랫폼 맵](https://docs.whop.com/ko/developer/platform-map.md)
-- [Whop API 핵심 개념](https://docs.whop.com/ko/developer/concepts.md)
-- [잔액에 자금 추가](https://docs.whop.com/ko/developer/platforms/add-funds-to-your-balance.md)

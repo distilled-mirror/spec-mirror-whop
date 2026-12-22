@@ -55,10 +55,3 @@ Pago saliente, transferencia, depósito, swap, tarjeta, libro mayor. Cada uno se
 > [card] [Liquidar en una sola moneda](https://docs.whop.com/es/developer/payouts/preferred-settlement-currency.md)
 >
 > Convierte cada nueva venta a la moneda en la que realizas pagos salientes.
-
-
-## Related topics
-
-- [Mapa de la plataforma](https://docs.whop.com/es/developer/platform-map.md)
-- [Habilitar pagos salientes de subcuentas](https://docs.whop.com/es/developer/platforms/render-payout-portal.md)
-- [Pagos salientes manuales a subcuentas](https://docs.whop.com/es/developer/platforms/manual-payouts.md)

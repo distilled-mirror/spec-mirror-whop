@@ -30,9 +30,3 @@ agent:
 ## OpenAPI
 
 <!-- OpenAPI source: `post /recommended_actions/{id}/dismiss`, docs.whop.com/openapi/api-v1-native.json (inlined by docs.whop.com; stripped on download; see specs/openapi.json) -->
-
-## Related topics
-
-- [Recommended Actions API](https://docs.whop.com/api-reference/recommended-actions/recommended-action.md)
-- [Generate Recommended Actions](https://docs.whop.com/api-reference/recommended-actions/generate-recommended-actions.md)
-- [Retrieve Recommended Action](https://docs.whop.com/api-reference/recommended-actions/retrieve-recommended-action.md)

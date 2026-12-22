@@ -121,10 +121,3 @@ agent:
 > [card] [Get help](https://docs.whop.com/developer/troubleshooting.md)
 >
 > Contact Whop developer support.
-
-
-## Related topics
-
-- [Handle Tap to Pay Errors](https://docs.whop.com/tap-to-pay/errors.md)
-- [Test Tap to Pay in Sandbox](https://docs.whop.com/tap-to-pay/testing.md)
-- [Tap to Pay Go-Live Checklist](https://docs.whop.com/tap-to-pay/go-live.md)

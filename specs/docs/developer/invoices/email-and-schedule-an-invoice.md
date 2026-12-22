@@ -166,10 +166,3 @@ An entry doesn't confirm inbox delivery. Issuing an invoice without emailing it 
 > [card] [Invoices API reference](https://docs.whop.com/api-reference/invoices/create-invoice.md)
 >
 > Every invoice endpoint, parameter, and response field.
-
-
-## Related topics
-
-- [Invoice a Subscription](https://docs.whop.com/developer/invoices/invoice-a-subscription.md)
-- [Send an Invoice](https://docs.whop.com/developer/guides/invoices.md)
-- [Track and Manage Invoices](https://docs.whop.com/developer/invoices/track-and-manage-invoices.md)
