@@ -386,3 +386,10 @@ If the chat stays empty, the token is the usual cause. See [Chat authentication]
 > [card] [Channel list](https://docs.whop.com/developer/guides/chat/dms-list-element.md)
 >
 > List a user's private channels and support channels.
+
+
+## Related topics
+
+- [Chat Element](https://docs.whop.com/developer/guides/chat/chat-element.md)
+- [Chat Authentication](https://docs.whop.com/developer/guides/chat/authentication.md)
+- [Chat OAuth](https://docs.whop.com/developer/guides/chat/oauth.md)

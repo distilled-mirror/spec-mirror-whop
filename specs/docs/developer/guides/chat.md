@@ -468,10 +468,3 @@ Message IDs start with `post_`. For every field, see the [Message object](https:
 > [card] [Embed chat in your app](https://docs.whop.com/developer/guides/chat/quickstart.md)
 >
 > Drop-in Whop chat UI for your frontend (separate product).
-
-
-## Related topics
-
-- [Build a Custom Wallet Button](https://docs.whop.com/developer/guides/payment-request.md)
-- [Send Push Notifications](https://docs.whop.com/developer/guides/notifications.md)
-- [Add Chat and Community to Your Product](https://docs.whop.com/developer/communities/overview.md)

@@ -188,3 +188,10 @@ After an operation fails, `TapToPay.lastError` contains the same error until the
 > [card] [SDK reference](https://docs.whop.com/tap-to-pay/reference.md)
 >
 > All public types and members.
+
+
+## Related topics
+
+- [Tap to Pay SDK Reference](https://docs.whop.com/tap-to-pay/reference.md)
+- [Start with Tap to Pay](https://docs.whop.com/tap-to-pay/getting-started.md)
+- [Tap to Pay Problems and Questions](https://docs.whop.com/tap-to-pay/troubleshooting.md)

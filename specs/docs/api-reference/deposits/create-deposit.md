@@ -41,7 +41,7 @@ info:
   termsOfService: https://whop.com/tos-developer-api/
   title: Whop API
   version: 1.0.0
-  x-api-version-date: '2026-12-18'
+  x-api-version-date: 2026-12-22-1
 servers:
   - description: Production Whop API
     url: https://api.whop.com/api/v1
@@ -178,7 +178,7 @@ tags:
       and edit drafts, then [issue](/api-reference/invoices/issue-invoice) or
       [send](/api-reference/invoices/send-invoice) them. You can
       [charge](/api-reference/invoices/charge-invoice) an open invoice to a
-      saved payment method, or [void](/api-reference/invoices/void-invoice) an
+      saved payment method, or [void](/api-reference/invoices/cancel-invoice) an
       invoice the buyer will not pay.
 
 
@@ -840,9 +840,10 @@ tags:
     x-whop-summary: Changes Whop recommends for an account, which its owner runs or dismisses.
   - description: >
       A Channel is a conversation on Whop that holds chat messages. A `private`
-      channel is a one-to-one or group conversation. A `community` channel is
-      the chat in one of an account's Chat experiences. A `support` channel is a
-      conversation between an account and one customer.
+      channel is a one-to-one or group conversation. A `community` channel
+      belongs to an account and can be standalone or attached to a Chat
+      experience. A `support` channel is a conversation between an account and
+      one customer.
 
 
       Use the Channels API to [create](/api-reference/channels/create-channel)
@@ -859,17 +860,19 @@ tags:
     name: Channels
     x-whop-summary: Private, community and support chat channels.
   - description: >
-      A Channel Member is a person in a channel. A person added to a private or
-      support channel has a stored membership, with a read position and a
-      notification preference. A person who reads a channel through their access
-      to its experience or support inbox has no stored membership. Their `id` is
-      `null`, and their read position is not shown.
+      A Channel Member is a person in a channel. A person added to a standalone
+      community, private or support channel has a stored membership. It holds
+      their read position and notification preference. A person who reads a
+      channel through their access to its experience or support inbox has no
+      stored membership. Their `id` is `null`, and their read position is not
+      shown.
 
 
       Use the Channel Members API to [list or
       search](/api-reference/channel-members/list-channel-members) the people in
-      a channel and [add](/api-reference/channel-members/add-channel-member)
-      someone to a private or support channel. You can also [change your
+      a channel. You can
+      [add](/api-reference/channel-members/add-channel-member) someone to a
+      standalone community, private or support channel, or [change your
       notification
       preference](/api-reference/channel-members/update-channel-member).
       [Remove](/api-reference/channel-members/remove-channel-member) a member,
@@ -1554,7 +1557,7 @@ components:
       name: Api-Version-Date
       required: false
       schema:
-        example: '2026-12-18'
+        example: 2026-12-22-1
         type: string
     IdempotencyKey:
       description: >-

@@ -42,7 +42,7 @@ curl https://api.whop.com/api/v1/variants \
 
 > [!NOTE]
 >
-> **If you don't pass an `Api-Version-Date` or have a stored API-key pin, the stable API model is used.** Requests with neither are served by the pre-versioning behavior, so existing integrations keep working unchanged. Pin a dated version to opt into the latest API.
+> **A request with no `Api-Version-Date` and no API-key pin gets the original `2025-01-01` behavior.** That's the API as it worked before dated versions, so existing integrations keep working unchanged. Pin a dated version to opt into the latest API.
 
 ## API key version pins
 
@@ -57,6 +57,42 @@ When upgrading, review every entry after your current pin through your target ve
 ## Changelog
 
 The TypeScript SDK releases listed below use the API version in that entry by default. Overriding `apiVersionDate` changes the response version, but not the SDK types.
+
+**2026-12-22-1**
+
+Invoices cancel through one endpoint
+
+[Cancel Invoice](https://docs.whop.com/api-reference/invoices/cancel-invoice.md) voids an invoice, marks it uncollectible, or closes it, as its `cancellation_mode` says. In this version, `POST /invoices/{id}/void` and `POST /invoices/{id}/mark_uncollectible` return a `410`. Send `POST /invoices/{id}/cancel` with `cancellation_mode` set to `void` or `uncollectible` instead.
+
+**2026-12-22**
+
+Community channels can be standalone
+
+Community channels are standalone by default. Use `create_experience: true` or `product_id` to create an experience-backed channel.
+Earlier API versions continue to create a Chat experience by default.
+
+**2026-12-19**
+
+Recommended action types describe the change
+
+Update any code that checks `type` on `/recommended_actions`, `metadata.action_type` assigned by Whop on `/experiments`, or `action_type` on the deprecated `/economic_intelligence` endpoint. The following values have new names:
+
+* `add_lead_capture` → `add_email_signup_form`
+* `add_social_proof` → `show_verified_reviews`
+* `collect_past_due_invoices` → `send_overdue_invoice_reminder`
+* `convert_trials` → `send_trial_ending_reminder`
+* `cross_sell_after_first_purchase` → `send_first_purchase_follow_up_offer`
+* `encourage_lesson_progress` → `follow_up_after_lesson`
+* `improve_landing_page` → `revise_landing_page`
+* `make_checkout_onbrand` → `test_branded_checkout`
+* `nurture_captured_leads` → `send_new_leads_product_offer`
+* `optimize_checkout` → `test_checkout_change`
+* `optimize_email_automation` → `test_revised_email_automation`
+* `optimize_message_automation` → `test_revised_chat_automation`
+* `preserve_ad_attribution` → `fix_ad_tracking_handoff`
+* `recover_failed_renewals` → `request_card_update_after_failed_renewal`
+* `save_cancelling_members` → `ask_why_subscribers_are_cancelling`
+* `track_buyer_intent` → `track_earlier_purchase_step`
 
 **2026-12-18**
 
@@ -482,7 +518,7 @@ Payout requests require a quote
 
 An invoice's customer can't change after the draft is created
 
-On [Update invoice](https://docs.whop.com/api-reference/invoices/update-invoice.md), a `member_id` that differs from the draft's current customer returns a `400`, including `null`. To bill someone else, first [void the draft](https://docs.whop.com/api-reference/invoices/void-invoice.md). Then [create a new invoice](https://docs.whop.com/api-reference/invoices/create-invoice.md). A draft saved without a customer can still take one.
+On [Update invoice](https://docs.whop.com/api-reference/invoices/update-invoice.md), a `member_id` that differs from the draft's current customer returns a `400`, including `null`. To bill someone else, first [void the draft](https://docs.whop.com/api-reference/invoices/cancel-invoice.md). Then [create a new invoice](https://docs.whop.com/api-reference/invoices/create-invoice.md). A draft saved without a customer can still take one.
 
 **2026-11-02**
 

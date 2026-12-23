@@ -7,7 +7,7 @@
         "name": "Api-Version-Date",
         "required": false,
         "schema": {
-          "example": "2026-12-18",
+          "example": "2026-12-22-1",
           "type": "string"
         }
       },
@@ -163,6 +163,16 @@
           }
         },
         "description": "Forbidden"
+      },
+      "Gone": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/V1ErrorResponse"
+            }
+          }
+        },
+        "description": "Gone"
       },
       "InvalidParameters": {
         "content": {
@@ -1551,7 +1561,7 @@
             "type": "string"
           },
           "type": {
-            "description": "Document category: `articles_of_organization`, `operating_agreement`, `ein_letter`, `signed_ss4`, `signed_form8821`, or `mail` for postal correspondence received on the company's behalf.",
+            "description": "Document category: `articles_of_organization`, `operating_agreement`, `ein_letter`, `signed_ss4`, `signed_form8821`, or `mail` for postal correspondence received on the company's behalf. `other` for a document that has no category.",
             "example": "articles_of_organization",
             "type": "string"
           },
@@ -9403,9 +9413,12 @@
               "2026-12-15",
               "2026-12-16-1",
               "2026-12-16-2",
-              "2026-12-18"
+              "2026-12-18",
+              "2026-12-19",
+              "2026-12-22",
+              "2026-12-22-1"
             ],
-            "example": "2026-12-18",
+            "example": "2026-12-22-1",
             "type": "string"
           },
           "created_at": {
@@ -11282,6 +11295,10 @@
               "null"
             ]
           },
+          "hashed_file": {
+            "$ref": "#/components/schemas/AudienceHashedFile",
+            "description": "Metadata for the SHA-256 hashed customer list CSV (`email,phone,fn,ln,ct,st,zip,country`). Returned only when you hold a live claim on the campaign and have signed the Runner Agreement. Call `POST /audiences/{id}/download` to mint a short-lived download URL."
+          },
           "id": {
             "description": "Audience ID, prefixed `adaud_`.",
             "example": "adaud_xxxxxxxxxxxxxx",
@@ -11390,6 +11407,116 @@
           "last_refreshed_at",
           "created_at",
           "updated_at"
+        ],
+        "type": "object"
+      },
+      "AudienceHashedFile": {
+        "properties": {
+          "built_at": {
+            "description": "When the hashed CSV was last built, as an ISO 8601 timestamp.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "counts_by_country": {
+            "description": "Hashed row counts keyed by uppercase ISO 3166-1 alpha-2 country code (or `UNKNOWN` when absent).",
+            "type": "object"
+          },
+          "format": {
+            "description": "Column layout of the hashed CSV (`sha256_customer_list`: `email,phone,fn,ln,ct,st,zip,country`).",
+            "enum": [
+              "sha256_customer_list"
+            ],
+            "example": "sha256_customer_list",
+            "type": "string"
+          },
+          "purpose": {
+            "description": "Intended use for this hashed customer list: `targeting`, `lookalike_seed`, or `exclusion`.",
+            "enum": [
+              "targeting",
+              "lookalike_seed",
+              "exclusion"
+            ],
+            "example": "targeting",
+            "type": "string"
+          },
+          "ready": {
+            "description": "Whether a downloadable SHA-256 hashed customer list CSV is built and meets the privacy floor.",
+            "type": "boolean"
+          },
+          "row_count": {
+            "description": "Hashed rows in the CSV after exact-line deduplication of the first 2,000,000 unique lines (later rows are kept as written).",
+            "type": "number"
+          }
+        },
+        "required": [
+          "ready",
+          "format",
+          "purpose",
+          "row_count",
+          "counts_by_country",
+          "built_at"
+        ],
+        "type": "object"
+      },
+      "AudienceHashedFileDownload": {
+        "properties": {
+          "counts_by_country": {
+            "description": "Hashed row counts keyed by uppercase ISO 3166-1 alpha-2 country code (or `UNKNOWN` when absent).",
+            "example": {
+              "GB": 70,
+              "US": 350
+            },
+            "type": "object"
+          },
+          "expires_at": {
+            "description": "When `url` expires, as an ISO 8601 timestamp.",
+            "example": "2026-01-01T12:00:00.000Z",
+            "type": "string"
+          },
+          "filename": {
+            "description": "Suggested filename for the downloaded CSV.",
+            "example": "adaud_xxxxxxxxxxxxxx.csv",
+            "type": "string"
+          },
+          "format": {
+            "description": "Column layout of the hashed CSV (`sha256_customer_list`: `email,phone,fn,ln,ct,st,zip,country`).",
+            "enum": [
+              "sha256_customer_list"
+            ],
+            "example": "sha256_customer_list",
+            "type": "string"
+          },
+          "purpose": {
+            "description": "Intended use for this hashed customer list: `targeting`, `lookalike_seed`, or `exclusion`.",
+            "enum": [
+              "targeting",
+              "lookalike_seed",
+              "exclusion"
+            ],
+            "example": "targeting",
+            "type": "string"
+          },
+          "row_count": {
+            "description": "Deduplicated hashed rows in the CSV.",
+            "example": 420,
+            "type": "number"
+          },
+          "url": {
+            "description": "Short-lived presigned download URL for the SHA-256 hashed customer list CSV. Expires in 15 minutes.",
+            "example": "https://files.whop.com/signed/adaud_xxxxxxxxxxxxxx.csv",
+            "type": "string"
+          }
+        },
+        "required": [
+          "url",
+          "expires_at",
+          "filename",
+          "format",
+          "purpose",
+          "row_count",
+          "counts_by_country"
         ],
         "type": "object"
       },
@@ -14002,6 +14129,14 @@
       },
       "CardPresentOnboardingAndroid": {
         "properties": {
+          "business_country": {
+            "description": "The country of the business address that in-person payments are taken at. A two-letter ISO 3166-1 code. Null when the account has no address or country.",
+            "example": "US",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
           "object": {
             "description": "Always `card_present_onboarding`.",
             "enum": [
@@ -14036,12 +14171,28 @@
               "type": "string"
             },
             "type": "array"
+          },
+          "unsupported_reason": {
+            "description": "Why the status is `unsupported`. `country_unsupported`: Tap to Pay on Android is not offered in `business_country`. `business_country_mismatch`: the payment account cannot take in-person payments at a business address in `business_country`. `account_unsupported`: the account or its payment account does not allow it. Null when the status is not `unsupported`.",
+            "enum": [
+              "country_unsupported",
+              "business_country_mismatch",
+              "account_unsupported",
+              null
+            ],
+            "example": "country_unsupported",
+            "type": [
+              "string",
+              "null"
+            ]
           }
         },
         "required": [
           "object",
           "platform",
           "status",
+          "unsupported_reason",
+          "business_country",
           "supported_countries"
         ],
         "title": "Android",
@@ -14049,6 +14200,14 @@
       },
       "CardPresentOnboardingIos": {
         "properties": {
+          "business_country": {
+            "description": "The country of the business address that in-person payments are taken at. A two-letter ISO 3166-1 code. Null when the account has no address or country.",
+            "example": "DE",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
           "object": {
             "description": "Always `card_present_onboarding`.",
             "enum": [
@@ -14073,7 +14232,7 @@
               "pending",
               "active"
             ],
-            "example": "active",
+            "example": "unsupported",
             "type": "string"
           },
           "supported_countries": {
@@ -14083,12 +14242,28 @@
               "type": "string"
             },
             "type": "array"
+          },
+          "unsupported_reason": {
+            "description": "Why the status is `unsupported`. `country_unsupported`: Tap to Pay on iPhone is not offered in `business_country`. `business_country_mismatch`: the payment account cannot take in-person payments at a business address in `business_country`. `account_unsupported`: the account or its payment account does not allow it. Null when the status is not `unsupported`.",
+            "enum": [
+              "country_unsupported",
+              "business_country_mismatch",
+              "account_unsupported",
+              null
+            ],
+            "example": "account_unsupported",
+            "type": [
+              "string",
+              "null"
+            ]
           }
         },
         "required": [
           "object",
           "platform",
           "status",
+          "unsupported_reason",
+          "business_country",
           "supported_countries"
         ],
         "title": "iOS",
@@ -14799,7 +14974,7 @@
             ]
           },
           "experience_id": {
-            "description": "Experience ID, prefixed `exp_`. Community and livestream channels have one. `null` for private and support channels, and for a livestream without an experience.",
+            "description": "Experience ID, prefixed `exp_`. Experience-backed community channels have one. `null` for standalone community, private, and support channels, and for a livestream without an experience.",
             "example": null,
             "type": [
               "string",
@@ -14815,7 +14990,7 @@
             ]
           },
           "icon": {
-            "description": "The channel icon. Community and livestream channels show the experience logo, falling back to the app icon. Support channels show the account logo. Group private channels show their own icon. `null` for one-to-one private channels or when the channel has no image.",
+            "description": "The channel icon. Experience-backed community and livestream channels show the experience logo, falling back to the app icon. Support channels show the account logo. Standalone community and group private channels show their own icon. `null` for one-to-one private channels or when the channel has no image.",
             "oneOf": [
               {
                 "$ref": "#/components/schemas/File"
@@ -14877,7 +15052,7 @@
             ]
           },
           "name": {
-            "description": "Channel display name. Community channels use the experience name. For livestream channels, it matches the livestream title. `null` when the channel has no name.",
+            "description": "Channel display name. Experience-backed community channels use the experience name. For livestream channels, it matches the livestream title. `null` when the channel has no name.",
             "example": "Renamed",
             "type": [
               "string",
@@ -14988,7 +15163,7 @@
             ]
           },
           "experience_id": {
-            "description": "Experience ID, prefixed `exp_`. Community and livestream channels have one. `null` for private and support channels, and for a livestream without an experience.",
+            "description": "Experience ID, prefixed `exp_`. Experience-backed community channels have one. `null` for standalone community, private, and support channels, and for a livestream without an experience.",
             "example": "exp_xxxxxxxxxxxxxx",
             "type": [
               "string",
@@ -15004,7 +15179,7 @@
             ]
           },
           "icon": {
-            "description": "The channel icon. Community and livestream channels show the experience logo, falling back to the app icon. Support channels show the account logo. Group private channels show their own icon. `null` for one-to-one private channels or when the channel has no image.",
+            "description": "The channel icon. Experience-backed community and livestream channels show the experience logo, falling back to the app icon. Support channels show the account logo. Standalone community and group private channels show their own icon. `null` for one-to-one private channels or when the channel has no image.",
             "oneOf": [
               {
                 "$ref": "#/components/schemas/File"
@@ -15083,7 +15258,7 @@
             ]
           },
           "name": {
-            "description": "Channel display name. Community channels use the experience name. For livestream channels, it matches the livestream title. `null` when the channel has no name.",
+            "description": "Channel display name. Experience-backed community channels use the experience name. For livestream channels, it matches the livestream title. `null` when the channel has no name.",
             "example": "Name1",
             "type": [
               "string",
@@ -22529,7 +22704,7 @@
           },
           "action_type": {
             "description": "Type of action recommended, or `null` when no type is assigned. New values may be added; handle unknown types gracefully.",
-            "example": "improve_landing_page",
+            "example": "revise_landing_page",
             "type": [
               "string",
               "null"
@@ -28026,6 +28201,14 @@
           "amount_due": {
             "$ref": "#/components/schemas/Money"
           },
+          "bill_to_name": {
+            "description": "Name that overrides the member's name on this invoice. It shows under Bill to on the invoice and its PDF. It does not change the member or their other invoices. Renewal invoices for the same subscription keep it. `null` when no override is set, and without the `member:basic:read` permission.",
+            "example": null,
+            "type": [
+              "string",
+              "null"
+            ]
+          },
           "billing_address": {
             "oneOf": [
               {
@@ -28051,6 +28234,19 @@
           "checkout_link": {
             "description": "A signed link that opens this invoice in a checkout session so the buyer can pay it. Pass it as `link` to `POST /checkout_sessions`. Present while the invoice is open. `null` in any other status, for an invoice billed to a business buyer, and for an invoice whose membership was canceled. Also `null` unless you have `payment:charge`, or `invoice:create` or `invoice:update` on an invoice with no `payment_method_id`.",
             "example": "pay_xxxxxxxxxxxxxx.xxxxxxxxxxxxxxxx",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "closable": {
+            "description": "True when `POST /invoices/{id}/cancel` with `cancellation_mode` set to `close` can close this invoice. An open invoice qualifies when all its items are one-time, no payment on it is in progress, and it is not closed yet.",
+            "example": false,
+            "type": "boolean"
+          },
+          "closed_at": {
+            "description": "When the invoice was closed, as an ISO 8601 timestamp. A closed invoice gets no past due reminders and no automatic charges. Closing does not change its `status`. The customer can still pay it with its payment link. `null` for an invoice that was never closed.",
+            "example": "2026-01-01T12:00:00.000Z",
             "type": [
               "string",
               "null"
@@ -28221,7 +28417,7 @@
             "type": "array"
           },
           "reminders_enabled": {
-            "description": "Whether past due reminders are on for this invoice. Whop sends them to the customer from the day after the due date up to 60 days after it. `true` by default. `false` stops them, including ones already scheduled. Reminders go out only while this and the account's `invoice_reminder_emails` preference are both `true`. The invoice itself is still sent.",
+            "description": "Whether past due reminders are on for this invoice. Whop sends them to the customer from the day after the due date up to 60 days after it. `true` by default. `false` stops them, including ones already scheduled. Reminders go out only while this and the account's `invoice_reminder_emails` preference are both `true`. A closed invoice gets no reminders. The invoice itself is still sent.",
             "example": true,
             "type": "boolean"
           },
@@ -28339,6 +28535,7 @@
           "status",
           "overdue",
           "deletable",
+          "closable",
           "due_at",
           "subscription_starts_at",
           "charge_at_subscription_start",
@@ -28349,6 +28546,7 @@
           "sends_on_due_date",
           "quote",
           "customer_name",
+          "bill_to_name",
           "recipient_emails",
           "email_address",
           "payment_method_id",
@@ -28373,6 +28571,7 @@
           "created_at",
           "updated_at",
           "issued_at",
+          "closed_at",
           "paid_at"
         ],
         "type": "object"
@@ -36791,7 +36990,7 @@
             "type": "string"
           },
           "lead": {
-            "description": "The business's signup answers on a lead offer. Only the partner it was offered to sees them. `null` for anyone else and for other request types.",
+            "description": "The business's signup answers and setup steps on a lead offer. Only the partner it was offered to sees them. `null` for anyone else and for other request types.",
             "oneOf": [
               {
                 "$ref": "#/components/schemas/PartnerReferralRequestLead"
@@ -36867,8 +37066,9 @@
             "type": "array"
           },
           "status": {
-            "description": "The approval state, or `null` for requests without an approval process. A lead offer that gets no answer before `expires_at` becomes `cancelled`.",
+            "description": "The approval state, or `null` for requests without an approval process. A lead offer that gets no answer before `expires_at` becomes `cancelled`. A lead a partner holds is `not_started` until its business submits a setup step, then `pending`. It becomes `accepted` once a setup step is approved and the business has made sales.",
             "enum": [
+              "not_started",
               "pending",
               "accepted",
               "denied",
@@ -36995,6 +37195,13 @@
               "null"
             ]
           },
+          "setup_steps": {
+            "items": {
+              "$ref": "#/components/schemas/PartnerReferralRequestLeadSetupStep",
+              "description": "The setup steps a partner can help the business with, each with its status. The list has every step."
+            },
+            "type": "array"
+          },
           "signed_up_at": {
             "description": "When the business was created, as an ISO 8601 timestamp.",
             "type": "string"
@@ -37017,7 +37224,39 @@
           "revenue_band",
           "country",
           "website",
-          "signed_up_at"
+          "signed_up_at",
+          "setup_steps"
+        ],
+        "type": "object"
+      },
+      "PartnerReferralRequestLeadSetupStep": {
+        "properties": {
+          "action": {
+            "description": "The setup step. `kyc` is identity or business verification. `checkout_limit` is a higher checkout price limit.",
+            "enum": [
+              "kyc",
+              "checkout_limit",
+              "financing",
+              "card",
+              "ads"
+            ],
+            "example": "kyc",
+            "type": "string"
+          },
+          "status": {
+            "description": "`incomplete` until Whop approves the step for the business. `completed` when Whop approved it and the partner is not credited for it. `activated` when Whop approved it and the partner helped with it.",
+            "enum": [
+              "incomplete",
+              "completed",
+              "activated"
+            ],
+            "example": "incomplete",
+            "type": "string"
+          }
+        },
+        "required": [
+          "action",
+          "status"
         ],
         "type": "object"
       },
@@ -43676,10 +43915,55 @@
         ],
         "type": "object"
       },
+      "PaymentRuleCheckShare": {
+        "properties": {
+          "count": {
+            "description": "How many payments in this sample had a result for this check. At most 1,000.",
+            "example": 50,
+            "type": "integer"
+          },
+          "unavailable_count": {
+            "description": "How many of those payments had a Not available result.",
+            "example": 0,
+            "type": "integer"
+          },
+          "unavailable_share": {
+            "description": "The fraction of this sample whose bank result is Not available. A number from 0 to 1. `null` when `count` is under 50.",
+            "example": 0,
+            "type": [
+              "number",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "count",
+          "unavailable_count",
+          "unavailable_share"
+        ],
+        "type": "object"
+      },
+      "PaymentRuleCheckShares": {
+        "properties": {
+          "avs": {
+            "$ref": "#/components/schemas/PaymentRuleCheckShare",
+            "description": "The billing address result for this sample."
+          },
+          "cvv": {
+            "$ref": "#/components/schemas/PaymentRuleCheckShare",
+            "description": "The card security code result for this sample."
+          }
+        },
+        "required": [
+          "cvv",
+          "avs"
+        ],
+        "type": "object"
+      },
       "PaymentRuleCondition": {
         "properties": {
           "field": {
-            "description": "The payment attribute this condition reads.",
+            "description": "The payment attribute this condition reads. A rule that reads `user_age_hours` must also have a condition on a different field.",
             "enum": [
               "risk_score",
               "amount_in_usd",
@@ -43690,8 +43974,10 @@
               "billing_country",
               "billing_postal_code",
               "billing_city",
+              "billing_street",
               "customer_email",
               "email_domain",
+              "user_age_hours",
               "ip_address",
               "ip_country",
               "avs_check",
@@ -43781,7 +44067,7 @@
             "type": "array"
           },
           "field": {
-            "description": "The payment attribute this condition reads.",
+            "description": "The payment attribute this condition reads. A rule that reads `user_age_hours` must also have a condition on a different field.",
             "enum": [
               "risk_score",
               "amount_in_usd",
@@ -43792,8 +44078,10 @@
               "billing_country",
               "billing_postal_code",
               "billing_city",
+              "billing_street",
               "customer_email",
               "email_domain",
+              "user_age_hours",
               "ip_address",
               "ip_country",
               "avs_check",
@@ -45202,6 +45490,7 @@
           "user:payment:charge",
           "user:profile:update",
           "user:staff:read",
+          "user:webhook:create",
           "waitlist_entry:cancel",
           "waitlist_entry:create",
           "waitlist_entry:read",
@@ -45520,6 +45809,7 @@
           "UserPaymentCharge",
           "UserProfileUpdate",
           "UserStaffRead",
+          "UserWebhookCreate",
           "WaitlistEntryCancel",
           "WaitlistEntryCreate",
           "WaitlistEntryRead",
@@ -49129,7 +49419,7 @@
             "type": "string"
           },
           "preview": {
-            "description": "The change the action makes when it runs, to show before running it. A website change has `app_id`, a checkout change `plan_id`, an email `html`, a video ad `video_url` and an ad group switching what it optimizes for `previous_conversion_event`. New shapes can be added, so skip a preview you do not recognize. `null` while the action is `preparing`, or when the action has nothing to show.",
+            "description": "The change the action makes when it runs, to show before running it. A website change has `app_id`, a checkout change `plan_id`, an email `html`, a video ad `video_url`, an image ad `image_url` and an ad group switching what it optimizes for `previous_conversion_event`. New shapes can be added, so skip a preview you do not recognize. `null` while the action is `preparing`, or when the action has nothing to show.",
             "oneOf": [
               {
                 "$ref": "#/components/schemas/RecommendedActionPreview"
@@ -49201,47 +49491,48 @@
               "create_email_automation",
               "send_message_blast",
               "send_email_blast",
-              "optimize_message_automation",
-              "optimize_email_automation",
-              "recover_failed_renewals",
-              "convert_trials",
-              "save_cancelling_members",
-              "cross_sell_after_first_purchase",
-              "nurture_captured_leads",
+              "test_revised_chat_automation",
+              "test_revised_email_automation",
+              "request_card_update_after_failed_renewal",
+              "send_trial_ending_reminder",
+              "ask_why_subscribers_are_cancelling",
+              "send_first_purchase_follow_up_offer",
+              "send_new_leads_product_offer",
               "welcome_new_members",
-              "encourage_lesson_progress",
+              "follow_up_after_lesson",
               "follow_up_refunds",
               "respond_to_disputes",
               "acknowledge_resolution_cases",
               "follow_up_decided_cases",
               "announce_new_invoices",
-              "collect_past_due_invoices",
+              "send_overdue_invoice_reminder",
               "thank_invoice_payers",
-              "improve_landing_page",
+              "revise_landing_page",
               "fix_broken_website",
               "fix_conversion_tracking",
-              "track_buyer_intent",
-              "preserve_ad_attribution",
+              "track_earlier_purchase_step",
+              "fix_ad_tracking_handoff",
               "improve_seo",
               "improve_site_speed",
               "generate_blog_posts",
               "create_website",
               "add_seasonal_campaign",
               "add_order_bump",
-              "add_lead_capture",
+              "add_email_signup_form",
               "add_competitor_comparison",
               "add_annual_plan",
               "add_payment_plan",
               "add_free_trial",
-              "add_social_proof",
-              "optimize_checkout",
+              "show_verified_reviews",
+              "test_checkout_change",
               "add_payment_method",
-              "make_checkout_onbrand",
+              "test_branded_checkout",
               "create_and_launch_ad_campaign",
               "refresh_ad_creative",
+              "create_ad_variation",
               "change_ad_conversion_event"
             ],
-            "example": "improve_landing_page",
+            "example": "revise_landing_page",
             "type": "string"
           },
           "updated_at": {
@@ -49323,6 +49614,51 @@
           "previous_conversion_event",
           "conversion_event",
           "funnel"
+        ],
+        "type": "object"
+      },
+      "RecommendedActionAdImagePreview": {
+        "properties": {
+          "call_to_action": {
+            "description": "Button on the ad.",
+            "enum": [
+              "shop_now",
+              "learn_more",
+              "sign_up",
+              "subscribe",
+              "get_offer"
+            ],
+            "example": "shop_now",
+            "type": "string"
+          },
+          "headline": {
+            "description": "Words shown under the image, such as `Meal plans that fit your week`.",
+            "type": "string"
+          },
+          "image_id": {
+            "description": "File ID of the ad's image, prefixed `file_`. Running the action adds an ad with this image to the ad group of the ad it was made from.",
+            "type": "string"
+          },
+          "image_url": {
+            "description": "URL the ad's image loads from.",
+            "type": "string"
+          },
+          "primary_text": {
+            "description": "Sentence shown beside the image.",
+            "type": "string"
+          },
+          "url": {
+            "description": "Page the ad links to.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "image_id",
+          "image_url",
+          "headline",
+          "primary_text",
+          "call_to_action",
+          "url"
         ],
         "type": "object"
       },
@@ -49535,7 +49871,7 @@
         "properties": {
           "html": {
             "description": "The email's HTML, as rendered for one of the account's members when the action was written.",
-            "example": "<p>Check your payment method.</p>",
+            "example": "<div style=\"max-width:520px;margin:24px 0 0;padding:0 16px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;font-size:16px;line-height:25px;word-wrap:break-word;overflow-wrap:anywhere;\"><p>Check your payment method.</p></div>",
             "type": "string"
           },
           "preheader": {
@@ -49560,7 +49896,7 @@
         "type": "object"
       },
       "RecommendedActionPreview": {
-        "description": "The change a recommended action makes when it runs, to show before running it. A website change has `app_id`. A checkout change has `plan_id`. An email has `html`. A member blast has `audience`. A video ad has `video_url`. A new version of an automation has `automation_id`. An ad group switching the event it optimizes for has `previous_conversion_event`. New shapes can be added, so skip a preview you do not recognize.",
+        "description": "The change a recommended action makes when it runs, to show before running it. A website change has `app_id`. A checkout change has `plan_id`. An email has `html`. A member blast has `audience`. A video ad has `video_url`. An image ad has `image_url`. A new version of an automation has `automation_id`. An ad group switching the event it optimizes for has `previous_conversion_event`. New shapes can be added, so skip a preview you do not recognize.",
         "oneOf": [
           {
             "$ref": "#/components/schemas/RecommendedActionWebsitePreview"
@@ -49576,6 +49912,9 @@
           },
           {
             "$ref": "#/components/schemas/RecommendedActionAdVideoPreview"
+          },
+          {
+            "$ref": "#/components/schemas/RecommendedActionAdImagePreview"
           },
           {
             "$ref": "#/components/schemas/RecommendedActionAutomationPreview"
@@ -49727,7 +50066,7 @@
             "example": {
               "action_type": "email",
               "automation_id": "{{steps[0].id}}",
-              "source_code": "import { message } from \"whop:message\";\nexport const example = {};\nexport const load = () => example;\nexport default () => message.send({\"subject\":\"Your renewal is coming up\",\"text\":\"Check your payment method.\",\"html\":\"\\u003cp\\u003eCheck your payment method.\\u003c/p\\u003e\",\"preheader\":\"Check your payment method.\"});"
+              "source_code": "import { message } from \"whop:message\";\nexport const example = {};\nexport const load = () => example;\nexport default () => message.send({\"subject\":\"Your renewal is coming up\",\"text\":\"Check your payment method.\",\"html\":\"\\u003cdiv style=\\\"max-width:520px;margin:24px 0 0;padding:0 16px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;font-size:16px;line-height:25px;word-wrap:break-word;overflow-wrap:anywhere;\\\"\\u003e\\u003cp\\u003eCheck your payment method.\\u003c/p\\u003e\\u003c/div\\u003e\",\"preheader\":\"Check your payment method.\"});"
             },
             "type": "object"
           },
@@ -60284,7 +60623,7 @@
           },
           "api_version_date": {
             "description": "The API version date for this endpoint, or `null` if unpinned. Event payloads match REST responses for that version.",
-            "example": "2026-01-01",
+            "example": "2026-12-22-1",
             "type": [
               "string",
               "null"
@@ -60473,9 +60812,17 @@
             ]
           },
           "resource_id": {
-            "description": "ID of the resource (account or app) this webhook is attached to.",
+            "description": "ID of the resource (account, app or user) this webhook is attached to.",
             "example": "biz_xxxxxxxxxxxxxx",
             "type": "string"
+          },
+          "test_passed_at": {
+            "description": "When the endpoint last answered a test event with a 2xx response, as an ISO 8601 timestamp. A new `url` resets it. `null` when no passed test is recorded for the current `url`.",
+            "example": null,
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "testable_events": {
             "items": {
@@ -60636,6 +60983,7 @@
           "last_failure_at",
           "disabled_at",
           "disabled_reason",
+          "test_passed_at",
           "testable_events"
         ],
         "type": "object"
@@ -60862,7 +61210,7 @@
           },
           "api_version_date": {
             "description": "The API version date for this endpoint, or `null` if unpinned. Event payloads match REST responses for that version.",
-            "example": "2026-01-01",
+            "example": "2026-12-22-1",
             "type": [
               "string",
               "null"
@@ -61051,9 +61399,17 @@
             ]
           },
           "resource_id": {
-            "description": "ID of the resource (account or app) this webhook is attached to.",
+            "description": "ID of the resource (account, app or user) this webhook is attached to.",
             "example": "biz_xxxxxxxxxxxxxx",
             "type": "string"
+          },
+          "test_passed_at": {
+            "description": "When the endpoint last answered a test event with a 2xx response, as an ISO 8601 timestamp. A new `url` resets it. `null` when no passed test is recorded for the current `url`.",
+            "example": null,
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "title": {
             "description": "A label for this webhook endpoint, such as `Production`, shown in the dashboard. `null` if no title was set.",
@@ -61093,7 +61449,8 @@
           "failing_since",
           "last_failure_at",
           "disabled_at",
-          "disabled_reason"
+          "disabled_reason",
+          "test_passed_at"
         ],
         "type": "object"
       },
@@ -61265,7 +61622,7 @@
     "termsOfService": "https://whop.com/tos-developer-api/",
     "title": "Whop API",
     "version": "1.0.0",
-    "x-api-version-date": "2026-12-18"
+    "x-api-version-date": "2026-12-22-1"
   },
   "openapi": "3.1.0",
   "paths": {
@@ -81212,9 +81569,12 @@
                       "2026-12-15",
                       "2026-12-16-1",
                       "2026-12-16-2",
-                      "2026-12-18"
+                      "2026-12-18",
+                      "2026-12-19",
+                      "2026-12-22",
+                      "2026-12-22-1"
                     ],
-                    "example": "2026-12-18",
+                    "example": "2026-12-22-1",
                     "type": "string"
                   },
                   "expires_at": {
@@ -81724,9 +82084,12 @@
                       "2026-12-15",
                       "2026-12-16-1",
                       "2026-12-16-2",
-                      "2026-12-18"
+                      "2026-12-18",
+                      "2026-12-19",
+                      "2026-12-22",
+                      "2026-12-22-1"
                     ],
-                    "example": "2026-12-18",
+                    "example": "2026-12-22-1",
                     "type": "string"
                   },
                   "expires_at": {
@@ -85164,10 +85527,10 @@
         "operationId": "listAudiences",
         "parameters": [
           {
-            "description": "Account ID, prefixed `biz_`.",
+            "description": "Account ID, prefixed `biz_`. Required unless you pass `ad_campaign_ids`.",
             "in": "query",
             "name": "account_id",
-            "required": true,
+            "required": false,
             "schema": {
               "type": "string"
             }
@@ -85206,6 +85569,18 @@
                 "engagement"
               ],
               "type": "string"
+            }
+          },
+          {
+            "description": "Campaign IDs, prefixed `adcamp_`, used in place of `account_id` through the open advertising supply protocol. Lists non-PII People filters on unclaimed campaigns and hashed customer lists on campaigns you currently hold.",
+            "in": "query",
+            "name": "ad_campaign_ids",
+            "required": false,
+            "schema": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
             }
           },
           {
@@ -85671,6 +86046,93 @@
         "summary": "Add People",
         "tags": [
           "Audiences"
+        ]
+      },
+      "x-whop-surface": "native"
+    },
+    "/audiences/{id}/download": {
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/ApiVersionDate"
+        },
+        {
+          "description": "Audience ID, prefixed `adaud_`.",
+          "in": "path",
+          "name": "id",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "post": {
+        "description": "Mints a 15-minute presigned download URL for an audience's SHA-256 hashed customer list CSV (`sha256_customer_list` layout). Takes a Whop session or a user API key with `ad_campaign:basic:read`. You must hold a live claim on `ad_campaign_id`, have signed the Runner Agreement, and have access to the audience. Every minted download is logged.",
+        "operationId": "downloadAudience",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "ad_campaign_id": {
+                    "description": "The claimed ad campaign ID, prefixed `adcamp_`.",
+                    "example": "adcamp_xxxxxxxxxxxxxx",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "ad_campaign_id"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AudienceHashedFileDownload"
+                }
+              }
+            },
+            "description": "Short-lived download URL minted."
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized",
+            "description": "Missing or invalid authentication."
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound",
+            "description": "Audience not eligible or caller does not hold the campaign."
+          },
+          "409": {
+            "$ref": "#/components/responses/Conflict"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": [
+              "ad_campaign:basic:read"
+            ]
+          }
+        ],
+        "summary": "Download Hashed Audience CSV",
+        "tags": [
+          "Audiences"
+        ],
+        "x-whop-credentials": [
+          "user_api_key"
+        ],
+        "x-whop-docs": "gated",
+        "x-whop-docs-groups": [
+          "oasp"
         ]
       },
       "x-whop-surface": "native"
@@ -93814,7 +94276,7 @@
         }
       ],
       "post": {
-        "description": "Add a member to a direct or support channel.",
+        "description": "Add a member to a private, support, or standalone community channel.",
         "operationId": "createChannelMember",
         "parameters": [
           {
@@ -93832,7 +94294,7 @@
                     "type": "string"
                   },
                   "user_id": {
-                    "description": "The user to add.",
+                    "description": "The user to add. A community channel accepts only members of the account that owns the channel.",
                     "example": "user_xxxxxxxxxxxxxx",
                     "type": "string"
                   }
@@ -93876,6 +94338,11 @@
             "bearerAuth": [
               "support_chat:message:create"
             ]
+          },
+          {
+            "bearerAuth": [
+              "chat:moderate"
+            ]
           }
         ],
         "summary": "Add Channel Member",
@@ -93883,6 +94350,7 @@
           "Channel Members"
         ],
         "x-whop-credentials": [
+          "account_api_key",
           "app_api_key",
           "account_user_token",
           "oauth_token"
@@ -93892,7 +94360,7 @@
     },
     "/channel_members/{id}": {
       "delete": {
-        "description": "Remove a channel member, or leave the channel yourself. Requires dms:channel:manage and access to the channel. Removing someone else also requires permission to manage its members.",
+        "description": "Remove a channel member. Members can leave standalone community channels with chat:read. Removing another member requires chat:moderate on the owning account. Private and support channels require dms:channel:manage and channel access.",
         "operationId": "deleteChannelMember",
         "responses": {
           "204": {
@@ -93915,6 +94383,16 @@
               "support_chat:read",
               "dms:channel:manage"
             ]
+          },
+          {
+            "bearerAuth": [
+              "chat:moderate"
+            ]
+          },
+          {
+            "bearerAuth": [
+              "chat:read"
+            ]
           }
         ],
         "summary": "Remove Channel Member",
@@ -93922,6 +94400,7 @@
           "Channel Members"
         ],
         "x-whop-credentials": [
+          "account_api_key",
           "app_api_key",
           "account_user_token",
           "oauth_token"
@@ -93990,7 +94469,7 @@
         }
       ],
       "patch": {
-        "description": "Update your notification preference using your stored membership ID in a private or support channel.",
+        "description": "Update your notification preference using your stored membership ID.",
         "operationId": "updateChannelMember",
         "parameters": [],
         "requestBody": {
@@ -94045,6 +94524,11 @@
             "bearerAuth": [
               "support_chat:read",
               "dms:channel:manage"
+            ]
+          },
+          {
+            "bearerAuth": [
+              "chat:read"
             ]
           }
         ],
@@ -94455,6 +94939,10 @@
                     "pattern": "\\S",
                     "type": "string"
                   },
+                  "create_experience": {
+                    "description": "Create a Chat experience for the community channel. Defaults to false, or true when product_id is supplied.",
+                    "type": "boolean"
+                  },
                   "customer_user_id": {
                     "description": "Customer ID, prefixed `user_`. Support channels only; requires support management permission. Omit to open your own support conversation.",
                     "pattern": "\\S",
@@ -94468,7 +94956,7 @@
                   },
                   "icon": {
                     "additionalProperties": false,
-                    "description": "Channel icon as a file reference, for community channels and private channels with two or more participant IDs. Image files only. Group icons can be up to 5 MB. For community channels it sets the experience logo. Used only when a channel is created.",
+                    "description": "Image file for a new community channel or a private channel with at least two participant IDs. Group icons: up to 5 MB. Also sets its experience logo, if any.",
                     "properties": {
                       "id": {
                         "description": "File ID, prefixed `file_`.",
@@ -94482,7 +94970,7 @@
                     "type": "object"
                   },
                   "kind": {
-                    "description": "Channel kind. `private` is a one-to-one or group conversation, `community` creates a Chat experience on the account, and `support` opens a conversation between the account and a customer.",
+                    "description": "Channel kind. `private`: one-to-one or group chat. `community`: account-owned chat. `support`: account/customer conversation.",
                     "enum": [
                       "private",
                       "community",
@@ -94492,7 +94980,7 @@
                     "type": "string"
                   },
                   "name": {
-                    "description": "Channel display name, accepted for all channel kinds. Used only when a channel is created. For community channels, names the new Chat experience; defaults to the Chat app's name.",
+                    "description": "Display name for a new channel and its Chat experience, if any.",
                     "maxLength": 255,
                     "pattern": "\\S",
                     "type": "string"
@@ -94514,7 +95002,7 @@
                     "uniqueItems": true
                   },
                   "product_id": {
-                    "description": "Product ID, prefixed `prod_`, to attach the new community channel to. Accepted only for community channels. Must belong to the owning account and requires the `experience:attach` permission on it. Omit to leave the channel unattached.",
+                    "description": "Product ID, prefixed `prod_`, for a community channel. Must belong to the owning account. Requires `experience:attach`. Omit for no product attachment.",
                     "pattern": "\\S",
                     "type": "string"
                   },
@@ -94578,6 +95066,11 @@
           },
           {
             "bearerAuth": [
+              "chat:moderate"
+            ]
+          },
+          {
+            "bearerAuth": [
               "experience:create"
             ]
           },
@@ -94607,7 +95100,7 @@
     },
     "/channels/{id}": {
       "delete": {
-        "description": "Delete a channel. Deleting a support channel requires `support_chat:create` on the account. Community channels delete their backing experience and accept account API keys with the `experience:delete` permission. Private and support channels require a user identity with channel management permission; account API keys cannot act as a channel participant.",
+        "description": "Delete a channel. Standalone community channels require `chat:moderate` on the owning account. Experience-backed channels delete their backing experience and require `experience:delete`. Deleting a support channel requires `support_chat:create` on the account. Account API keys can delete community channels only. Private and support channels require a user identity with channel management permission.",
         "operationId": "deleteChannel",
         "responses": {
           "204": {
@@ -94635,6 +95128,11 @@
           {
             "bearerAuth": [
               "support_chat:create"
+            ]
+          },
+          {
+            "bearerAuth": [
+              "chat:moderate"
             ]
           },
           {
@@ -94721,7 +95219,7 @@
         }
       ],
       "patch": {
-        "description": "Update a channel. Community icon changes update the experience logo and require `experience:update`. Group private channel icon changes set the channel's own icon and require a group member. One-to-one private and support channels reject icon changes. Support rename and notification changes require `support_chat:create`. Private and support writes require a user identity with channel management permission. Account API keys can update community channels only.",
+        "description": "Update a channel. Standalone community changes require `chat:moderate`. Experience-backed icon changes update the experience logo and require `experience:update`. Group private icon changes require a group member. One-to-one private and support channels reject icon changes. Support rename and notification changes require `support_chat:create`. Private and support writes require a user identity. Account API keys can update community channels only.",
         "operationId": "updateChannel",
         "parameters": [],
         "requestBody": {
@@ -94740,7 +95238,7 @@
                   },
                   "icon": {
                     "additionalProperties": false,
-                    "description": "Channel icon as a file reference, for community channels and group private channels. Image files only. Group icons can be up to 5 MB. For community channels it sets the experience logo, and `null` restores the app icon. For group private channels it sets the channel's own icon, and `null` clears it. Omit to keep the current icon.",
+                    "description": "Image file for community or group private channels. Group icons: up to 5 MB. Sets the experience logo, if any, or the channel icon. `null` restores the app icon for experience-backed channels. Otherwise, `null` clears the channel icon.",
                     "properties": {
                       "id": {
                         "description": "File ID, prefixed `file_`.",
@@ -94805,7 +95303,7 @@
                     "type": "object"
                   },
                   "name": {
-                    "description": "Replacement display name for any channel kind. Send `null` to clear a private or support channel name. Community channels require a name and also rename the experience.",
+                    "description": "Display name for any channel kind. Also renames the experience, if any. Use `null` to clear. Experience-backed channels require a name.",
                     "example": "Renamed",
                     "maxLength": 255,
                     "pattern": "\\S",
@@ -130559,6 +131057,15 @@
                     "example": "biz_xxxxxxxxxxxxxx",
                     "type": "string"
                   },
+                  "bill_to_name": {
+                    "description": "Name that overrides the member's name on this invoice. It shows under Bill to on the invoice and its PDF. It does not change the member or their other invoices. Renewal invoices for the same subscription keep it. Whop removes spaces at the start and end. `null` or a blank string removes the override. You can change it on `draft`, `open`, and `uncollectible` invoices.",
+                    "example": "Northwind Legal LLP",
+                    "maxLength": 255,
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
                   "billing_address": {
                     "additionalProperties": false,
                     "description": "Create a billing address linked to this member.",
@@ -131378,7 +131885,7 @@
         }
       ],
       "patch": {
-        "description": "Updates draft invoice items and billing fields. Updates of only `recipient_emails`, `memo`, and `reminders_enabled` are also allowed on unpaid invoices. The customer is set when the draft is created and can't change. To bill someone else, first void the draft. Then create a new invoice. Edit customer contact details through the member API. A draft with no saved payment method and no scheduled send needs `invoice:update`, `invoice:create`, or `payment:charge`. Every other update, and setting `payment_method_id`, needs `payment:charge`.",
+        "description": "Updates draft invoice items and billing fields. Updates of only `recipient_emails`, `memo`, `bill_to_name`, and `reminders_enabled` are also allowed on unpaid invoices. The customer is set when the draft is created and can't change. To bill someone else, first void the draft. Then create a new invoice. Edit customer contact details through the member API. A draft with no saved payment method and no scheduled send needs `invoice:update`, `invoice:create`, or `payment:charge`. Every other update, and setting `payment_method_id`, needs `payment:charge`.",
         "operationId": "updateInvoice",
         "parameters": [],
         "requestBody": {
@@ -131387,6 +131894,15 @@
               "schema": {
                 "additionalProperties": false,
                 "properties": {
+                  "bill_to_name": {
+                    "description": "Name that overrides the member's name on this invoice. It shows under Bill to on the invoice and its PDF. It does not change the member or their other invoices. Renewal invoices for the same subscription keep it. Whop removes spaces at the start and end. `null` or a blank string removes the override. You can change it on `draft`, `open`, and `uncollectible` invoices.",
+                    "example": "Northwind Legal LLP",
+                    "maxLength": 255,
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
                   "billing_address": {
                     "additionalProperties": false,
                     "description": "Create a billing address linked to this member.",
@@ -132064,6 +132580,97 @@
       },
       "x-whop-surface": "native"
     },
+    "/invoices/{id}/cancel": {
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/ApiVersionDate"
+        },
+        {
+          "description": "The invoice's pay_ ID.",
+          "in": "path",
+          "name": "id",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "post": {
+        "description": "Cancels an invoice in the way `cancellation_mode` names. `void` voids a draft, open, or uncollectible invoice, and its `status` becomes `void`. `uncollectible` marks an open invoice as one you don't expect to collect. Its `status` becomes `uncollectible`, and its payment link stops working. `close` stops the past due reminders and automatic charges of an open invoice whose items are all one-time. Its `status` stays `open`, and the customer can still pay it with its payment link. A closed invoice can't be opened again. An invoice already canceled in the requested way is returned unchanged.",
+        "operationId": "cancelInvoice",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "additionalProperties": false,
+                "properties": {
+                  "cancellation_mode": {
+                    "description": "How to cancel the invoice: `void`, `uncollectible`, or `close`.",
+                    "enum": [
+                      "void",
+                      "uncollectible",
+                      "close"
+                    ],
+                    "example": "void",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "cancellation_mode"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Invoice"
+                }
+              }
+            },
+            "description": "invoice canceled"
+          },
+          "400": {
+            "$ref": "#/components/responses/InvalidParameters",
+            "description": "invoice cannot be canceled that way"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized",
+            "description": "unauthenticated"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden",
+            "description": "missing permission"
+          },
+          "409": {
+            "$ref": "#/components/responses/Conflict",
+            "description": "a payment is already in progress"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": [
+              "payment:charge"
+            ]
+          }
+        ],
+        "summary": "Cancel Invoice",
+        "tags": [
+          "Invoices"
+        ]
+      },
+      "x-whop-surface": "native"
+    },
     "/invoices/{id}/charge": {
       "parameters": [
         {
@@ -132080,7 +132687,7 @@
         }
       ],
       "post": {
-        "description": "Charges an open invoice now to one of its customer's saved payment methods, canceling any charge scheduled for later. The charge completes asynchronously: the invoice becomes `paid`, or, if declined, stays `open` and its recipients are emailed the `checkout_link`. Refused for drafts and while another payment is in progress.",
+        "description": "Charges an open invoice now to one of its customer's saved payment methods, canceling any charge scheduled for later. The charge completes asynchronously: the invoice becomes `paid`, or, if declined, stays `open` and its recipients are emailed the `checkout_link`. Refused for drafts, for closed invoices, and while another payment is in progress.",
         "operationId": "chargeInvoice",
         "parameters": [
           {
@@ -132352,7 +132959,8 @@
         }
       ],
       "post": {
-        "description": "Marks an open invoice as uncollectible. Its checkout link stops working.",
+        "deprecated": true,
+        "description": "Deprecated. Use `POST /invoices/{id}/cancel` with `cancellation_mode` set to `uncollectible` instead. Marks an open invoice as uncollectible. Its checkout link stops working.",
         "operationId": "markInvoiceUncollectible",
         "parameters": [
           {
@@ -132384,6 +132992,10 @@
           },
           "409": {
             "$ref": "#/components/responses/Conflict"
+          },
+          "410": {
+            "$ref": "#/components/responses/Gone",
+            "description": "moved to cancel"
           }
         },
         "security": [
@@ -132396,7 +133008,11 @@
         "summary": "Mark Invoice Uncollectible",
         "tags": [
           "Invoices"
-        ]
+        ],
+        "x-whop-deprecated-since": "2026-12-22",
+        "x-whop-docs": "hidden",
+        "x-whop-removed-in": "2026-12-22-1",
+        "x-whop-successor": "POST /invoices/{id}/cancel"
       },
       "x-whop-surface": "native"
     },
@@ -132783,7 +133399,8 @@
         }
       ],
       "post": {
-        "description": "Voids a draft or unpaid invoice.",
+        "deprecated": true,
+        "description": "Deprecated. Use `POST /invoices/{id}/cancel` with `cancellation_mode` set to `void` instead. Voids a draft or unpaid invoice.",
         "operationId": "voidInvoice",
         "parameters": [
           {
@@ -132815,6 +133432,10 @@
           },
           "409": {
             "$ref": "#/components/responses/Conflict"
+          },
+          "410": {
+            "$ref": "#/components/responses/Gone",
+            "description": "moved to cancel"
           }
         },
         "security": [
@@ -132827,7 +133448,11 @@
         "summary": "Void Invoice",
         "tags": [
           "Invoices"
-        ]
+        ],
+        "x-whop-deprecated-since": "2026-12-22",
+        "x-whop-docs": "hidden",
+        "x-whop-removed-in": "2026-12-22-1",
+        "x-whop-successor": "POST /invoices/{id}/cancel"
       },
       "x-whop-surface": "native"
     },
@@ -139912,6 +140537,7 @@
             "required": false,
             "schema": {
               "enum": [
+                "not_started",
                 "pending",
                 "accepted",
                 "denied",
@@ -145202,7 +145828,7 @@
     },
     "/payment_method_types/card_present/onboarding": {
       "get": {
-        "description": "Returns whether the account can collect in-person payments with Tap to Pay on the named platform. `status` is `active` when the account can collect, and `needs_onboarding` when it is eligible but not enabled yet. It is `pending` while Whop enables card payments on the account, and `unsupported` otherwise. Tap to Pay is offered in different countries on each platform.",
+        "description": "Returns whether the account can collect in-person payments with Tap to Pay on the named platform. `status` is `active` when the account can collect, and `needs_onboarding` when it is eligible but not enabled yet. It is `pending` while Whop enables card payments on the account, and `unsupported` otherwise. When it is `unsupported`, `unsupported_reason` tells why. Tap to Pay is offered in different countries on each platform.",
         "operationId": "retrieveCardPresentOnboarding",
         "parameters": [
           {
@@ -146583,7 +147209,7 @@
                           "additionalProperties": false,
                           "properties": {
                             "field": {
-                              "description": "The payment attribute this condition reads.",
+                              "description": "The payment attribute this condition reads. A rule that reads `user_age_hours` must also have a condition on a different field.",
                               "enum": [
                                 "risk_score",
                                 "amount_in_usd",
@@ -146594,8 +147220,10 @@
                                 "billing_country",
                                 "billing_postal_code",
                                 "billing_city",
+                                "billing_street",
                                 "customer_email",
                                 "email_domain",
+                                "user_age_hours",
                                 "ip_address",
                                 "ip_country",
                                 "avs_check",
@@ -146706,6 +147334,51 @@
           "Payment Rules"
         ]
       },
+      "x-whop-surface": "native"
+    },
+    "/payment_rules/check_shares": {
+      "get": {
+        "description": "Returns how often the bank did not verify the card security code and the billing address on this account's recent approved card payments.",
+        "operationId": "retrievePaymentRuleCheckShares",
+        "parameters": [
+          {
+            "description": "The account to read. Defaults to the account the request is acting for.",
+            "in": "query",
+            "name": "account_id",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaymentRuleCheckShares"
+                }
+              }
+            },
+            "description": "A sample large enough to estimate"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Retrieve check shares",
+        "tags": [
+          "Payment Rules"
+        ],
+        "x-whop-docs": "hidden"
+      },
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/ApiVersionDate"
+        }
+      ],
       "x-whop-surface": "native"
     },
     "/payment_rules/fields": {
@@ -147074,7 +147747,7 @@
                           "additionalProperties": false,
                           "properties": {
                             "field": {
-                              "description": "The payment attribute this condition reads.",
+                              "description": "The payment attribute this condition reads. A rule that reads `user_age_hours` must also have a condition on a different field.",
                               "enum": [
                                 "risk_score",
                                 "amount_in_usd",
@@ -147085,8 +147758,10 @@
                                 "billing_country",
                                 "billing_postal_code",
                                 "billing_city",
+                                "billing_street",
                                 "customer_email",
                                 "email_domain",
+                                "user_age_hours",
                                 "ip_address",
                                 "ip_country",
                                 "avs_check",
@@ -165499,7 +166174,7 @@
                             }
                           ],
                           "title": "Lead your home page with before and after detailing photos",
-                          "type": "improve_landing_page",
+                          "type": "revise_landing_page",
                           "updated_at": "2026-11-17T05:14:02.907Z",
                           "workflow": {
                             "api_version": "2026-11-14",
@@ -165802,7 +166477,7 @@
                         }
                       ],
                       "title": "Lead your home page with before and after detailing photos",
-                      "type": "improve_landing_page",
+                      "type": "revise_landing_page",
                       "updated_at": "2026-11-17T05:14:02.907Z",
                       "workflow": {
                         "api_version": "2026-11-14",
@@ -166128,7 +166803,7 @@
                         }
                       ],
                       "title": "Lead your home page with before and after detailing photos",
-                      "type": "improve_landing_page",
+                      "type": "revise_landing_page",
                       "updated_at": "2026-11-17T15:40:27.006Z",
                       "workflow": {
                         "api_version": "2026-11-14",
@@ -166324,7 +166999,7 @@
                         }
                       ],
                       "title": "Lead your home page with before and after detailing photos",
-                      "type": "improve_landing_page",
+                      "type": "revise_landing_page",
                       "updated_at": "2026-11-17T15:02:11.540Z",
                       "workflow": {
                         "api_version": "2026-11-14",
@@ -191032,7 +191707,7 @@
         "operationId": "listWebhooks",
         "parameters": [
           {
-            "description": "The unique identifier of the account to list webhooks for.",
+            "description": "The unique identifier of the account to list webhooks for. Omit it with a user API key to list the webhooks of the user who owns the key.",
             "in": "query",
             "name": "account_id",
             "required": false,
@@ -191185,6 +191860,11 @@
             "bearerAuth": [
               "developer:manage_webhook"
             ]
+          },
+          {
+            "bearerAuth": [
+              "user:webhook:create"
+            ]
           }
         ],
         "summary": "List Webhooks",
@@ -191194,6 +191874,7 @@
         "x-whop-credentials": [
           "account_api_key",
           "app_api_key",
+          "user_api_key",
           "account_token",
           "account_user_token"
         ]
@@ -191218,7 +191899,7 @@
                 "properties": {
                   "api_version_date": {
                     "description": "The dated API version (Api-Version-Date) to pin this webhook's payloads to. Omit to leave the webhook unpinned, tracking the current payload shape.",
-                    "example": "2026-01-01",
+                    "example": "2026-12-22-1",
                     "type": [
                       "string",
                       "null"
@@ -191352,7 +192033,7 @@
                     "type": "array"
                   },
                   "resource_id": {
-                    "description": "The account or app to create the webhook for. Defaults to the current account.",
+                    "description": "The account or app to create the webhook for. Defaults to the current account. With a user API key, this can only be the user who owns the key, which is also the default.",
                     "example": "biz_xxxxxxxxxxxxxx",
                     "type": [
                       "string",
@@ -191419,6 +192100,11 @@
             "bearerAuth": [
               "developer:manage_webhook"
             ]
+          },
+          {
+            "bearerAuth": [
+              "user:webhook:create"
+            ]
           }
         ],
         "summary": "Create Webhook",
@@ -191428,6 +192114,7 @@
         "x-whop-credentials": [
           "account_api_key",
           "app_api_key",
+          "user_api_key",
           "account_token",
           "account_user_token"
         ]
@@ -191528,6 +192215,11 @@
             "bearerAuth": [
               "developer:manage_webhook"
             ]
+          },
+          {
+            "bearerAuth": [
+              "user:webhook:create"
+            ]
           }
         ],
         "summary": "Retrieve Webhook",
@@ -191537,6 +192229,7 @@
         "x-whop-credentials": [
           "account_api_key",
           "app_api_key",
+          "user_api_key",
           "account_token",
           "account_user_token"
         ]
@@ -191566,7 +192259,7 @@
                 "properties": {
                   "api_version_date": {
                     "description": "The dated API version (Api-Version-Date) to pin this webhook's payloads to. Only valid for `v1` webhooks. Omit to leave the current pin unchanged, or pass `null` to unpin and track the current payload shape.",
-                    "example": "2026-01-01",
+                    "example": "2026-12-22-1",
                     "type": [
                       "string",
                       "null"
@@ -192419,6 +193112,11 @@
             "bearerAuth": [
               "developer:manage_webhook"
             ]
+          },
+          {
+            "bearerAuth": [
+              "user:webhook:create"
+            ]
           }
         ],
         "summary": "Send Test Event",
@@ -192428,6 +193126,7 @@
         "x-whop-credentials": [
           "account_api_key",
           "app_api_key",
+          "user_api_key",
           "account_token",
           "account_user_token"
         ]
@@ -192492,7 +193191,7 @@
       "x-whop-summary": "A charge against a buyer, and the step they still owe."
     },
     {
-      "description": "An Invoice is a receipt with an invoice number. Create a draft from variant-backed items, set its recipient and due date, and edit it until it is sent. Its `pay_` ID is also the payment ID when collected.\n\nUse the Invoices API to [create](/api-reference/invoices/create-invoice) and edit drafts, then [issue](/api-reference/invoices/issue-invoice) or [send](/api-reference/invoices/send-invoice) them. You can [charge](/api-reference/invoices/charge-invoice) an open invoice to a saved payment method, or [void](/api-reference/invoices/void-invoice) an invoice the buyer will not pay.\n\nDraft creation does not create access or charge the buyer. The recipient's contact details live on the account's member. Financial fields and caller metadata can only be edited in draft.\n",
+      "description": "An Invoice is a receipt with an invoice number. Create a draft from variant-backed items, set its recipient and due date, and edit it until it is sent. Its `pay_` ID is also the payment ID when collected.\n\nUse the Invoices API to [create](/api-reference/invoices/create-invoice) and edit drafts, then [issue](/api-reference/invoices/issue-invoice) or [send](/api-reference/invoices/send-invoice) them. You can [charge](/api-reference/invoices/charge-invoice) an open invoice to a saved payment method, or [void](/api-reference/invoices/cancel-invoice) an invoice the buyer will not pay.\n\nDraft creation does not create access or charge the buyer. The recipient's contact details live on the account's member. Financial fields and caller metadata can only be edited in draft.\n",
       "name": "Invoices",
       "x-whop-summary": "A payment request that keeps the same receipt from draft through collection."
     },
@@ -192758,12 +193457,12 @@
       "x-whop-summary": "Changes Whop recommends for an account, which its owner runs or dismisses."
     },
     {
-      "description": "A Channel is a conversation on Whop that holds chat messages. A `private` channel is a one-to-one or group conversation. A `community` channel is the chat in one of an account's Chat experiences. A `support` channel is a conversation between an account and one customer.\n\nUse the Channels API to [create](/api-reference/channels/create-channel) and [list](/api-reference/channels/list-channels) channels, and to [retrieve](/api-reference/channels/retrieve-channel) one by its own ID or its Chat experience's ID. You can also [accept](/api-reference/channels/accept-dm-request) or [decline](/api-reference/channels/decline-dm-request) direct-message requests, [mark a channel read](/api-reference/channels/mark-channel-read), and [resolve](/api-reference/channels/resolve-support-channel) or [reopen](/api-reference/channels/reopen-support-channel) support conversations.\n",
+      "description": "A Channel is a conversation on Whop that holds chat messages. A `private` channel is a one-to-one or group conversation. A `community` channel belongs to an account and can be standalone or attached to a Chat experience. A `support` channel is a conversation between an account and one customer.\n\nUse the Channels API to [create](/api-reference/channels/create-channel) and [list](/api-reference/channels/list-channels) channels, and to [retrieve](/api-reference/channels/retrieve-channel) one by its own ID or its Chat experience's ID. You can also [accept](/api-reference/channels/accept-dm-request) or [decline](/api-reference/channels/decline-dm-request) direct-message requests, [mark a channel read](/api-reference/channels/mark-channel-read), and [resolve](/api-reference/channels/resolve-support-channel) or [reopen](/api-reference/channels/reopen-support-channel) support conversations.\n",
       "name": "Channels",
       "x-whop-summary": "Private, community and support chat channels."
     },
     {
-      "description": "A Channel Member is a person in a channel. A person added to a private or support channel has a stored membership, with a read position and a notification preference. A person who reads a channel through their access to its experience or support inbox has no stored membership. Their `id` is `null`, and their read position is not shown.\n\nUse the Channel Members API to [list or search](/api-reference/channel-members/list-channel-members) the people in a channel and [add](/api-reference/channel-members/add-channel-member) someone to a private or support channel. You can also [change your notification preference](/api-reference/channel-members/update-channel-member). [Remove](/api-reference/channel-members/remove-channel-member) a member, or remove yourself to leave a channel.\n",
+      "description": "A Channel Member is a person in a channel. A person added to a standalone community, private or support channel has a stored membership. It holds their read position and notification preference. A person who reads a channel through their access to its experience or support inbox has no stored membership. Their `id` is `null`, and their read position is not shown.\n\nUse the Channel Members API to [list or search](/api-reference/channel-members/list-channel-members) the people in a channel. You can [add](/api-reference/channel-members/add-channel-member) someone to a standalone community, private or support channel, or [change your notification preference](/api-reference/channel-members/update-channel-member). [Remove](/api-reference/channel-members/remove-channel-member) a member, or remove yourself to leave a channel.\n",
       "name": "Channel Members",
       "x-whop-summary": "Channel participants and personal membership state."
     },
@@ -192915,7 +193614,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-18",
+                "api_version_date": "2026-12-22-1",
                 "data": {
                   "ads_spend_usd": null,
                   "average_review_rating": 0,
@@ -193267,7 +193966,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-18",
+                "api_version_date": "2026-12-22-1",
                 "data": {
                   "ads_spend_usd": null,
                   "average_review_rating": 0,
@@ -193619,7 +194318,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-18",
+                "api_version_date": "2026-12-22-1",
                 "data": {
                   "ads_spend_usd": null,
                   "average_review_rating": 0,
@@ -193971,7 +194670,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-18",
+                "api_version_date": "2026-12-22-1",
                 "data": {
                   "account_id": "biz_xxxxxxxxxxxxxx",
                   "disabled_at": "2026-01-01T12:00:00.000Z",
@@ -194104,7 +194803,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-18",
+                "api_version_date": "2026-12-22-1",
                 "data": {
                   "ads_spend_usd": null,
                   "average_review_rating": 0,
@@ -194462,7 +195161,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-18",
+                "api_version_date": "2026-12-22-1",
                 "data": {
                   "ad_campaign": {
                     "id": "adcamp_xxxxxxxxxxxxxx"
@@ -194846,7 +195545,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-18",
+                "api_version_date": "2026-12-22-1",
                 "data": {
                   "account": {
                     "banner_image_url": null,
@@ -195270,7 +195969,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-18",
+                "api_version_date": "2026-12-22-1",
                 "data": {
                   "account": {
                     "banner_image_url": null,
@@ -195700,7 +196399,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-18",
+                "api_version_date": "2026-12-22-1",
                 "data": {
                   "ad_campaign": {
                     "id": "adcamp_xxxxxxxxxxxxxx"
@@ -196133,7 +196832,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-18",
+                "api_version_date": "2026-12-22-1",
                 "data": {
                   "account": {
                     "id": "biz_xxxxxxxxxxxxx2",
@@ -196280,7 +196979,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-18",
+                "api_version_date": "2026-12-22-1",
                 "data": {
                   "account": {
                     "id": "biz_xxxxxxxxxxxxx2",
@@ -196427,7 +197126,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-18",
+                "api_version_date": "2026-12-22-1",
                 "data": {
                   "billing": null,
                   "canceled_at": null,
@@ -196850,7 +197549,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-18",
+                "api_version_date": "2026-12-22-1",
                 "data": {
                   "billing": null,
                   "canceled_at": null,
@@ -197273,7 +197972,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-18",
+                "api_version_date": "2026-12-22-1",
                 "data": {
                   "billing": null,
                   "canceled_at": null,
@@ -197696,7 +198395,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-18",
+                "api_version_date": "2026-12-22-1",
                 "data": {
                   "billing": null,
                   "canceled_at": null,
@@ -198119,7 +198818,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-18",
+                "api_version_date": "2026-12-22-1",
                 "data": {
                   "hosted_url": null,
                   "id": "ciac_xxxxxxxxxxxxxx",
@@ -198288,7 +198987,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-18",
+                "api_version_date": "2026-12-22-1",
                 "data": {
                   "hosted_url": null,
                   "id": "ciac_xxxxxxxxxxxxxx",
@@ -198457,7 +199156,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-18",
+                "api_version_date": "2026-12-22-1",
                 "data": {
                   "hosted_url": null,
                   "id": "ciac_xxxxxxxxxxxxxx",
@@ -198626,7 +199325,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-18",
+                "api_version_date": "2026-12-22-1",
                 "data": {
                   "hosted_url": null,
                   "id": "ciac_xxxxxxxxxxxxxx",
@@ -198795,7 +199494,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-18",
+                "api_version_date": "2026-12-22-1",
                 "data": {
                   "card_id": "icrd_xxxxxxxxxxxxxx",
                   "cardholder_id": null,
@@ -198936,7 +199635,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-18",
+                "api_version_date": "2026-12-22-1",
                 "data": {
                   "card_id": "icrd_xxxxxxxxxxxxxx",
                   "cardholder_id": null,
@@ -199077,7 +199776,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-18",
+                "api_version_date": "2026-12-22-1",
                 "data": {
                   "card_id": "icrd_xxxxxxxxxxxxxx",
                   "cardholder_id": null,
@@ -199218,7 +199917,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-18",
+                "api_version_date": "2026-12-22-1",
                 "data": {
                   "card_id": "icrd_xxxxxxxxxxxxxx",
                   "cardholder_id": null,
@@ -199359,7 +200058,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-18",
+                "api_version_date": "2026-12-22-1",
                 "data": {
                   "card_id": "icrd_xxxxxxxxxxxxxx",
                   "cardholder_id": null,
@@ -199500,7 +200199,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-18",
+                "api_version_date": "2026-12-22-1",
                 "data": {
                   "attachments": [],
                   "author": {
@@ -199657,7 +200356,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-18",
+                "api_version_date": "2026-12-22-1",
                 "data": {
                   "audience": {
                     "type": "channel",
@@ -199936,7 +200635,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-18",
+                "api_version_date": "2026-12-22-1",
                 "data": {
                   "completed": true,
                   "course": {
@@ -200080,7 +200779,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-18",
+                "api_version_date": "2026-12-22-1",
                 "data": {
                   "amount": "75000000000",
                   "available_at": null,
@@ -200221,7 +200920,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-18",
+                "api_version_date": "2026-12-22-1",
                 "data": {
                   "acceptable": true,
                   "account_id": "biz_xxxxxxxxxxxxxx",
@@ -200417,7 +201116,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-18",
+                "api_version_date": "2026-12-22-1",
                 "data": {
                   "acceptable": false,
                   "account_id": "biz_xxxxxxxxxxxxxx",
@@ -200613,7 +201312,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-18",
+                "api_version_date": "2026-12-22-1",
                 "data": {
                   "account_id": null,
                   "amount": 25,
@@ -200754,7 +201453,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-18",
+                "api_version_date": "2026-12-22-1",
                 "data": {
                   "account_id": "biz_xxxxxxxxxxxxxx",
                   "apple_pay": null,
@@ -200899,7 +201598,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-18",
+                "api_version_date": "2026-12-22-1",
                 "data": {
                   "account_id": "biz_xxxxxxxxxxxxxx",
                   "apple_pay": null,
@@ -201044,7 +201743,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-18",
+                "api_version_date": "2026-12-22-1",
                 "data": {
                   "account_id": "biz_xxxxxxxxxxxxxx",
                   "apple_pay": null,
@@ -201189,7 +201888,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-18",
+                "api_version_date": "2026-12-22-1",
                 "data": {
                   "created_at": "2026-01-01T12:00:00.000Z",
                   "custom_field_responses": [
@@ -201334,7 +202033,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-18",
+                "api_version_date": "2026-12-22-1",
                 "data": {
                   "created_at": "2026-01-01T12:00:00.000Z",
                   "custom_field_responses": [
@@ -201479,7 +202178,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-18",
+                "api_version_date": "2026-12-22-1",
                 "data": {
                   "created_at": "2026-01-01T12:00:00.000Z",
                   "custom_field_responses": [
@@ -201624,7 +202323,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-18",
+                "api_version_date": "2026-12-22-1",
                 "data": {
                   "created_at": "2026-01-01T12:00:00.000Z",
                   "custom_field_responses": [
@@ -201769,7 +202468,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-18",
+                "api_version_date": "2026-12-22-1",
                 "data": {
                   "events": [
                     {
@@ -202229,7 +202928,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-18",
+                "api_version_date": "2026-12-22-1",
                 "data": {
                   "created_at": "2026-01-01T12:00:00.000Z",
                   "download_url": null,
@@ -202359,7 +203058,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-18",
+                "api_version_date": "2026-12-22-1",
                 "data": {
                   "created_at": "2026-01-01T12:00:00.000Z",
                   "download_url": null,
@@ -202489,7 +203188,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-18",
+                "api_version_date": "2026-12-22-1",
                 "data": {
                   "amount": "512345000000",
                   "available_at": "2026-01-01T12:00:00.000Z",
@@ -202633,7 +203332,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-18",
+                "api_version_date": "2026-12-22-1",
                 "data": {
                   "id": "idpf_xxxxxxxxxxxxxx"
                 },
@@ -202766,7 +203465,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-18",
+                "api_version_date": "2026-12-22-1",
                 "data": {
                   "automatically_finalizes_at": null,
                   "charge_buyer_fee": false,
@@ -202950,7 +203649,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-18",
+                "api_version_date": "2026-12-22-1",
                 "data": {
                   "automatically_finalizes_at": null,
                   "charge_buyer_fee": false,
@@ -203134,7 +203833,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-18",
+                "api_version_date": "2026-12-22-1",
                 "data": {
                   "automatically_finalizes_at": null,
                   "charge_buyer_fee": false,
@@ -203318,7 +204017,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-18",
+                "api_version_date": "2026-12-22-1",
                 "data": {
                   "automatically_finalizes_at": null,
                   "charge_buyer_fee": false,
@@ -203502,7 +204201,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-18",
+                "api_version_date": "2026-12-22-1",
                 "data": {
                   "automatically_finalizes_at": null,
                   "charge_buyer_fee": false,
@@ -203686,7 +204385,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-18",
+                "api_version_date": "2026-12-22-1",
                 "data": {
                   "balances": [
                     {
@@ -203830,7 +204529,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-18",
+                "api_version_date": "2026-12-22-1",
                 "data": {
                   "access_level": "customer",
                   "account_id": "biz_xxxxxxxxxxxxxx",
@@ -204000,7 +204699,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-18",
+                "api_version_date": "2026-12-22-1",
                 "data": {
                   "access_level": "customer",
                   "account_id": "biz_xxxxxxxxxxxxxx",
@@ -204170,7 +204869,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-18",
+                "api_version_date": "2026-12-22-1",
                 "data": {
                   "account": {
                     "banner_image_url": null,
@@ -204352,7 +205051,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-18",
+                "api_version_date": "2026-12-22-1",
                 "data": {
                   "account": {
                     "banner_image_url": null,
@@ -204534,7 +205233,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-18",
+                "api_version_date": "2026-12-22-1",
                 "data": {
                   "account": {
                     "banner_image_url": null,
@@ -204716,7 +205415,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-18",
+                "api_version_date": "2026-12-22-1",
                 "data": {
                   "account_id": "biz_xxxxxxxxxxxxxx",
                   "amount_after_fees": {
@@ -205038,7 +205737,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-18",
+                "api_version_date": "2026-12-22-1",
                 "data": {
                   "account_id": "biz_xxxxxxxxxxxxxx",
                   "amount_after_fees": {
@@ -205360,7 +206059,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-18",
+                "api_version_date": "2026-12-22-1",
                 "data": {
                   "account_id": "biz_xxxxxxxxxxxxxx",
                   "amount_after_fees": {
@@ -205682,7 +206381,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-18",
+                "api_version_date": "2026-12-22-1",
                 "data": {
                   "account_id": "biz_xxxxxxxxxxxxxx",
                   "amount_after_fees": {
@@ -206004,7 +206703,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-18",
+                "api_version_date": "2026-12-22-1",
                 "data": {
                   "account_id": "biz_xxxxxxxxxxxxxx",
                   "amount_after_fees": {
@@ -206318,7 +207017,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-18",
+                "api_version_date": "2026-12-22-1",
                 "data": {
                   "account_id": "biz_xxxxxxxxxxxxxx",
                   "amount_after_fees": {
@@ -206640,7 +207339,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-18",
+                "api_version_date": "2026-12-22-1",
                 "data": {
                   "account_id": "biz_xxxxxxxxxxxxxx",
                   "amount_after_fees": {
@@ -206962,7 +207661,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-18",
+                "api_version_date": "2026-12-22-1",
                 "data": {
                   "amount": "10.0",
                   "cancelable": false,
@@ -207517,7 +208216,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-18",
+                "api_version_date": "2026-12-22-1",
                 "data": {
                   "amount": "10.0",
                   "cancelable": false,
@@ -208070,7 +208769,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-18",
+                "api_version_date": "2026-12-22-1",
                 "data": {
                   "amount": "10.0",
                   "cancelable": false,
@@ -208617,7 +209316,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-18",
+                "api_version_date": "2026-12-22-1",
                 "data": {
                   "address": {
                     "city": "Austin",
@@ -208759,7 +209458,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-18",
+                "api_version_date": "2026-12-22-1",
                 "data": {
                   "account_reference": "4483",
                   "bank_verification_state": null,
@@ -209366,7 +210065,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-18",
+                "api_version_date": "2026-12-22-1",
                 "data": {
                   "account": {
                     "id": "biz_xxxxxxxxxxxxxx",
@@ -209687,7 +210386,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-18",
+                "api_version_date": "2026-12-22-1",
                 "data": {
                   "account": {
                     "id": "biz_xxxxxxxxxxxxxx",
@@ -210008,7 +210707,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-18",
+                "api_version_date": "2026-12-22-1",
                 "data": {
                   "account": {
                     "id": "biz_xxxxxxxxxxxxxx",
@@ -210329,7 +211028,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-18",
+                "api_version_date": "2026-12-22-1",
                 "data": {
                   "account": {
                     "id": "biz_xxxxxxxxxxxxxx",
@@ -210507,7 +211206,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-18",
+                "api_version_date": "2026-12-22-1",
                 "data": {
                   "account": {
                     "id": "biz_xxxxxxxxxxxxxx",
@@ -210685,7 +211384,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-18",
+                "api_version_date": "2026-12-22-1",
                 "data": {
                   "account": {
                     "id": "biz_xxxxxxxxxxxxxx",
@@ -210863,7 +211562,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-18",
+                "api_version_date": "2026-12-22-1",
                 "data": {
                   "account": {
                     "id": "biz_xxxxxxxxxxxxxx",
@@ -211041,7 +211740,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-18",
+                "api_version_date": "2026-12-22-1",
                 "data": {
                   "account": {
                     "id": "biz_xxxxxxxxxxxxxx",
@@ -211219,7 +211918,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-18",
+                "api_version_date": "2026-12-22-1",
                 "data": {
                   "amount": 50,
                   "created_at": "2026-01-01T12:00:00.000Z",
@@ -211389,7 +212088,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-18",
+                "api_version_date": "2026-12-22-1",
                 "data": {
                   "amount": 50,
                   "created_at": "2026-01-01T12:00:00.000Z",
@@ -211559,7 +212258,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-18",
+                "api_version_date": "2026-12-22-1",
                 "data": {
                   "account": {
                     "id": "biz_xxxxxxxxxxxxxx",
@@ -211738,7 +212437,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-18",
+                "api_version_date": "2026-12-22-1",
                 "data": {
                   "account": {
                     "id": "biz_xxxxxxxxxxxxxx",
@@ -211913,7 +212612,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-18",
+                "api_version_date": "2026-12-22-1",
                 "data": {
                   "account": {
                     "id": "biz_xxxxxxxxxxxxxx",
@@ -212088,7 +212787,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-18",
+                "api_version_date": "2026-12-22-1",
                 "data": {
                   "account_id": "biz_xxxxxxxxxxxxxx",
                   "checkout_configuration_id": null,
@@ -212239,7 +212938,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-18",
+                "api_version_date": "2026-12-22-1",
                 "data": {
                   "account_id": "biz_xxxxxxxxxxxxxx",
                   "checkout_configuration_id": null,
@@ -212387,7 +213086,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-18",
+                "api_version_date": "2026-12-22-1",
                 "data": {
                   "account_id": "biz_xxxxxxxxxxxxxx",
                   "checkout_configuration_id": null,
@@ -212579,7 +213278,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-18",
+                "api_version_date": "2026-12-22-1",
                 "data": {
                   "account_id": "biz_xxxxxxxxxxxxxx",
                   "checkpoints": [],
@@ -212736,7 +213435,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-18",
+                "api_version_date": "2026-12-22-1",
                 "data": {
                   "account_id": "biz_xxxxxxxxxxxxxx",
                   "checkpoints": [],
@@ -212893,7 +213592,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-18",
+                "api_version_date": "2026-12-22-1",
                 "data": {
                   "amount": {
                     "amount": "-1234.56",
@@ -213079,7 +213778,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-18",
+                "api_version_date": "2026-12-22-1",
                 "data": {
                   "account": {
                     "id": "biz_xxxxxxxxxxxxxx",
@@ -213337,7 +214036,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-18",
+                "api_version_date": "2026-12-22-1",
                 "data": {
                   "amount": {
                     "amount": "250.00",
@@ -213727,7 +214426,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-18",
+                "api_version_date": "2026-12-22-1",
                 "data": {
                   "amount": {
                     "amount": "250.00",
@@ -214117,7 +214816,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-18",
+                "api_version_date": "2026-12-22-1",
                 "data": {
                   "amount": null,
                   "created_at": "2026-01-01T12:00:00.000Z",
@@ -214495,7 +215194,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-18",
+                "api_version_date": "2026-12-22-1",
                 "data": {
                   "id": "verf_xxxxxxxxxxxxxx",
                   "last_error_code": null,

@@ -41,5 +41,5 @@ Required permissions:
 ## Related topics
 
 - [Payout Method (Legacy API)](https://docs.whop.com/api-reference/legacy/payout-methods/payout-method.md)
-- [Retrieve Payout Method (Legacy API)](https://docs.whop.com/api-reference/legacy/payout-methods/retrieve-payout-method.md)
 - [Payout Method Created (Legacy API)](https://docs.whop.com/api-reference/legacy/payout-methods/payout-method-created.md)
+- [Retrieve Payout Method (Legacy API)](https://docs.whop.com/api-reference/legacy/payout-methods/retrieve-payout-method.md)

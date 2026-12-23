@@ -29,7 +29,7 @@ Requests to `/invoices` reach native invoices when they send `Api-Version-Date: 
 
 The native API doesn't list or retrieve legacy `inv_` invoices. Read them with an earlier version. A native invoice is a separate bill. It doesn't convert or replace a legacy one.
 
-Issue, send, cancel a scheduled send, and generate a PDF exist only in the native API, so they reach native invoices on any version. Paths that both APIs have, such as `GET /invoices` and `POST /invoices/{id}/void`, follow the version. A date that isn't a released version returns a `400`.
+Issue, send, cancel a scheduled send, and generate a PDF exist only in the native API, so they reach native invoices on any version. Paths that both APIs have, such as `GET /invoices` and `GET /invoices/{id}`, follow the version. A date that isn't a released version returns a `400`.
 
 Send the header on every request instead of relying on a key's pin. Then changing keys never moves you between the two APIs.
 
@@ -66,8 +66,8 @@ The examples below need `2026-10-27-2` or later. [API versions](https://docs.who
 | `POST /invoices` | [Create Invoice](https://docs.whop.com/api-reference/invoices/create-invoice.md), then [Issue Invoice](https://docs.whop.com/api-reference/invoices/issue-invoice.md) or [Send Invoice](https://docs.whop.com/api-reference/invoices/send-invoice.md) |
 | `PATCH /invoices/{id}` | [Update Invoice](https://docs.whop.com/api-reference/invoices/update-invoice.md). Drafts only, except `memo` and `recipient_emails`. |
 | `POST /invoices/{id}/resend` | [Send Invoice](https://docs.whop.com/api-reference/invoices/send-invoice.md) |
-| `POST /invoices/{id}/void` | [Void Invoice](https://docs.whop.com/api-reference/invoices/void-invoice.md) |
-| `POST /invoices/{id}/mark_uncollectible` | [Mark an invoice uncollectible](https://docs.whop.com/api-reference/invoices/mark-invoice-uncollectible.md) |
+| `POST /invoices/{id}/void` | [Cancel Invoice](https://docs.whop.com/api-reference/invoices/cancel-invoice.md) with `cancellation_mode` set to `void` |
+| `POST /invoices/{id}/mark_uncollectible` | [Cancel Invoice](https://docs.whop.com/api-reference/invoices/cancel-invoice.md) with `cancellation_mode` set to `uncollectible` |
 | `DELETE /invoices/{id}` | [Delete Invoice](https://docs.whop.com/api-reference/invoices/delete-invoice.md). Draft and void invoices only. |
 | `POST /invoices/{id}/mark_paid` | None |
 

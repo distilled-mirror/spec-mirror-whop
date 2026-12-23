@@ -43,5 +43,5 @@ Required permissions:
 ## Related topics
 
 - [Entry (Legacy API)](https://docs.whop.com/api-reference/legacy/entries/entry.md)
+- [Entry Approved (Legacy API)](https://docs.whop.com/api-reference/legacy/entries/entry-approved.md)
 - [Entry Created (Legacy API)](https://docs.whop.com/api-reference/legacy/entries/entry-created.md)
-- [Entry Denied (Legacy API)](https://docs.whop.com/api-reference/legacy/entries/entry-denied.md)

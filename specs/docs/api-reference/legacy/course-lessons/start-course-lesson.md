@@ -37,5 +37,5 @@ agent:
 ## Related topics
 
 - [Course Lesson (Legacy API)](https://docs.whop.com/api-reference/legacy/course-lessons/course-lesson.md)
-- [Create Course Lesson (Legacy API)](https://docs.whop.com/api-reference/legacy/course-lessons/create-course-lesson.md)
 - [Delete Course Lesson (Legacy API)](https://docs.whop.com/api-reference/legacy/course-lessons/delete-course-lesson.md)
+- [List Course Lessons (Legacy API)](https://docs.whop.com/api-reference/legacy/course-lessons/list-course-lessons.md)

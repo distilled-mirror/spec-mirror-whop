@@ -163,7 +163,7 @@ Use the tab for the API you're leaving, then remove the old base URL, endpoints,
 > | `GET /reviews/{id}` | `GET /reviews/{id}` | |
 > | `GET /webhooks` | `GET /webhooks` | |
 > | `GET /webhooks/{id}` | `GET /webhooks/{id}` | |
-> | `POST /webhooks` | `POST /webhooks` | See [Webhooks](#webhooks). |
+> | `POST /webhooks` | `POST /webhooks` | See [Webhooks in the v2 format](#webhooks-in-the-v2-format). |
 > | `POST /webhooks/{id}` | `PATCH /webhooks/{id}` | |
 > | `DELETE /webhooks/{id}` | `DELETE /webhooks/{id}` | |
 >

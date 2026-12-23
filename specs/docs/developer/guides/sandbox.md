@@ -138,8 +138,14 @@ function App() {
 API keys and webhooks work the same in sandbox as they do in production:
 
 * Create API keys at [sandbox.whop.com/dashboard/developer](https://sandbox.whop.com/dashboard/developer)
-* Configure webhooks to receive events from sandbox
+* Create webhooks in the same dashboard, or send `POST /webhooks` to the sandbox API
 * Use the same authentication headers (`Authorization: Bearer YOUR_API_KEY`)
+
+## OAuth in the sandbox
+
+[OAuth](https://docs.whop.com/developer/guides/oauth.md) works in the sandbox. Create the app at [sandbox.whop.com/dashboard/developer](https://sandbox.whop.com/dashboard/developer), and replace `https://api.whop.com` with `https://sandbox-api.whop.com` in every OAuth URL. For example, send users to `https://sandbox-api.whop.com/oauth/authorize`.
+
+The sandbox discovery document at `/.well-known/openid-configuration` lists the production endpoints. Don't read the sandbox URLs from it.
 
 ## Test cards
 
@@ -177,6 +183,12 @@ These methods aren't supported in the sandbox yet:
 * EU bank transfers and wire transfers
 * Alipay, WeChat Pay, and MobilePay
 
+## Transfers in the sandbox
+
+Transfers work in the sandbox after your own account completes identity verification. Until then, `POST /transfers` returns a `400` that says "Please verify your business before transferring funds" and creates no transfer.
+
+The link in that message points to `whop.com`. Finish the verification in your [sandbox dashboard](https://sandbox.whop.com) instead.
+
 ## Known limitations
 
 > [!WARNING]
@@ -184,7 +196,9 @@ These methods aren't supported in the sandbox yet:
 > The following features aren't available in the sandbox:
 
 * [Buyer recognition](https://docs.whop.com/developer/guides/whop-pay.md#check-buyer-recognition). You can [test the Whop Pay button](https://docs.whop.com/developer/guides/whop-pay-button.md#test-it) in the sandbox.
-* Payouts
+* Payouts. [Transfers](#transfers-in-the-sandbox) between accounts still work.
+* Live updates in the [chat elements](https://docs.whop.com/elements/latest/chat/overview). The realtime connection reaches production only, so reload to see new messages.
+* The [MCP server](https://docs.whop.com/developer/guides/ai_and_mcp.md) and the [CLI](https://docs.whop.com/cli/overview.md). Both act on production only.
 * Crypto deposits and on-chain transfers
 * Discord direct messages and role sync
 * Up-to-date search results

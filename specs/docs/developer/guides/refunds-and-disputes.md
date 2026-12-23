@@ -144,18 +144,22 @@ if err != nil {
 }
 ```
 
-The response is the updated `Payment` object. The `refunded_amount` field reflects the cumulative refunded total. You can call `refund` multiple times for a payment up to its full amount.
+The response is the updated `Payment` object. The `refunded_amount` field reflects the cumulative refunded total. You can call `refund` multiple times for a payment up to its full amount. Send an `Idempotency-Key` header so a retried request doesn't refund twice. See [Idempotency](https://docs.whop.com/developer/api/idempotency.md).
+
+Check the payment's `refundable` field first. The field is `true` when the payment is `paid`, not fully refunded, and its processor supports refunds.
+
+A crypto payment refunds to the wallet it came from. When Whop doesn't know that wallet, the refund is refused until you send the buyer's Solana address as `destination_wallet`. That refund can't be reversed.
 
 > [!NOTE]
 >
-> Required permission: `payment:manage`. Add it from the [Permissions guide](https://docs.whop.com/developer/guides/permissions.md) before publishing your app.
+> Your API key needs `payment:manage`. See [API Keys and Permissions](https://docs.whop.com/developer/guides/auth-scoping.md).
 
 ### Inspect refunds
 
 Refunds have their own resource if you need to look them up after the fact.
 
 ```typescript TypeScript theme={null}
-const refund = await client.refunds.retrieve({ id: "ref_xxxxxxxxxxxxx" });
+const refund = await client.refunds.retrieve({ id: "rf_xxxxxxxxxxxxx" });
 
 const refunds = await client.refunds.list({
   account_id: "biz_xxxxxxxxxxxxx",
@@ -167,14 +171,14 @@ for await (const item of refunds) {
 ```
 
 ```python Python theme={null}
-refund = client.refunds.retrieve("ref_xxxxxxxxxxxxx")
+refund = client.refunds.retrieve("rf_xxxxxxxxxxxxx")
 
 for item in client.refunds.list(account_id="biz_xxxxxxxxxxxxx"):
     print(item)
 ```
 
 ```ruby Ruby theme={null}
-refund = client.refunds.retrieve(id: "ref_xxxxxxxxxxxxx")
+refund = client.refunds.retrieve(id: "rf_xxxxxxxxxxxxx")
 
 client.refunds.list(account_id: "biz_xxxxxxxxxxxxx").each do |item|
   puts item
@@ -184,7 +188,7 @@ end
 ```rust Rust theme={null}
 let refund = client
     .refunds
-    .retrieve(&"ref_xxxxxxxxxxxxx".to_string(), None)
+    .retrieve(&"rf_xxxxxxxxxxxxx".to_string(), None)
     .await?;
 
 let refunds = client
@@ -205,7 +209,7 @@ for item in refunds.data {
 
 ```go Go theme={null}
 refund, err := client.Refunds.Retrieve(context.TODO(), &whopsdk.RetrieveRefundsRequest{
-    ID: "ref_xxxxxxxxxxxxx",
+    ID: "rf_xxxxxxxxxxxxx",
 })
 if err != nil {
     log.Fatal(err)
@@ -480,7 +484,7 @@ The dispute moves through a state machine. There are two phases: the early warni
 | Retrieve / list disputes | `payment:dispute:read` |
 | Update or submit evidence | `payment:dispute` |
 
-Add these from the [Permissions guide](https://docs.whop.com/developer/guides/permissions.md).
+Add these to your API key. See [API Keys and Permissions](https://docs.whop.com/developer/guides/auth-scoping.md).
 
 ## Next steps
 

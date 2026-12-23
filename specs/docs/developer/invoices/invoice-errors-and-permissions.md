@@ -92,13 +92,16 @@ Sending a draft issues it, so a send can also be refused for any reason in [Issu
 | `error.code` | Why |
 | - | - |
 | `invoice_not_uncollectible` | Only an `open` invoice can be marked uncollectible. |
+| `invoice_not_closable` | Only an `open` invoice can be closed. |
+| `invoice_recurring_not_closable` | Only an invoice whose items are all one-time can be closed. |
+| `invoice_charge_in_progress` | A `409`: a payment on the invoice is in progress. Try again once it finishes. |
 | `invoice_replay_permission_revoked` | A `403`: an idempotent replay would show fields your credential can no longer read. |
 
 ## Permissions
 
 | Call | Permission |
 | - | - |
-| [Create](https://docs.whop.com/api-reference/invoices/create-invoice.md), [update](https://docs.whop.com/api-reference/invoices/update-invoice.md), [issue](https://docs.whop.com/api-reference/invoices/issue-invoice.md), [send](https://docs.whop.com/api-reference/invoices/send-invoice.md), [cancel a scheduled send](https://docs.whop.com/api-reference/invoices/cancel-scheduled-send.md), [void](https://docs.whop.com/api-reference/invoices/void-invoice.md), or [mark uncollectible](https://docs.whop.com/api-reference/invoices/mark-invoice-uncollectible.md) | `payment:charge` |
+| [Create](https://docs.whop.com/api-reference/invoices/create-invoice.md), [update](https://docs.whop.com/api-reference/invoices/update-invoice.md), [issue](https://docs.whop.com/api-reference/invoices/issue-invoice.md), [send](https://docs.whop.com/api-reference/invoices/send-invoice.md), [cancel a scheduled send](https://docs.whop.com/api-reference/invoices/cancel-scheduled-send.md), or [cancel](https://docs.whop.com/api-reference/invoices/cancel-invoice.md) | `payment:charge` |
 | [List](https://docs.whop.com/api-reference/invoices/list-invoices.md), [retrieve](https://docs.whop.com/api-reference/invoices/retrieve-invoice.md), [list email history](https://docs.whop.com/api-reference/invoices/list-invoice-sends.md), or [generate a PDF](https://docs.whop.com/api-reference/invoices/generate-invoice-pdf.md) | `payment:basic:read` |
 | [Delete](https://docs.whop.com/api-reference/invoices/delete-invoice.md) | `payment:charge` or `invoice:update`. A draft that was never sent also accepts `invoice:create`. |
 

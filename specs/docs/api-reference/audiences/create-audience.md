@@ -59,7 +59,7 @@ info:
   termsOfService: https://whop.com/tos-developer-api/
   title: Whop API
   version: 1.0.0
-  x-api-version-date: '2026-12-18'
+  x-api-version-date: 2026-12-22-1
 servers:
   - description: Production Whop API
     url: https://api.whop.com/api/v1
@@ -196,7 +196,7 @@ tags:
       and edit drafts, then [issue](/api-reference/invoices/issue-invoice) or
       [send](/api-reference/invoices/send-invoice) them. You can
       [charge](/api-reference/invoices/charge-invoice) an open invoice to a
-      saved payment method, or [void](/api-reference/invoices/void-invoice) an
+      saved payment method, or [void](/api-reference/invoices/cancel-invoice) an
       invoice the buyer will not pay.
 
 
@@ -858,9 +858,10 @@ tags:
     x-whop-summary: Changes Whop recommends for an account, which its owner runs or dismisses.
   - description: >
       A Channel is a conversation on Whop that holds chat messages. A `private`
-      channel is a one-to-one or group conversation. A `community` channel is
-      the chat in one of an account's Chat experiences. A `support` channel is a
-      conversation between an account and one customer.
+      channel is a one-to-one or group conversation. A `community` channel
+      belongs to an account and can be standalone or attached to a Chat
+      experience. A `support` channel is a conversation between an account and
+      one customer.
 
 
       Use the Channels API to [create](/api-reference/channels/create-channel)
@@ -877,17 +878,19 @@ tags:
     name: Channels
     x-whop-summary: Private, community and support chat channels.
   - description: >
-      A Channel Member is a person in a channel. A person added to a private or
-      support channel has a stored membership, with a read position and a
-      notification preference. A person who reads a channel through their access
-      to its experience or support inbox has no stored membership. Their `id` is
-      `null`, and their read position is not shown.
+      A Channel Member is a person in a channel. A person added to a standalone
+      community, private or support channel has a stored membership. It holds
+      their read position and notification preference. A person who reads a
+      channel through their access to its experience or support inbox has no
+      stored membership. Their `id` is `null`, and their read position is not
+      shown.
 
 
       Use the Channel Members API to [list or
       search](/api-reference/channel-members/list-channel-members) the people in
-      a channel and [add](/api-reference/channel-members/add-channel-member)
-      someone to a private or support channel. You can also [change your
+      a channel. You can
+      [add](/api-reference/channel-members/add-channel-member) someone to a
+      standalone community, private or support channel, or [change your
       notification
       preference](/api-reference/channel-members/update-channel-member).
       [Remove](/api-reference/channel-members/remove-channel-member) a member,
@@ -1354,7 +1357,7 @@ components:
       name: Api-Version-Date
       required: false
       schema:
-        example: '2026-12-18'
+        example: 2026-12-22-1
         type: string
     IdempotencyKey:
       description: >-
@@ -1413,6 +1416,14 @@ components:
           type:
             - object
             - 'null'
+        hashed_file:
+          $ref: '#/components/schemas/AudienceHashedFile'
+          description: >-
+            Metadata for the SHA-256 hashed customer list CSV
+            (`email,phone,fn,ln,ct,st,zip,country`). Returned only when you hold
+            a live claim on the campaign and have signed the Runner Agreement.
+            Call `POST /audiences/{id}/download` to mint a short-lived download
+            URL.
         id:
           description: Audience ID, prefixed `adaud_`.
           example: adaud_xxxxxxxxxxxxxx
@@ -1520,6 +1531,54 @@ components:
         - last_refreshed_at
         - created_at
         - updated_at
+      type: object
+    AudienceHashedFile:
+      properties:
+        built_at:
+          description: When the hashed CSV was last built, as an ISO 8601 timestamp.
+          type:
+            - string
+            - 'null'
+        counts_by_country:
+          description: >-
+            Hashed row counts keyed by uppercase ISO 3166-1 alpha-2 country code
+            (or `UNKNOWN` when absent).
+          type: object
+        format:
+          description: >-
+            Column layout of the hashed CSV (`sha256_customer_list`:
+            `email,phone,fn,ln,ct,st,zip,country`).
+          enum:
+            - sha256_customer_list
+          example: sha256_customer_list
+          type: string
+        purpose:
+          description: >-
+            Intended use for this hashed customer list: `targeting`,
+            `lookalike_seed`, or `exclusion`.
+          enum:
+            - targeting
+            - lookalike_seed
+            - exclusion
+          example: targeting
+          type: string
+        ready:
+          description: >-
+            Whether a downloadable SHA-256 hashed customer list CSV is built and
+            meets the privacy floor.
+          type: boolean
+        row_count:
+          description: >-
+            Hashed rows in the CSV after exact-line deduplication of the first
+            2,000,000 unique lines (later rows are kept as written).
+          type: number
+      required:
+        - ready
+        - format
+        - purpose
+        - row_count
+        - counts_by_country
+        - built_at
       type: object
     V1ErrorResponse:
       properties:

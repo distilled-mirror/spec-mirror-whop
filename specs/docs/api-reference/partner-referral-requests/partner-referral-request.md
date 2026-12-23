@@ -94,7 +94,7 @@ for other request types.
 
 **lead** `object | null` *required*
 
-The business's signup answers on a lead offer. Only the partner it was offered to sees them. `null` for anyone else and for other request types.
+The business's signup answers and setup steps on a lead offer. Only the partner it was offered to sees them. `null` for anyone else and for other request types.
 
 > [accordion] Properties
 >
@@ -196,6 +196,24 @@ The business's signup answers on a lead offer. Only the partner it was offered t
 >
 > The revenue range the owner picked at signup, such as `0-50k` or `50-250k`.
 > `null` when they skipped it.
+>
+> **setup\_steps** `object[]` *required*
+>
+> The setup steps a partner can help the business with, each with its status. The list has every step.
+>
+> > [accordion] Properties
+> >
+> > **action** `string` *required*
+> >
+> > The setup step. `kyc` is identity or business verification. `checkout_limit` is a higher checkout price limit.
+> >
+> > Available options: `kyc`, `checkout_limit`, `financing`, `card`, `ads`
+> >
+> > **status** `string` *required*
+> >
+> > `incomplete` until Whop approves the step for the business. `completed` when Whop approved it and the partner is not credited for it. `activated` when Whop approved it and the partner helped with it.
+> >
+> > Available options: `incomplete`, `completed`, `activated`
 >
 > **signed\_up\_at** `string` *required*
 >
@@ -362,9 +380,9 @@ Rewards offered by this request.
 
 **status** `string | null` *required*
 
-The approval state, or `null` for requests without an approval process. A lead offer that gets no answer before `expires_at` becomes `cancelled`.
+The approval state, or `null` for requests without an approval process. A lead offer that gets no answer before `expires_at` becomes `cancelled`. A lead a partner holds is `not_started` until its business submits a setup step, then `pending`. It becomes `accepted` once a setup step is approved and the business has made sales.
 
-Available options: `pending`, `accepted`, `denied`, `cancelled`
+Available options: `not_started`, `pending`, `accepted`, `denied`, `cancelled`
 
 **status\_reason** `string | null` *required*
 

@@ -98,8 +98,15 @@ These actions appear across Whop's guides today:
 | `support_chat:read` | Read support chats |
 | `support_chat:message:create` | Send support chat messages |
 | `company:balance:read` | Read an account's balance |
+| `stats:read` | Read the balance chart |
+| `payout:destination:read` | List saved payout methods |
+| `payout:create_destination` | Add a payout method |
+| `payout:withdraw_funds` | Quote and create a payout |
+| `payout:withdrawal:read` | List payouts |
 
-The API doesn't publish a fixed list, so treat this as the documented set rather than the complete one. The authoritative bound is always the minting credential's own permissions.
+The payout rows are what the [payout portal](https://docs.whop.com/developer/platforms/render-payout-portal.md) needs.
+
+This table isn't the full list. The OpenID discovery document at `https://api.whop.com/.well-known/openid-configuration` lists every permission name under `scopes_supported`. The authoritative bound is always the minting credential's own permissions.
 
 ## Account access tokens
 

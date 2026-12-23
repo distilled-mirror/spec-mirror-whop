@@ -180,10 +180,3 @@ To read the partner business's own default rates, pass its ID as `account_id` wh
 > [card] [Partners API reference](https://docs.whop.com/api-reference/partners/partner)
 >
 > Every partner endpoint, with a playground.
-
-
-## Related topics
-
-- [Refer a Business to Whop](https://docs.whop.com/developer/partners/refer-a-business.md)
-- [Refer Businesses as a Partner](https://docs.whop.com/developer/partners/overview.md)
-- [Enroll as a Whop Partner](https://docs.whop.com/api-reference/partners/enroll-as-a-whop-partner.md)

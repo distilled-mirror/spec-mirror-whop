@@ -23,7 +23,7 @@ agent:
 
 # Update Channel Member
 
-> Update your notification preference using your stored membership ID in a private or support channel.
+> Update your notification preference using your stored membership ID.
 
 
 

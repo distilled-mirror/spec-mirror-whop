@@ -293,3 +293,10 @@ Whop gives the purchase to the buyer with that email. Whop also sends the receip
 > [card] [Handle errors](https://docs.whop.com/tap-to-pay/errors.md)
 >
 > Declines, network failures, and payments with an unknown result.
+
+
+## Related topics
+
+- [Build the Tap to Pay Payment Screen](https://docs.whop.com/tap-to-pay/payment-screen.md)
+- [Tap to Pay SDK Reference](https://docs.whop.com/tap-to-pay/reference.md)
+- [Onboard Accounts to Tap to Pay](https://docs.whop.com/tap-to-pay/onboarding.md)

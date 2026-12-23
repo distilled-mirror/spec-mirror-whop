@@ -37,11 +37,10 @@ The Whop Model Context Protocol (MCP) server lets AI agents operate on live Whop
 Lets AI agents call the Current API: list resources, create data, and explore your setup interactively. It also searches and reads this documentation, so agents look up the current API while they build. Server URL: `https://mcp.whop.com/mcp`
 
 ```bash Claude Code theme={null}
-claude mcp add --transport http whop-api https://mcp.whop.com/mcp
+claude mcp add --transport http whop https://mcp.whop.com/mcp
 ```
 
 ```json Cursor theme={null}
-// Global: ~/.cursor/mcp.json (or per project: .cursor/mcp.json)
 {
 	"mcpServers": {
 		"whop": {
@@ -51,6 +50,10 @@ claude mcp add --transport http whop-api https://mcp.whop.com/mcp
 	}
 }
 ```
+
+In Claude Code, run `/mcp`, select `whop`, and authenticate. In Cursor, put the JSON in `~/.cursor/mcp.json`, or in `.cursor/mcp.json` for one project.
+
+The server acts on production only. It can't reach the [sandbox](https://docs.whop.com/developer/guides/sandbox.md).
 
 ### One URL, every client
 
@@ -119,5 +122,5 @@ If you have no MCP client, [docs.whop.com/llms.txt](https://docs.whop.com/llms.t
 ## Related topics
 
 - [Whop CLI Agent Mode](https://docs.whop.com/cli/agent-mode.md)
+- [Build with the CLI and Claude](https://docs.whop.com/developer/guides/cli-with-claude.md)
 - [Whop Shipping](https://docs.whop.com/developer/guides/shipping.md)
-- [Whop Plugin for Claude Code](https://docs.whop.com/developer/guides/plugins/claude-code.md)

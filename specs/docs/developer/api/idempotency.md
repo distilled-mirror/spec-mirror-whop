@@ -34,7 +34,7 @@ curl -X POST https://api.whop.com/api/v1/transfers \
   -H "Authorization: Bearer $WHOP_API_KEY" \
   -H "Idempotency-Key: d9105228-4a08-46b1-8b91-42fed586d383" \
   -H "Content-Type: application/json" \
-  -d '{"type": "balance", "amount": "10.00", "currency": "usd", "destination_id": "user_XXXXXXXX"}'
+  -d '{"type": "balance", "origin_id": "biz_XXXXXXXX", "amount": 10.00, "currency": "usd", "destination_id": "user_XXXXXXXX"}'
 ```
 
 | Your retry | You get |
@@ -53,6 +53,7 @@ Replayed responses are byte-for-byte identical to the original — including the
 A few details worth knowing:
 
 * "Same request" means the method, path, query string, body, and `Api-Version-Date` all match the original exactly. Any difference is treated as a key reuse and rejected with a `400` whose `error.code` is `idempotency_key_mismatch`.
+* [Create Transfer](https://docs.whop.com/api-reference/transfers/create-transfer.md) also takes an `idempotence_key` body field. A retry with the same value returns the original transfer. Use either one. The header also replays errors.
 * Keys are scoped to the authenticated caller. Two different API keys or users can use the same key value without colliding.
 * The header is ignored on unauthenticated requests and on non-`POST` methods — `GET`, `PATCH`, and `DELETE` requests are safe to retry.
 * While the first request with a key is still running, a retry returns a `409` whose `error.code` is `idempotency_request_in_progress`. If the first request failed with an unknown outcome (for example, a server crash mid-request), retries keep returning that `409` until the key expires. The API never risks executing a request twice.

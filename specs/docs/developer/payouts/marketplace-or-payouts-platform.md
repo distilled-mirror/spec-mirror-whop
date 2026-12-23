@@ -112,3 +112,10 @@ On a payouts platform, you also choose where the money lands.
 * [Run a bounty program](https://docs.whop.com/developer/bounties/run-a-bounty-program.md)
 * [Settle in one currency](https://docs.whop.com/developer/payouts/preferred-settlement-currency.md)
 * [Sandbox and production](https://docs.whop.com/developer/guides/sandbox.md)
+
+
+## Related topics
+
+- [Take a Platform Fee](https://docs.whop.com/developer/platforms/fee-markups.md)
+- [Build a Marketplace with Next.js](https://docs.whop.com/developer/guides/example-integration.md)
+- [Platform Map](https://docs.whop.com/developer/platform-map.md)

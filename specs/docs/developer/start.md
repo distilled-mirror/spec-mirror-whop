@@ -71,7 +71,7 @@ Sandbox and production are separate Whop environments with separate accounts, ke
 
 > [card] [You want distribution, not just infrastructure](https://docs.whop.com/developer/guides/app-views.md)
 >
-> Ship an app that runs inside Whop, where businesses install it. Start with the CLI, not an API key.
+> Ship an app that runs inside Whop, where businesses install it. Start with the CLI, not an API key. The CLI acts on production.
 
 > [card] [Your product needs people talking to each other](https://docs.whop.com/developer/guides/chat/quickstart.md)
 >
@@ -80,3 +80,10 @@ Sandbox and production are separate Whop environments with separate accounts, ke
 > [card] [You want to see everything](https://docs.whop.com/developer/platform-map.md)
 >
 > Every capability, and whether it comes as an API, an element, or a hosted page.
+
+
+## Related topics
+
+- [Build Whop Apps](https://docs.whop.com/developer/apps/overview.md)
+- [Whop API Quickstart](https://docs.whop.com/developer/quickstart.md)
+- [Advertise with Whop Ads](https://docs.whop.com/developer/ads/overview.md)

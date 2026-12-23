@@ -23,7 +23,7 @@ agent:
 
 # Update Invoice
 
-> Updates draft invoice items and billing fields. Updates of only `recipient_emails`, `memo`, and `reminders_enabled` are also allowed on unpaid invoices. The customer is set when the draft is created and can't change. To bill someone else, first void the draft. Then create a new invoice. Edit customer contact details through the member API. A draft with no saved payment method and no scheduled send needs `invoice:update`, `invoice:create`, or `payment:charge`. Every other update, and setting `payment_method_id`, needs `payment:charge`.
+> Updates draft invoice items and billing fields. Updates of only `recipient_emails`, `memo`, `bill_to_name`, and `reminders_enabled` are also allowed on unpaid invoices. The customer is set when the draft is created and can't change. To bill someone else, first void the draft. Then create a new invoice. Edit customer contact details through the member API. A draft with no saved payment method and no scheduled send needs `invoice:update`, `invoice:create`, or `payment:charge`. Every other update, and setting `payment_method_id`, needs `payment:charge`.
 
 
 
@@ -35,4 +35,4 @@ agent:
 
 - [Update Invoice (Legacy API)](https://docs.whop.com/api-reference/legacy/invoices/update-invoice.md)
 - [Send an Invoice](https://docs.whop.com/developer/guides/invoices.md)
-- [Migrate from Legacy Invoices](https://docs.whop.com/developer/guides/migrate-from-legacy-invoices.md)
+- [Invoices API](https://docs.whop.com/api-reference/invoices/invoice.md)

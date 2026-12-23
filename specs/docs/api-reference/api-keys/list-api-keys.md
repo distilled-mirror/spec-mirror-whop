@@ -34,5 +34,5 @@ agent:
 ## Related topics
 
 - [API Keys Reference](https://docs.whop.com/api-reference/api-keys/api-key.md)
-- [List API Logs](https://docs.whop.com/api-reference/api-logs/list-api-logs.md)
 - [API Keys and Permissions](https://docs.whop.com/developer/guides/auth-scoping.md)
+- [List API Logs](https://docs.whop.com/api-reference/api-logs/list-api-logs.md)

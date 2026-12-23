@@ -38,4 +38,4 @@ Required permissions:
 
 - [Know When Your App Is Installed](https://docs.whop.com/developer/guides/app-installations.md)
 - [Webhooks](https://docs.whop.com/developer/guides/webhooks.md)
-- [Create Webhook](https://docs.whop.com/api-reference/webhooks/create-webhook.md)
+- [Update Webhook (Legacy API)](https://docs.whop.com/api-reference/legacy/webhooks/update-webhook.md)

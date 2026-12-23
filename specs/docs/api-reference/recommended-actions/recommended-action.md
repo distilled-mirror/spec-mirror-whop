@@ -61,10 +61,10 @@ there is none.
 
 The change the action makes when it runs, to show before running it. A website
 change has `app_id`, a checkout change `plan_id`, an email `html`, a video ad
-`video_url` and an ad group switching what it optimizes for
-`previous_conversion_event`. New shapes can be added, so skip a preview you do
-not recognize. `null` while the action is `preparing`, or when the action has
-nothing to show.
+`video_url`, an image ad `image_url` and an ad group switching what it
+optimizes for `previous_conversion_event`. New shapes can be added, so skip a
+preview you do not recognize. `null` while the action is `preparing`, or when
+the action has nothing to show.
 
 **reasoning** `string` *required*
 
@@ -121,7 +121,7 @@ What the action does, written for the account owner.
 
 What kind of change the action makes. New values can be added, so skip an action whose type you do not know.
 
-Available options: `create_message_automation`, `create_email_automation`, `send_message_blast`, `send_email_blast`, `optimize_message_automation`, `optimize_email_automation`, `recover_failed_renewals`, `convert_trials`, `save_cancelling_members`, `cross_sell_after_first_purchase`, `nurture_captured_leads`, `welcome_new_members`, `encourage_lesson_progress`, `follow_up_refunds`, `respond_to_disputes`, `acknowledge_resolution_cases`, `follow_up_decided_cases`, `announce_new_invoices`, `collect_past_due_invoices`, `thank_invoice_payers`, `improve_landing_page`, `fix_broken_website`, `fix_conversion_tracking`, `track_buyer_intent`, `preserve_ad_attribution`, `improve_seo`, `improve_site_speed`, `generate_blog_posts`, `create_website`, `add_seasonal_campaign`, `add_order_bump`, `add_lead_capture`, `add_competitor_comparison`, `add_annual_plan`, `add_payment_plan`, `add_free_trial`, `add_social_proof`, `optimize_checkout`, `add_payment_method`, `make_checkout_onbrand`, `create_and_launch_ad_campaign`, `refresh_ad_creative`, `change_ad_conversion_event`
+Available options: `create_message_automation`, `create_email_automation`, `send_message_blast`, `send_email_blast`, `test_revised_chat_automation`, `test_revised_email_automation`, `request_card_update_after_failed_renewal`, `send_trial_ending_reminder`, `ask_why_subscribers_are_cancelling`, `send_first_purchase_follow_up_offer`, `send_new_leads_product_offer`, `welcome_new_members`, `follow_up_after_lesson`, `follow_up_refunds`, `respond_to_disputes`, `acknowledge_resolution_cases`, `follow_up_decided_cases`, `announce_new_invoices`, `send_overdue_invoice_reminder`, `thank_invoice_payers`, `revise_landing_page`, `fix_broken_website`, `fix_conversion_tracking`, `track_earlier_purchase_step`, `fix_ad_tracking_handoff`, `improve_seo`, `improve_site_speed`, `generate_blog_posts`, `create_website`, `add_seasonal_campaign`, `add_order_bump`, `add_email_signup_form`, `add_competitor_comparison`, `add_annual_plan`, `add_payment_plan`, `add_free_trial`, `show_verified_reviews`, `test_checkout_change`, `add_payment_method`, `test_branded_checkout`, `create_and_launch_ad_campaign`, `refresh_ad_creative`, `create_ad_variation`, `change_ad_conversion_event`
 
 **updated\_at** `string` *required*
 
@@ -172,7 +172,7 @@ The API calls the action makes when it runs. `null` while the action is `prepari
 {
 	"id": "reca_xxxxxxxxxxxxxx",
 	"account_id": "biz_xxxxxxxxxxxxxx",
-	"type": "improve_landing_page",
+	"type": "revise_landing_page",
 	"title": "Lead your home page with before and after detailing photos",
 	"reasoning": "Visitors who reach your pricing section buy at 4.1%, but 62% leave the home page before they scroll to it. Showing before and after detailing photos first helps drivers see the finish.",
 	"status": "ready",

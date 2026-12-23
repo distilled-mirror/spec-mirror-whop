@@ -277,7 +277,7 @@ While you develop, expose the route over HTTPS with ngrok, Cloudflare Tunnel, or
 
 **2. Create the webhook in the sandbox dashboard**
 
-Open **Developer > Webhooks** in the sandbox dashboard, then select **Create webhook**. Paste the HTTPS address of your endpoint, keep the API version on `v1`, and select `payment.succeeded`.
+Open **Developer > Webhooks** in the sandbox dashboard, then select **Create webhook**. Paste the HTTPS address of your endpoint, leave **API version** on the latest date, and select `payment.succeeded`. To create it with the API instead, see [Create a webhook](https://docs.whop.com/developer/guides/webhooks.md#create-a-webhook).
 
 ![Create webhook form showing the payment\_succeeded event selected in the events list](https://mintcdn.com/whop/RLIxcN4GVU-CLB5B/images/create-webhook-select-events.png?fit=max\&auto=format\&n=RLIxcN4GVU-CLB5B\&q=85\&s=079887392e21e4680a82415244aeaea4)
 
@@ -352,7 +352,7 @@ The SDK sends the version it was built against. If you call the API directly, se
 
 > [card] [You sell a subscription or a one-time product](https://docs.whop.com/developer/guides/accept-payments.md)
 >
-> Checkout links, the Checkout element, variants, and trials.
+> Checkout links, the Checkout element, and variants.
 
 > [card] [You owe money to people who aren't you](https://docs.whop.com/developer/platforms/manual-payouts.md)
 >

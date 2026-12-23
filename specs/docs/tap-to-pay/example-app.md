@@ -271,3 +271,10 @@ To try the example in [sandbox](https://docs.whop.com/tap-to-pay/testing.md), gi
 > [card] [Go live](https://docs.whop.com/tap-to-pay/go-live.md)
 >
 > The checklist to complete before you release your app.
+
+
+## Related topics
+
+- [Build the Tap to Pay Payment Screen](https://docs.whop.com/tap-to-pay/payment-screen.md)
+- [Tap to Pay SDK Reference](https://docs.whop.com/tap-to-pay/reference.md)
+- [Handle Tap to Pay Errors](https://docs.whop.com/tap-to-pay/errors.md)

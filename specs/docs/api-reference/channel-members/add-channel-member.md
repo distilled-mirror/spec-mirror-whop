@@ -23,7 +23,7 @@ agent:
 
 # Add Channel Member
 
-> Add a member to a direct or support channel.
+> Add a member to a private, support, or standalone community channel.
 
 
 

@@ -35,4 +35,4 @@ agent:
 
 - [Audiences API](https://docs.whop.com/api-reference/audiences/audience.md)
 - [Whop CLI Commands](https://docs.whop.com/cli/commands.md)
-- [Update Audience](https://docs.whop.com/api-reference/audiences/update-audience.md)
+- [Create Audience](https://docs.whop.com/api-reference/audiences/create-audience.md)

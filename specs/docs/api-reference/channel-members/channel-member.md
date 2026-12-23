@@ -23,11 +23,11 @@ agent:
 
 # Channel Members API
 
-> A Channel Member is a person in a channel.
+> A Channel Member is a person in a channel. A person added to a standalone community, private or support channel has a stored membership.
 
-A person added to a private or support channel has a stored membership, with a read position and a notification preference. A person who reads a channel through their access to its experience or support inbox has no stored membership. Their `id` is `null`, and their read position is not shown.
+It holds their read position and notification preference. A person who reads a channel through their access to its experience or support inbox has no stored membership. Their `id` is `null`, and their read position is not shown.
 
-Use the Channel Members API to [list or search](https://docs.whop.com/api-reference/channel-members/list-channel-members.md) the people in a channel and [add](https://docs.whop.com/api-reference/channel-members/add-channel-member.md) someone to a private or support channel. You can also [change your notification preference](https://docs.whop.com/api-reference/channel-members/update-channel-member.md). [Remove](https://docs.whop.com/api-reference/channel-members/remove-channel-member.md) a member, or remove yourself to leave a channel.
+Use the Channel Members API to [list or search](https://docs.whop.com/api-reference/channel-members/list-channel-members.md) the people in a channel. You can [add](https://docs.whop.com/api-reference/channel-members/add-channel-member.md) someone to a standalone community, private or support channel, or [change your notification preference](https://docs.whop.com/api-reference/channel-members/update-channel-member.md). [Remove](https://docs.whop.com/api-reference/channel-members/remove-channel-member.md) a member, or remove yourself to leave a channel.
 
 ## Endpoints
 
@@ -158,5 +158,5 @@ User ID
 ## Related topics
 
 - [Remove Channel Member](https://docs.whop.com/api-reference/channel-members/remove-channel-member.md)
-- [List Channel Members](https://docs.whop.com/api-reference/channel-members/list-channel-members.md)
 - [Add Channel Member](https://docs.whop.com/api-reference/channel-members/add-channel-member.md)
+- [List Channel Members](https://docs.whop.com/api-reference/channel-members/list-channel-members.md)

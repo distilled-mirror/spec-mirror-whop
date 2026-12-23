@@ -45,5 +45,5 @@ Required permissions:
 ## Related topics
 
 - [Mark Uncollectible Invoice (Legacy API)](https://docs.whop.com/api-reference/legacy/invoices/mark-uncollectible-invoice.md)
+- [Invoice Created (Legacy API)](https://docs.whop.com/api-reference/legacy/invoices/invoice-created.md)
 - [Invoice Paid (Legacy API)](https://docs.whop.com/api-reference/legacy/invoices/invoice-paid.md)
-- [Invoice Voided (Legacy API)](https://docs.whop.com/api-reference/legacy/invoices/invoice-voided.md)

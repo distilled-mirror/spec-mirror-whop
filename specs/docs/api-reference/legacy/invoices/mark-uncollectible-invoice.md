@@ -27,7 +27,7 @@ agent:
 
 > [!NOTE]
 >
-> This page documents the Legacy API. For new integrations, use [Mark Invoice Uncollectible](https://docs.whop.com/api-reference/invoices/mark-invoice-uncollectible.md).
+> This page documents the Legacy API, which is still supported. Before you start a new integration, check [API Stability](https://docs.whop.com/api-reference/stability.md) to see whether a newer version of this resource exists.
 
 Required permissions:
 
@@ -41,5 +41,5 @@ Required permissions:
 ## Related topics
 
 - [Invoice Marked Uncollectible (Legacy API)](https://docs.whop.com/api-reference/legacy/invoices/invoice-marked-uncollectible.md)
-- [Mark Invoice Uncollectible](https://docs.whop.com/api-reference/invoices/mark-invoice-uncollectible.md)
 - [Mark Paid Invoice (Legacy API)](https://docs.whop.com/api-reference/legacy/invoices/mark-paid-invoice.md)
+- [List Invoices (Legacy API)](https://docs.whop.com/api-reference/legacy/invoices/list-invoices.md)

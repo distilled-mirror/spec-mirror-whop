@@ -39,36 +39,57 @@ The examples use the client and API version from [Send an invoice](https://docs.
 
 `status` takes its values from payments, so an invoice can also show a payment state: `authorized`, `pending`, or `unresolved`. `totals_status` is `estimated` while the invoice is a draft and `final` after you issue it. `overdue` is `true` for an `open` or `uncollectible` invoice whose `due_at` has passed.
 
-### Void or mark uncollectible
+### Void, mark uncollectible, or close
 
-[Void Invoice](https://docs.whop.com/api-reference/invoices/void-invoice.md) cancels a `draft`, `open`, or `uncollectible` invoice. Voiding an invoice that's already void returns it unchanged, and a paid invoice can't be voided.
+[Cancel Invoice](https://docs.whop.com/api-reference/invoices/cancel-invoice.md) cancels an invoice in the way `cancellation_mode` names:
 
-Only an `open` invoice can be [marked uncollectible](https://docs.whop.com/api-reference/invoices/mark-invoice-uncollectible.md). Marking an uncollectible invoice again returns it unchanged. An uncollectible invoice has no `checkout_link` and gets no reminders.
+| `cancellation_mode` | Invoices it accepts | Result |
+| - | - | - |
+| `void` | `draft`, `open`, or `uncollectible` | `status` becomes `void`. |
+| `uncollectible` | `open` | `status` becomes `uncollectible`. The invoice has no `checkout_link` and gets no reminders. |
+| `close` | `open`, with only one-time items | `status` stays `open` and the customer can still pay. Whop stops its past due reminders and automatic charges for good. |
+
+Repeating a cancellation returns the invoice unchanged, and a paid invoice can't be canceled. `closable` is `true` when an invoice can be closed, and `closed_at` shows when it was closed.
 
 Mark an `open` invoice uncollectible, then void it:
 
 ```typescript TypeScript theme={null}
-await client.invoices.markUncollectible({ id: invoice.id }, { idempotencyKey: crypto.randomUUID() });
+await client.invoices.cancel(
+	{ id: invoice.id, cancellation_mode: "uncollectible" },
+	{ idempotencyKey: crypto.randomUUID() },
+);
 
-await client.invoices.void({ id: invoice.id }, { idempotencyKey: crypto.randomUUID() });
+await client.invoices.cancel({ id: invoice.id, cancellation_mode: "void" }, { idempotencyKey: crypto.randomUUID() });
 ```
 
 ```python Python theme={null}
-client.invoices.mark_uncollectible(invoice.id, request_options={"additional_headers": {"Idempotency-Key": str(uuid.uuid4())}})
+client.invoices.cancel(
+    invoice.id,
+    cancellation_mode="uncollectible",
+    request_options={"additional_headers": {"Idempotency-Key": str(uuid.uuid4())}},
+)
 
-client.invoices.void(invoice.id, request_options={"additional_headers": {"Idempotency-Key": str(uuid.uuid4())}})
+client.invoices.cancel(
+    invoice.id,
+    cancellation_mode="void",
+    request_options={"additional_headers": {"Idempotency-Key": str(uuid.uuid4())}},
+)
 ```
 
 ```bash cURL theme={null}
-curl -X POST https://api.whop.com/api/v1/invoices/pay_xxxxxxxxxxxxx/mark_uncollectible \
+curl -X POST https://api.whop.com/api/v1/invoices/pay_xxxxxxxxxxxxx/cancel \
   -H "Authorization: Bearer $WHOP_API_KEY" \
   -H "Api-Version-Date: 2026-12-09" \
-  -H "Idempotency-Key: $(uuidgen)"
+  -H "Idempotency-Key: $(uuidgen)" \
+  -H "Content-Type: application/json" \
+  -d '{ "cancellation_mode": "uncollectible" }'
 
-curl -X POST https://api.whop.com/api/v1/invoices/pay_xxxxxxxxxxxxx/void \
+curl -X POST https://api.whop.com/api/v1/invoices/pay_xxxxxxxxxxxxx/cancel \
   -H "Authorization: Bearer $WHOP_API_KEY" \
   -H "Api-Version-Date: 2026-12-09" \
-  -H "Idempotency-Key: $(uuidgen)"
+  -H "Idempotency-Key: $(uuidgen)" \
+  -H "Content-Type: application/json" \
+  -d '{ "cancellation_mode": "void" }'
 ```
 
 ### Delete an invoice
@@ -252,3 +273,10 @@ The **Invoices** page lists, creates, and sends native invoices. Legacy invoices
 > [card] [Invoices API reference](https://docs.whop.com/api-reference/invoices/create-invoice.md)
 >
 > Every invoice endpoint, parameter, and response field.
+
+
+## Related topics
+
+- [Invoice a Subscription](https://docs.whop.com/developer/invoices/invoice-a-subscription.md)
+- [Send an Invoice](https://docs.whop.com/developer/guides/invoices.md)
+- [Invoice Errors and Permissions](https://docs.whop.com/developer/invoices/invoice-errors-and-permissions.md)

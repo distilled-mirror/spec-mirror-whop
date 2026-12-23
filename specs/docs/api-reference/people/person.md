@@ -40,5 +40,5 @@ Use the People API to list and segment the people of an account by activity, pur
 ## Related topics
 
 - [Audiences API](https://docs.whop.com/api-reference/audiences/audience.md)
-- [Add People](https://docs.whop.com/api-reference/audiences/add-people.md)
 - [List People](https://docs.whop.com/api-reference/people/list-people.md)
+- [Add People](https://docs.whop.com/api-reference/audiences/add-people.md)

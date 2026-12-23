@@ -80,7 +80,7 @@ A thing an account sells. Holds the description, the media, and the variants a b
 
 **variant** `plan_`
 
-One purchasable configuration of a product, with its own price, billing shape, stock, SKU, and attributes. Variant IDs retain the `plan_` prefix. See [Variants](https://docs.whop.com/api-reference/variants/variant).
+One purchasable configuration of a product, with its own price, billing shape, stock, SKU, and attributes. Variant IDs retain the `plan_` prefix. Webhook events (`plan.created`, `plan.updated`, `plan.deleted`) and the Elements `plan` property keep the older name too. See [Variants](https://docs.whop.com/api-reference/variants/variant).
 
 **membership** `mem_`
 

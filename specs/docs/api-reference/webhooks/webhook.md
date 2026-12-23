@@ -112,7 +112,13 @@ retries, as an ISO 8601 timestamp. `null` if no delivery has ever failed.
 
 **resource\_id** `string` *required*
 
-ID of the resource (account or app) this webhook is attached to.
+ID of the resource (account, app or user) this webhook is attached to.
+
+**test\_passed\_at** `string | null` *required*
+
+When the endpoint last answered a test event with a 2xx response, as an ISO
+8601 timestamp. A new `url` resets it. `null` when no passed test is recorded
+for the current `url`.
 
 **testable\_events** `string[]` *required*
 
@@ -152,6 +158,7 @@ API keys and OAuth apps.
 	"last_failure_at": "2026-08-28T03:12:45.000Z",
 	"disabled_at": null,
 	"disabled_reason": null,
+	"test_passed_at": "2026-08-02T18:21:30.000Z",
 	"created_at": "2026-08-02T18:20:00.000Z",
 	"webhook_secret": null
 }

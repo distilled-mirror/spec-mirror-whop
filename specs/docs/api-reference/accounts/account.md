@@ -542,7 +542,8 @@ Company formation state for the account, managed through [Form Company](https://
 > >
 > > Document category: `articles_of_organization`, `operating_agreement`,
 > > `ein_letter`, `signed_ss4`, `signed_form8821`, or `mail` for postal
-> > correspondence received on the company's behalf.
+> > correspondence received on the company's behalf. `other` for a document that
+> > has no category.
 > >
 > > **url** `string` *required*
 > >

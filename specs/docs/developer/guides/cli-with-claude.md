@@ -45,7 +45,7 @@ Chooses or creates the Whop business the CLI acts on, and signs you in. To sign 
 
 ## 2. Give your agent Whop's tools
 
-Connect the two Whop MCP servers so Claude can read the docs and call the API as it builds. The install blocks for both are on [AI and MCP](https://docs.whop.com/developer/guides/ai_and_mcp.md).
+Connect the Whop MCP server so Claude can read the docs and call the API as it builds. The install block is on [AI and MCP](https://docs.whop.com/developer/guides/ai_and_mcp.md).
 
 Then sync Whop's skill files, so the agent knows Whop's conventions without being told each time:
 

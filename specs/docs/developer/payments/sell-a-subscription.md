@@ -187,20 +187,20 @@ Don't count renewals yourself. Webhooks can arrive out of order, so trust the me
 Cancel at the end of the paid period so the customer keeps what they paid for:
 
 ```typescript TypeScript theme={null}
-await client.memberships.cancel({
+await client.memberships.update({
   id: "mem_xxxxxxxxxxxxx",
   cancel_at_period_end: true,
 });
 ```
 
 ```python Python theme={null}
-client.memberships.cancel(
+client.memberships.update(
     "mem_xxxxxxxxxxxxx",
     cancel_at_period_end=True,
 )
 ```
 
-Leaving out `cancel_at_period_end` ends access immediately. To let customers manage billing themselves, link them to the membership's `manage_url`.
+Don't use `memberships.cancel` for this. It ends access immediately. To let customers manage billing themselves, link them to the membership's `manage_url`.
 
 [Pause, cancel, or change a subscription](https://docs.whop.com/developer/guides/memberships.md) covers pausing, restoring a cancellation, adding free days, and changing the renewal date.
 
@@ -223,7 +223,7 @@ Then follow [Go live with payments](https://docs.whop.com/developer/payments/go-
 | - | - | - |
 | The API rejects `billing_type` or `variant_id` | Your API key or request is pinned to a version before `2026-10-27-2`. | Send `Api-Version-Date` with a later version, or use `plan_type` and `plan_id`. |
 | A customer kept access after canceling | You only handle `membership.activated`. | Handle `membership.updated` and read `status`. |
-| A customer lost access on the day they canceled | The cancel call left out `cancel_at_period_end`. | Send `cancel_at_period_end: true`. |
+| A customer lost access on the day they canceled | You called `memberships.cancel`, which ends access immediately. | Send `cancel_at_period_end: true` with `memberships.update`. |
 | A renewal failed and nobody knew | You don't handle `payment.failed`. | Handle it and message the customer. Use `recovery_url` when it's present. |
 | No event arrived after a pause or resume | Pausing and resuming don't change `status`, so no activation event fires. | Retrieve the membership after the call. |
 | The webhook has no `metadata` | The buyer used the variant's link directly, not your checkout configuration. | Create a checkout configuration for each buyer. |

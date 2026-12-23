@@ -135,7 +135,7 @@ account_link = client.account_links.create(
 print(account_link.url)
 ```
 
-Whop sends the recipient to `refresh_url` if the session expires. [What recipients must provide](#what-recipients-must-provide) lists what the recipient is asked for and how to read the result.
+Whop sends the recipient to `refresh_url` if the session expires. Both URLs must start with `https://`, so an `http://localhost` address returns a `400`. [What recipients must provide](#what-recipients-must-provide) lists what the recipient is asked for and how to read the result.
 
 **3. Fund your balance**
 
@@ -431,6 +431,7 @@ Each transfer pays one recipient, so send one request for each person on your li
 
 * **Balances are held per currency.** A payout draws only from the balance in its `currency`, so match the currency the funds arrived in.
 * **Deposits.** A card top up `amount` is in USD. Bank deposits use a USD account, and a CAD account when you ask for one. Crypto deposits have a \$10 minimum.
+* **Set the recipient's country.** A new account takes your account's country unless you pass `country` to [Create Account](https://docs.whop.com/api-reference/accounts/create-account.md). Send the recipient's two-letter country code.
 * **Payout methods depend on the country.** [List Supported Payout Methods](https://docs.whop.com/api-reference/payouts/list-supported-payout-methods.md) returns the methods an account can add. Pass `country` for the bank account's or wallet's country. The required fields vary by country and destination currency.
 * **Speed.** A payout is `standard` or `instant`. `instant` is accepted only when the account and payout method are eligible.
 * **PayPal.** To accept a PayPal account only after its holder logs in to prove they own it, [connect a PayPal payout method](https://docs.whop.com/developer/guides/connect-paypal-payout-method.md).
@@ -452,6 +453,8 @@ Each transfer pays one recipient, so send one request for each person on your li
 ## Test it in the sandbox
 
 Run the flow against `https://sandbox-api.whop.com/api/v1` before you move real money. Payouts, crypto deposits, and on-chain transfers aren't available in the [sandbox](https://docs.whop.com/developer/guides/sandbox.md#known-limitations), so check the withdrawal step with a small real payment in production.
+
+A `400` that says "Please verify your business before transferring funds" means your own account hasn't completed verification. Finish it in your sandbox dashboard, then send the transfer again.
 
 Check each of these before you go live:
 

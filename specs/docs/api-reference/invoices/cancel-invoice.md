@@ -21,18 +21,18 @@ agent:
 > API: send `Authorization: Bearer <API_KEY>` from your server only, and pin a dated version with the `Api-Version-Date` header. OpenAPI spec: https://api.whop.com/api/v1/openapi.json
 > Which API: build on the Current API, whose pages live under https://docs.whop.com/api-reference/ (start at https://docs.whop.com/api-reference/overview.md). Pages under /api-reference/legacy/ are the Legacy API. Use one only when https://docs.whop.com/api-reference/stability.md lists the resource as Legacy-only.
 
-# Mark Invoice Uncollectible
+# Cancel Invoice
 
-> Marks an open invoice as uncollectible. Its checkout link stops working.
+> Cancels an invoice in the way `cancellation_mode` names. `void` voids a draft, open, or uncollectible invoice, and its `status` becomes `void`. `uncollectible` marks an open invoice as one you don't expect to collect. Its `status` becomes `uncollectible`, and its payment link stops working. `close` stops the past due reminders and automatic charges of an open invoice whose items are all one-time. Its `status` stays `open`, and the customer can still pay it with its payment link. A closed invoice can't be opened again. An invoice already canceled in the requested way is returned unchanged.
 
 
 
 ## OpenAPI
 
-<!-- OpenAPI source: `post /invoices/{id}/mark_uncollectible`, docs.whop.com/openapi/api-v1-native.json (inlined by docs.whop.com; stripped on download; see specs/openapi.json) -->
+<!-- OpenAPI source: `post /invoices/{id}/cancel`, docs.whop.com/openapi/api-v1-native.json (inlined by docs.whop.com; stripped on download; see specs/openapi.json) -->
 
 ## Related topics
 
-- [Mark Uncollectible Invoice (Legacy API)](https://docs.whop.com/api-reference/legacy/invoices/mark-uncollectible-invoice.md)
 - [Invoices API](https://docs.whop.com/api-reference/invoices/invoice.md)
-- [Invoice Marked Uncollectible (Legacy API)](https://docs.whop.com/api-reference/legacy/invoices/invoice-marked-uncollectible.md)
+- [Migrate from Legacy Invoices](https://docs.whop.com/developer/guides/migrate-from-legacy-invoices.md)
+- [Track and Manage Invoices](https://docs.whop.com/developer/invoices/track-and-manage-invoices.md)

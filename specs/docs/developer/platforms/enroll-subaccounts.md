@@ -196,6 +196,8 @@ To move an ID between two subaccounts that already exist, call Update Account tw
 
 If the recipient doesn't already have a Whop account, send them an account onboarding link after you create the account. They complete Know Your Customer (KYC) verification through that link, and then the account can receive transfers and other payout flows.
 
+[Create Account Link](https://docs.whop.com/api-reference/legacy/account-links/create-account-link.md) lists every field. `return_url` and `refresh_url` must start with `https://`. An `http://localhost` address returns a `400`, so use a public `https` URL while you test.
+
 ```typescript TypeScript theme={null}
 const accountLink = await client.accountLinks.create({
 	account_id: account.id,

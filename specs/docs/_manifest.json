@@ -3,7 +3,7 @@
     "https://docs.whop.com/llms.txt",
     "https://docs.whop.com/sitemap.xml"
   ],
-  "count": 1258,
+  "count": 1257,
   "pages": [
     {
       "page": "https://docs.whop.com/account-settings/account-security/delete-your-account",
@@ -2326,6 +2326,14 @@
       ]
     },
     {
+      "page": "https://docs.whop.com/api-reference/invoices/cancel-invoice",
+      "markdown": "https://docs.whop.com/api-reference/invoices/cancel-invoice.md",
+      "file": "api-reference/invoices/cancel-invoice.md",
+      "indexes": [
+        "sitemap"
+      ]
+    },
+    {
       "page": "https://docs.whop.com/api-reference/invoices/cancel-scheduled-send",
       "markdown": "https://docs.whop.com/api-reference/invoices/cancel-scheduled-send.md",
       "file": "api-reference/invoices/cancel-scheduled-send.md",
@@ -2398,14 +2406,6 @@
       ]
     },
     {
-      "page": "https://docs.whop.com/api-reference/invoices/mark-invoice-uncollectible",
-      "markdown": "https://docs.whop.com/api-reference/invoices/mark-invoice-uncollectible.md",
-      "file": "api-reference/invoices/mark-invoice-uncollectible.md",
-      "indexes": [
-        "sitemap"
-      ]
-    },
-    {
       "page": "https://docs.whop.com/api-reference/invoices/retrieve-invoice",
       "markdown": "https://docs.whop.com/api-reference/invoices/retrieve-invoice.md",
       "file": "api-reference/invoices/retrieve-invoice.md",
@@ -2425,14 +2425,6 @@
       "page": "https://docs.whop.com/api-reference/invoices/update-invoice",
       "markdown": "https://docs.whop.com/api-reference/invoices/update-invoice.md",
       "file": "api-reference/invoices/update-invoice.md",
-      "indexes": [
-        "sitemap"
-      ]
-    },
-    {
-      "page": "https://docs.whop.com/api-reference/invoices/void-invoice",
-      "markdown": "https://docs.whop.com/api-reference/invoices/void-invoice.md",
-      "file": "api-reference/invoices/void-invoice.md",
       "indexes": [
         "sitemap"
       ]

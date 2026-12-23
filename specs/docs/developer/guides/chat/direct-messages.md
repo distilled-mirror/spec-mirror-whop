@@ -80,6 +80,6 @@ Use [List Channel Members](https://docs.whop.com/api-reference/channel-members/l
 
 ## Related topics
 
-- [Add Support Channels](https://docs.whop.com/developer/guides/chat/support-chats.md)
 - [Add Channel Member](https://docs.whop.com/api-reference/channel-members/add-channel-member.md)
+- [Add Support Channels](https://docs.whop.com/developer/guides/chat/support-chats.md)
 - [Channel Members API](https://docs.whop.com/api-reference/channel-members/channel-member.md)

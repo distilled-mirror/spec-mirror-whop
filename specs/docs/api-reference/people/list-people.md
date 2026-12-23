@@ -35,4 +35,4 @@ agent:
 
 - [People API](https://docs.whop.com/api-reference/people/person.md)
 - [List Audiences](https://docs.whop.com/api-reference/audiences/list-audiences.md)
-- [List Transfer Recipients](https://docs.whop.com/api-reference/transfers/list-transfer-recipients.md)
+- [Add People](https://docs.whop.com/api-reference/audiences/add-people.md)

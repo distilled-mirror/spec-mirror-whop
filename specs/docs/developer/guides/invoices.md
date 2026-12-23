@@ -248,7 +248,7 @@ An unpaid invoice stays `open`, and `overdue` turns `true` after `due_at`. [Trac
 
 The first step's draft has one item and one customer. These sections cover every field a draft takes.
 
-A draft uses its number when you create it, so a discarded draft leaves a gap in your sequence. To discard a draft, [delete it](https://docs.whop.com/developer/invoices/track-and-manage-invoices.md#delete-an-invoice). To keep it in your list, [void it](https://docs.whop.com/developer/invoices/track-and-manage-invoices.md#void-or-mark-uncollectible).
+A draft uses its number when you create it, so a discarded draft leaves a gap in your sequence. To discard a draft, [delete it](https://docs.whop.com/developer/invoices/track-and-manage-invoices.md#delete-an-invoice). To keep it in your list, [void it](https://docs.whop.com/developer/invoices/track-and-manage-invoices.md#void-mark-uncollectible-or-close).
 
 ### Add items
 

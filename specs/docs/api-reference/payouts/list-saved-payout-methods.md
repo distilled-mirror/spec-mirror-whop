@@ -35,4 +35,4 @@ agent:
 
 - [Payouts API](https://docs.whop.com/api-reference/payouts/payout.md)
 - [Versioning](https://docs.whop.com/developer/api/versioning.md)
-- [Create Saved Payout Method](https://docs.whop.com/api-reference/payouts/create-saved-payout-method.md)
+- [API Keys and Permissions](https://docs.whop.com/developer/guides/auth-scoping.md)

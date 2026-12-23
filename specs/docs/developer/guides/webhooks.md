@@ -64,7 +64,7 @@ The HTTP request headers version the same way: any future header change ships as
 
 One optional envelope field describes what changed:
 
-* **`previous_attributes`** — present on `.updated` events that capture changes (`account.updated`, `product.updated`, `plan.updated`, and `shipment.updated`): an object with the old values of the `data` fields that changed, keyed by field name. Renaming the account to "Shine Time Auto Detailing" delivers `{"title": "Webb's Mobile Detailing"}` — the value each changed field had before the write. When the field is absent, no change capture was available for the event. Values follow your webhook's `api_version_date` pin, the same way `data` does.
+* **`previous_attributes`** — present on `.updated` events that capture changes, such as `account.updated`, `domain.updated`, `membership.updated`, `product.updated`, `plan.updated`, and `shipment.updated`. It's an object with the old values of the `data` fields that changed, keyed by field name. Renaming the account to "Shine Time Auto Detailing" delivers `{"title": "Webb's Mobile Detailing"}` — the value each changed field had before the write. When the field is absent, no change capture was available for the event. Values follow your webhook's `api_version_date` pin, the same way `data` does.
 
 ## Recover a subscription payment
 
@@ -88,17 +88,29 @@ The link works on any device and after the checkout expires. It opens a fresh ch
 >   -H "Content-Type: application/json" \
 >   -d '{
 >     "url": "https://shinetime.example/webhooks/whop",
->     "events": ["payment.succeeded"]
+>     "events": ["payment.succeeded"],
+>     "api_version_date": "2026-12-16-2"
 >   }'
 > ```
 >
-> The response contains `webhook_secret`. **The API shows this value only one time.** Store it immediately. See the [Webhooks API reference](https://docs.whop.com/api-reference/webhooks/webhook) for all fields, including `resource_id` (the account or app that owns the webhook) and `child_resource_events`. A webhook that belongs to an app also receives that app's install and uninstall events. See [App Installations](https://docs.whop.com/developer/guides/app-installations.md).
+> Your API key needs the `developer:manage_webhook` permission. In the sandbox, send the request to `https://sandbox-api.whop.com/api/v1/webhooks`.
+>
+> Set `api_version_date`. A webhook without it gets the older payload, with `company_id` in place of `account_id`. Use the newest date in [API versions](https://docs.whop.com/developer/api/versioning.md), which is the first entry in the list. See [Events and versions](#events-and-versions).
+>
+> The response contains `webhook_secret`. **The API shows this value only one time.** Store it immediately. See the [Webhooks API reference](https://docs.whop.com/api-reference/webhooks/webhook) for all fields, including `resource_id` (the account or app that owns the webhook) and `child_resource_events`.
+>
+> To receive events from your subaccounts, set `child_resource_events` to `true`. A payment on a subaccount doesn't reach your webhook without it. The `account_id` of such an event is the subaccount. The webhook still receives your own account's events, so one webhook covers both.
+>
+> To list your webhooks, send `account_id` with `GET /webhooks`. Without it, the call returns a `400` with `account_id is required`.
+>
+> A webhook that belongs to an app also receives that app's install and uninstall events. See [App Installations](https://docs.whop.com/developer/guides/app-installations.md).
 
 > [tab] Dashboard
 >
-> 1. Open the [Developer tab of your dashboard](https://whop.com/dashboard/developer) and select **Create webhook**.
-> 2. Enter your endpoint URL and select the events.
-> 3. After you create the webhook, copy the signing secret from the **Secret** column of the table. Store it as `WHOP_WEBHOOK_SECRET`.
+> 1. Open the [Developer tab of your dashboard](https://whop.com/dashboard/developer) and select **Create webhook**. For a sandbox webhook, use [sandbox.whop.com/dashboard/developer](https://sandbox.whop.com/dashboard/developer).
+> 2. Enter your endpoint URL and select the events. Leave **API version** on the latest date.
+> 3. To receive events from your subaccounts, turn on **Subaccount events**.
+> 4. After you create the webhook, copy the signing secret from the **Secret** column of the table. Store it as `WHOP_WEBHOOK_SECRET`.
 
 ## Verify and handle events
 
@@ -211,7 +223,7 @@ The helper returns the parsed body, not a typed event object: a plain object in 
 
 Whop signs the string `{webhook-id}.{webhook-timestamp}.{raw body}` with HMAC-SHA256. The key is the UTF-8 bytes of your whole `ws_...` secret, prefix included. Don't base64-decode it. The `webhook-signature` header contains the result in base64: `v1,<signature>`.
 
-To verify a request: compute the HMAC over the raw request body, encode the result in base64, and compare it to the value after `v1,` with a constant-time comparison. Reject a request if its `webhook-timestamp` is more than 5 minutes from the current time. This prevents replay attacks. The SDK verifiers apply this limit automatically.
+To verify a request, build that string from the two headers and the raw request body, then compute the HMAC over it. Encode the result in base64, and compare it to the value after `v1,` with a constant-time comparison. Reject a request if its `webhook-timestamp` is more than 5 minutes from the current time. This prevents replay attacks. The SDK verifiers apply this limit automatically.
 
 > [!WARNING]
 >
@@ -227,12 +239,14 @@ the `webhook-signature` header is `v1,046B11XXOpx7zrQSTM+XYW8FwYZ+NqHCuvMDAF5Wr/
 
 ## Test your endpoint
 
-* **Send a test event.** In the dashboard, open the menu of the webhook and select a test event. Or call [`POST /api/v1/webhooks/{id}/test`](https://docs.whop.com/api-reference/webhooks/webhook). Whop sends a sample payload to your URL and returns the response status and body from your server.
-* **Examine deliveries.** Whop keeps each delivery for 30 days: the request, the response code, the response body, and the timing. See the deliveries in the dashboard or with [`GET /api/v1/webhooks/{id}/deliveries`](https://docs.whop.com/api-reference/webhooks/webhook).
+* **Send a test event.** In the dashboard, open the menu of the webhook and select a test event. Or call [`POST /api/v1/webhooks/{id}/test`](https://docs.whop.com/api-reference/webhooks/send-test-event) with the event name in the body, for example `{"event": "payment.succeeded"}`. Whop sends a sample payload to your URL and returns the response status and body from your server. The IDs in the sample don't exist, so don't look them up, and the sample has no `account_id`. If your server takes more than 5 seconds to answer, the call returns a `400` with `Webhook request timed out`.
+* **Examine deliveries.** Whop keeps each delivery for 30 days: the request, the response code, the response body, and the timing. See the deliveries in the dashboard or with [`GET /api/v1/webhooks/{id}/deliveries`](https://docs.whop.com/api-reference/webhooks/list-deliveries).
 
 > [!NOTE]
 >
 > A webhook URL must be reachable from the public internet. Whop rejects `localhost` and private-network addresses. For local development, use [ngrok](https://ngrok.com) or [Cloudflare Tunnel](https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/) to forward a public URL to your machine. Register the tunnel URL.
+>
+> Whop looks up the hostname when you create or update a webhook. A new tunnel hostname can take a few seconds to resolve. Until it does, the call returns a `400` with `This URL cannot be used for webhooks`. Wait and send it again.
 
 ## Delivery
 
@@ -241,6 +255,8 @@ the `webhook-signature` header is `v1,046B11XXOpx7zrQSTM+XYW8FwYZ+NqHCuvMDAF5Wr/
 **Whop delivers each event at least one time.** The same event can arrive more than one time. Make your handler idempotent. Each retry of a delivery has the same `webhook-id`. Store the `webhook-id` and ignore duplicates.
 
 **Whop retries failed deliveries for approximately 3 days.** After the first attempt, Whop retries 12 times with increased delays: 30 seconds, 2 minutes, 8 minutes, 30 minutes, 1 hour, 3 hours, 6 hours, and then each 12 hours. The full schedule is approximately 71 hours.
+
+**A webhook receives every subscribed event on its account.** This includes payments from other products and from other integrations that use the same account. Check that an event belongs to your integration before you act on it. For example, compare the product, or the `metadata` you set at checkout.
 
 **The sequence of deliveries isn't guaranteed.** A newer event can arrive before an older event. Process each event independently. If the sequence is important, read the current state from the API.
 
@@ -256,7 +272,9 @@ Whop sends webhooks in the `v1` format. If you used the v2 or v5 format, [create
 
 Set `api_version_date` when you create a webhook to pin the shape of the event envelope and its `data`. The date works like the `Api-Version-Date` header on REST reads. For example, pins from `2026-08-14` use `account_id` where older pins use `company_id`. Webhooks without a pin keep their initial payload and envelope shape. Exception: resources that exist only on the current API (cards, variants, transfers, swaps, deposits, exports) always receive the latest `data` shape — the envelope still follows the pin.
 
-Event names have the format `resource.action`. Each event in the table links to a reference page with the payload schema:
+Event names have the format `resource.action`. Variant events keep the older `plan.` names: subscribe to `plan.updated`, not `variant.updated`. A subscription renewal arrives as `payment.succeeded` with `billing_reason` set to `subscription_cycle`.
+
+Each event in the table links to a reference page with the payload schema:
 
 | Resource | Events |
 | - | - |

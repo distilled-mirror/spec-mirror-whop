@@ -35,4 +35,4 @@ agent:
 
 - [Void Payment (Legacy API)](https://docs.whop.com/api-reference/legacy/payments/void-payment.md)
 - [Payments API](https://docs.whop.com/api-reference/payments/payment.md)
-- [Void Invoice](https://docs.whop.com/api-reference/invoices/void-invoice.md)
+- [Block Risky Payments](https://docs.whop.com/developer/guides/manage-fraud.md)

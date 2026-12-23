@@ -149,7 +149,9 @@ To switch at renewal, set `scheduled_variant_id` with [Update Membership](https:
 
 ## Pause and resume
 
-Pausing stops the next billing cycle. The user keeps their existing access until the current period ends, but the renewal won't fire. Pass `until` to schedule an automatic resume.
+Pausing stops the next billing cycle. The user keeps access and isn't charged until the membership resumes. Pass `until` to schedule an automatic resume.
+
+Pause and resume work only on a recurring membership. On a one-time membership both return a `400` with `This is not a renewal plan`.
 
 ```typescript TypeScript theme={null}
 await client.memberships.pause({
@@ -218,6 +220,8 @@ if _, err := client.Memberships.Resume(context.TODO(), &whopsdk.ResumeMembership
 ### Cancel at period end
 
 Use `memberships.update` to stop renewal. The customer keeps access until the current billing period ends.
+
+This works only on a recurring membership. A one-time membership has no renewal to stop, so the update returns a `400`. To end one, [cancel now](#cancel-now).
 
 > [!WARNING]
 >

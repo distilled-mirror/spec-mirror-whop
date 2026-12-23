@@ -321,6 +321,8 @@ The payment method is now saved and authorized for this member. Charge it with t
 
 [Create a checkout configuration](https://docs.whop.com/api-reference/checkout-configurations/create-a-checkout-configuration.md) without a variant to collect payment details without charging. Add metadata to be able to link the member and payment method to a customer in your system.
 
+`redirect_url` must start with `https://`. A `http://localhost` URL returns a `400`, so use a tunnel to test from your machine.
+
 ```typescript TypeScript theme={null}
 const checkoutConfiguration = await whopsdk.checkoutConfigurations.create({
   account_id: "biz_XXXXXX",
@@ -459,7 +461,7 @@ The payment method is now saved and authorized for this member.
 
 **1. Get the payment method**
 
-[List saved payment methods](https://docs.whop.com/api-reference/legacy/payment-methods/list-payment-methods.md) for a member, or use the `payment_method_id` from the setup intent in the previous step.
+[List saved payment methods](https://docs.whop.com/api-reference/payment-methods/list-payment-methods.md) for a member, or use the `payment_method_id` from the setup intent in the previous step. Listing needs the `member:payment_methods:read` permission.
 
 ```typescript TypeScript theme={null}
 const payment_methods = await whopsdk.paymentMethods.list({
@@ -509,6 +511,8 @@ fmt.Println(paymentMethod)
 **2. Create an off-session payment**
 
 Charge the payment method without customer interaction. The [create payment endpoint](https://docs.whop.com/api-reference/payments/create-payment.md) returns a payment object immediately and processes the charge asynchronously.
+
+A payment sent without a `return_url` defaults to `off_session: true`, which is what a charge without the buyer needs.
 
 ```typescript TypeScript theme={null}
 const payment = await whopsdk.payments.create({

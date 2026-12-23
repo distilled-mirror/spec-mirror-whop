@@ -43,13 +43,13 @@ When something breaks, figure out what's failing, check you're hitting the right
 
 Whop returns standard HTTP status codes. When a request fails, the response body tells you why.
 
-Most errors include a code and a message:
+Most errors include a type and a message. Some also include a `code`:
 
 ```json theme={null}
 {
 	"error": {
-		"code": "invalid_request",
-		"message": "Missing required parameter: account_id"
+		"type": "bad_request",
+		"message": "account_id is required"
 	}
 }
 ```

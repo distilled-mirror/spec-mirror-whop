@@ -25,7 +25,7 @@ agent:
 
 > A Channel is a conversation on Whop that holds chat messages. A `private` channel is a one-to-one or group conversation.
 
-A `community` channel is the chat in one of an account's Chat experiences. A `support` channel is a conversation between an account and one customer.
+A `community` channel belongs to an account and can be standalone or attached to a Chat experience. A `support` channel is a conversation between an account and one customer.
 
 Use the Channels API to [create](https://docs.whop.com/api-reference/channels/create-channel.md) and [list](https://docs.whop.com/api-reference/channels/list-channels.md) channels, and to [retrieve](https://docs.whop.com/api-reference/channels/retrieve-channel.md) one by its own ID or its Chat experience's ID. You can also [accept](https://docs.whop.com/api-reference/channels/accept-dm-request.md) or [decline](https://docs.whop.com/api-reference/channels/decline-dm-request.md) direct-message requests, [mark a channel read](https://docs.whop.com/api-reference/channels/mark-channel-read.md), and [resolve](https://docs.whop.com/api-reference/channels/resolve-support-channel.md) or [reopen](https://docs.whop.com/api-reference/channels/reopen-support-channel.md) support conversations.
 
@@ -84,9 +84,9 @@ timestamp. Null for a live channel.
 
 **experience\_id** `string | null` *required*
 
-Experience ID, prefixed `exp_`. Community and livestream channels have one.
-`null` for private and support channels, and for a livestream without an
-experience.
+Experience ID, prefixed `exp_`. Experience-backed community channels have one.
+`null` for standalone community, private, and support channels, and for a
+livestream without an experience.
 
 **external\_id** `string | null` *required*
 
@@ -95,7 +95,7 @@ when no identifier is set.
 
 **icon** `object | null` *required*
 
-The channel icon. Community and livestream channels show the experience logo, falling back to the app icon. Support channels show the account logo. Group private channels show their own icon. `null` for one-to-one private channels or when the channel has no image.
+The channel icon. Experience-backed community and livestream channels show the experience logo, falling back to the app icon. Support channels show the account logo. Standalone community and group private channels show their own icon. `null` for one-to-one private channels or when the channel has no image.
 
 > [accordion] Properties
 >
@@ -345,9 +345,9 @@ Moderation settings of a community or livestream channel. `null` for private and
 
 **name** `string | null` *required*
 
-Channel display name. Community channels use the experience name. For
-livestream channels, it matches the livestream title. `null` when the channel
-has no name.
+Channel display name. Experience-backed community channels use the experience
+name. For livestream channels, it matches the livestream title. `null` when
+the channel has no name.
 
 **notifications\_enabled** `boolean` *required*
 
@@ -434,5 +434,5 @@ Last channel change as an ISO 8601 timestamp.
 ## Related topics
 
 - [Channel Members API](https://docs.whop.com/api-reference/channel-members/channel-member.md)
-- [Delete Channel](https://docs.whop.com/api-reference/channels/delete-channel.md)
 - [API Stability](https://docs.whop.com/api-reference/stability.md)
+- [Delete Channel](https://docs.whop.com/api-reference/channels/delete-channel.md)

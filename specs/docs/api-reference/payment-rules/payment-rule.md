@@ -87,9 +87,9 @@ The conditions a payment is matched against. Up to 10 conditions, and 8 KiB once
 > >
 > > **field** `string` *required*
 > >
-> > The payment attribute this condition reads.
+> > The payment attribute this condition reads. A rule that reads `user_age_hours` must also have a condition on a different field.
 > >
-> > Available options: `risk_score`, `amount_in_usd`, `card_country`, `card_brand`, `card_funding`, `card_bin`, `billing_country`, `billing_postal_code`, `billing_city`, `customer_email`, `email_domain`, `ip_address`, `ip_country`, `avs_check`, `cvv_check`
+> > Available options: `risk_score`, `amount_in_usd`, `card_country`, `card_brand`, `card_funding`, `card_bin`, `billing_country`, `billing_postal_code`, `billing_city`, `billing_street`, `customer_email`, `email_domain`, `user_age_hours`, `ip_address`, `ip_country`, `avs_check`, `cvv_check`
 > >
 > > **operator** `string` *required*
 > >
@@ -162,4 +162,4 @@ When the rule was last changed, as an ISO 8601 timestamp.
 
 - [Delete a Payment Rule](https://docs.whop.com/api-reference/payment-rules/delete-a-payment-rule.md)
 - [Activate a Payment Rule](https://docs.whop.com/api-reference/payment-rules/activate-a-payment-rule.md)
-- [Deactivate a Payment Rule](https://docs.whop.com/api-reference/payment-rules/deactivate-a-payment-rule.md)
+- [Update a Payment Rule](https://docs.whop.com/api-reference/payment-rules/update-a-payment-rule.md)

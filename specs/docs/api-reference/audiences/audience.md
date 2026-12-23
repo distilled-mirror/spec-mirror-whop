@@ -71,6 +71,42 @@ isn't fully built. `null` when there is nothing to report.
 Saved Whop People filters that define membership, using the same keys as `GET
       	/people`. `null` for uploaded lists, engagement audiences, and lookalikes.
 
+**hashed\_file** `object`
+
+Metadata for the SHA-256 hashed customer list CSV (`email,phone,fn,ln,ct,st,zip,country`). Returned only when you hold a live claim on the campaign and have signed the Runner Agreement. Call `POST /audiences/\{id}/download` to mint a short-lived download URL.
+
+> [accordion] Properties
+>
+> **built\_at** `string | null` *required*
+>
+> When the hashed CSV was last built, as an ISO 8601 timestamp.
+>
+> **counts\_by\_country** `object` *required*
+>
+> Hashed row counts keyed by uppercase ISO 3166-1 alpha-2 country code (or
+> `UNKNOWN` when absent).
+>
+> **format** `string` *required*
+>
+> Column layout of the hashed CSV (`sha256_customer_list`: `email,phone,fn,ln,ct,st,zip,country`).
+>
+> Available options: `sha256_customer_list`
+>
+> **purpose** `string` *required*
+>
+> Intended use for this hashed customer list: `targeting`, `lookalike_seed`, or `exclusion`.
+>
+> Available options: `targeting`, `lookalike_seed`, `exclusion`
+>
+> **ready** `boolean` *required*
+>
+> Whether a downloadable SHA-256 hashed customer list CSV is built and meets the
+> privacy floor.
+>
+> **row\_count** `number` *required*
+>
+> Hashed rows in the CSV after exact-line deduplication of the first 2,000,000 unique lines (later rows are kept as written).
+
 **last\_refreshed\_at** `string | null` *required*
 
 When the audience membership was last rebuilt, as an ISO 8601 timestamp.
@@ -161,4 +197,4 @@ When the audience was last updated, as an ISO 8601 timestamp.
 
 - [Delete Audience](https://docs.whop.com/api-reference/audiences/delete-audience.md)
 - [Update Audience](https://docs.whop.com/api-reference/audiences/update-audience.md)
-- [List Audiences](https://docs.whop.com/api-reference/audiences/list-audiences.md)
+- [Create Audience](https://docs.whop.com/api-reference/audiences/create-audience.md)

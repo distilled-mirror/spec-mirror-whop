@@ -27,7 +27,7 @@ agent:
 
 Its `pay_` ID is also the payment ID when collected.
 
-Use the Invoices API to [create](https://docs.whop.com/api-reference/invoices/create-invoice.md) and edit drafts, then [issue](https://docs.whop.com/api-reference/invoices/issue-invoice.md) or [send](https://docs.whop.com/api-reference/invoices/send-invoice.md) them. You can [charge](https://docs.whop.com/api-reference/invoices/charge-invoice.md) an open invoice to a saved payment method, or [void](https://docs.whop.com/api-reference/invoices/void-invoice.md) an invoice the buyer will not pay.
+Use the Invoices API to [create](https://docs.whop.com/api-reference/invoices/create-invoice.md) and edit drafts, then [issue](https://docs.whop.com/api-reference/invoices/issue-invoice.md) or [send](https://docs.whop.com/api-reference/invoices/send-invoice.md) them. You can [charge](https://docs.whop.com/api-reference/invoices/charge-invoice.md) an open invoice to a saved payment method, or [void](https://docs.whop.com/api-reference/invoices/cancel-invoice.md) an invoice the buyer will not pay.
 
 Draft creation does not create access or charge the buyer. The recipient's contact details live on the account's member. Financial fields and caller metadata can only be edited in draft.
 
@@ -39,13 +39,12 @@ Draft creation does not create access or charge the buyer. The recipient's conta
 | [Retrieve Invoice](https://docs.whop.com/api-reference/invoices/retrieve-invoice.md) | GET `/invoices/{id}` |
 | [List Invoice Sends](https://docs.whop.com/api-reference/invoices/list-invoice-sends.md) | GET `/invoices/{id}/sends` |
 | [Create Invoice](https://docs.whop.com/api-reference/invoices/create-invoice.md) | POST `/invoices` |
+| [Cancel Invoice](https://docs.whop.com/api-reference/invoices/cancel-invoice.md) | POST `/invoices/{id}/cancel` |
 | [Charge Invoice](https://docs.whop.com/api-reference/invoices/charge-invoice.md) | POST `/invoices/{id}/charge` |
 | [Generate Invoice PDF](https://docs.whop.com/api-reference/invoices/generate-invoice-pdf.md) | POST `/invoices/{id}/generate_pdf` |
 | [Issue Invoice](https://docs.whop.com/api-reference/invoices/issue-invoice.md) | POST `/invoices/{id}/issue` |
-| [Mark Invoice Uncollectible](https://docs.whop.com/api-reference/invoices/mark-invoice-uncollectible.md) | POST `/invoices/{id}/mark_uncollectible` |
 | [Send Invoice](https://docs.whop.com/api-reference/invoices/send-invoice.md) | POST `/invoices/{id}/send` |
 | [Cancel Scheduled Send](https://docs.whop.com/api-reference/invoices/cancel-scheduled-send.md) | POST `/invoices/{id}/unschedule` |
-| [Void Invoice](https://docs.whop.com/api-reference/invoices/void-invoice.md) | POST `/invoices/{id}/void` |
 | [Update Invoice](https://docs.whop.com/api-reference/invoices/update-invoice.md) | PATCH `/invoices/{id}` |
 | [Delete Invoice](https://docs.whop.com/api-reference/invoices/delete-invoice.md) | DELETE `/invoices/{id}` |
 
@@ -90,6 +89,13 @@ The account that sent the invoice.
 > **display\_decimals** `integer` *required*
 >
 > How many decimal places to SHOW. Usually equal to `decimals`, and deliberately not always: COP is charged in centavos but written in whole pesos, so it is `2` and `0`. Format the number in your own locale using this.
+
+**bill\_to\_name** `string | null` *required*
+
+Name that overrides the member's name on this invoice. It shows under Bill to
+on the invoice and its PDF. It does not change the member or their other
+invoices. Renewal invoices for the same subscription keep it. `null` when no
+override is set, and without the `member:basic:read` permission.
 
 **billing\_address** `object | null` *required*
 
@@ -161,6 +167,19 @@ invoice is open. `null` in any other status, for an invoice billed to a
 business buyer, and for an invoice whose membership was canceled. Also `null`
 unless you have `payment:charge`, or `invoice:create` or `invoice:update` on
 an invoice with no `payment_method_id`.
+
+**closable** `boolean` *required*
+
+True when `POST /invoices/\{id}/cancel` with `cancellation_mode` set to
+`close` can close this invoice. An open invoice qualifies when all its items
+are one-time, no payment on it is in progress, and it is not closed yet.
+
+**closed\_at** `string | null` *required*
+
+When the invoice was closed, as an ISO 8601 timestamp. A closed invoice gets
+no past due reminders and no automatic charges. Closing does not change its
+`status`. The customer can still pay it with its payment link. `null` for an
+invoice that was never closed.
 
 **created\_at** `string` *required*
 
@@ -586,7 +605,8 @@ Whether past due reminders are on for this invoice. Whop sends them to the
 customer from the day after the due date up to 60 days after it. `true` by
 default. `false` stops them, including ones already scheduled. Reminders go
 out only while this and the account's `invoice_reminder_emails` preference are
-both `true`. The invoice itself is still sent.
+both `true`. A closed invoice gets no reminders. The invoice itself is still
+sent.
 
 **scheduled\_charge\_at** `string | null` *required*
 
@@ -741,6 +761,7 @@ Available options: `estimated`, `final`
 	"status": "open",
 	"overdue": false,
 	"deletable": false,
+	"closable": true,
 	"due_at": "2026-11-30T00:00:00.000Z",
 	"subscription_starts_at": null,
 	"charge_at_subscription_start": false,
@@ -751,6 +772,7 @@ Available options: `estimated`, `final`
 	"sends_on_due_date": false,
 	"quote": null,
 	"customer_name": "Dana Whitfield",
+	"bill_to_name": null,
 	"recipient_emails": ["dana@shinetime.example"],
 	"email_address": "dana@shinetime.example",
 	"payment_method_id": null,
@@ -851,6 +873,7 @@ Available options: `estimated`, `final`
 	"created_at": "2026-11-02T15:00:00.000Z",
 	"updated_at": "2026-11-02T15:05:00.000Z",
 	"issued_at": "2026-11-02T15:05:00.000Z",
+	"closed_at": null,
 	"paid_at": null
 }
 ```

@@ -34,5 +34,5 @@ agent:
 ## Related topics
 
 - [Audiences API](https://docs.whop.com/api-reference/audiences/audience.md)
+- [Update Audience](https://docs.whop.com/api-reference/audiences/update-audience.md)
 - [List People](https://docs.whop.com/api-reference/people/list-people.md)
-- [List Events](https://docs.whop.com/api-reference/events/list-events.md)
