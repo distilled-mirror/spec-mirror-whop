@@ -141,7 +141,7 @@ If you already have a label, create the shipment with `label.tracking_number` in
 * The order is paid in USD and isn't fully refunded or reversed.
 * The order's shipping address and your `ship_from` address are both in the US.
 * `ship_from` has a name, street, city, state, ZIP code, and country. UPS and FedEx rates also need a 10-digit US phone number on `ship_from`.
-* The parcel has a positive weight, length, width, and height. Weight takes `oz`, `lb`, `g` or `kg`, and dimensions take `in` or `cm`.
+* The parcel has a positive weight, length, and width, and a height unless `package_type` is `poly_mailer`. Weight takes `oz`, `lb`, `g` or `kg`, and dimensions take `in` or `cm`.
 * All line items in one shipment come from one order.
 
 ## Ship with an agent

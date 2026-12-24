@@ -27,7 +27,7 @@ agent:
 
 Cards can be assigned to cardholders and configured with spending limits for controlled spending.
 
-Use the Cards API to issue cards, list cards for an account or user, retrieve active card details such as the card number and CVC, and list the transactions made with them.
+Use the Cards API to issue cards and list the cards of an account or user. You can also set spending limits, freeze or cancel a card, and list its transactions. To show a card's number and CVC, create a card session.
 
 ## Endpoints
 
@@ -38,6 +38,7 @@ Use the Cards API to issue cards, list cards for an account or user, retrieve ac
 | [List Cards](https://docs.whop.com/api-reference/cards/list-cards.md) | GET `/cards` |
 | [Retrieve Card](https://docs.whop.com/api-reference/cards/retrieve-card.md) | GET `/cards/{id}` |
 | [Create Card](https://docs.whop.com/api-reference/cards/create-card.md) | POST `/cards` |
+| [Create Card Session](https://docs.whop.com/api-reference/cards/create-card-session.md) | POST `/cards/{id}/session` |
 | [Update Card](https://docs.whop.com/api-reference/cards/update-card.md) | PATCH `/cards/{id}` |
 
 ## Attributes
@@ -130,28 +131,6 @@ Card display name.
 
 **object** `string` *required*
 
-**secrets** `object | null`
-
-Sensitive card details. Present only on `GET /cards/:id` for active cards; `null` when the card is inactive or details cannot be retrieved.
-
-> [accordion] Properties
->
-> **card\_number** `string` *required*
->
-> Full card number.
->
-> **cvc** `string` *required*
->
-> Card verification code.
->
-> **name\_on\_card** `string | null` *required*
->
-> Cardholder name printed on the card.
->
-> **pin** `string | null` *required*
->
-> The card PIN. Only returned when the request is authenticated as the user the card is assigned to; `null` for all other callers, including account API keys.
-
 **spent\_last\_month** `integer | null` *required*
 
 Total spend in the last 30 days, in cents.
@@ -196,12 +175,6 @@ Cardholder user ID, prefixed `user_`, when assigned.
 	},
 	"name": "Operations Card",
 	"object": "card",
-	"secrets": {
-		"card_number": "4242424242424242",
-		"cvc": "123",
-		"name_on_card": "Shine Time Auto Detailing Operations",
-		"pin": "1234"
-	},
 	"spent_last_month": 12500,
 	"status": "active",
 	"type": "virtual",

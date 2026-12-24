@@ -25,3 +25,10 @@ agent:
 
 > Whop'un gömülü sohbetini uygulamanıza eklemeden önce sayfadaki canlı bir demoda deneyin.
 
+
+
+## Related topics
+
+- [Sohbet](https://docs.whop.com/tr/elements/latest/chat/overview.md)
+- [Gömülü Sohbet Kanalları](https://docs.whop.com/tr/developer/guides/chat/channels.md)
+- [Gömülü Sohbet Doğrudan Mesajları](https://docs.whop.com/tr/developer/guides/chat/direct-messages.md)

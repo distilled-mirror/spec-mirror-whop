@@ -221,3 +221,10 @@ Creating a business for an owner and emailing them an invite is a dashboard flow
 > [card] [Whop Partner Program guide](https://docs.whop.com/partners.md)
 >
 > How to introduce a business and guide its setup.
+
+
+## Related topics
+
+- [Refer Businesses as a Partner](https://docs.whop.com/developer/partners/overview.md)
+- [Read Partner Earnings](https://docs.whop.com/developer/partners/read-partner-earnings.md)
+- [Grow Sales with Whop](https://docs.whop.com/developer/growth/overview.md)

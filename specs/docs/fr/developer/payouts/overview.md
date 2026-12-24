@@ -55,3 +55,10 @@ Versement, transfert, dépôt, swap, carte, grand livre. Chacun est défini dans
 > [card] [Régler dans une seule devise](https://docs.whop.com/fr/developer/payouts/preferred-settlement-currency.md)
 >
 > Convertissez chaque nouvelle vente dans la devise de vos versements.
+
+
+## Related topics
+
+- [Carte de la plateforme](https://docs.whop.com/fr/developer/platform-map.md)
+- [Versements manuels aux sous-comptes](https://docs.whop.com/fr/developer/platforms/manual-payouts.md)
+- [Activer les versements des sous-comptes](https://docs.whop.com/fr/developer/platforms/render-payout-portal.md)

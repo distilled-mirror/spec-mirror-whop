@@ -55,3 +55,10 @@ Alt hesap, satış ortağı, doğrulama. Her biri [Temel Kavramlar](https://docs
 > [card] [Satış ortakları](https://docs.whop.com/tr/developer/guides/affiliates.md)
 >
 > Komisyon atayın ve ödeyin.
+
+
+## Related topics
+
+- [Ücret Ek Marjları ve Sübvansiyonlar](https://docs.whop.com/tr/developer/platforms/fee-markups.md)
+- [Platform Hızlı Başlangıcı](https://docs.whop.com/tr/developer/platforms/quickstart.md)
+- [Alt Hesapları Kaydedin](https://docs.whop.com/tr/developer/platforms/enroll-subaccounts.md)

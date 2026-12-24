@@ -55,3 +55,10 @@ agent:
 > [card] [제휴사](https://docs.whop.com/ko/developer/guides/affiliates.md)
 >
 > 수수료를 할당하고 지급하세요.
+
+
+## Related topics
+
+- [플랫폼 빠른 시작](https://docs.whop.com/ko/developer/platforms/quickstart.md)
+- [하위 계정을 위한 결제 수금](https://docs.whop.com/ko/developer/platforms/collect-payments-for-subaccounts.md)
+- [하위 계정 등록](https://docs.whop.com/ko/developer/platforms/enroll-subaccounts.md)

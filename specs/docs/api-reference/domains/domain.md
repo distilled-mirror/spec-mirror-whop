@@ -337,6 +337,12 @@ Tracking page views on the domain with the Whop pixel, and its latest audit. `nu
 > > > daily budget is the recommended amount, or the ad group is paused. A done fix
 > > > has no `action`. `false` when you can't read the account's ad campaigns.
 > > >
+> > > **kinds** `string[]` *required*
+> > >
+> > > The parts of the site or campaign the fix changes. Empty for older fixes.
+> > >
+> > > Available options: `tracking`, `goal`, `landing_page`, `budget`, `settings`, `delivery`, `creative`, `other`
+> > >
 > > > **last\_spend\_date** `string | null` *required*
 > > >
 > > > The last day those campaigns spent, as an ISO 8601 date. `null` when they

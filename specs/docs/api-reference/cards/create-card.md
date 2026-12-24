@@ -33,6 +33,6 @@ agent:
 
 ## Related topics
 
+- [Create Card Session](https://docs.whop.com/api-reference/cards/create-card-session.md)
 - [Create Card Present Session](https://docs.whop.com/api-reference/in-person-payments/create-card-present-session.md)
-- [CardElement](https://docs.whop.com/elements/latest/payments/card.md)
 - [Cards API](https://docs.whop.com/api-reference/cards/card.md)

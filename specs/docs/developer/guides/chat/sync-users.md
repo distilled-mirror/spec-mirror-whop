@@ -78,3 +78,10 @@ Call this whenever a user's profile changes on your platform so Whop stays in sy
 > [card] [Enroll subaccounts](https://docs.whop.com/developer/platforms/enroll-subaccounts.md)
 >
 > Learn the full subaccount enrollment flow.
+
+
+## Related topics
+
+- [Chat Quickstart](https://docs.whop.com/developer/guides/chat/quickstart.md)
+- [Chat Authentication](https://docs.whop.com/developer/guides/chat/authentication.md)
+- [Chat OAuth](https://docs.whop.com/developer/guides/chat/oauth.md)

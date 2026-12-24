@@ -165,3 +165,10 @@ Choose between Discord-style or iMessage-style chat. iMessage style (bubble chat
 >     style: .discord
 > )
 > ```
+
+
+## Related topics
+
+- [Add Chat and Community to Your Product](https://docs.whop.com/developer/communities/overview.md)
+- [Chat OAuth](https://docs.whop.com/developer/guides/chat/oauth.md)
+- [Chat Quickstart](https://docs.whop.com/developer/guides/chat/quickstart.md)

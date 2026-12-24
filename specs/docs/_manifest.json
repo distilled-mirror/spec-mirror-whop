@@ -3,7 +3,7 @@
     "https://docs.whop.com/llms.txt",
     "https://docs.whop.com/sitemap.xml"
   ],
-  "count": 1257,
+  "count": 1263,
   "pages": [
     {
       "page": "https://docs.whop.com/account-settings/account-security/delete-your-account",
@@ -1297,6 +1297,14 @@
       "page": "https://docs.whop.com/api-reference/cards/create-card",
       "markdown": "https://docs.whop.com/api-reference/cards/create-card.md",
       "file": "api-reference/cards/create-card.md",
+      "indexes": [
+        "sitemap"
+      ]
+    },
+    {
+      "page": "https://docs.whop.com/api-reference/cards/create-card-session",
+      "markdown": "https://docs.whop.com/api-reference/cards/create-card-session.md",
+      "file": "api-reference/cards/create-card-session.md",
       "indexes": [
         "sitemap"
       ]
@@ -6552,9 +6560,25 @@
       ]
     },
     {
+      "page": "https://docs.whop.com/api-reference/team-members/create-a-custom-role",
+      "markdown": "https://docs.whop.com/api-reference/team-members/create-a-custom-role.md",
+      "file": "api-reference/team-members/create-a-custom-role.md",
+      "indexes": [
+        "sitemap"
+      ]
+    },
+    {
       "page": "https://docs.whop.com/api-reference/team-members/create-team-member",
       "markdown": "https://docs.whop.com/api-reference/team-members/create-team-member.md",
       "file": "api-reference/team-members/create-team-member.md",
+      "indexes": [
+        "sitemap"
+      ]
+    },
+    {
+      "page": "https://docs.whop.com/api-reference/team-members/delete-a-custom-role",
+      "markdown": "https://docs.whop.com/api-reference/team-members/delete-a-custom-role.md",
+      "file": "api-reference/team-members/delete-a-custom-role.md",
       "indexes": [
         "sitemap"
       ]
@@ -6568,9 +6592,25 @@
       ]
     },
     {
+      "page": "https://docs.whop.com/api-reference/team-members/list-custom-roles",
+      "markdown": "https://docs.whop.com/api-reference/team-members/list-custom-roles.md",
+      "file": "api-reference/team-members/list-custom-roles.md",
+      "indexes": [
+        "sitemap"
+      ]
+    },
+    {
       "page": "https://docs.whop.com/api-reference/team-members/list-team-members",
       "markdown": "https://docs.whop.com/api-reference/team-members/list-team-members.md",
       "file": "api-reference/team-members/list-team-members.md",
+      "indexes": [
+        "sitemap"
+      ]
+    },
+    {
+      "page": "https://docs.whop.com/api-reference/team-members/retrieve-a-custom-role",
+      "markdown": "https://docs.whop.com/api-reference/team-members/retrieve-a-custom-role.md",
+      "file": "api-reference/team-members/retrieve-a-custom-role.md",
       "indexes": [
         "sitemap"
       ]
@@ -6587,6 +6627,14 @@
       "page": "https://docs.whop.com/api-reference/team-members/team-member",
       "markdown": "https://docs.whop.com/api-reference/team-members/team-member.md",
       "file": "api-reference/team-members/team-member.md",
+      "indexes": [
+        "sitemap"
+      ]
+    },
+    {
+      "page": "https://docs.whop.com/api-reference/team-members/update-a-custom-role",
+      "markdown": "https://docs.whop.com/api-reference/team-members/update-a-custom-role.md",
+      "file": "api-reference/team-members/update-a-custom-role.md",
       "indexes": [
         "sitemap"
       ]

@@ -25,3 +25,10 @@ agent:
 
 > Prueba el chat incrustado de Whop en una demo en vivo en la página antes de añadirlo a tu app.
 
+
+
+## Related topics
+
+- [Canales del chat incrustado](https://docs.whop.com/es/developer/guides/chat/channels.md)
+- [Temas y estilos del chat incrustado](https://docs.whop.com/es/developer/guides/chat/theming-and-styles.md)
+- [Mensajes directos del chat incrustado](https://docs.whop.com/es/developer/guides/chat/direct-messages.md)

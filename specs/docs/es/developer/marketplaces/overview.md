@@ -55,3 +55,10 @@ Subcuenta, afiliado, verificación. Cada uno se define en [Conceptos principales
 > [card] [Afiliados](https://docs.whop.com/es/developer/guides/affiliates.md)
 >
 > Asigna y paga comisiones.
+
+
+## Related topics
+
+- [Inicio rápido de plataformas](https://docs.whop.com/es/developer/platforms/quickstart.md)
+- [Mapa de la plataforma](https://docs.whop.com/es/developer/platform-map.md)
+- [Recargos y subvenciones de comisiones](https://docs.whop.com/es/developer/platforms/fee-markups.md)

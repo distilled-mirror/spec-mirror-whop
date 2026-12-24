@@ -23,7 +23,7 @@ agent:
 
 # Retrieve Card
 
-> Retrieves a single card, including its `secrets` (card number, CVC, and PIN), which List Cards does not return.
+> Retrieves a single card. The response has the last four digits of the card number, not the full number, the CVC, or the PIN.
 
 
 

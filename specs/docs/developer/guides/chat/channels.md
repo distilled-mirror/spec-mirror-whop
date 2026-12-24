@@ -80,3 +80,10 @@ See the `moderation` field of [Update Channel](https://docs.whop.com/api-referen
 > [card] [Authentication](https://docs.whop.com/developer/guides/chat/authentication.md)
 >
 > Mint tokens with the scopes needed to read and send channel messages.
+
+
+## Related topics
+
+- [Create Channel](https://docs.whop.com/api-reference/channels/create-channel.md)
+- [Delete Channel](https://docs.whop.com/api-reference/channels/delete-channel.md)
+- [Add Private Channels](https://docs.whop.com/developer/guides/chat/direct-messages.md)

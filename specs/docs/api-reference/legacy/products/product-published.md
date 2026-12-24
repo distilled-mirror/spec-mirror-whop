@@ -41,6 +41,6 @@ Required permissions:
 
 ## Related topics
 
+- [Product Updated (Legacy API)](https://docs.whop.com/api-reference/legacy/products/product-updated.md)
 - [Product Created (Legacy API)](https://docs.whop.com/api-reference/legacy/products/product-created.md)
 - [Product Unpublished (Legacy API)](https://docs.whop.com/api-reference/legacy/products/product-unpublished.md)
-- [Product Updated (Legacy API)](https://docs.whop.com/api-reference/legacy/products/product-updated.md)

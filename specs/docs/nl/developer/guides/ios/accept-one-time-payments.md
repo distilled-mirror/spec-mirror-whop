@@ -292,3 +292,10 @@ struct ProductDetailView: View {
 > [card] [API-referentie](https://docs.whop.com/nl/developer/guides/ios/checkout-reference.md)
 >
 > Volledige SDK-documentatie
+
+
+## Related topics
+
+- [Betalingen accepteren](https://docs.whop.com/nl/developer/guides/accept-payments.md)
+- [Betaalmethoden opslaan](https://docs.whop.com/nl/developer/guides/save-payment-methods.md)
+- [Iframe SDK](https://docs.whop.com/nl/developer/guides/iframe.md)

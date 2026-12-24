@@ -303,3 +303,10 @@ SDK는 구독 상태가 바뀌면 자동으로 뷰를 업데이트합니다. `Ch
 > [card] [API 레퍼런스](https://docs.whop.com/ko/developer/guides/ios/checkout-reference.md)
 >
 > 사용 가능한 모든 메서드와 속성을 살펴보세요
+
+
+## Related topics
+
+- [iOS Checkout SDK](https://docs.whop.com/ko/developer/guides/ios/overview.md)
+- [Whop iOS SDK 설치하기](https://docs.whop.com/ko/developer/guides/ios/installation.md)
+- [iOS 페이월 만들기](https://docs.whop.com/ko/developer/guides/ios/build-a-paywall.md)

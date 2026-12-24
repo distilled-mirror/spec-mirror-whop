@@ -33,10 +33,15 @@ Use the Team Members API to list an account's team, add a user to the team with 
 
 | Endpoint | Request |
 | - | - |
+| [List custom roles](https://docs.whop.com/api-reference/team-members/list-custom-roles.md) | GET `/authorized_roles` |
+| [Retrieve a custom role](https://docs.whop.com/api-reference/team-members/retrieve-a-custom-role.md) | GET `/authorized_roles/{id}` |
 | [List Team Members](https://docs.whop.com/api-reference/team-members/list-team-members.md) | GET `/team_members` |
 | [Retrieve Team Member](https://docs.whop.com/api-reference/team-members/retrieve-team-member.md) | GET `/team_members/{id}` |
+| [Create a custom role](https://docs.whop.com/api-reference/team-members/create-a-custom-role.md) | POST `/authorized_roles` |
 | [Create Team Member](https://docs.whop.com/api-reference/team-members/create-team-member.md) | POST `/team_members` |
+| [Update a custom role](https://docs.whop.com/api-reference/team-members/update-a-custom-role.md) | PATCH `/authorized_roles/{id}` |
 | [Update Team Member](https://docs.whop.com/api-reference/team-members/update-team-member.md) | PATCH `/team_members/{id}` |
+| [Delete a custom role](https://docs.whop.com/api-reference/team-members/delete-a-custom-role.md) | DELETE `/authorized_roles/{id}` |
 | [Delete Team Member](https://docs.whop.com/api-reference/team-members/delete-team-member.md) | DELETE `/team_members/{id}` |
 
 ## Attributes
@@ -120,6 +125,12 @@ only when the member has no profile name. Returned to the account's own API
 key when listing or retrieving a partner account's team members. `null` when
 the member has a profile name or no approved verification, for invites, on
 write responses, and for other callers.
+
+**partner\_org\_payout\_percentage** `number | null` *required*
+
+The member's share of the business's partner payouts, as a percent from 0 to
+100\. `null` until it is set, for invites, and for callers who cannot read
+shares. An OAuth token needs the `member:payout_share:update` scope.
 
 **reports** `object | null` *required*
 
@@ -283,6 +294,7 @@ The user behind this team membership. `null` for an invite sent to an email with
 	"created_at": "2026-07-01T00:00:00.000Z",
 	"updated_at": "2026-07-01T00:00:00.000Z",
 	"reports_to_id": "ausr_xxxxxxxxxxxxy",
+	"partner_org_payout_percentage": 40,
 	"reports": {
 		"direct_count": 0,
 		"total_count": 0

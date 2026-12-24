@@ -34,5 +34,5 @@ agent:
 ## Related topics
 
 - [Team Members API](https://docs.whop.com/api-reference/team-members/team-member.md)
+- [Update Team Member](https://docs.whop.com/api-reference/team-members/update-team-member.md)
 - [Retrieve Team Member](https://docs.whop.com/api-reference/team-members/retrieve-team-member.md)
-- [List Team Members](https://docs.whop.com/api-reference/team-members/list-team-members.md)

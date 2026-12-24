@@ -280,6 +280,12 @@ The parcel the shipment was packed in. `null` for a shipment with no Whop label.
 >
 > The parcel's length.
 >
+> **package\_type** `string` *required*
+>
+> How the parcel is packed. A `poly_mailer` sent without a `height` is rated at the carriers' minimum height.
+>
+> Available options: `box`, `poly_mailer`
+>
 > **weight** `number` *required*
 >
 > The parcel's weight.

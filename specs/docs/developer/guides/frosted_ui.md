@@ -640,3 +640,10 @@ Frosted UI includes 60+ components organized by category:
 * [Radix UI Documentation](https://www.radix-ui.com/) - Component primitives
 * [Radix Colors](https://www.radix-ui.com/colors) - Color system documentation
 * [Tailwind CSS](https://tailwindcss.com/) - Utility-first CSS framework
+
+
+## Related topics
+
+- [Platform Map](https://docs.whop.com/developer/platform-map.md)
+- [Getting Started with Elements](https://docs.whop.com/elements/latest/getting-started.md)
+- [PaymentDetailElement](https://docs.whop.com/elements/latest/dashboard/paymentDetail.md)

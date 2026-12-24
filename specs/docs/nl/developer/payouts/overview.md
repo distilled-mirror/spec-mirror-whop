@@ -55,3 +55,10 @@ Uitbetaling, overboeking, storting, swap, kaart, grootboek. Elk object wordt ged
 > [card] [Afrekenen in één valuta](https://docs.whop.com/nl/developer/payouts/preferred-settlement-currency.md)
 >
 > Zet elke nieuwe verkoop om naar de valuta waarin je uitbetaalt.
+
+
+## Related topics
+
+- [Platformoverzicht](https://docs.whop.com/nl/developer/platform-map.md)
+- [Handmatige uitbetalingen aan subaccounts](https://docs.whop.com/nl/developer/platforms/manual-payouts.md)
+- [Uitbetalingen voor subaccounts inschakelen](https://docs.whop.com/nl/developer/platforms/render-payout-portal.md)

@@ -231,3 +231,10 @@ Renders as soon as its `CardFields` provider has a publishable key. Its validati
 > [!NOTE]
 >
 > Wrap your app in `<WhopElements getToken={…}>` once, then mount `<Payments>` around the elements. See [Getting started](https://docs.whop.com/elements/latest/getting-started.md) and [Appearance](https://docs.whop.com/elements/latest/appearance.md).
+
+
+## Related topics
+
+- [CardFields](https://docs.whop.com/elements/latest/payments/cardFields.md)
+- [Create Card Session](https://docs.whop.com/api-reference/cards/create-card-session.md)
+- [CardElement](https://docs.whop.com/elements/latest/payments/card.md)

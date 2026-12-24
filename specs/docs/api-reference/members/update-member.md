@@ -33,6 +33,6 @@ agent:
 
 ## Related topics
 
+- [Update Team Member](https://docs.whop.com/api-reference/team-members/update-team-member.md)
 - [Members API](https://docs.whop.com/api-reference/members/member.md)
 - [Update Invoice (Legacy API)](https://docs.whop.com/api-reference/legacy/invoices/update-invoice.md)
-- [Versioning](https://docs.whop.com/developer/api/versioning.md)

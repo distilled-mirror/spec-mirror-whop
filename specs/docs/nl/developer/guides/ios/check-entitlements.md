@@ -303,3 +303,10 @@ Je hoeft niet handmatig te vernieuwen.
 > [card] [API-referentie](https://docs.whop.com/nl/developer/guides/ios/checkout-reference.md)
 >
 > Verken alle beschikbare methoden en eigenschappen
+
+
+## Related topics
+
+- [iOS Checkout SDK](https://docs.whop.com/nl/developer/guides/ios/overview.md)
+- [Een iOS-paywall bouwen](https://docs.whop.com/nl/developer/guides/ios/build-a-paywall.md)
+- [Referentie voor de iOS Checkout SDK](https://docs.whop.com/nl/developer/guides/ios/checkout-reference.md)

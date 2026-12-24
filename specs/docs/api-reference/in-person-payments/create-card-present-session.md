@@ -34,5 +34,5 @@ agent:
 ## Related topics
 
 - [In Person Payments API](https://docs.whop.com/api-reference/in-person-payments/in-person-payment.md)
+- [Create Card Session](https://docs.whop.com/api-reference/cards/create-card-session.md)
 - [Create Card](https://docs.whop.com/api-reference/cards/create-card.md)
-- [Create Account](https://docs.whop.com/api-reference/accounts/create-account.md)

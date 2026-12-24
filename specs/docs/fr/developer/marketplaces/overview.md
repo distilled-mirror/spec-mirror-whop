@@ -55,3 +55,10 @@ Sous-compte, affilié, vérification. Chacun est défini dans [Concepts clés](h
 > [card] [Affiliés](https://docs.whop.com/fr/developer/guides/affiliates.md)
 >
 > Attribuez et versez des commissions.
+
+
+## Related topics
+
+- [Devise de règlement préférée](https://docs.whop.com/fr/developer/payouts/preferred-settlement-currency.md)
+- [Démarrage rapide de plateforme](https://docs.whop.com/fr/developer/platforms/quickstart.md)
+- [Majorations de frais et subventions](https://docs.whop.com/fr/developer/platforms/fee-markups.md)

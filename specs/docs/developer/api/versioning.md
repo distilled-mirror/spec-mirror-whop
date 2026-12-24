@@ -58,6 +58,16 @@ When upgrading, review every entry after your current pin through your target ve
 
 The TypeScript SDK releases listed below use the API version in that entry by default. Overriding `apiVersionDate` changes the response version, but not the SDK types.
 
+**2026-12-23**
+
+Card secrets are read from Basis Theory
+
+[Retrieve Card](https://docs.whop.com/api-reference/cards/retrieve-card.md) no longer returns `secrets`, which held the full card number, CVC, and PIN. `last4`, `expiration_month`, and `expiration_year` stay on the card.
+
+You can now read these secrets from Basis Theory. [Create Card Session](https://docs.whop.com/api-reference/cards/create-card-session.md) returns the ID of a short-lived Basis Theory token that holds the card number and CVC, and the PIN when the caller is the cardholder. Show them in Basis Theory Elements, so they never pass through your servers.
+
+[Update Card](https://docs.whop.com/api-reference/cards/update-card.md) no longer takes `pin`. A request that sends it gets a `400`. Send `pin_token`, the ID of a Basis Theory token that holds the new PIN.
+
 **2026-12-22-1**
 
 Invoices cancel through one endpoint

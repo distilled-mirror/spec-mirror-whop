@@ -178,3 +178,10 @@ struct YourApp: App {
 > [card] [Référence de l'API](https://docs.whop.com/fr/developer/guides/ios/checkout-reference.md)
 >
 > Documentation complète du SDK
+
+
+## Related topics
+
+- [SDK iOS Checkout](https://docs.whop.com/fr/developer/guides/ios/overview.md)
+- [Référence du SDK iOS Checkout](https://docs.whop.com/fr/developer/guides/ios/checkout-reference.md)
+- [Démarrage rapide de l'API Whop](https://docs.whop.com/fr/developer/quickstart.md)

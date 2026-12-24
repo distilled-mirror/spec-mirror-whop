@@ -595,3 +595,10 @@ export async function POST(
 That's the core of the Mercor-style marketplace. Recruiters fund balances through payments, earners set up payout accounts (subaccounts), and completed gigs transfer money to earners minus your platform fee.
 
 Reference repository: [Mercor clone](https://github.com/whopio/mercor-clone)
+
+
+## Related topics
+
+- [Run a Marketplace That Takes a Cut](https://docs.whop.com/developer/platforms/quickstart.md)
+- [Build Your Own Checkout](https://docs.whop.com/developer/guides/payment-elements.md)
+- [Build a Custom Wallet Button](https://docs.whop.com/developer/guides/payment-request.md)

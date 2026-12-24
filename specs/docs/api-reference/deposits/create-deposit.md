@@ -41,7 +41,7 @@ info:
   termsOfService: https://whop.com/tos-developer-api/
   title: Whop API
   version: 1.0.0
-  x-api-version-date: 2026-12-22-1
+  x-api-version-date: '2026-12-23'
 servers:
   - description: Production Whop API
     url: https://api.whop.com/api/v1
@@ -410,9 +410,9 @@ tags:
       limits for controlled spending.
 
 
-      Use the Cards API to issue cards, list cards for an account or user,
-      retrieve active card details such as the card number and CVC, and list the
-      transactions made with them.
+      Use the Cards API to issue cards and list the cards of an account or user.
+      You can also set spending limits, freeze or cancel a card, and list its
+      transactions. To show a card's number and CVC, create a card session.
     name: Cards
     x-whop-summary: Issue cards that spend from a balance.
   - description: >
@@ -1557,7 +1557,7 @@ components:
       name: Api-Version-Date
       required: false
       schema:
-        example: 2026-12-22-1
+        example: '2026-12-23'
         type: string
     IdempotencyKey:
       description: >-

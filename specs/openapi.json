@@ -7,7 +7,7 @@
         "name": "Api-Version-Date",
         "required": false,
         "schema": {
-          "example": "2026-12-22-1",
+          "example": "2026-12-23",
           "type": "string"
         }
       },
@@ -4356,54 +4356,142 @@
           },
           "restricted_payment_methods": {
             "items": {
-              "description": "Card brands blocked at checkout for this account. Empty when none are blocked. The account cannot re-enable them itself.",
+              "description": "Card brands and payment methods blocked at checkout for this account. Empty when none are blocked. The account cannot re-enable them itself.",
               "enum": [
                 "card_visa",
                 "card_mastercard",
                 "card_american_express",
                 "card_discover_global_network",
+                "acss_debit",
                 "addi",
                 "affirm",
                 "afterpay_clearpay",
+                "alipay",
+                "alipayhk",
                 "alma",
+                "alma_3x",
+                "alma_4x",
+                "amazon_pay",
+                "au_bank_transfer",
+                "au_becs_debit",
+                "bacs_debit",
+                "bancolombia",
+                "bancontact",
+                "bank_wire",
                 "billie",
+                "bizum",
+                "blik",
+                "boleto",
+                "bre_b",
+                "ca_bank_transfer",
                 "capchase_pay",
-                "claritypay",
-                "flex_pay",
-                "klarna",
-                "kriya",
-                "kueski",
-                "mondu",
-                "oney",
-                "scalapay",
-                "sequra",
-                "sezzle",
-                "splitit",
-                "sunbit",
-                "tabby",
-                "tamara",
-                "zip",
                 "card_installments_three",
                 "card_installments_six",
                 "card_installments_twelve",
+                "cashapp",
+                "claritypay",
+                "coinbase",
+                "crypto",
+                "crypto_subscription",
+                "duitnow_qr",
+                "efecty",
+                "eps",
+                "eu_bank_transfer",
+                "fpx",
+                "flex_pay",
+                "gb_bank_transfer",
+                "gcash",
+                "giropay",
+                "gopay",
+                "grabpay",
+                "id_bank_transfer",
+                "ideal",
+                "interac",
+                "international_bank_wire",
+                "kakao_pay",
+                "klarna",
+                "klarna_pay_later",
+                "klarna_pay_now",
+                "konbini",
+                "kr_card",
+                "kr_market",
+                "kriya",
+                "kueski",
+                "link",
+                "mb_way",
+                "m_pesa",
+                "mercado_pago",
+                "mercado_pago_ar",
+                "mercado_pago_mx",
+                "mobilepay",
+                "modo",
+                "mondu",
+                "multibanco",
+                "naver_pay",
+                "nequi",
+                "netbanking",
+                "ng_bank",
+                "ng_bank_transfer",
+                "ng_card",
+                "ng_market",
+                "ng_ussd",
+                "ng_wallet",
+                "nupay",
+                "nz_bank_account",
+                "oney",
                 "oney_3x",
                 "oney_4x",
-                "alma_3x",
-                "alma_4x",
-                "klarna_pay_now",
-                "us_bank_account",
-                "sepa_debit",
-                "bacs_debit",
-                "au_becs_debit",
-                "acss_debit",
+                "opay",
+                "oxxo",
+                "p24",
+                "pago_efectivo",
+                "pse",
                 "pay_by_bank",
-                "payto",
+                "payco",
+                "paynow",
                 "paypal",
-                "cashapp",
+                "paypay",
+                "payto",
+                "payto_email",
+                "payto_phone",
+                "payto_bank_account",
+                "pix",
+                "pix_automatico",
+                "promptpay",
+                "qris",
+                "rapipago",
+                "rechnung",
+                "revolut_pay",
+                "samsung_pay",
+                "satispay",
+                "scalapay",
+                "sencillito",
+                "sepa_debit",
+                "sequra",
+                "servipag",
+                "sezzle",
+                "shop_pay",
+                "shopeepay",
+                "sofort",
+                "south_korea_market",
+                "spei",
+                "splitit",
+                "sunbit",
+                "swish",
+                "tabby",
+                "tamara",
+                "touch_n_go",
+                "twint",
+                "upi",
+                "us_bank_account",
+                "us_bank_transfer",
                 "venmo",
-                "amazon_pay",
-                "link",
-                "wechat_pay"
+                "vipps",
+                "webpay",
+                "wechat_pay",
+                "wero",
+                "yape",
+                "zip"
               ],
               "example": "card_visa",
               "type": "string"
@@ -9416,9 +9504,10 @@
               "2026-12-18",
               "2026-12-19",
               "2026-12-22",
-              "2026-12-22-1"
+              "2026-12-22-1",
+              "2026-12-23"
             ],
-            "example": "2026-12-22-1",
+            "example": "2026-12-23",
             "type": "string"
           },
           "created_at": {
@@ -11517,6 +11606,80 @@
           "purpose",
           "row_count",
           "counts_by_country"
+        ],
+        "type": "object"
+      },
+      "AuthorizedRole": {
+        "properties": {
+          "account_id": {
+            "description": "The account that owns the role, prefixed `biz_`.",
+            "example": "biz_xxxxxxxxxxxxxx",
+            "type": "string"
+          },
+          "created_at": {
+            "description": "When the role was created, as an ISO 8601 timestamp.",
+            "example": "2026-01-01T12:00:00.000Z",
+            "type": "string"
+          },
+          "id": {
+            "description": "Custom role ID, prefixed `aurl_`.",
+            "example": "aurl_xxxxxxxxxxxxxx",
+            "type": "string"
+          },
+          "name": {
+            "description": "Custom role name.",
+            "example": "escalations",
+            "type": "string"
+          },
+          "permissions": {
+            "$ref": "#/components/schemas/AuthorizedRolePermissions",
+            "description": "The role's permissions."
+          },
+          "updated_at": {
+            "description": "When the role was last updated, as an ISO 8601 timestamp.",
+            "example": "2026-01-01T12:00:00.000Z",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "account_id",
+          "name",
+          "permissions",
+          "created_at",
+          "updated_at"
+        ],
+        "type": "object"
+      },
+      "AuthorizedRolePermissions": {
+        "properties": {
+          "statements": {
+            "items": {
+              "$ref": "#/components/schemas/PermissionStatement",
+              "description": "The role's permission statements. Empty when the role only has `system_role`."
+            },
+            "type": "array"
+          },
+          "system_role": {
+            "description": "System role whose permissions the role also has, on top of `statements`, or `null`.",
+            "enum": [
+              "owner",
+              "admin",
+              "moderator",
+              "sales_manager",
+              "advertiser",
+              null
+            ],
+            "example": "owner",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "statements",
+          "system_role"
         ],
         "type": "object"
       },
@@ -22101,6 +22264,24 @@
             "description": "Whether the account's campaigns already have the change `action` makes: the daily budget is the recommended amount, or the ad group is paused. A done fix has no `action`. `false` when you can't read the account's ad campaigns.",
             "type": "boolean"
           },
+          "kinds": {
+            "items": {
+              "description": "The parts of the site or campaign the fix changes. Empty for older fixes.",
+              "enum": [
+                "tracking",
+                "goal",
+                "landing_page",
+                "budget",
+                "settings",
+                "delivery",
+                "creative",
+                "other"
+              ],
+              "example": "tracking",
+              "type": "string"
+            },
+            "type": "array"
+          },
           "last_spend_date": {
             "description": "The last day those campaigns spent, as an ISO 8601 date. `null` when they spent nothing in the last 30 days.",
             "type": [
@@ -22152,6 +22333,7 @@
         "required": [
           "title",
           "sentence",
+          "kinds",
           "spend",
           "last_spend_date",
           "recording_id",
@@ -37163,6 +37345,17 @@
               }
             ]
           },
+          "last_message": {
+            "description": "Newest message between the partner and the business owner since the partner received the lead. Present when `include_last_message` is `true`. `null` when neither has written since then, or when the caller cannot read the chat.",
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/ChatMessage"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "migrating_from": {
             "description": "The platform the owner said they are moving from, such as `stripe`, or `none`. `null` when the form did not ask.",
             "type": [
@@ -45260,6 +45453,7 @@
           "authorized_role:create",
           "authorized_role:delete",
           "authorized_role:detach",
+          "authorized_role:manage",
           "authorized_role:update",
           "authorized_user:create",
           "authorized_user:delete",
@@ -45389,10 +45583,14 @@
           "member:payment_methods:manage",
           "member:payment_methods:read",
           "member:payment_methods:use",
+          "member:payout_share:update",
           "member:phone:read",
           "member:reporting_line:update",
+          "member:reports_to:update",
+          "member:role:update",
           "member:stats:export",
           "member:stats:read",
+          "member:team_name:update",
           "membership:cancel",
           "membership:create",
           "membership:resync_access",
@@ -45579,6 +45777,7 @@
           "AuthorizedRoleCreate",
           "AuthorizedRoleDelete",
           "AuthorizedRoleDetach",
+          "AuthorizedRoleManage",
           "AuthorizedRoleUpdate",
           "AuthorizedUserCreate",
           "AuthorizedUserDelete",
@@ -45708,10 +45907,14 @@
           "MemberPaymentMethodsManage",
           "MemberPaymentMethodsRead",
           "MemberPaymentMethodsUse",
+          "MemberPayoutShareUpdate",
           "MemberPhoneRead",
           "MemberReportingLineUpdate",
+          "MemberReportsToUpdate",
+          "MemberRoleUpdate",
           "MemberStatsExport",
           "MemberStatsRead",
+          "MemberTeamNameUpdate",
           "MembershipCancel",
           "MembershipCreate",
           "MembershipResyncAccess",
@@ -45868,6 +46071,37 @@
         "required": [
           "action",
           "granted"
+        ],
+        "type": "object"
+      },
+      "PermissionStatement": {
+        "properties": {
+          "actions": {
+            "items": {
+              "description": "Permission actions covered by this statement, for example `company:basic:read`.",
+              "example": "*",
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "grant": {
+            "description": "Whether the actions are granted (`true`) or denied (`false`).",
+            "example": true,
+            "type": "boolean"
+          },
+          "resources": {
+            "items": {
+              "description": "Resources the statement applies to: the account (`biz_` ID), or a product (`biz_…|prod_…`), app (`biz_…|app_…`), or experience (`biz_…|prod_…|exp_…`) in it. Use `*` for the product, app, or experience ID to match all of them.",
+              "example": "biz_xxxxxxxxxxxxxx",
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "grant",
+          "actions",
+          "resources"
         ],
         "type": "object"
       },
@@ -49493,6 +49727,7 @@
               "send_email_blast",
               "test_revised_chat_automation",
               "test_revised_email_automation",
+              "test_revised_automation",
               "request_card_update_after_failed_renewal",
               "send_trial_ending_reminder",
               "ask_why_subscribers_are_cancelling",
@@ -54308,6 +54543,15 @@
             "example": 6,
             "type": "number"
           },
+          "package_type": {
+            "description": "How the parcel is packed. A `poly_mailer` sent without a `height` is rated at the carriers' minimum height.",
+            "enum": [
+              "box",
+              "poly_mailer"
+            ],
+            "example": "box",
+            "type": "string"
+          },
           "weight": {
             "description": "The parcel's weight.",
             "example": 16,
@@ -54331,6 +54575,7 @@
           }
         },
         "required": [
+          "package_type",
           "weight",
           "weight_unit",
           "length",
@@ -56280,6 +56525,14 @@
               "null"
             ]
           },
+          "partner_org_payout_percentage": {
+            "description": "The member's share of the business's partner payouts, as a percent from 0 to 100. `null` until it is set, for invites, and for callers who cannot read shares. An OAuth token needs the `member:payout_share:update` scope.",
+            "example": 10,
+            "type": [
+              "number",
+              "null"
+            ]
+          },
           "reports": {
             "description": "How many team members report to this member, directly and at every level. `null` for invites.",
             "oneOf": [
@@ -56373,6 +56626,7 @@
           "updated_at",
           "authorized_role",
           "reports_to_id",
+          "partner_org_payout_percentage",
           "reports",
           "team_name",
           "reports_to_chain",
@@ -60623,7 +60877,7 @@
           },
           "api_version_date": {
             "description": "The API version date for this endpoint, or `null` if unpinned. Event payloads match REST responses for that version.",
-            "example": "2026-12-22-1",
+            "example": "2026-01-01",
             "type": [
               "string",
               "null"
@@ -61210,7 +61464,7 @@
           },
           "api_version_date": {
             "description": "The API version date for this endpoint, or `null` if unpinned. Event payloads match REST responses for that version.",
-            "example": "2026-12-22-1",
+            "example": "2026-01-01",
             "type": [
               "string",
               "null"
@@ -61622,7 +61876,7 @@
     "termsOfService": "https://whop.com/tos-developer-api/",
     "title": "Whop API",
     "version": "1.0.0",
-    "x-api-version-date": "2026-12-22-1"
+    "x-api-version-date": "2026-12-23"
   },
   "openapi": "3.1.0",
   "paths": {
@@ -81572,9 +81826,10 @@
                       "2026-12-18",
                       "2026-12-19",
                       "2026-12-22",
-                      "2026-12-22-1"
+                      "2026-12-22-1",
+                      "2026-12-23"
                     ],
-                    "example": "2026-12-22-1",
+                    "example": "2026-12-23",
                     "type": "string"
                   },
                   "expires_at": {
@@ -82087,9 +82342,10 @@
                       "2026-12-18",
                       "2026-12-19",
                       "2026-12-22",
-                      "2026-12-22-1"
+                      "2026-12-22-1",
+                      "2026-12-23"
                     ],
-                    "example": "2026-12-22-1",
+                    "example": "2026-12-23",
                     "type": "string"
                   },
                   "expires_at": {
@@ -86133,6 +86389,529 @@
         "x-whop-docs": "gated",
         "x-whop-docs-groups": [
           "oasp"
+        ]
+      },
+      "x-whop-surface": "native"
+    },
+    "/authorized_roles": {
+      "get": {
+        "description": "Lists custom roles, oldest first.",
+        "operationId": "listAuthorizedRoles",
+        "parameters": [
+          {
+            "description": "Only roles on this account, prefixed `biz_`. Without it, lists the roles of every account whose team the caller can see.",
+            "in": "query",
+            "name": "account_id",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Number of results to return from the start of the range.",
+            "in": "query",
+            "name": "first",
+            "required": false,
+            "schema": {
+              "default": 20,
+              "maximum": 100,
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Return results after this cursor. Use `page_info.end_cursor` from the previous response to fetch the next page.",
+            "in": "query",
+            "name": "after",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Number of results to return from the end of the range.",
+            "in": "query",
+            "name": "last",
+            "required": false,
+            "schema": {
+              "maximum": 100,
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Return results before this cursor. Use `page_info.start_cursor` from the previous response to fetch the previous page.",
+            "in": "query",
+            "name": "before",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "items": {
+                        "$ref": "#/components/schemas/AuthorizedRole"
+                      },
+                      "type": "array"
+                    },
+                    "page_info": {
+                      "properties": {
+                        "end_cursor": {
+                          "example": null,
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "has_next_page": {
+                          "example": false,
+                          "type": "boolean"
+                        },
+                        "has_previous_page": {
+                          "example": false,
+                          "type": "boolean"
+                        },
+                        "start_cursor": {
+                          "example": "WyJjdXJzb3IiLDFd",
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "end_cursor",
+                        "start_cursor",
+                        "has_next_page",
+                        "has_previous_page"
+                      ],
+                      "type": "object"
+                    }
+                  },
+                  "required": [
+                    "data",
+                    "page_info"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "roles listed"
+          },
+          "400": {
+            "$ref": "#/components/responses/InvalidParameters",
+            "description": "account_id is blank"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized",
+            "description": "missing or invalid authentication"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden",
+            "description": "the user can't see the account's team"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound",
+            "description": "no such account"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": [
+              "company:authorized_user:read"
+            ]
+          }
+        ],
+        "summary": "List custom roles",
+        "tags": [
+          "Team Members"
+        ],
+        "x-whop-credentials": [
+          "oauth_token"
+        ]
+      },
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/ApiVersionDate"
+        }
+      ],
+      "post": {
+        "description": "Creates a custom role. The caller must hold every permission the role grants. An OAuth token needs the `authorized_role:manage` scope. Account API keys cannot create roles.",
+        "operationId": "createAuthorizedRole",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "account_id": {
+                    "description": "The account that owns the role, prefixed `biz_`.",
+                    "example": "biz_xxxxxxxxxxxxxx",
+                    "type": "string"
+                  },
+                  "name": {
+                    "description": "Custom role name. Lowercase letters, numbers, underscores, and hyphens, at most 100 characters, unique within the account. Uppercase letters are saved in lowercase, and a deleted role's name stays taken.",
+                    "example": "Support-Lead",
+                    "type": "string"
+                  },
+                  "permissions": {
+                    "description": "The role's permissions.",
+                    "properties": {
+                      "statements": {
+                        "description": "The role's permission statements, at most 100. Required unless `system_role` is set.",
+                        "items": {
+                          "additionalProperties": false,
+                          "properties": {
+                            "actions": {
+                              "description": "Permission actions covered by this statement, for example `company:basic:read`. A role can hold the actions `GET /api_keys/permissions` marks `allowed_on_role`.",
+                              "items": {
+                                "example": "member:basic:read",
+                                "type": "string"
+                              },
+                              "type": "array"
+                            },
+                            "grant": {
+                              "description": "Whether the actions are granted (`true`) or denied (`false`).",
+                              "example": true,
+                              "type": "boolean"
+                            },
+                            "resources": {
+                              "description": "Resources the statement applies to: the account (`biz_` ID), or a product (`biz_…|prod_…`), app (`biz_…|app_…`), or experience (`biz_…|prod_…|exp_…`) in it. Use `*` for the product, app, or experience ID to match all of them. Defaults to the role's account.",
+                              "items": {
+                                "type": "string"
+                              },
+                              "type": "array"
+                            }
+                          },
+                          "required": [
+                            "grant",
+                            "actions"
+                          ],
+                          "type": "object"
+                        },
+                        "type": "array"
+                      },
+                      "system_role": {
+                        "description": "System role whose permissions the role also has, on top of `statements`.",
+                        "enum": [
+                          "owner",
+                          "admin",
+                          "moderator",
+                          "sales_manager",
+                          "advertiser"
+                        ],
+                        "example": "owner",
+                        "type": "string"
+                      }
+                    },
+                    "type": "object"
+                  }
+                },
+                "required": [
+                  "account_id",
+                  "name",
+                  "permissions"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthorizedRole"
+                }
+              }
+            },
+            "description": "the role was created"
+          },
+          "400": {
+            "$ref": "#/components/responses/InvalidParameters",
+            "description": "a statement is missing its grant"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized",
+            "description": "missing or invalid authentication"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden",
+            "description": "the user lacks authorized_role:create on the account, or a permission the role grants"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound",
+            "description": "no such account"
+          },
+          "409": {
+            "$ref": "#/components/responses/Conflict",
+            "description": "another role on the account has the name"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": [
+              "authorized_role:manage"
+            ]
+          }
+        ],
+        "summary": "Create a custom role",
+        "tags": [
+          "Team Members"
+        ],
+        "x-whop-credentials": [
+          "oauth_token"
+        ]
+      },
+      "x-whop-surface": "native"
+    },
+    "/authorized_roles/{id}": {
+      "delete": {
+        "description": "Deletes a custom role and cancels the pending invites that would grant it. A role a team member still has, or an OIDC trust uses, can't be deleted. An OAuth token needs the `authorized_role:manage` scope.",
+        "operationId": "deleteAuthorizedRole",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "deleted": {
+                      "description": "Always `true`: the role was deleted.",
+                      "example": true,
+                      "type": "boolean"
+                    },
+                    "id": {
+                      "description": "The ID of the deleted role, prefixed `aurl_`.",
+                      "example": "aurl_xxxxxxxxxxxxxx",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "deleted",
+                    "id"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "the role was deleted"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized",
+            "description": "missing or invalid authentication"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden",
+            "description": "the user lacks authorized_role:delete on the role's account"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound",
+            "description": "no such role"
+          },
+          "409": {
+            "$ref": "#/components/responses/Conflict",
+            "description": "a team member still has the role, or an OIDC trust uses it"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": [
+              "authorized_role:manage"
+            ]
+          }
+        ],
+        "summary": "Delete a custom role",
+        "tags": [
+          "Team Members"
+        ],
+        "x-whop-credentials": [
+          "oauth_token"
+        ]
+      },
+      "get": {
+        "description": "Retrieves a custom role.",
+        "operationId": "retrieveAuthorizedRole",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthorizedRole"
+                }
+              }
+            },
+            "description": "the role"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized",
+            "description": "missing or invalid authentication"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden",
+            "description": "the user can't see the account's team"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound",
+            "description": "no such role"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": [
+              "company:authorized_user:read"
+            ]
+          }
+        ],
+        "summary": "Retrieve a custom role",
+        "tags": [
+          "Team Members"
+        ],
+        "x-whop-credentials": [
+          "oauth_token"
+        ]
+      },
+      "parameters": [
+        {
+          "description": "The custom role ID, prefixed `aurl_`.",
+          "in": "path",
+          "name": "id",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "$ref": "#/components/parameters/ApiVersionDate"
+        }
+      ],
+      "patch": {
+        "description": "Renames a custom role or replaces its permissions. The caller must hold every permission the role grants, before and after the change. Changing a role an OIDC trust uses also needs `developer:manage_oidc_trust`, and changing its permissions requires a user session. An OAuth token needs the `authorized_role:manage` scope.",
+        "operationId": "updateAuthorizedRole",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "name": {
+                    "description": "Custom role name. Lowercase letters, numbers, underscores, and hyphens, at most 100 characters, unique within the account. Uppercase letters are saved in lowercase, and a deleted role's name stays taken.",
+                    "example": "Escalations",
+                    "type": "string"
+                  },
+                  "permissions": {
+                    "description": "The role's permissions, replacing its current ones.",
+                    "properties": {
+                      "statements": {
+                        "description": "The role's permission statements, at most 100. Required unless `system_role` is set.",
+                        "items": {
+                          "additionalProperties": false,
+                          "properties": {
+                            "actions": {
+                              "description": "Permission actions covered by this statement, for example `company:basic:read`. A role can hold the actions `GET /api_keys/permissions` marks `allowed_on_role`.",
+                              "items": {
+                                "type": "string"
+                              },
+                              "type": "array"
+                            },
+                            "grant": {
+                              "description": "Whether the actions are granted (`true`) or denied (`false`).",
+                              "type": "boolean"
+                            },
+                            "resources": {
+                              "description": "Resources the statement applies to: the account (`biz_` ID), or a product (`biz_…|prod_…`), app (`biz_…|app_…`), or experience (`biz_…|prod_…|exp_…`) in it. Use `*` for the product, app, or experience ID to match all of them. Defaults to the role's account.",
+                              "items": {
+                                "type": "string"
+                              },
+                              "type": "array"
+                            }
+                          },
+                          "required": [
+                            "grant",
+                            "actions"
+                          ],
+                          "type": "object"
+                        },
+                        "type": "array"
+                      },
+                      "system_role": {
+                        "description": "System role whose permissions the role also has, on top of `statements`.",
+                        "enum": [
+                          "owner",
+                          "admin",
+                          "moderator",
+                          "sales_manager",
+                          "advertiser"
+                        ],
+                        "example": "owner",
+                        "type": "string"
+                      }
+                    },
+                    "type": "object"
+                  }
+                },
+                "required": [],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthorizedRole"
+                }
+              }
+            },
+            "description": "the role was updated"
+          },
+          "400": {
+            "$ref": "#/components/responses/InvalidParameters",
+            "description": "no updatable fields provided"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized",
+            "description": "missing or invalid authentication"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden",
+            "description": "the user lacks authorized_role:update on the role's account, or a permission the role grants before or after the change"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound",
+            "description": "no such role"
+          },
+          "409": {
+            "$ref": "#/components/responses/Conflict",
+            "description": "another role on the account has the name"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": [
+              "authorized_role:manage"
+            ]
+          }
+        ],
+        "summary": "Update a custom role",
+        "tags": [
+          "Team Members"
+        ],
+        "x-whop-credentials": [
+          "oauth_token"
         ]
       },
       "x-whop-surface": "native"
@@ -91759,43 +92538,6 @@
                             "example": "card",
                             "type": "string"
                           },
-                          "secrets": {
-                            "description": "Sensitive card details. Present only on `GET /cards/:id` for active cards; `null` when the card is inactive or details cannot be retrieved.",
-                            "properties": {
-                              "card_number": {
-                                "description": "Full card number.",
-                                "type": "string"
-                              },
-                              "cvc": {
-                                "description": "Card verification code.",
-                                "type": "string"
-                              },
-                              "name_on_card": {
-                                "description": "Cardholder name printed on the card.",
-                                "type": [
-                                  "string",
-                                  "null"
-                                ]
-                              },
-                              "pin": {
-                                "description": "The card PIN. Only returned when the request is authenticated as the user the card is assigned to; `null` for all other callers, including account API keys.",
-                                "type": [
-                                  "string",
-                                  "null"
-                                ]
-                              }
-                            },
-                            "required": [
-                              "card_number",
-                              "cvc",
-                              "name_on_card",
-                              "pin"
-                            ],
-                            "type": [
-                              "object",
-                              "null"
-                            ]
-                          },
                           "spent_last_month": {
                             "description": "Total spend in the last 30 days, in cents.",
                             "example": 0,
@@ -92237,43 +92979,6 @@
                       "example": "card",
                       "type": "string"
                     },
-                    "secrets": {
-                      "description": "Sensitive card details. Present only on `GET /cards/:id` for active cards; `null` when the card is inactive or details cannot be retrieved.",
-                      "properties": {
-                        "card_number": {
-                          "description": "Full card number.",
-                          "type": "string"
-                        },
-                        "cvc": {
-                          "description": "Card verification code.",
-                          "type": "string"
-                        },
-                        "name_on_card": {
-                          "description": "Cardholder name printed on the card.",
-                          "type": [
-                            "string",
-                            "null"
-                          ]
-                        },
-                        "pin": {
-                          "description": "The card PIN. Only returned when the request is authenticated as the user the card is assigned to; `null` for all other callers, including account API keys.",
-                          "type": [
-                            "string",
-                            "null"
-                          ]
-                        }
-                      },
-                      "required": [
-                        "card_number",
-                        "cvc",
-                        "name_on_card",
-                        "pin"
-                      ],
-                      "type": [
-                        "object",
-                        "null"
-                      ]
-                    },
                     "spent_last_month": {
                       "description": "Total spend in the last 30 days, in cents.",
                       "example": 0,
@@ -92529,43 +93234,6 @@
                           "example": "card",
                           "type": "string"
                         },
-                        "secrets": {
-                          "description": "Sensitive card details. Present only on `GET /cards/:id` for active cards; `null` when the card is inactive or details cannot be retrieved.",
-                          "properties": {
-                            "card_number": {
-                              "description": "Full card number.",
-                              "type": "string"
-                            },
-                            "cvc": {
-                              "description": "Card verification code.",
-                              "type": "string"
-                            },
-                            "name_on_card": {
-                              "description": "Cardholder name printed on the card.",
-                              "type": [
-                                "string",
-                                "null"
-                              ]
-                            },
-                            "pin": {
-                              "description": "The card PIN. Only returned when the request is authenticated as the user the card is assigned to; `null` for all other callers, including account API keys.",
-                              "type": [
-                                "string",
-                                "null"
-                              ]
-                            }
-                          },
-                          "required": [
-                            "card_number",
-                            "cvc",
-                            "name_on_card",
-                            "pin"
-                          ],
-                          "type": [
-                            "object",
-                            "null"
-                          ]
-                        },
                         "spent_last_month": {
                           "description": "Total spend in the last 30 days, in cents.",
                           "example": 0,
@@ -92765,7 +93433,7 @@
     },
     "/cards/{id}": {
       "get": {
-        "description": "Retrieves a single card, including its `secrets` (card number, CVC, and PIN), which List Cards does not return.",
+        "description": "Retrieves a single card. The response has the last four digits of the card number, not the full number, the CVC, or the PIN.",
         "operationId": "retrieveCard",
         "parameters": [
           {
@@ -92970,47 +93638,6 @@
                       "example": "card",
                       "type": "string"
                     },
-                    "secrets": {
-                      "description": "Sensitive card details. Present only on `GET /cards/:id` for active cards; `null` when the card is inactive or details cannot be retrieved.",
-                      "properties": {
-                        "card_number": {
-                          "description": "Full card number.",
-                          "example": "4242424242424242",
-                          "type": "string"
-                        },
-                        "cvc": {
-                          "description": "Card verification code.",
-                          "example": "123",
-                          "type": "string"
-                        },
-                        "name_on_card": {
-                          "description": "Cardholder name printed on the card.",
-                          "example": "Tanya Cole",
-                          "type": [
-                            "string",
-                            "null"
-                          ]
-                        },
-                        "pin": {
-                          "description": "The card PIN. Only returned when the request is authenticated as the user the card is assigned to; `null` for all other callers, including account API keys.",
-                          "example": "1234",
-                          "type": [
-                            "string",
-                            "null"
-                          ]
-                        }
-                      },
-                      "required": [
-                        "card_number",
-                        "cvc",
-                        "name_on_card",
-                        "pin"
-                      ],
-                      "type": [
-                        "object",
-                        "null"
-                      ]
-                    },
                     "spent_last_month": {
                       "description": "Total spend in the last 30 days, in cents.",
                       "example": 1234,
@@ -93081,7 +93708,7 @@
                 }
               }
             },
-            "description": "card retrieved with its PIN by the assigned cardholder"
+            "description": "card retrieved"
           },
           "404": {
             "$ref": "#/components/responses/NotFound",
@@ -93217,13 +93844,8 @@
                     "example": "Detailing supplies",
                     "type": "string"
                   },
-                  "pin": {
-                    "description": "New 4-digit PIN. Can only be set on a card assigned to the acting user, who may set it without the payout:account:update scope.",
-                    "example": "1234",
-                    "type": "string"
-                  },
                   "pin_token": {
-                    "description": "The ID of a Basis Theory token that holds the new 4-digit PIN. The PIN goes from Basis Theory to the card issuer, so it never passes through your servers. The token's data holds the PIN as `pin` and the second entry of the PIN as `confirmation`. Create the token in a container under `/card-pin/`, with an expiry of 10 minutes or less. Whop deletes the token after it reads it. The same cardholder rule as `pin` applies. Cannot be combined with `pin`.",
+                    "description": "The ID of a Basis Theory token that holds the new 4-digit PIN. The PIN goes from Basis Theory to the card issuer, so it never passes through your servers. The token's data holds the PIN as `pin` and the second entry of the PIN as `confirmation`. Create the token in a container under `/card-pin/`, with an expiry of 10 minutes or less. Whop deletes the token after it reads it. Can only be set on a card assigned to the acting user, who may set it without the payout:account:update scope.",
                     "example": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
                     "type": "string"
                   },
@@ -93448,43 +94070,6 @@
                       "example": "card",
                       "type": "string"
                     },
-                    "secrets": {
-                      "description": "Sensitive card details. Present only on `GET /cards/:id` for active cards; `null` when the card is inactive or details cannot be retrieved.",
-                      "properties": {
-                        "card_number": {
-                          "description": "Full card number.",
-                          "type": "string"
-                        },
-                        "cvc": {
-                          "description": "Card verification code.",
-                          "type": "string"
-                        },
-                        "name_on_card": {
-                          "description": "Cardholder name printed on the card.",
-                          "type": [
-                            "string",
-                            "null"
-                          ]
-                        },
-                        "pin": {
-                          "description": "The card PIN. Only returned when the request is authenticated as the user the card is assigned to; `null` for all other callers, including account API keys.",
-                          "type": [
-                            "string",
-                            "null"
-                          ]
-                        }
-                      },
-                      "required": [
-                        "card_number",
-                        "cvc",
-                        "name_on_card",
-                        "pin"
-                      ],
-                      "type": [
-                        "object",
-                        "null"
-                      ]
-                    },
                     "spent_last_month": {
                       "description": "Total spend in the last 30 days, in cents.",
                       "example": 1234,
@@ -93587,6 +94172,174 @@
         "summary": "Update Card",
         "tags": [
           "Cards"
+        ]
+      },
+      "x-whop-surface": "native"
+    },
+    "/cards/{id}/session": {
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/ApiVersionDate"
+        },
+        {
+          "description": "The ID of the card, prefixed `icrd_`.",
+          "in": "path",
+          "name": "id",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "post": {
+        "description": "Creates a short session that shows the details of an active card in Basis Theory Elements. A Basis Theory token holds the card number and CVC, and the PIN when the caller is the cardholder. The values go from the card issuer to Basis Theory, so they never pass through your servers. The session and the token expire after 3 minutes.",
+        "operationId": "createCardSession",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "account_id": {
+                    "description": "The owning account ID: a biz_ identifier for a business, or a user_ identifier for a personal account. Provide this or user_id.",
+                    "example": "biz_xxxxxxxxxxxxxx",
+                    "type": "string"
+                  },
+                  "nonce": {
+                    "description": "The nonce of a Basis Theory session that your Elements client created.",
+                    "example": "bt-session-nonce",
+                    "type": "string"
+                  },
+                  "user_id": {
+                    "description": "The owning user ID (a user_ identifier). Provide this or account_id.",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "nonce"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "card_id": {
+                      "description": "The ID of the card, prefixed `icrd_`.",
+                      "example": "icrd_xxxxxxxxxxxxxx",
+                      "type": "string"
+                    },
+                    "name_on_card": {
+                      "description": "The cardholder name on the card. It is `null` when the card issuer could not return the name.",
+                      "example": "Tanya Cole",
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "object": {
+                      "description": "The type of this object. Always `card_session`.",
+                      "enum": [
+                        "card_session"
+                      ],
+                      "example": "card_session",
+                      "type": "string"
+                    },
+                    "session": {
+                      "description": "The Basis Theory token that holds the card details.",
+                      "properties": {
+                        "expires_at": {
+                          "description": "When the session and the token expire, as an ISO 8601 timestamp.",
+                          "example": "2026-01-01T12:00:00.000Z",
+                          "format": "date-time",
+                          "type": "string"
+                        },
+                        "has_pin": {
+                          "description": "Whether the card has a PIN, so you can offer to set one without reading the token. It is `null` when the token holds no PIN, or when the card issuer could not say.",
+                          "example": null,
+                          "type": [
+                            "boolean",
+                            "null"
+                          ]
+                        },
+                        "pin_included": {
+                          "description": "Whether the token holds the PIN. Only the cardholder of the card gets the PIN.",
+                          "example": false,
+                          "type": "boolean"
+                        },
+                        "token_id": {
+                          "description": "The ID of the Basis Theory token. Retrieve it with your session key in Basis Theory Elements. Its data holds `number`, `cvc`, and `pin`.",
+                          "example": "5f2c9b1e-6a34-4d87-b0c5-7e1d3f9a2b68",
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "token_id",
+                        "pin_included",
+                        "has_pin",
+                        "expires_at"
+                      ],
+                      "type": "object"
+                    }
+                  },
+                  "required": [
+                    "object",
+                    "card_id",
+                    "name_on_card",
+                    "session"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "card session created"
+          },
+          "400": {
+            "$ref": "#/components/responses/InvalidParameters",
+            "description": "nonce missing"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden",
+            "description": "credential lacks the payout-account-read scope"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound",
+            "description": "card not found"
+          },
+          "409": {
+            "$ref": "#/components/responses/Conflict"
+          },
+          "503": {
+            "$ref": "#/components/responses/ServiceUnavailable",
+            "description": "card data proxy refused"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": [
+              "payout:account:read"
+            ]
+          }
+        ],
+        "summary": "Create Card Session",
+        "tags": [
+          "Cards"
+        ],
+        "x-whop-credentials": [
+          "account_api_key",
+          "app_api_key",
+          "account_token",
+          "oauth_token"
         ]
       },
       "x-whop-surface": "native"
@@ -131619,7 +132372,7 @@
                     "additionalProperties": {
                       "type": "string"
                     },
-                    "description": "Up to 50 caller-owned string key/value pairs. The `invoice_memo` key is reserved and ignored; set `memo` instead.",
+                    "description": "Up to 50 caller-owned string key/value pairs. An update replaces all of the pairs, and an empty object clears them. The `invoice_memo` key is reserved and ignored. Set `memo` instead. Can be updated on draft, open, or uncollectible invoices. Keys that Whop manages can't be added or changed.",
                     "example": {
                       "purchase_order": "PO-42"
                     },
@@ -131885,7 +132638,7 @@
         }
       ],
       "patch": {
-        "description": "Updates draft invoice items and billing fields. Updates of only `recipient_emails`, `memo`, `bill_to_name`, and `reminders_enabled` are also allowed on unpaid invoices. The customer is set when the draft is created and can't change. To bill someone else, first void the draft. Then create a new invoice. Edit customer contact details through the member API. A draft with no saved payment method and no scheduled send needs `invoice:update`, `invoice:create`, or `payment:charge`. Every other update, and setting `payment_method_id`, needs `payment:charge`.",
+        "description": "Updates draft invoice items and billing fields. Updates of only `recipient_emails`, `memo`, `bill_to_name`, `reminders_enabled`, and `metadata` are also allowed on unpaid invoices. The customer is set when the draft is created and can't change. To bill someone else, first void the draft. Then create a new invoice. Edit customer contact details through the member API. A draft with no saved payment method and no scheduled send needs `invoice:update`, `invoice:create`, or `payment:charge`. Every other update, and setting `payment_method_id`, needs `payment:charge`.",
         "operationId": "updateInvoice",
         "parameters": [],
         "requestBody": {
@@ -132441,7 +133194,7 @@
                     "additionalProperties": {
                       "type": "string"
                     },
-                    "description": "Up to 50 caller-owned string key/value pairs. The `invoice_memo` key is reserved and ignored; set `memo` instead.",
+                    "description": "Up to 50 caller-owned string key/value pairs. An update replaces all of the pairs, and an empty object clears them. The `invoice_memo` key is reserved and ignored. Set `memo` instead. Can be updated on draft, open, or uncollectible invoices. Keys that Whop manages can't be added or changed.",
                     "example": {
                       "purchase_order": "PO-42"
                     },
@@ -140585,6 +141338,16 @@
             "name": "personal",
             "required": false,
             "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "description": "Whether to include `last_message` in the `lead` of each lead offer.",
+            "in": "query",
+            "name": "include_last_message",
+            "required": false,
+            "schema": {
+              "default": false,
               "type": "boolean"
             }
           },
@@ -171405,6 +172168,15 @@
                         "example": 6,
                         "type": "number"
                       },
+                      "package_type": {
+                        "description": "Defaults to `box`. A `poly_mailer` needs no `height`.",
+                        "enum": [
+                          "box",
+                          "poly_mailer"
+                        ],
+                        "example": "box",
+                        "type": "string"
+                      },
                       "weight": {
                         "example": 16,
                         "type": "number"
@@ -171429,7 +172201,6 @@
                       "weight_unit",
                       "length",
                       "width",
-                      "height",
                       "dimension_unit"
                     ],
                     "type": "object"
@@ -178983,7 +179754,8 @@
           "Team Members"
         ],
         "x-whop-credentials": [
-          "account_api_key"
+          "account_api_key",
+          "oauth_token"
         ]
       },
       "x-whop-surface": "native"
@@ -179094,7 +179866,7 @@
         }
       ],
       "patch": {
-        "description": "Changes a team member's system role. Requires a user session — account API keys cannot change member roles. The account owner's role cannot be changed, and you cannot change your own role.",
+        "description": "Changes a team member's role, who they report to, their payout share, or the name of the team they lead. Account API keys cannot change member roles. The account owner's role cannot be changed, and you cannot change your own role. An OAuth token needs the scope for each field it sends: `member:role:update`, `member:reports_to:update`, `member:payout_share:update` or `member:team_name:update`.",
         "operationId": "updateTeamMember",
         "parameters": [],
         "requestBody": {
@@ -179102,8 +179874,23 @@
             "application/json": {
               "schema": {
                 "properties": {
+                  "authorized_role_id": {
+                    "description": "The custom role to grant, prefixed `aurl_`. Mutually exclusive with `role`. The caller must be allowed to assign custom roles on the account. An OAuth token needs the `member:role:update` scope. Account API keys cannot send it.",
+                    "example": "aurl_xxxxxxxxxxxxxx",
+                    "type": "string"
+                  },
+                  "partner_org_payout_percentage": {
+                    "description": "The member's share of the business's partner payouts, as a percent from 0 to 100. Cannot exceed the share of the member they report to or fall below any of their direct reports. A member with no manager can hold up to 100. May be sent without `role`. An OAuth token needs the `member:payout_share:update` scope. Account API keys cannot send it.",
+                    "example": 30,
+                    "type": "number"
+                  },
+                  "reports_to_id": {
+                    "description": "The ID of the team member this member reports to, starting with `ausr_` or `mber_`. Treat it as opaque. The caller must be allowed to edit every reporting line on the account, or be above the member. An OAuth token needs the `member:reports_to:update` scope. Account API keys cannot send it. May be sent without `role`.",
+                    "example": "ausr_xxxxxxxxxxxxxx",
+                    "type": "string"
+                  },
                   "role": {
-                    "description": "The system role to grant. Custom roles cannot be granted through the API. The Partner role provides view-only access.",
+                    "description": "The system role to grant. Send `authorized_role_id` instead to grant a custom role. The Partner role provides view-only access. An OAuth token needs the `member:role:update` scope.",
                     "enum": [
                       "owner",
                       "admin",
@@ -179115,6 +179902,13 @@
                     ],
                     "example": "partner",
                     "type": "string"
+                  },
+                  "team_name": {
+                    "description": "The name of the team this member leads, up to 64 characters. Blank or `null` removes it. The caller must be the account owner, the member, or above the member. May be sent without `role`. An OAuth token needs the `member:team_name:update` scope. Account API keys cannot send it.",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
                   }
                 },
                 "type": "object"
@@ -179146,7 +179940,22 @@
         "security": [
           {
             "bearerAuth": [
-              "authorized_user:update"
+              "member:role:update"
+            ]
+          },
+          {
+            "bearerAuth": [
+              "member:reports_to:update"
+            ]
+          },
+          {
+            "bearerAuth": [
+              "member:payout_share:update"
+            ]
+          },
+          {
+            "bearerAuth": [
+              "member:team_name:update"
             ]
           }
         ],
@@ -179154,7 +179963,9 @@
         "tags": [
           "Team Members"
         ],
-        "x-whop-credentials": []
+        "x-whop-credentials": [
+          "oauth_token"
+        ]
       },
       "x-whop-surface": "native"
     },
@@ -191899,7 +192710,7 @@
                 "properties": {
                   "api_version_date": {
                     "description": "The dated API version (Api-Version-Date) to pin this webhook's payloads to. Omit to leave the webhook unpinned, tracking the current payload shape.",
-                    "example": "2026-12-22-1",
+                    "example": "2026-01-01",
                     "type": [
                       "string",
                       "null"
@@ -192259,7 +193070,7 @@
                 "properties": {
                   "api_version_date": {
                     "description": "The dated API version (Api-Version-Date) to pin this webhook's payloads to. Only valid for `v1` webhooks. Omit to leave the current pin unchanged, or pass `null` to unpin and track the current payload shape.",
-                    "example": "2026-12-22-1",
+                    "example": "2026-01-01",
                     "type": [
                       "string",
                       "null"
@@ -193277,7 +194088,7 @@
       "x-whop-summary": "The activity feed behind an account or user's balance."
     },
     {
-      "description": "Cards represent virtual payment cards that spend from an account or user balance. Cards can be assigned to cardholders and configured with spending limits for controlled spending.\n\nUse the Cards API to issue cards, list cards for an account or user, retrieve active card details such as the card number and CVC, and list the transactions made with them.\n",
+      "description": "Cards represent virtual payment cards that spend from an account or user balance. Cards can be assigned to cardholders and configured with spending limits for controlled spending.\n\nUse the Cards API to issue cards and list the cards of an account or user. You can also set spending limits, freeze or cancel a card, and list its transactions. To show a card's number and CVC, create a card session.\n",
       "name": "Cards",
       "x-whop-summary": "Issue cards that spend from a balance."
     },
@@ -193614,7 +194425,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-22-1",
+                "api_version_date": "2026-12-23",
                 "data": {
                   "ads_spend_usd": null,
                   "average_review_rating": 0,
@@ -193966,7 +194777,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-22-1",
+                "api_version_date": "2026-12-23",
                 "data": {
                   "ads_spend_usd": null,
                   "average_review_rating": 0,
@@ -194318,7 +195129,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-22-1",
+                "api_version_date": "2026-12-23",
                 "data": {
                   "ads_spend_usd": null,
                   "average_review_rating": 0,
@@ -194670,7 +195481,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-22-1",
+                "api_version_date": "2026-12-23",
                 "data": {
                   "account_id": "biz_xxxxxxxxxxxxxx",
                   "disabled_at": "2026-01-01T12:00:00.000Z",
@@ -194803,7 +195614,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-22-1",
+                "api_version_date": "2026-12-23",
                 "data": {
                   "ads_spend_usd": null,
                   "average_review_rating": 0,
@@ -195161,7 +195972,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-22-1",
+                "api_version_date": "2026-12-23",
                 "data": {
                   "ad_campaign": {
                     "id": "adcamp_xxxxxxxxxxxxxx"
@@ -195545,7 +196356,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-22-1",
+                "api_version_date": "2026-12-23",
                 "data": {
                   "account": {
                     "banner_image_url": null,
@@ -195969,7 +196780,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-22-1",
+                "api_version_date": "2026-12-23",
                 "data": {
                   "account": {
                     "banner_image_url": null,
@@ -196399,7 +197210,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-22-1",
+                "api_version_date": "2026-12-23",
                 "data": {
                   "ad_campaign": {
                     "id": "adcamp_xxxxxxxxxxxxxx"
@@ -196832,7 +197643,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-22-1",
+                "api_version_date": "2026-12-23",
                 "data": {
                   "account": {
                     "id": "biz_xxxxxxxxxxxxx2",
@@ -196979,7 +197790,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-22-1",
+                "api_version_date": "2026-12-23",
                 "data": {
                   "account": {
                     "id": "biz_xxxxxxxxxxxxx2",
@@ -197126,7 +197937,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-22-1",
+                "api_version_date": "2026-12-23",
                 "data": {
                   "billing": null,
                   "canceled_at": null,
@@ -197352,47 +198163,6 @@
                         "example": "card",
                         "type": "string"
                       },
-                      "secrets": {
-                        "description": "Sensitive card details. Present only on `GET /cards/:id` for active cards; `null` when the card is inactive or details cannot be retrieved.",
-                        "properties": {
-                          "card_number": {
-                            "description": "Full card number.",
-                            "example": "4242424242424242",
-                            "type": "string"
-                          },
-                          "cvc": {
-                            "description": "Card verification code.",
-                            "example": "123",
-                            "type": "string"
-                          },
-                          "name_on_card": {
-                            "description": "Cardholder name printed on the card.",
-                            "example": "Tanya Cole",
-                            "type": [
-                              "string",
-                              "null"
-                            ]
-                          },
-                          "pin": {
-                            "description": "The card PIN. Only returned when the request is authenticated as the user the card is assigned to; `null` for all other callers, including account API keys.",
-                            "example": "1234",
-                            "type": [
-                              "string",
-                              "null"
-                            ]
-                          }
-                        },
-                        "required": [
-                          "card_number",
-                          "cvc",
-                          "name_on_card",
-                          "pin"
-                        ],
-                        "type": [
-                          "object",
-                          "null"
-                        ]
-                      },
                       "spent_last_month": {
                         "description": "Total spend in the last 30 days, in cents.",
                         "example": 1234,
@@ -197549,7 +198319,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-22-1",
+                "api_version_date": "2026-12-23",
                 "data": {
                   "billing": null,
                   "canceled_at": null,
@@ -197775,47 +198545,6 @@
                         "example": "card",
                         "type": "string"
                       },
-                      "secrets": {
-                        "description": "Sensitive card details. Present only on `GET /cards/:id` for active cards; `null` when the card is inactive or details cannot be retrieved.",
-                        "properties": {
-                          "card_number": {
-                            "description": "Full card number.",
-                            "example": "4242424242424242",
-                            "type": "string"
-                          },
-                          "cvc": {
-                            "description": "Card verification code.",
-                            "example": "123",
-                            "type": "string"
-                          },
-                          "name_on_card": {
-                            "description": "Cardholder name printed on the card.",
-                            "example": "Tanya Cole",
-                            "type": [
-                              "string",
-                              "null"
-                            ]
-                          },
-                          "pin": {
-                            "description": "The card PIN. Only returned when the request is authenticated as the user the card is assigned to; `null` for all other callers, including account API keys.",
-                            "example": "1234",
-                            "type": [
-                              "string",
-                              "null"
-                            ]
-                          }
-                        },
-                        "required": [
-                          "card_number",
-                          "cvc",
-                          "name_on_card",
-                          "pin"
-                        ],
-                        "type": [
-                          "object",
-                          "null"
-                        ]
-                      },
                       "spent_last_month": {
                         "description": "Total spend in the last 30 days, in cents.",
                         "example": 1234,
@@ -197972,7 +198701,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-22-1",
+                "api_version_date": "2026-12-23",
                 "data": {
                   "billing": null,
                   "canceled_at": null,
@@ -198198,47 +198927,6 @@
                         "example": "card",
                         "type": "string"
                       },
-                      "secrets": {
-                        "description": "Sensitive card details. Present only on `GET /cards/:id` for active cards; `null` when the card is inactive or details cannot be retrieved.",
-                        "properties": {
-                          "card_number": {
-                            "description": "Full card number.",
-                            "example": "4242424242424242",
-                            "type": "string"
-                          },
-                          "cvc": {
-                            "description": "Card verification code.",
-                            "example": "123",
-                            "type": "string"
-                          },
-                          "name_on_card": {
-                            "description": "Cardholder name printed on the card.",
-                            "example": "Tanya Cole",
-                            "type": [
-                              "string",
-                              "null"
-                            ]
-                          },
-                          "pin": {
-                            "description": "The card PIN. Only returned when the request is authenticated as the user the card is assigned to; `null` for all other callers, including account API keys.",
-                            "example": "1234",
-                            "type": [
-                              "string",
-                              "null"
-                            ]
-                          }
-                        },
-                        "required": [
-                          "card_number",
-                          "cvc",
-                          "name_on_card",
-                          "pin"
-                        ],
-                        "type": [
-                          "object",
-                          "null"
-                        ]
-                      },
                       "spent_last_month": {
                         "description": "Total spend in the last 30 days, in cents.",
                         "example": 1234,
@@ -198395,7 +199083,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-22-1",
+                "api_version_date": "2026-12-23",
                 "data": {
                   "billing": null,
                   "canceled_at": null,
@@ -198621,47 +199309,6 @@
                         "example": "card",
                         "type": "string"
                       },
-                      "secrets": {
-                        "description": "Sensitive card details. Present only on `GET /cards/:id` for active cards; `null` when the card is inactive or details cannot be retrieved.",
-                        "properties": {
-                          "card_number": {
-                            "description": "Full card number.",
-                            "example": "4242424242424242",
-                            "type": "string"
-                          },
-                          "cvc": {
-                            "description": "Card verification code.",
-                            "example": "123",
-                            "type": "string"
-                          },
-                          "name_on_card": {
-                            "description": "Cardholder name printed on the card.",
-                            "example": "Tanya Cole",
-                            "type": [
-                              "string",
-                              "null"
-                            ]
-                          },
-                          "pin": {
-                            "description": "The card PIN. Only returned when the request is authenticated as the user the card is assigned to; `null` for all other callers, including account API keys.",
-                            "example": "1234",
-                            "type": [
-                              "string",
-                              "null"
-                            ]
-                          }
-                        },
-                        "required": [
-                          "card_number",
-                          "cvc",
-                          "name_on_card",
-                          "pin"
-                        ],
-                        "type": [
-                          "object",
-                          "null"
-                        ]
-                      },
                       "spent_last_month": {
                         "description": "Total spend in the last 30 days, in cents.",
                         "example": 1234,
@@ -198818,7 +199465,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-22-1",
+                "api_version_date": "2026-12-23",
                 "data": {
                   "hosted_url": null,
                   "id": "ciac_xxxxxxxxxxxxxx",
@@ -198987,7 +199634,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-22-1",
+                "api_version_date": "2026-12-23",
                 "data": {
                   "hosted_url": null,
                   "id": "ciac_xxxxxxxxxxxxxx",
@@ -199156,7 +199803,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-22-1",
+                "api_version_date": "2026-12-23",
                 "data": {
                   "hosted_url": null,
                   "id": "ciac_xxxxxxxxxxxxxx",
@@ -199325,7 +199972,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-22-1",
+                "api_version_date": "2026-12-23",
                 "data": {
                   "hosted_url": null,
                   "id": "ciac_xxxxxxxxxxxxxx",
@@ -199494,7 +200141,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-22-1",
+                "api_version_date": "2026-12-23",
                 "data": {
                   "card_id": "icrd_xxxxxxxxxxxxxx",
                   "cardholder_id": null,
@@ -199635,7 +200282,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-22-1",
+                "api_version_date": "2026-12-23",
                 "data": {
                   "card_id": "icrd_xxxxxxxxxxxxxx",
                   "cardholder_id": null,
@@ -199776,7 +200423,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-22-1",
+                "api_version_date": "2026-12-23",
                 "data": {
                   "card_id": "icrd_xxxxxxxxxxxxxx",
                   "cardholder_id": null,
@@ -199917,7 +200564,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-22-1",
+                "api_version_date": "2026-12-23",
                 "data": {
                   "card_id": "icrd_xxxxxxxxxxxxxx",
                   "cardholder_id": null,
@@ -200058,7 +200705,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-22-1",
+                "api_version_date": "2026-12-23",
                 "data": {
                   "card_id": "icrd_xxxxxxxxxxxxxx",
                   "cardholder_id": null,
@@ -200199,7 +200846,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-22-1",
+                "api_version_date": "2026-12-23",
                 "data": {
                   "attachments": [],
                   "author": {
@@ -200356,7 +201003,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-22-1",
+                "api_version_date": "2026-12-23",
                 "data": {
                   "audience": {
                     "type": "channel",
@@ -200635,7 +201282,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-22-1",
+                "api_version_date": "2026-12-23",
                 "data": {
                   "completed": true,
                   "course": {
@@ -200779,7 +201426,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-22-1",
+                "api_version_date": "2026-12-23",
                 "data": {
                   "amount": "75000000000",
                   "available_at": null,
@@ -200920,7 +201567,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-22-1",
+                "api_version_date": "2026-12-23",
                 "data": {
                   "acceptable": true,
                   "account_id": "biz_xxxxxxxxxxxxxx",
@@ -201116,7 +201763,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-22-1",
+                "api_version_date": "2026-12-23",
                 "data": {
                   "acceptable": false,
                   "account_id": "biz_xxxxxxxxxxxxxx",
@@ -201312,7 +201959,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-22-1",
+                "api_version_date": "2026-12-23",
                 "data": {
                   "account_id": null,
                   "amount": 25,
@@ -201453,7 +202100,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-22-1",
+                "api_version_date": "2026-12-23",
                 "data": {
                   "account_id": "biz_xxxxxxxxxxxxxx",
                   "apple_pay": null,
@@ -201598,7 +202245,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-22-1",
+                "api_version_date": "2026-12-23",
                 "data": {
                   "account_id": "biz_xxxxxxxxxxxxxx",
                   "apple_pay": null,
@@ -201743,7 +202390,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-22-1",
+                "api_version_date": "2026-12-23",
                 "data": {
                   "account_id": "biz_xxxxxxxxxxxxxx",
                   "apple_pay": null,
@@ -201888,7 +202535,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-22-1",
+                "api_version_date": "2026-12-23",
                 "data": {
                   "created_at": "2026-01-01T12:00:00.000Z",
                   "custom_field_responses": [
@@ -202033,7 +202680,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-22-1",
+                "api_version_date": "2026-12-23",
                 "data": {
                   "created_at": "2026-01-01T12:00:00.000Z",
                   "custom_field_responses": [
@@ -202178,7 +202825,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-22-1",
+                "api_version_date": "2026-12-23",
                 "data": {
                   "created_at": "2026-01-01T12:00:00.000Z",
                   "custom_field_responses": [
@@ -202323,7 +202970,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-22-1",
+                "api_version_date": "2026-12-23",
                 "data": {
                   "created_at": "2026-01-01T12:00:00.000Z",
                   "custom_field_responses": [
@@ -202468,7 +203115,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-22-1",
+                "api_version_date": "2026-12-23",
                 "data": {
                   "events": [
                     {
@@ -202928,7 +203575,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-22-1",
+                "api_version_date": "2026-12-23",
                 "data": {
                   "created_at": "2026-01-01T12:00:00.000Z",
                   "download_url": null,
@@ -203058,7 +203705,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-22-1",
+                "api_version_date": "2026-12-23",
                 "data": {
                   "created_at": "2026-01-01T12:00:00.000Z",
                   "download_url": null,
@@ -203188,7 +203835,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-22-1",
+                "api_version_date": "2026-12-23",
                 "data": {
                   "amount": "512345000000",
                   "available_at": "2026-01-01T12:00:00.000Z",
@@ -203332,7 +203979,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-22-1",
+                "api_version_date": "2026-12-23",
                 "data": {
                   "id": "idpf_xxxxxxxxxxxxxx"
                 },
@@ -203465,7 +204112,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-22-1",
+                "api_version_date": "2026-12-23",
                 "data": {
                   "automatically_finalizes_at": null,
                   "charge_buyer_fee": false,
@@ -203649,7 +204296,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-22-1",
+                "api_version_date": "2026-12-23",
                 "data": {
                   "automatically_finalizes_at": null,
                   "charge_buyer_fee": false,
@@ -203833,7 +204480,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-22-1",
+                "api_version_date": "2026-12-23",
                 "data": {
                   "automatically_finalizes_at": null,
                   "charge_buyer_fee": false,
@@ -204017,7 +204664,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-22-1",
+                "api_version_date": "2026-12-23",
                 "data": {
                   "automatically_finalizes_at": null,
                   "charge_buyer_fee": false,
@@ -204201,7 +204848,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-22-1",
+                "api_version_date": "2026-12-23",
                 "data": {
                   "automatically_finalizes_at": null,
                   "charge_buyer_fee": false,
@@ -204385,7 +205032,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-22-1",
+                "api_version_date": "2026-12-23",
                 "data": {
                   "balances": [
                     {
@@ -204529,7 +205176,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-22-1",
+                "api_version_date": "2026-12-23",
                 "data": {
                   "access_level": "customer",
                   "account_id": "biz_xxxxxxxxxxxxxx",
@@ -204699,7 +205346,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-22-1",
+                "api_version_date": "2026-12-23",
                 "data": {
                   "access_level": "customer",
                   "account_id": "biz_xxxxxxxxxxxxxx",
@@ -204869,7 +205516,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-22-1",
+                "api_version_date": "2026-12-23",
                 "data": {
                   "account": {
                     "banner_image_url": null,
@@ -205051,7 +205698,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-22-1",
+                "api_version_date": "2026-12-23",
                 "data": {
                   "account": {
                     "banner_image_url": null,
@@ -205233,7 +205880,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-22-1",
+                "api_version_date": "2026-12-23",
                 "data": {
                   "account": {
                     "banner_image_url": null,
@@ -205415,7 +206062,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-22-1",
+                "api_version_date": "2026-12-23",
                 "data": {
                   "account_id": "biz_xxxxxxxxxxxxxx",
                   "amount_after_fees": {
@@ -205737,7 +206384,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-22-1",
+                "api_version_date": "2026-12-23",
                 "data": {
                   "account_id": "biz_xxxxxxxxxxxxxx",
                   "amount_after_fees": {
@@ -206059,7 +206706,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-22-1",
+                "api_version_date": "2026-12-23",
                 "data": {
                   "account_id": "biz_xxxxxxxxxxxxxx",
                   "amount_after_fees": {
@@ -206381,7 +207028,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-22-1",
+                "api_version_date": "2026-12-23",
                 "data": {
                   "account_id": "biz_xxxxxxxxxxxxxx",
                   "amount_after_fees": {
@@ -206703,7 +207350,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-22-1",
+                "api_version_date": "2026-12-23",
                 "data": {
                   "account_id": "biz_xxxxxxxxxxxxxx",
                   "amount_after_fees": {
@@ -207017,7 +207664,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-22-1",
+                "api_version_date": "2026-12-23",
                 "data": {
                   "account_id": "biz_xxxxxxxxxxxxxx",
                   "amount_after_fees": {
@@ -207339,7 +207986,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-22-1",
+                "api_version_date": "2026-12-23",
                 "data": {
                   "account_id": "biz_xxxxxxxxxxxxxx",
                   "amount_after_fees": {
@@ -207661,7 +208308,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-22-1",
+                "api_version_date": "2026-12-23",
                 "data": {
                   "amount": "10.0",
                   "cancelable": false,
@@ -208216,7 +208863,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-22-1",
+                "api_version_date": "2026-12-23",
                 "data": {
                   "amount": "10.0",
                   "cancelable": false,
@@ -208769,7 +209416,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-22-1",
+                "api_version_date": "2026-12-23",
                 "data": {
                   "amount": "10.0",
                   "cancelable": false,
@@ -209316,7 +209963,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-22-1",
+                "api_version_date": "2026-12-23",
                 "data": {
                   "address": {
                     "city": "Austin",
@@ -209458,7 +210105,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-22-1",
+                "api_version_date": "2026-12-23",
                 "data": {
                   "account_reference": "4483",
                   "bank_verification_state": null,
@@ -210065,7 +210712,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-22-1",
+                "api_version_date": "2026-12-23",
                 "data": {
                   "account": {
                     "id": "biz_xxxxxxxxxxxxxx",
@@ -210386,7 +211033,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-22-1",
+                "api_version_date": "2026-12-23",
                 "data": {
                   "account": {
                     "id": "biz_xxxxxxxxxxxxxx",
@@ -210707,7 +211354,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-22-1",
+                "api_version_date": "2026-12-23",
                 "data": {
                   "account": {
                     "id": "biz_xxxxxxxxxxxxxx",
@@ -211028,7 +211675,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-22-1",
+                "api_version_date": "2026-12-23",
                 "data": {
                   "account": {
                     "id": "biz_xxxxxxxxxxxxxx",
@@ -211206,7 +211853,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-22-1",
+                "api_version_date": "2026-12-23",
                 "data": {
                   "account": {
                     "id": "biz_xxxxxxxxxxxxxx",
@@ -211384,7 +212031,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-22-1",
+                "api_version_date": "2026-12-23",
                 "data": {
                   "account": {
                     "id": "biz_xxxxxxxxxxxxxx",
@@ -211562,7 +212209,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-22-1",
+                "api_version_date": "2026-12-23",
                 "data": {
                   "account": {
                     "id": "biz_xxxxxxxxxxxxxx",
@@ -211740,7 +212387,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-22-1",
+                "api_version_date": "2026-12-23",
                 "data": {
                   "account": {
                     "id": "biz_xxxxxxxxxxxxxx",
@@ -211918,7 +212565,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-22-1",
+                "api_version_date": "2026-12-23",
                 "data": {
                   "amount": 50,
                   "created_at": "2026-01-01T12:00:00.000Z",
@@ -212088,7 +212735,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-22-1",
+                "api_version_date": "2026-12-23",
                 "data": {
                   "amount": 50,
                   "created_at": "2026-01-01T12:00:00.000Z",
@@ -212258,7 +212905,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-22-1",
+                "api_version_date": "2026-12-23",
                 "data": {
                   "account": {
                     "id": "biz_xxxxxxxxxxxxxx",
@@ -212437,7 +213084,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-22-1",
+                "api_version_date": "2026-12-23",
                 "data": {
                   "account": {
                     "id": "biz_xxxxxxxxxxxxxx",
@@ -212612,7 +213259,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-22-1",
+                "api_version_date": "2026-12-23",
                 "data": {
                   "account": {
                     "id": "biz_xxxxxxxxxxxxxx",
@@ -212787,7 +213434,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-22-1",
+                "api_version_date": "2026-12-23",
                 "data": {
                   "account_id": "biz_xxxxxxxxxxxxxx",
                   "checkout_configuration_id": null,
@@ -212938,7 +213585,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-22-1",
+                "api_version_date": "2026-12-23",
                 "data": {
                   "account_id": "biz_xxxxxxxxxxxxxx",
                   "checkout_configuration_id": null,
@@ -213086,7 +213733,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-22-1",
+                "api_version_date": "2026-12-23",
                 "data": {
                   "account_id": "biz_xxxxxxxxxxxxxx",
                   "checkout_configuration_id": null,
@@ -213278,7 +213925,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-22-1",
+                "api_version_date": "2026-12-23",
                 "data": {
                   "account_id": "biz_xxxxxxxxxxxxxx",
                   "checkpoints": [],
@@ -213435,7 +214082,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-22-1",
+                "api_version_date": "2026-12-23",
                 "data": {
                   "account_id": "biz_xxxxxxxxxxxxxx",
                   "checkpoints": [],
@@ -213592,7 +214239,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-22-1",
+                "api_version_date": "2026-12-23",
                 "data": {
                   "amount": {
                     "amount": "-1234.56",
@@ -213778,7 +214425,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-22-1",
+                "api_version_date": "2026-12-23",
                 "data": {
                   "account": {
                     "id": "biz_xxxxxxxxxxxxxx",
@@ -214036,7 +214683,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-22-1",
+                "api_version_date": "2026-12-23",
                 "data": {
                   "amount": {
                     "amount": "250.00",
@@ -214426,7 +215073,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-22-1",
+                "api_version_date": "2026-12-23",
                 "data": {
                   "amount": {
                     "amount": "250.00",
@@ -214816,7 +215463,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-22-1",
+                "api_version_date": "2026-12-23",
                 "data": {
                   "amount": null,
                   "created_at": "2026-01-01T12:00:00.000Z",
@@ -215194,7 +215841,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-22-1",
+                "api_version_date": "2026-12-23",
                 "data": {
                   "id": "verf_xxxxxxxxxxxxxx",
                   "last_error_code": null,

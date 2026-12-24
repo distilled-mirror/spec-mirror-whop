@@ -64,7 +64,7 @@ The examples below need `2026-10-27-2` or later. [API versions](https://docs.who
 | `GET /invoices` | [List Invoices](https://docs.whop.com/api-reference/invoices/list-invoices.md) |
 | `GET /invoices/{id}` | [Retrieve Invoice](https://docs.whop.com/api-reference/invoices/retrieve-invoice.md) |
 | `POST /invoices` | [Create Invoice](https://docs.whop.com/api-reference/invoices/create-invoice.md), then [Issue Invoice](https://docs.whop.com/api-reference/invoices/issue-invoice.md) or [Send Invoice](https://docs.whop.com/api-reference/invoices/send-invoice.md) |
-| `PATCH /invoices/{id}` | [Update Invoice](https://docs.whop.com/api-reference/invoices/update-invoice.md). Drafts only, except `memo` and `recipient_emails`. |
+| `PATCH /invoices/{id}` | [Update Invoice](https://docs.whop.com/api-reference/invoices/update-invoice.md). Drafts only, except `memo`, `metadata`, `bill_to_name`, `reminders_enabled` and `recipient_emails`. |
 | `POST /invoices/{id}/resend` | [Send Invoice](https://docs.whop.com/api-reference/invoices/send-invoice.md) |
 | `POST /invoices/{id}/void` | [Cancel Invoice](https://docs.whop.com/api-reference/invoices/cancel-invoice.md) with `cancellation_mode` set to `void` |
 | `POST /invoices/{id}/mark_uncollectible` | [Cancel Invoice](https://docs.whop.com/api-reference/invoices/cancel-invoice.md) with `cancellation_mode` set to `uncollectible` |
@@ -203,3 +203,10 @@ Native invoices can also be `authorized`, `pending`, or `unresolved`. Treat thes
 > [card] [Legacy invoice API](https://docs.whop.com/api-reference/legacy/invoices/legacy-invoice.md)
 >
 > The endpoints your current integration calls.
+
+
+## Related topics
+
+- [Send an Invoice](https://docs.whop.com/developer/guides/invoices.md)
+- [Payments](https://docs.whop.com/developer/payments/overview.md)
+- [Legacy Invoice](https://docs.whop.com/api-reference/legacy/invoices/legacy-invoice.md)

@@ -746,3 +746,10 @@ Si votre app est éligible, utilisez `Checkout.ApplePayButton`. Si vous n'êtes 
 * iOS 17.0+
 * Xcode 15.0+
 * Swift 5.10+
+
+
+## Related topics
+
+- [SDK iOS Checkout](https://docs.whop.com/fr/developer/guides/ios/overview.md)
+- [Installer les SDK iOS de Whop](https://docs.whop.com/fr/developer/guides/ios/installation.md)
+- [Checkout](https://docs.whop.com/fr/elements/latest/checkout/overview.md)
