@@ -904,6 +904,18 @@ tags:
     name: Messages
     x-whop-summary: Chat messages, attachments, reactions and polls.
   - description: >
+      An AI Chat Message is one user or assistant message in a Whop AI chat.
+      Each message includes its sender role, timestamp, and text content.
+
+
+      Use the AI Chat Messages API to [list
+      messages](/api-reference/ai-chat-messages/list-ai-chat-messages) in a chat
+      and [send a
+      message](/api-reference/ai-chat-messages/create-ai-chat-message) to start
+      an agent reply.
+    name: AI Chat Messages
+    x-whop-summary: Messages in a user's Whop AI chat threads.
+  - description: >
       A Livestream represents a live video broadcast in an experience. After a
       recorded livestream ends, members can watch the replay, and moderators can
       pin the best recordings to feature them.

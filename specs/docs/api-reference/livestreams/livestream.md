@@ -63,13 +63,13 @@ livestreams are ordered by it, newest first. `null` when not pinned.
 
 **recap** `object`
 
-Top moments AI picked from chat, and chat activity. Only `retrieve` returns it, and only to callers with the `livestream:moderate` permission.
+Top moments AI picked from chat, and chat activity. Only `retrieve` returns it.
 
 > [accordion] Properties
 >
 > **chat** `object | null` *required*
 >
-> Chat activity during the livestream. `null` while `status` is `pending`, before the livestream ends, or when the recap could not be started.
+> Chat activity during the livestream. Only callers with the `livestream:moderate` permission get it. `null` for other callers, while `status` is `pending`, before the livestream ends, or when the recap could not be started.
 >
 > > [accordion] Properties
 > >
@@ -126,6 +126,12 @@ Top moments AI picked from chat, and chat activity. Only `retrieve` returns it, 
 > > Where the moment starts, shortly before chat reacted, in seconds from
 > > `recording_started_at`, or from `started_at` when the livestream was not
 > > recorded.
+> >
+> > **thumbnail\_url** `string | null` *required*
+> >
+> > A temporary link to an image from the livestream, captured near the moment.
+> > Retrieve the livestream again for a fresh link. `null` when no image was
+> > saved, or when the recording was deleted.
 > >
 > > **title** `string` *required*
 > >

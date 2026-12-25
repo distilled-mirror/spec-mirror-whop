@@ -776,5 +776,5 @@ Experience view count. `null` for private, support, and livestream channels.
 ## Related topics
 
 - [Message (Legacy API)](https://docs.whop.com/api-reference/legacy/messages/message.md)
+- [AI Chat Messages API](https://docs.whop.com/api-reference/ai-chat-messages/ai-chat-message.md)
 - [Delete Message (Legacy API)](https://docs.whop.com/api-reference/legacy/messages/delete-message.md)
-- [Create Message (Legacy API)](https://docs.whop.com/api-reference/legacy/messages/create-message.md)

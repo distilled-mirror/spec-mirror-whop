@@ -9330,6 +9330,50 @@
         ],
         "type": "object"
       },
+      "AiChatMessage": {
+        "properties": {
+          "ai_chat_id": {
+            "description": "ID of the AI chat that the message belongs to, prefixed `aich_`.",
+            "example": "aich_xxxxxxxxxxxxxx",
+            "type": "string"
+          },
+          "created_at": {
+            "description": "When the message was sent, as an ISO 8601 timestamp.",
+            "example": "2026-01-01T12:00:00.000Z",
+            "type": "string"
+          },
+          "id": {
+            "description": "ID of the message, prefixed `msg_`.",
+            "example": "msg_1",
+            "type": "string"
+          },
+          "role": {
+            "description": "Who sent the message.",
+            "enum": [
+              "user",
+              "assistant"
+            ],
+            "example": "user",
+            "type": "string"
+          },
+          "text": {
+            "description": "Text of the message. `null` when the message has no text.",
+            "example": "Cancel both my subscriptions",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "ai_chat_id",
+          "role",
+          "created_at",
+          "text"
+        ],
+        "type": "object"
+      },
       "AiChatMessageSourceTypes": {
         "description": "The source of an AI chat message",
         "enum": [
@@ -24994,6 +25038,21 @@
       },
       "ExperimentExposureBatch": {
         "properties": {
+          "errors": {
+            "additionalProperties": {
+              "properties": {
+                "message": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "message"
+              ],
+              "type": "object"
+            },
+            "description": "Why a listed key was left out of `exposures`, by key: the error evaluating that key alone with `flag_key` returns. Present only when a key was left out.",
+            "type": "object"
+          },
           "exposures": {
             "additionalProperties": {
               "$ref": "#/components/schemas/ExperimentExposure"
@@ -32593,7 +32652,7 @@
           },
           "recap": {
             "$ref": "#/components/schemas/LivestreamRecap",
-            "description": "Top moments AI picked from chat, and chat activity. Only `retrieve` returns it, and only to callers with the `livestream:moderate` permission."
+            "description": "Top moments AI picked from chat, and chat activity. Only `retrieve` returns it."
           },
           "recording_started_at": {
             "description": "When the recording's first frame was captured, as an ISO 8601 timestamp. Offsets into the recording count from here, not from `started_at`. `null` until recording starts.",
@@ -32665,7 +32724,7 @@
       "LivestreamRecap": {
         "properties": {
           "chat": {
-            "description": "Chat activity during the livestream. `null` while `status` is `pending`, before the livestream ends, or when the recap could not be started.",
+            "description": "Chat activity during the livestream. Only callers with the `livestream:moderate` permission get it. `null` for other callers, while `status` is `pending`, before the livestream ends, or when the recap could not be started.",
             "oneOf": [
               {
                 "$ref": "#/components/schemas/LivestreamRecapChat"
@@ -32777,6 +32836,14 @@
             "example": 1412,
             "type": "integer"
           },
+          "thumbnail_url": {
+            "description": "A temporary link to an image from the livestream, captured near the moment. Retrieve the livestream again for a fresh link. `null` when no image was saved, or when the recording was deleted.",
+            "example": "https://img.whop.com/livestream-moment.jpeg",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
           "title": {
             "description": "What happened on stream, in at most 60 characters.",
             "example": "Marcus demonstrates the ceramic coating process",
@@ -32788,6 +32855,7 @@
           "end_offset_seconds",
           "title",
           "description",
+          "thumbnail_url",
           "message"
         ],
         "type": "object"
@@ -50159,6 +50227,64 @@
           }
         ]
       },
+      "RecommendedActionSeoChange": {
+        "properties": {
+          "after": {
+            "$ref": "#/components/schemas/RecommendedActionSeoPage",
+            "description": "What search engines read on the drafted page."
+          },
+          "before": {
+            "$ref": "#/components/schemas/RecommendedActionSeoPage",
+            "description": "What search engines read on the live page."
+          },
+          "path": {
+            "description": "Path of the page, such as `/pricing`.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "path",
+          "before",
+          "after"
+        ],
+        "type": "object"
+      },
+      "RecommendedActionSeoPage": {
+        "properties": {
+          "description": {
+            "description": "Description of the page in search results. `null` when the page has none.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "heading": {
+            "description": "Main heading of the page. `null` when the page has none.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "images_missing_alt": {
+            "description": "Number of images on the page with no alt text.",
+            "type": "integer"
+          },
+          "title": {
+            "description": "Title of the page in search results. `null` when the page has none.",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "title",
+          "description",
+          "heading",
+          "images_missing_alt"
+        ],
+        "type": "object"
+      },
       "RecommendedActionStat": {
         "properties": {
           "direction": {
@@ -50252,6 +50378,13 @@
             },
             "type": "array"
           },
+          "seo_changes": {
+            "items": {
+              "$ref": "#/components/schemas/RecommendedActionSeoChange",
+              "description": "What search engines read on each page the draft changes, before and after. Empty when the action does not change it, or if the caller lacks the `developer:basic:read` permission on the account."
+            },
+            "type": "array"
+          },
           "traffic_percent": {
             "description": "Percentage of visitors who see the drafted build during the test, such as `50`. `null` when running the action publishes the drafted build to every visitor.",
             "example": 50,
@@ -50269,7 +50402,8 @@
           "arm",
           "page_paths",
           "traffic_percent",
-          "changed_resources"
+          "changed_resources",
+          "seo_changes"
         ],
         "type": "object"
       },
@@ -68045,7 +68179,7 @@
     },
     "/accounts/{id}": {
       "delete": {
-        "description": "Deletes a subaccount directly owned by the authenticated platform account. The account must have no settled, pending, or reserved balance in any currency and no active, trialing, or past-due memberships. The account stops resolving immediately, and its products, plans, and team access are removed in the background; payment history is retained. Deletion cannot be undone through the API. This cannot delete the platform account itself or an account owned by another platform.",
+        "description": "Deletes a subaccount directly owned by the authenticated platform account. The account must have no settled, pending, or reserved balance in any currency and no active, trialing, or past-due memberships. Memberships with payments paused and no resume date do not block deletion, unless Whop has disabled payments for the account. The account stops resolving immediately, and its products, plans, and team access are removed in the background. Payment history is retained. Deletion cannot be undone through the API. This cannot delete the platform account itself or an account owned by another platform.",
         "operationId": "deleteAccount",
         "parameters": [
           {
@@ -79604,6 +79738,199 @@
         ],
         "x-group-title": "CRM"
       }
+    },
+    "/ai_chat_messages": {
+      "get": {
+        "description": "Lists every message of one Whop AI chat, oldest first, in one page.",
+        "operationId": "listAiChatMessages",
+        "parameters": [
+          {
+            "description": "The AI chat to list messages for, prefixed `aich_`.",
+            "in": "query",
+            "name": "ai_chat_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "items": {
+                        "$ref": "#/components/schemas/AiChatMessage"
+                      },
+                      "type": "array"
+                    },
+                    "page_info": {
+                      "properties": {
+                        "end_cursor": {
+                          "example": null,
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "has_next_page": {
+                          "example": false,
+                          "type": "boolean"
+                        },
+                        "has_previous_page": {
+                          "example": false,
+                          "type": "boolean"
+                        },
+                        "start_cursor": {
+                          "example": null,
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "end_cursor",
+                        "start_cursor",
+                        "has_next_page",
+                        "has_previous_page"
+                      ],
+                      "type": "object"
+                    }
+                  },
+                  "required": [
+                    "data",
+                    "page_info"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "AI chat messages listed"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized",
+            "description": "missing or invalid authentication"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden",
+            "description": "the account cannot read AI chat messages"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound",
+            "description": "an unknown AI chat"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": [
+              "ai_chat:read"
+            ]
+          }
+        ],
+        "summary": "List AI Chat Messages",
+        "tags": [
+          "AI Chat Messages"
+        ],
+        "x-whop-credentials": [
+          "account_user_token",
+          "oauth_token",
+          "user_api_key"
+        ]
+      },
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/ApiVersionDate"
+        }
+      ],
+      "post": {
+        "description": "Sends a user message to one of the authenticated user's Whop AI chats and starts an agent reply.",
+        "operationId": "createAiChatMessage",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "ai_chat_id": {
+                    "description": "The AI chat to send a message to, prefixed `aich_`.",
+                    "example": "aich_xxxxxxxxxxxxxx",
+                    "type": "string"
+                  },
+                  "text": {
+                    "description": "Text of the message to send to the AI agent.",
+                    "example": "Can you check my payout status?",
+                    "maxLength": 30000,
+                    "minLength": 1,
+                    "pattern": "\\S",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "ai_chat_id",
+                  "text"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AiChatMessage"
+                }
+              }
+            },
+            "description": "AI chat message created"
+          },
+          "400": {
+            "$ref": "#/components/responses/InvalidParameters",
+            "description": "invalid parameters"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized",
+            "description": "missing or invalid authentication"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden",
+            "description": "the credential cannot send AI chat messages"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound",
+            "description": "an unknown or unowned AI chat"
+          },
+          "409": {
+            "$ref": "#/components/responses/Conflict"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": [
+              "ai_chat:update"
+            ]
+          }
+        ],
+        "summary": "Create AI Chat Message",
+        "tags": [
+          "AI Chat Messages"
+        ],
+        "x-whop-credentials": [
+          "account_user_token",
+          "oauth_token",
+          "user_api_key"
+        ]
+      },
+      "x-whop-surface": "native"
     },
     "/ai_chats": {
       "get": {
@@ -119330,7 +119657,7 @@
         "operationId": "evaluateExperimentExposures",
         "parameters": [
           {
-            "description": "Bucketing subject: the user, member, account, or anonymous ID the experiment's `bucket_by` assigns on. Only the identity matching `bucket_by` is used. When it is missing, evaluating a single flag fails and a batch omits that experiment. Subjects outside every treatment range receive `control`. `subject[account_id]` also enables account-level targeting rules. Experiment ownership comes from the top-level `account_id`.",
+            "description": "Bucketing subject: the user, member, account, or anonymous ID the experiment's `bucket_by` assigns on. Only the identity matching `bucket_by` is used. When it is missing, evaluating a single flag fails and a `flag_keys` batch moves that experiment to `errors`. Subjects outside every treatment range receive `control`. `subject[account_id]` also enables account-level targeting rules. Experiment ownership comes from the top-level `account_id`.",
             "explode": true,
             "in": "query",
             "name": "subject",
@@ -119375,7 +119702,7 @@
             }
           },
           {
-            "description": "Flags or experiments to evaluate in one request, as flag_key handles or `expt_` IDs. Each key gets the same evaluation and exposure as `flag_key`. The response leaves out a key it cannot assign to the subject. Do not send it with `flag_key`.",
+            "description": "Flags or experiments to evaluate in one request, as flag_key handles or `expt_` IDs. Each key gets the same evaluation and exposure as `flag_key`. The response leaves out of `exposures` a key it cannot assign to the subject and says why in `errors`. Do not send it with `flag_key`.",
             "in": "query",
             "name": "flag_keys",
             "required": false,
@@ -134766,7 +135093,7 @@
     },
     "/livestreams/{id}": {
       "get": {
-        "description": "Retrieves a livestream by ID. Callers with the `livestream:moderate` permission also get its `recap`: the top moments AI picked from chat, and chat activity.",
+        "description": "Retrieves a livestream by ID, with a `recap` of the top moments AI picked from chat. Callers with the `livestream:moderate` permission also get the chat activity in its `recap`.",
         "operationId": "retrieveLivestream",
         "responses": {
           "200": {
@@ -166788,11 +167115,11 @@
     },
     "/recommended_actions": {
       "get": {
-        "description": "Lists the actions Whop recommends for accounts with Economic Intelligence, newest first.",
+        "description": "Lists recommended actions, newest first.",
         "operationId": "listRecommendedActions",
         "parameters": [
           {
-            "description": "Only this account's actions, prefixed `biz_`. Without it, a user gets the actions of every account they can read that has Economic Intelligence. An account credential gets its own account.",
+            "description": "Only this account's actions, prefixed `biz_`. Without it, a user gets the actions of every account they can read. An account credential gets its own account.",
             "in": "query",
             "name": "account_id",
             "required": false,
@@ -166917,6 +167244,7 @@
                             "page_paths": [
                               "/"
                             ],
+                            "seo_changes": [],
                             "traffic_percent": 50
                           },
                           "reasoning": "Visitors who reach your pricing section buy at 4.1%, but 62% leave the home page before they scroll to it. Showing before and after detailing photos first helps drivers see the finish.",
@@ -167093,10 +167421,6 @@
             "$ref": "#/components/responses/Unauthorized",
             "description": "unauthenticated"
           },
-          "403": {
-            "$ref": "#/components/responses/Forbidden",
-            "description": "the account does not have Economic Intelligence"
-          },
           "404": {
             "$ref": "#/components/responses/NotFound",
             "description": "an account the caller cannot read"
@@ -167220,6 +167544,7 @@
                         "page_paths": [
                           "/"
                         ],
+                        "seo_changes": [],
                         "traffic_percent": 50
                       },
                       "reasoning": "Visitors who reach your pricing section buy at 4.1%, but 62% leave the home page before they scroll to it. Showing before and after detailing photos first helps drivers see the finish.",
@@ -167338,10 +167663,6 @@
           "401": {
             "$ref": "#/components/responses/Unauthorized",
             "description": "unauthenticated"
-          },
-          "403": {
-            "$ref": "#/components/responses/Forbidden",
-            "description": "the account does not have Economic Intelligence"
           },
           "404": {
             "$ref": "#/components/responses/NotFound",
@@ -167546,6 +167867,7 @@
                         "page_paths": [
                           "/"
                         ],
+                        "seo_changes": [],
                         "traffic_percent": 50
                       },
                       "reasoning": "Visitors who reach your pricing section buy at 4.1%, but 62% leave the home page before they scroll to it. Showing before and after detailing photos first helps drivers see the finish.",
@@ -167742,6 +168064,7 @@
                         "page_paths": [
                           "/"
                         ],
+                        "seo_changes": [],
                         "traffic_percent": 50
                       },
                       "reasoning": "Visitors who reach your pricing section buy at 4.1%, but 62% leave the home page before they scroll to it. Showing before and after detailing photos first helps drivers see the finish.",
@@ -194283,6 +194606,11 @@
       "x-whop-summary": "Chat messages, attachments, reactions and polls."
     },
     {
+      "description": "An AI Chat Message is one user or assistant message in a Whop AI chat. Each message includes its sender role, timestamp, and text content.\n\nUse the AI Chat Messages API to [list messages](/api-reference/ai-chat-messages/list-ai-chat-messages) in a chat and [send a message](/api-reference/ai-chat-messages/create-ai-chat-message) to start an agent reply.\n",
+      "name": "AI Chat Messages",
+      "x-whop-summary": "Messages in a user's Whop AI chat threads."
+    },
+    {
       "description": "A Livestream represents a live video broadcast in an experience. After a recorded livestream ends, members can watch the replay, and moderators can pin the best recordings to feature them.\n\nUse the Livestreams API to [list an experience's livestreams](/api-reference/livestreams/list-livestreams), [retrieve one](/api-reference/livestreams/retrieve-livestream) with its recording, and [pin](/api-reference/livestreams/pin-livestream) or [unpin](/api-reference/livestreams/unpin-livestream) recordings.\n",
       "name": "Livestreams",
       "x-whop-summary": "Live video broadcasts in an experience, and their recordings."
@@ -216039,6 +216367,7 @@
         "Channels",
         "Channel Members",
         "Messages",
+        "AI Chat Messages",
         "Livestreams",
         "Articles",
         "Notifications",

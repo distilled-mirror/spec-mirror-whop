@@ -37,5 +37,5 @@ Required permissions:
 ## Related topics
 
 - [Chat Message Created (Legacy API)](https://docs.whop.com/api-reference/legacy/messages/chat-message-created.md)
+- [Create AI Chat Message](https://docs.whop.com/api-reference/ai-chat-messages/create-ai-chat-message.md)
 - [Migrate from Previous Versions](https://docs.whop.com/developer/api/migrate-from-previous-versions.md)
-- [Versioning](https://docs.whop.com/developer/api/versioning.md)

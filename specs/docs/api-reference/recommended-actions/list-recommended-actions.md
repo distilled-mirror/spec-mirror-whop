@@ -23,7 +23,7 @@ agent:
 
 # List Account Recommended Actions
 
-> Lists the actions Whop recommends for accounts with Economic Intelligence, newest first.
+> Lists recommended actions, newest first.
 
 
 

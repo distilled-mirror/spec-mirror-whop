@@ -223,7 +223,24 @@ The API calls the action makes when it runs. `null` while the action is `prepari
 				"resource_type": "variant"
 			}
 		],
-		"traffic_percent": 50
+		"traffic_percent": 50,
+		"seo_changes": [
+			{
+				"path": "/pricing",
+				"before": {
+					"title": "Peak Coaching",
+					"description": null,
+					"heading": "Pricing",
+					"images_missing_alt": 3
+				},
+				"after": {
+					"title": "Marathon coaching plans | Peak Coaching",
+					"description": "Compare three marathon coaching plans from $19 a month.",
+					"heading": "Pricing",
+					"images_missing_alt": 0
+				}
+			}
+		]
 	},
 	"experiment_id": null,
 	"target_stats": [
