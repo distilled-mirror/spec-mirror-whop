@@ -36,7 +36,7 @@ Affiliates earn commissions for referred sales. The API flow has two parts: crea
 
 > [!NOTE]
 >
-> **Refunds reverse commissions.** If a buyer refunds within the window, the affiliate's earning on that sale is clawed back automatically.
+> **Commission reversals.** A refund, chargeback, or bank return can reverse the full commission even after the attribution window ends. Multiple partial refunds on the same payment reverse the commission only once.
 
 > [!NOTE]
 >

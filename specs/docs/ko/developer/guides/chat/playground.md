@@ -29,6 +29,6 @@ agent:
 
 ## Related topics
 
-- [광고](https://docs.whop.com/ko/elements/latest/ads/overview.md)
 - [트래킹](https://docs.whop.com/ko/elements/latest/tracking/overview.md)
 - [Verifications](https://docs.whop.com/ko/elements/latest/verifications/overview.md)
+- [광고](https://docs.whop.com/ko/elements/latest/ads/overview.md)

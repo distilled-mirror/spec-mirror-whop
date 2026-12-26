@@ -95,7 +95,9 @@ For special partnerships or top performers, you can create custom commission str
 
 ## Payment timing
 
-Whop automatically handles all affiliate payments for you. There is usually a 14-day waiting period between when a referred customer makes their purchase and when the affiliate receives their commission. Some commissions can wait up to 30 days.
+Whop pays affiliates automatically. New affiliates usually wait 30 days after a sale to withdraw their commission. Established affiliates can qualify for a 7-day wait or immediate access on eligible renewals.
+
+A refund, chargeback, or bank return can reverse the full commission. This applies even if you refund only part of the sale.
 
 ## How to edit an existing affiliate offer
 

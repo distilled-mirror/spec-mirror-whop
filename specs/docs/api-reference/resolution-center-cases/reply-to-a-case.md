@@ -35,4 +35,4 @@ agent:
 
 - [Resolution Center Cases API](https://docs.whop.com/api-reference/resolution-center-cases/resolution-center-case.md)
 - [Withdraw a Case](https://docs.whop.com/api-reference/resolution-center-cases/withdraw-a-case.md)
-- [Appeal a Case](https://docs.whop.com/api-reference/resolution-center-cases/appeal-a-case.md)
+- [Deny a Case](https://docs.whop.com/api-reference/resolution-center-cases/deny-a-case.md)

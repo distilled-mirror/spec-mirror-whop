@@ -73,7 +73,7 @@ Give your bank the payout date, amount, and trace code if one appears on the tim
 
 ## Withdraw affiliate earnings
 
-There is usually a 14-day waiting period from when the referred customer makes their purchase and when the referrer gets paid the affiliate cut. Some commissions can wait up to 30 days. This waiting period is to protect businesses on Whop from potential disputes and refunds.
+Check the release date in your balance. If you're new to the affiliate program, you usually wait 30 days after a sale to withdraw your commission. Established affiliates can qualify for a 7-day wait or immediate access on eligible renewals.
 
 ### To withdraw your affiliate earnings
 

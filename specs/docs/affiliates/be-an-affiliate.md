@@ -39,9 +39,9 @@ You can earn money as an affiliate by referring people to join different Whop of
 
 To withdraw, go to **Profile** > [Balance](https://whop.com/@me/settings/balance/) and select **Withdraw**.
 
-There is usually a 14-day waiting period between when a referred customer makes their purchase and when the affiliate receives their commission. Some commissions can wait up to 30 days. If you don't see the payment in your balance, you may still be within the waiting period.
+If you're new to the affiliate program, you usually wait 30 days after a sale to withdraw your commission. Established affiliates can qualify for a 7-day wait or immediate access on eligible renewals. Check your balance for the release date.
 
-If a referred payment enters a dispute, receives a refund, or triggers fraud detection, Whop returns your affiliate commission to the business.
+Whop can take back your full commission if the business refunds any part of a payment or the bank reverses the payment. This can happen after the waiting period ends. Multiple refunds on the same payment reverse the commission only once.
 
 ## Track your affiliate earnings
 
