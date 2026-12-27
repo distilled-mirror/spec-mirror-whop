@@ -129,7 +129,7 @@ When the action was last updated, as an ISO 8601 timestamp.
 
 **workflow** `object | null` *required*
 
-The API calls the action makes when it runs. `null` while the action is `preparing`, or when it has no steps.
+The API calls the action makes when it runs. `null` while the action is `preparing`, when it was retired before that finished, or when it has no steps.
 
 > [accordion] Properties
 >
