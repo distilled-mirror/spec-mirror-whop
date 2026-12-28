@@ -51,5 +51,5 @@ Required permissions:
 ## Related topics
 
 - [Payment (Legacy API)](https://docs.whop.com/api-reference/legacy/payments/payment.md)
-- [Refund Payment (Legacy API)](https://docs.whop.com/api-reference/legacy/payments/refund-payment.md)
 - [List Payments (Legacy API)](https://docs.whop.com/api-reference/legacy/payments/list-payments.md)
+- [Refund Payment (Legacy API)](https://docs.whop.com/api-reference/legacy/payments/refund-payment.md)

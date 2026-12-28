@@ -39,6 +39,7 @@ Use the Members API to list, search and retrieve an account's members, read a me
 
 | Endpoint | Request |
 | - | - |
+| [List mailing addresses](https://docs.whop.com/api-reference/members/list-mailing-addresses.md) | GET `/mailing_addresses` |
 | [List Members](https://docs.whop.com/api-reference/members/list-members.md) | GET `/members` |
 | [Retrieve Member](https://docs.whop.com/api-reference/members/retrieve-member.md) | GET `/members/{id}` |
 | [List Member Logs](https://docs.whop.com/api-reference/members/list-member-logs.md) | GET `/members/{id}/logs` |

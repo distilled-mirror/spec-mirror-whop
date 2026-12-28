@@ -3,7 +3,7 @@
     "https://docs.whop.com/llms.txt",
     "https://docs.whop.com/sitemap.xml"
   ],
-  "count": 1266,
+  "count": 1267,
   "pages": [
     {
       "page": "https://docs.whop.com/account-settings/account-security/delete-your-account",
@@ -4729,6 +4729,14 @@
       "page": "https://docs.whop.com/api-reference/members/delete-member-note",
       "markdown": "https://docs.whop.com/api-reference/members/delete-member-note.md",
       "file": "api-reference/members/delete-member-note.md",
+      "indexes": [
+        "sitemap"
+      ]
+    },
+    {
+      "page": "https://docs.whop.com/api-reference/members/list-mailing-addresses",
+      "markdown": "https://docs.whop.com/api-reference/members/list-mailing-addresses.md",
+      "file": "api-reference/members/list-mailing-addresses.md",
       "indexes": [
         "sitemap"
       ]
