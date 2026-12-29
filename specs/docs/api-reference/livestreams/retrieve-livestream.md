@@ -23,7 +23,7 @@ agent:
 
 # Retrieve Livestream
 
-> Retrieves a livestream by ID, with a `recap` of the top moments AI picked from chat. Callers with the `livestream:moderate` permission also get the chat activity in its `recap`.
+> Retrieves a livestream by ID, with a `recap` of the top moments AI picked from chat. Callers with the `livestream:moderate` permission also get the chat activity in its `recap`. Without authentication, retrieves a livestream in a public experience, without its `recap`.
 
 
 

@@ -70,4 +70,4 @@ Experiment with different combinations—every community is unique, and you can 
 
 - [Direct-to-consumer E-commerce](https://docs.whop.com/supported-business-models/dtc-ecommerce.md)
 - [Add Apps](https://docs.whop.com/add-apps.md)
-- [Local Payment Methods](https://docs.whop.com/payments-and-billing/local-payment-methods.md)
+- [The Whop App Store](https://docs.whop.com/whop-apps/whop-app-store.md)

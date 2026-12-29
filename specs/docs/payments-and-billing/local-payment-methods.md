@@ -48,7 +48,7 @@ Local payment methods will automatically appear at checkout if:
 * The price is within the **minimum and maximum amount** the local payment method supports
 * The local payment method supports the **pricing type** (i.e. one-time payment vs subscription)
 * The merchant hasn't disabled the payment method when configuring the link
-* The payment method is **enabled for your account**. Methods marked ¹ in the tables below need Whop to enable them before they appear.
+* **Your account can use the payment method**. Methods that list Whop approval or financing approval under **Additional requirements** appear only after Whop turns them on.
 
 The customer's geography, not the merchant's, determines the available local payment methods.
 For example, a customer in the Netherlands will see iDEAL – even if the
@@ -63,226 +63,138 @@ merchant operates from the US. A customer in the US may see ACH or Cash App.
 
 ## Local payment method overview
 
-Fees apply to each successful payment. Fixed fees are set in USD and charged in the payment's currency at the current exchange rate. Where a row lists an FX fee, it applies when the payment settles in a different currency from your payout currency.
+Fees apply to each successful payment. Whop sets fixed fees in USD and charges them in the payment's currency at the current exchange rate. Where a row lists an FX fee, it applies when the payment settles in a different currency from your payout currency.
 
-ACH, SEPA Debit, iDEAL, Cash App, and PayPal support one-time payments and recurring subscriptions. Pix Automático supports recurring subscriptions only. All other local payment methods support one-time payments only.
+### What your account needs
 
-¹ Needs Whop to enable it for your account.
+Every local payment method needs [Whop Payments](https://docs.whop.com/manage-your-business/manage-payouts/set-up-payouts.md) set up on your account. The **Additional requirements** column in each table lists anything more a method needs:
+
+* **Payout account:** Set up a [payout account](https://docs.whop.com/manage-your-business/manage-payouts/set-up-payouts.md) before the method can appear. A locked payout account blocks the method, even after identity verification.
+* **Whop approval:** Whop turns the method on for your account. Buy now, pay later methods need [financing approval](https://docs.whop.com/payments-and-billing/financing/all-bnpl-options.md).
+* \*\*$1,000 in earnings:** SEPA Debit appears once your account has earned $1,000 on Whop.
+* **None:** Whop Payments is enough.
+
+### How to read the tables
+
+* **Country and Currency:** The buyer's country and the currencies the method takes. With [adaptive pricing](https://docs.whop.com/payments-and-billing/fees/adaptive-pricing.md) on, Whop can convert a paid plan's price into the buyer's local currency at checkout. A USD plan can then use a method that only takes EUR or BRL. Without adaptive pricing, the plan's own currency must be one the method takes.
+* **Supports:** **One-time** pays for a one-time purchase. **Saved** lets the customer save the method and pay with it again later. **Recurring** renews a subscription without the customer present.
+* **Settlement time:** How long after a successful payment the funds reach your Whop balance. Your normal [payout timing](https://docs.whop.com/manage-your-business/manage-payouts/set-up-payouts.md) applies after that. Business days skip weekends and bank holidays. Calendar days include them. **Days** are calendar days. **Bus. days** are business days. A payout hold on your account can add calendar days.
+* **Refunds:** **Yes** means you can refund all or part of a payment. **No** means you can't refund the method.
+* **Disputes:** **Yes** means the customer can dispute the payment with their bank or the provider. **No** means the payment method has no dispute process.
+* **Payment window:** How long the customer has to finish paying after checkout. **Instant** means the customer pays during checkout.
 
 ### Bank transfers and debits
 
 [Set up payouts](https://docs.whop.com/manage-your-business/manage-payouts/set-up-payouts.md) and verify your identity if prompted. Eligible accounts can accept US and international bank wires for one-time purchases in USD. Wires aren't available for items with limited stock, waitlists, or limited-use promo codes.
 
-| Method | Countries | Currency | Minimum–maximum | Fee |
-| - | - | - | - | - |
-| **US Bank Transfer (ACH)** | US | USD | $0.50–$1M | 1.5% (capped at \$5) |
-| **US bank transfer** ¹ | US | USD | $5–$1M | 1% (capped at $5) + $0.30 |
-| **Bank wire** | US | USD | $1–$1M | 0.8% (capped at \$5) |
-| **International bank wire** | All countries except US | USD | $1–$1M | 0.8% (capped at \$5) |
-| **EU bank transfers** | All countries | EUR | €5–€1M | 1% (capped at €5) + \$0.30 |
-| **UK bank transfer** | UK | GBP | £5–£1M | 1% (capped at £5) + \$0.30 |
-| **Australian bank transfer** | AU | AUD | A$5–A$1M | 1% (capped at A$5) + $0.30 |
-| **Canadian bank transfer** | CA | CAD | C$5–C$1M | 1% (capped at C$5) + $0.30 |
-| **SEPA Debit** | EU | EUR | €0.50–€100k | 1% + \$0.30 |
-| **iDEAL** | EU | EUR | €0–€1M | 1.5% + \$0.80 |
-| **Bancontact** | EU | EUR | €0.50–€1M | 2.7% + \$0.30 |
-| **PayTo** | AU | AUD | A$5–A$10M | 2.9% + \$0.30 |
-| **Pix** | BR | BRL | R$1–R$1M | 2.7% + \$0.30 |
-| **Pix Automático** | BR | BRL | R$1–R$100M | 3.9% + \$0.30 |
-| **SPEI** | MX | MXN | MX$1–MX$100M | 2.9% + \$0.30 |
-| **PSE** | CO | COP | COP 1,600–100M | 2.9% + \$0.30 |
-| **Bancolombia** | CO | COP | COP 100–100M | 2.9% + \$0.30 |
-| **Bre-B** | CO | COP | COP 100–100M | 2.9% + \$0.30 |
-| **Webpay** | CL | CLP | CLP 1–100M | 4.9% + \$0.30 |
-| **Nigerian bank transfer** | NG | NGN | ₦51–₦100M | 3.9% + \$0.30 |
+| Method | Country | Currency | Amounts | Fee | Supports | Settlement time | Payment window | Refunds | Disputes | Additional requirements |
+| - | - | - | - | - | - | - | - | - | - | - |
+| **US Bank Transfer (ACH)** | US | USD | USD 0.50–1M | 1.5% (capped at \$5) | One-time, saved, recurring | After the debit clears | Instant | Yes ¹ | Yes ² | None |
+| **Bank wire** | US | USD | USD 1–1M | 0.8% (capped at \$5) | One-time | On arrival | 4 days | No | No | None |
+| **International bank wire** | All except US | USD | USD 1–1M | 0.8% (capped at \$5) | One-time | On arrival | 9 days | No | No | None |
+| **EU bank transfers** | All countries | EUR | EUR 5–1M | 1% (capped at €5) + \$0.30 | One-time | 2 bus. days | 2 days | Yes ³ | No | None |
+| **UK bank transfer** | UK | GBP | GBP 5–1M | 1% (capped at £5) + \$0.30 | One-time | 2 bus. days | 2 days | Yes | No | None |
+| **Australian bank transfer** | AU | AUD | AUD 5–1M | 1% (capped at A$5) + $0.30 | One-time | 2 bus. days | 2 days | Yes | No | None |
+| **SEPA Debit** | EU | EUR | EUR 0.50–100k | 1% + \$0.30 | One-time, saved, recurring | 2 bus. days | Instant | Yes | Yes ⁴ | \$1,000 in earnings |
+| **Canadian bank debit (EFT)** | CA | CAD | CAD 5–1M | 1% (capped at C$5) + $0.30 | One-time | 2 bus. days | Instant | Yes | Yes | None |
+| **iDEAL** | EU | EUR | EUR 0–1M | 1.5% + \$0.80 | One-time | 2 bus. days | Instant | Yes | Yes | None |
+| **Bancontact** | EU | EUR | EUR 0.50–1M | 2.7% + \$0.30 | One-time | 2 bus. days | Instant | Yes | Yes | None |
+| **PayTo** | AU | AUD | AUD 5–10M | 2.9% + \$0.30 | One-time | Same bus. day | 5 days | Yes | No | Payout account |
+| **Pix** | BR | BRL | BRL 1–1M | 2.7% + \$0.30 | One-time | 2 days | 5 days | Yes | Yes | Payout account |
+| **Pix Automático** | BR | BRL | BRL 1–100M | 3.9% + \$0.30 | Saved, recurring | 2 days | Instant | Yes | Yes | Payout account ⁵ |
+| **SPEI** | MX | MXN | MXN 1–100M | 2.9% + \$0.30 | One-time | 7 days | 5 days | Yes | Yes | Payout account |
+| **PSE** | CO | COP | COP 1,600–100M | 2.9% + \$0.30 | One-time | 4 days | Instant | Yes | Yes | Payout account |
+| **Bancolombia** | CO | COP | COP 100–100M | 2.9% + \$0.30 | One-time | 4 days | Instant | Yes | Yes | Payout account |
+| **Bre-B** | CO | COP | COP 100–100M | 2.9% + \$0.30 | One-time | 4 days | Instant | Yes | Yes | Payout account |
+| **Webpay** | CL | CLP | CLP 1–100M | 4.9% + \$0.30 | One-time | 7 days | Instant | Yes | Yes | Payout account |
+| **Nigerian bank transfer** | NG | NGN | NGN 51–100M | 3.9% + \$0.30 | One-time | 7 days | 5 days | Yes | Yes | Payout account |
+
+* ¹ ACH refunds come from your balance and often take 5–10 business days to reach the customer.
+* ² ACH disputes cover only unauthorized, early, or wrong-amount debits, and you can't appeal them.
+* ³ EU bank transfer refunds need the customer's bank details.
+* ⁴ SEPA Debit customers can get a refund within 8 weeks, or within 13 months for an unauthorized debit.
+* ⁵ Pix Automático works only for weekly, monthly, quarterly, semiannual, or annual plans that share one billing period.
 
 ### Wallets and apps
 
-| Method | Countries | Currency | Minimum–maximum | Fee |
-| - | - | - | - | - |
-| **PayPal** | Global | USD + 18 more | No set limits | 2.9% + \$0.30 |
-| **Cash App** | US | USD | $0.50–$1M | 2.7% + \$0.30 |
-| **Klarna Pay Now** ¹ | AT, BE, CH, DE, FI, NL, SE | EUR, SEK, CHF | €1–€10k / kr 10–150k / CHF 1–10k | 2.7% + \$0.30 |
-| **MobilePay** | DK, FI, GL, FO | DKK, EUR | kr 0.50–40k / €0.50–€5k | 2.7% + \$0.30 |
-| **UPI** | IN | INR | ₹1–₹100k | 2.9% + \$0.30 |
-| **AlipayHK** | HK | HKD, USD, EUR, AUD | From 0.10 | 3.9% + \$0.30 |
-| **WeChat Pay** | CN, HK | CNY, GBP | From 0.01 (CNY up to ¥300k) | 3.9% + \$0.30 |
-| **GCash** | PH | PHP | ₱1–₱100M | 3.9% + \$0.30 |
-| **GrabPay** | SG, MY | SGD, MYR | S$0.01–S$5k / From RM5 | 3.9% + \$0.30 |
-| **ShopeePay** | MY | MYR | From RM5 | 3.9% + \$0.30 |
-| **Touch 'n Go** | MY | MYR | RM0.01–RM1k | 2.9% + \$0.30 + 2.5% FX |
-| **DuitNow QR** | MY | MYR | From RM5 | 3.9% + \$0.30 |
-| **Nequi** | CO | COP | COP 1–999M | 2.9% + \$0.30 |
-| **Mercado Pago** | CL | CLP | CLP 1–100M | 4.9% + \$0.30 |
-| **MODO** | AR | ARS | ARS 1–100M | 2.9% + \$0.30 + 2% FX |
-| **Yape** | PE | PEN | S/1–S/100M | 3.9% + \$0.30 |
-| **OPay** | NG | NGN | From ₦51 | 3.9% + \$0.30 |
-| **M-Pesa** | KE | KES | KSh 51–100M | 3.9% + \$2.00 |
+| Method | Country | Currency | Amounts | Fee | Supports | Settlement time | Payment window | Refunds | Disputes | Additional requirements |
+| - | - | - | - | - | - | - | - | - | - | - |
+| **PayPal** | Global | 10 currencies ¹ | No limit | 2.9% + \$0.30 | One-time, saved, recurring | 2 days | Instant | Yes | Yes | Whop approval |
+| **Cash App** | US | USD | USD 0.50–1M | 2.7% + \$0.30 | One-time, saved, recurring | 2 bus. days | Instant | Yes | Yes | Turn on in settings |
+| **Klarna Pay Now** | AT, BE, CH, DE, FI, NL, SE | EUR, SEK, CHF | EUR 1–10k ² | 2.7% + \$0.30 | One-time | 2 bus. days | Instant | Yes | Yes | Whop approval |
+| **MobilePay** | DK, FI, GL, FO | DKK, EUR | DKK 0.50–40k ³ | 2.7% + \$0.30 | One-time | 2 bus. days | Instant | Yes | Yes | None |
+| **UPI** | IN | INR | INR 1–100k | 2.9% + \$0.30 | One-time | 17 days | Instant | Yes | Yes | Payout account |
+| **AlipayHK** | HK | HKD, USD, EUR, AUD | HKD 0.10+ ⁴ | 3.9% + \$0.30 | One-time | 1 bus. day | Instant | Yes | Yes | None |
+| **WeChat Pay** | CN, HK | CNY, GBP | CNY 0.01–300k ⁵ | 3.9% + \$0.30 | One-time | 1 bus. day | 2 hours | Yes | No | None |
+| **GCash** | PH | PHP | PHP 1–100M | 3.9% + \$0.30 | One-time | 7 days | Instant | Yes | Yes | Payout account |
+| **GrabPay** | SG, MY | SGD, MYR | SGD 0.01–5k ⁶ | 3.9% + \$0.30 | One-time | 3 bus. days (SG), 10 days (MY) | Instant | Yes | Yes ⁷ | Payout account (MY) |
+| **ShopeePay** | MY | MYR | MYR 5+ | 3.9% + \$0.30 | One-time | 10 days | Instant | Yes | Yes | Payout account |
+| **Touch 'n Go** | MY | MYR | MYR 0.01–1k | 2.9% + \$0.30 + 2.5% FX | One-time | 2 bus. days | Instant | Yes | Yes | None |
+| **DuitNow QR** | MY | MYR | MYR 5+ | 3.9% + \$0.30 | One-time | 10 days | Instant | Yes | Yes | Payout account |
+| **Nequi** | CO | COP | COP 1–999M | 2.9% + \$0.30 | One-time | 4 days | Instant | Yes | Yes | Payout account |
+| **Mercado Pago** | CL | CLP | CLP 1–100M | 4.9% + \$0.30 | One-time | 7 days | Instant | Yes | Yes | Payout account |
+| **MODO** | AR | ARS | ARS 1–100M | 2.9% + \$0.30 + 2% FX | One-time | 7 days | Instant | Yes | Yes | Payout account |
+| **Yape** | PE | PEN | PEN 1–100M | 3.9% + \$0.30 | One-time | 7 days | Instant | Yes | Yes | Payout account |
+| **OPay** | NG | NGN | NGN 51+ | 3.9% + \$0.30 | One-time | 7 days | Instant | Yes | Yes | Payout account |
+| **M-Pesa** | KE | KES | KES 51–100M | 3.9% + \$2.00 | One-time | 2 days | Instant | Yes | Yes | Payout account |
+
+* ¹ PayPal takes USD, EUR, GBP, AUD, CAD, CHF, SEK, DKK, NOK, and NZD.
+* ² Klarna Pay Now also takes SEK 10–150k and CHF 1–10k.
+* ³ MobilePay also takes EUR 0.50–5k in Denmark and Finland.
+* ⁴ AlipayHK also takes USD, EUR, and AUD from 0.10.
+* ⁵ WeChat Pay also takes GBP 0.01+.
+* ⁶ GrabPay takes MYR 5+ in Malaysia.
+* ⁷ Customers in Singapore can't dispute GrabPay payments.
 
 ### Cash and vouchers
 
-| Method | Countries | Currency | Minimum–maximum | Fee |
-| - | - | - | - | - |
-| **OXXO** | MX | MXN | MX$1–MX$10k | 4.9% + \$0.30 |
-| **Boleto** | BR | BRL | R$1–R$100M | 3.9% + \$0.30 |
-| **Efecty** | CO | COP | COP 1,000–100M | 2.9% + \$0.30 |
-| **PagoEfectivo** ¹ | PE | PEN | S/1–S/100M | 3.9% + \$0.30 |
-| **Rapipago** | AR | ARS | ARS 10–100M | 2.9% + \$0.30 + 2% FX |
-| **Sencillito** | CL | CLP | CLP 1–100M | 3.9% + \$0.30 |
-| **Servipag** | CL | CLP | CLP 1–100M | 3.9% + \$3.00 |
+| Method | Country | Currency | Amounts | Fee | Supports | Settlement time | Payment window | Refunds | Disputes | Additional requirements |
+| - | - | - | - | - | - | - | - | - | - | - |
+| **OXXO** | MX | MXN | MXN 1–10k | 4.9% + \$0.30 | One-time | 7 days | 12 days | Yes | Yes | Payout account |
+| **Boleto** | BR | BRL | BRL 1–100M | 3.9% + \$0.30 | One-time | 4 days | 5 days | Yes | Yes | Payout account |
+| **Efecty** | CO | COP | COP 1,000–100M | 2.9% + \$0.30 | One-time | 4 days | 5 days | Yes | Yes | Payout account |
+| **Rapipago** | AR | ARS | ARS 10–100M | 2.9% + \$0.30 + 2% FX | One-time | 7 days | 5 days | Yes | Yes | Payout account |
+| **Sencillito** | CL | CLP | CLP 1–100M | 3.9% + \$0.30 | One-time | 7 days | 5 days | Yes | Yes | Payout account |
+| **Servipag** | CL | CLP | CLP 1–100M | 3.9% + \$3.00 | One-time | 7 days | 6 days | Yes | Yes | Payout account |
 
 ### Crypto
 
-| Method | Countries | Currency | Minimum–maximum | Fee |
-| - | - | - | - | - |
-| **Crypto** | Global | USD | $0.50–$1M | 1.5% |
+| Method | Country | Currency | Amounts | Fee | Supports | Settlement time | Payment window | Refunds | Disputes | Additional requirements |
+| - | - | - | - | - | - | - | - | - | - | - |
+| **Crypto** | Global | Any currency | USD 0.50–1M | 1.5% | One-time | 2 days | Instant | Yes ¹ | No | None |
+
+* ¹ You can only refund non-USD crypto payments in full, and customers can't dispute on-chain payments.
 
 ### Installments and buy now, pay later
 
-Buy now, pay later methods have no fixed fee unless one is listed. See [Financing](https://docs.whop.com/payments-and-billing/financing/all-bnpl-options.md) for how each provider works.
+Buy now, pay later methods have no fixed fee unless the table lists one. See [Financing](https://docs.whop.com/payments-and-billing/financing/all-bnpl-options.md) for how each provider works.
 
-| Method | Countries | Currency | Minimum–maximum | Fee |
-| - | - | - | - | - |
-| **Klarna Pay Over Time** ¹ | US, CA, AU, UK, AT, CZ, DE, ES, FI, FR, GR, IE, IT, NL, NO, PT, SE | USD, EUR, GBP, CAD, AUD, SEK, NOK, CZK | Varies by country | 15% |
-| **Klarna Pay Later** ¹ | UK, AT, DE, FI, GR, NL, NO, SE | EUR, GBP, SEK, NOK | Varies by country | 15% |
-| **Afterpay / Clearpay** ¹ | US, UK, AU | USD, GBP, AUD | $1–$4k / £1–£1k / A$1–A$2k | 15% |
-| **Zip** ¹ | US | USD | $35–$1.5k | 15% |
-| **Sezzle** ¹ | Global | USD | Up to \$2.5k | 15% |
-| **Sunbit** ¹ | US | USD | $60–$20k | 15% |
-| **Flex Pay** ¹ | US | USD | $50–$10k | 15% |
-| **ClarityPay** ¹ | US, PR | USD | $500–$30k | 15% (20% for no-interest plans, 25% for ClarityPay Gold) |
-| **Splitit** ¹ | US, UK, AU, CA, CH, HK, NO, EU | USD, GBP | Varies by country | 15% |
-| **SeQura** ¹ | ES | EUR | €50–€5k | 3% |
-| **Oney (Pay in 3, Pay in 4)** ¹ | FR | EUR | €100–€3k | 15% + \$0.30 |
-| **Alma (Pay in 3, Pay in 4)** ¹ | FR, BE, NL, LU, IT, ES, PT (Pay in 4 not in BE) | EUR | €50–€2k | 15% |
-| **Tabby** ¹ | AE | AED | AED 2–20k | 15% |
-| **Tamara** ¹ | SA, AE | SAR, AED | 1–5k | 15% |
-| **Addi** ¹ | CO | COP | COP 100–100M | 15% + \$0.30 |
-| **Kueski Pay** ¹ | MX | MXN | MX$60–MX$100M | 15% + \$0.30 |
-| **Card installments (3, 6, or 12 months)** | MX, PE, CO, CL | MXN, PEN, COP, CLP | Minimum rises with the number of months | 2.9% + $0.30 (4.9% + $0.30 in Peru) |
+| Method | Country | Currency | Amounts | Fee | Supports | Settlement time | Payment window | Refunds | Disputes | Additional requirements |
+| - | - | - | - | - | - | - | - | - | - | - |
+| **Klarna Pay Over Time** | 17 countries ¹ | 8 currencies ² | Varies by country | 15% | One-time | 2 bus. days | Instant | Yes | Yes | Financing approval ³ |
+| **Klarna Pay Later** | UK, AT, DE, FI, GR, NL, NO, SE | EUR, GBP, SEK, NOK | Varies by country | 15% | One-time | 2 bus. days | Instant | Yes | Yes | Financing approval |
+| **Afterpay / Clearpay** | US, UK, AU | USD, GBP, AUD | USD 1–4k ⁴ | 15% | One-time | 2 bus. days | Instant | Yes | Yes | Financing approval |
+| **Zip** | US | USD | USD 35–1.5k | 15% | One-time | 2 bus. days | Instant | Yes | Yes | Financing approval |
+| **Sezzle** | Global | USD | USD 0–2.5k | 15% | One-time | 15 days | Instant | Yes | Yes | Financing approval |
+| **Flex Pay** | US | USD | USD 50–10k | 15% | One-time | 2 bus. days | Instant | Yes | Yes | Financing approval |
+| **ClarityPay** | US, PR | USD | USD 500–30k | 15–25% ⁵ | One-time | 2 bus. days | Instant | Yes | Yes | Financing approval |
+| **Splitit** | US, UK | USD, GBP | Varies by country | 15% | One-time | 4 days | Instant | Yes | Yes | Financing approval |
+| **SeQura** | ES | EUR | EUR 50–5k | 3% | One-time | 14 days | Instant | Yes | Yes | Financing approval |
+| **Oney (Pay in 3, Pay in 4)** | FR | EUR | EUR 100–3k | 15% + \$0.30 | One-time | 2 bus. days | Instant | Yes | No | Financing approval |
+| **Alma (Pay in 3, Pay in 4)** | FR, BE, NL, LU, IT, ES, PT ⁶ | EUR | EUR 50–2k | 15% | One-time | 2 bus. days | Instant | Yes | No | Financing approval |
+| **Tabby** | AE | AED | AED 2–20k | 15% | One-time | 3 bus. days | Instant | Yes | Yes | Financing approval |
+| **Tamara** | SA, AE | SAR, AED | SAR 1–5k ⁷ | 15% | One-time | 2 bus. days | Instant | Yes | Yes | Financing approval |
+| **Addi** | CO | COP | COP 100–100M | 15% + \$0.30 | One-time | 7 days | Instant | Yes | No | Financing approval, payout account |
+| **Kueski Pay** | MX | MXN | MXN 60–100M | 15% + \$0.30 | One-time | 7 days | Instant | Yes | Yes | Financing approval, payout account |
+| **Card installments (3, 6, or 12 months)** | MX, PE, CO, CL | MXN, PEN, COP, CLP | Varies by term | 2.9% + $0.30 (4.9% + $0.30 in Peru) | One-time | 2–7 bus. days | Instant | Yes | Yes | Payout account |
 
-## Method details
-
-Learn more about the most common local payment methods below:
-
-## Bank transfers
-
-#### 1. US Bank Transfer (ACH)
-
-ACH (Automated Clearing House) is the main US bank-to-bank transfer network. Customers pay directly from their bank account with low fees and high reliability, and it's one of the most trusted options for larger US transactions.
-
-* **Country:** US
-* **Currency:** USD
-* **Minimum–maximum amount:** \$0.50-\$1M
-* **Fees:** 1.5% (capped at \$5)
-* **Payment support:** One-time and recurring subscriptions
-* **Settlement:** 4 business days from payment creation. Eligible US merchants can get 2 business days. Then normal payout to your bank.
-* **Refunds:** Yes. Full and partial refunds supported. Whop processes refunds from your balance. Timing to the customer's account depends on their bank (often 5–10 business days).
-* **Disputes:** Yes, but decisions are final. NACHA permits only 3 reasons. The customer can claim they never authorized the payment or revoked authorization. They can also claim the payment occurred earlier than authorized or the amount differed from the authorized amount. You can't appeal. A successful dispute invalidates the mandate. A second dispute on the same account can trigger an account block.
-
-#### 2. EU bank transfers
-
-Whop accepts one-time payments via EU bank transfers.
-
-* **Country:** All countries
-* **Currency:** EUR
-* **Minimum–maximum amount:** €5 – €1M
-* **Fees:** 1% (capped at €5) + \$0.30
-* **Payment support:** One-time payments only
-* **Settlement:** The transfer usually arrives in 1 business day, followed by the standard payout time for your country (e.g. 3 business days in many EU countries).
-* **Refunds:** Yes. Refunds require customer bank details. You can request them within a limited window (e.g. up to 180 days). They usually reach the customer in 5–10 business days.
-* **Disputes:** No card-style dispute flow. Customers need to raise issues with their own bank. There is no standard chargeback or dispute process like with cards or ACH.
-
-#### 3. iDEAL
-
-iDEAL is the most widely used online banking payment method in the Netherlands and in parts of the EU.
-
-* **Country:** EU
-* **Currency:** EUR
-* **Minimum–maximum amount:** €0 – €1M
-* **Fees:** 1.5% + \$0.80
-* **Payment support:** One-time and recurring subscriptions
-* **Where it shows:** Only in the checkout that opens from your Whop store page or product page. iDEAL doesn't appear on direct checkout links (`whop.com/checkout/...`) or in embedded checkouts, even when you've turned it on and priced in EUR.
-* **Settlement:** Instant bank-to-bank transfer. The standard country payout follows (e.g. Netherlands 3 business days after settlement).
-* **Refunds:** Yes. Full and partial. Often 5–10 business days to customer.
-* **Disputes:** Yes. Customers can dispute through their bank. The customer's bank decides the outcome.
-
-#### 4. Bancontact
-
-Bancontact is Belgium's leading payment method, linked to customers' bank cards and mobile banking apps.
-
-* **Country:** EU
-* **Currency:** EUR
-* **Minimum–maximum amount:** €0.50 – €1M
-* **Fees:** 2.7% + \$0.30 (the \$0.30 is charged in EUR at the current exchange rate)
-* **Payment support:** One-time payments only
-* **Settlement:** Instant. The standard country payout follows (e.g. Belgium 3 business days).
-* **Refunds:** Yes. Full and partial refunds typically reach the customer in 5–10 business days.
-* **Disputes:** Yes. Card-linked disputes and chargebacks work similarly to card payments. The customer disputes with their bank, you can submit evidence, and the bank or network decides.
-
-#### 5. SEPA Debit
-
-SEPA Direct Debit lets EU customers pay from their bank account over European banking rails.
-
-* **Country:** EU
-* **Currency:** EUR
-* **Minimum–maximum amount:** €0.50 – €100k
-* **Fees:** 1% + \$0.30
-* **Payment support:** One-time and recurring subscriptions
-* **Settlement:** 6 business days from payment creation. Longer than cards because of SEPA scheme and return risk.
-* **Refunds:** Yes. Standard full and partial SEPA refunds often reach the customer in 3–4 business days.
-* **Disputes:** Yes. Strong consumer protection lets the customer get a refund "no questions asked" within 8 weeks. From 8 weeks to 13 months, they can get a refund only if they didn't authorize the transaction. You can reverse a debit within 5 business days.
-
-#### 6. MobilePay
-
-MobilePay is a leading mobile wallet in Denmark and Finland. Payments go through app-based banking links.
-
-* **Countries:** Denmark (DK), Finland (FI), Greenland (GL), Faroe Islands (FO)
-* **Currencies:** DKK, EUR
-* **Minimum–maximum amount:** DKK: kr 0.50 – 40k | EUR (Denmark and Finland only): €0.50 – €5k
-* **Fees:** 2.7% + \$0.30 (the \$0.30 is charged in DKK or EUR at the current exchange rate)
-* **Payment support:** One-time payments only
-* **Settlement:** Standard payout for Denmark and Finland (e.g. 3 business days).
-* **Refunds:** Yes. Full and partial refunds supported.
-* **Disputes:** Yes. Consumers can raise complaints about unauthorized or problematic payments. Consumer protection and complaint handling apply.
-
-## Crypto and wallets
-
-#### 1. Crypto
-
-Customers can pay with digital assets, which Whop converts to USD at checkout. Crypto supports global customers and offers fast settlement without traditional banking friction.
-
-* **Country:** Global
-* **Currency:** USD
-* **Minimum–maximum amount:** \$0.50-\$1M
-* **Fees:** 1.5%
-* **Payment support:** One-time payments only
-* **Settlement:** Fast (minutes for on-chain confirmation). Funds then settle to your balance in USD.
-* **Refunds:** Yes. You can refund from your balance (e.g. send back to the customer).
-* **Disputes:** No. On-chain transactions are irreversible. There is no chargeback or dispute mechanism.
-
-#### 2. Cash App
-
-Cash App Pay is a US mobile wallet that lets customers pay instantly from their Cash App balance or a linked card.
-
-* **Country:** US
-* **Currency:** USD
-* **Minimum–maximum amount:** \$0.50 – \$1M
-* **Fees:** 2.7% + \$0.30
-* **Payment support:** One-time and recurring subscriptions
-* **Settlement:** Daily. Net of refunds and disputes. Then normal payout to you.
-* **Refunds:** Yes. You can issue full and partial refunds for a long time (e.g. up to 7 years per Cash App). The refund returns to the customer's Cash App balance, linked card, or bank account.
-* **Disputes:** Yes. Customers can dispute (fraud, duplicate charge, refund not received, etc.). Settlement and reconciliation records reflect disputes as adjustments.
-
-#### 3. PayPal
-
-PayPal is a globally recognized digital wallet that lets customers pay using their PayPal balance, linked bank account, or card. PayPal supports 19 different currencies.
-
-* **Country:** Global
-* **Currency:** USD, EUR, GBP, SEK, NOK, CZK, + 13 more
-* **Minimum–maximum amount:** No set limits
-* **Fees:** 2.9% + \$0.30
-* **Payment support:** One-time and recurring subscriptions
+* ¹ Klarna Pay Over Time covers the US, CA, AU, UK, AT, CZ, DE, ES, FI, FR, GR, IE, IT, NL, NO, PT, and SE.
+* ² Klarna Pay Over Time takes USD, EUR, GBP, CAD, AUD, SEK, NOK, and CZK.
+* ³ Klarna Pay Over Time in USD also needs Klarna enabled on your Whop Payments account.
+* ⁴ Afterpay also takes GBP 1–1k and AUD 1–2k.
+* ⁵ ClarityPay charges 15% on standard plans, 20% on no-interest plans, and 25% on ClarityPay Gold.
+* ⁶ Alma Pay in 4 isn't available in Belgium.
+* ⁷ Tamara also takes AED 1–5k.
 
 ## Related resources
 

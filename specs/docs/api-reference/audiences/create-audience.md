@@ -934,18 +934,26 @@ tags:
     name: AI Chat Messages
     x-whop-summary: Messages in a user's Whop AI chat threads.
   - description: >
-      A Livestream represents a live video broadcast in an experience. After a
-      recorded livestream ends, members can watch the replay, and moderators can
-      pin the best recordings to feature them.
+      A Livestream represents a live video broadcast in an experience.
+      Moderators can schedule a livestream ahead of time, so members see it
+      coming up and get a reminder before it starts. After a recorded livestream
+      ends, members can watch the replay, and moderators can pin the best
+      recordings to feature them.
 
 
-      Use the Livestreams API to [list an experience's
-      livestreams](/api-reference/livestreams/list-livestreams), [retrieve
-      one](/api-reference/livestreams/retrieve-livestream) with its recording,
-      and [pin](/api-reference/livestreams/pin-livestream) or
-      [unpin](/api-reference/livestreams/unpin-livestream) recordings.
+      Use the Livestreams API to [schedule a
+      livestream](/api-reference/livestreams/create-livestream), [list an
+      experience's livestreams](/api-reference/livestreams/list-livestreams),
+      and [retrieve one](/api-reference/livestreams/retrieve-livestream) with
+      its recording. Before a livestream starts, you can [reschedule
+      it](/api-reference/livestreams/update-livestream) or [delete
+      it](/api-reference/livestreams/delete-livestream). After it ends, you can
+      [pin](/api-reference/livestreams/pin-livestream) or
+      [unpin](/api-reference/livestreams/unpin-livestream) its recording.
     name: Livestreams
-    x-whop-summary: Live video broadcasts in an experience, and their recordings.
+    x-whop-summary: >-
+      Live video broadcasts in an experience, scheduled ahead or live, and their
+      recordings.
   - description: >
       An Article is a page of content in an experience, with a Markdown body,
       links, and attached files. Each article lists the names of the categories

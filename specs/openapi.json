@@ -4574,6 +4574,10 @@
             "$ref": "#/components/schemas/AccountAffiliateProgram",
             "description": "The account's affiliate program: its instructions, its application and the product it features for affiliates. `GET /accounts/{account_id}/affiliate_program` returns the same object without authentication."
           },
+          "allow_disabled_card_brands_on_rebills": {
+            "description": "Whether off-session charges, such as renewals, can use a saved card of a brand the account turned off. `false` by default. Checkouts still refuse that brand. Brands that Whop restricted for the account are always refused.",
+            "type": "boolean"
+          },
           "apple_iap_fee_payer": {
             "description": "Who pays Apple's 30% fee on one-time purchases made in the Whop iOS app. `buyer` (the default) adds about 43% to the iOS price, so the buyer pays the fee. `company` keeps the product's own price, and the fee comes out of the sale.",
             "enum": [
@@ -4837,6 +4841,7 @@
           "subscription_failure_behavior",
           "customer_tracking",
           "off_session_payment_rules",
+          "allow_disabled_card_brands_on_rebills",
           "card_surcharge",
           "card_present_enabled",
           "apple_iap_fee_payer",
@@ -32624,6 +32629,14 @@
       },
       "Livestream": {
         "properties": {
+          "bounty_submission_id": {
+            "description": "ID of the bounty submission this livestream records proof for. `null` for a regular livestream.",
+            "example": null,
+            "type": [
+              "string",
+              "null"
+            ]
+          },
           "created_at": {
             "description": "When the livestream was created, as an ISO 8601 timestamp.",
             "example": "2026-01-01T12:00:00.000Z",
@@ -32637,10 +32650,42 @@
               "null"
             ]
           },
+          "experience_id": {
+            "description": "ID of the livestreams experience the livestream is in, prefixed `exp_`. `null` when the experience no longer exists.",
+            "example": "exp_xxxxxxxxxxxxxx",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "host": {
+            "description": "User who hosts the livestream. `null` when the host account no longer exists.",
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/UserSummary"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "id": {
             "description": "Livestream ID, prefixed `lfeed_`.",
             "example": "lfeed_xxxxxxxxxxxxxxxxxxxxxx",
             "type": "string"
+          },
+          "live_reactions_enabled": {
+            "description": "Whether viewers can send live reactions, the emoji that float over the video.",
+            "example": true,
+            "type": "boolean"
+          },
+          "opens_at": {
+            "description": "When members can start waiting for a scheduled livestream and the host can start it, as an ISO 8601 timestamp. `null` when the livestream was not scheduled.",
+            "example": "2026-01-01T12:00:00.000Z",
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "pinned_at": {
             "description": "When the recording was pinned or last moved, as an ISO 8601 timestamp. Pinned livestreams are ordered by it, newest first. `null` when not pinned.",
@@ -32678,8 +32723,16 @@
             ]
           },
           "recording_url": {
-            "description": "A temporary link to the recording's video file. Retrieve the livestream again for a fresh link. `null` until the recording is ready, or when it was deleted.",
+            "description": "A temporary link to the recording's video file. Retrieve the livestream again for a fresh link. `null` until the recording is ready, when it was deleted, or when it is still processing three hours after the livestream ended.",
             "example": "https://whop-livestreams-example.s3.amazonaws.com/room/lfeed_xxxxxxxxxxxxxxxxxxxxxx.mp4",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "scheduled_at": {
+            "description": "When the host plans to go live, as an ISO 8601 timestamp. `null` when the livestream was not scheduled.",
+            "example": "2026-01-01T12:00:00.000Z",
             "type": [
               "string",
               "null"
@@ -32692,6 +32745,16 @@
               "string",
               "null"
             ]
+          },
+          "status": {
+            "description": "Where the livestream is in its lifecycle. `scheduled` until the host goes live, `live` while it streams, and `ended` after. A scheduled livestream that does not start within an hour of `scheduled_at` is deleted.",
+            "enum": [
+              "scheduled",
+              "live",
+              "ended"
+            ],
+            "example": "ended",
+            "type": "string"
           },
           "thumbnail_url": {
             "description": "A temporary link to a still frame from the livestream. `null` when none was captured.",
@@ -32710,6 +32773,11 @@
         "required": [
           "id",
           "title",
+          "status",
+          "experience_id",
+          "host",
+          "scheduled_at",
+          "opens_at",
           "started_at",
           "ended_at",
           "recording_status",
@@ -32717,6 +32785,8 @@
           "pinned_at",
           "thumbnail_url",
           "recording_url",
+          "live_reactions_enabled",
+          "bounty_submission_id",
           "created_at"
         ],
         "type": "object"
@@ -59579,6 +59649,14 @@
             "example": false,
             "type": "boolean"
           },
+          "partner_lead_message": {
+            "description": "First message that each new lead receives from the user as a Whop partner. `null` when Whop sends its standard message.",
+            "example": null,
+            "type": [
+              "string",
+              "null"
+            ]
+          },
           "show_joined_whops": {
             "description": "Whether to show the whops the user joined on their profile.",
             "example": true,
@@ -59627,7 +59705,8 @@
           "show_location",
           "show_owned_whops",
           "show_user_ranking",
-          "show_level"
+          "show_level",
+          "partner_lead_message"
         ],
         "type": "object"
       },
@@ -66343,6 +66422,11 @@
                       "$ref": "#/components/schemas/AccountAffiliateProgram",
                       "description": "The account's affiliate program: its instructions, its application and the product it features for affiliates. `GET /accounts/{account_id}/affiliate_program` returns the same object without authentication."
                     },
+                    "allow_disabled_card_brands_on_rebills": {
+                      "description": "Whether off-session charges, such as renewals, can use a saved card of a brand the account turned off. `false` by default. Checkouts still refuse that brand. Brands that Whop restricted for the account are always refused.",
+                      "example": false,
+                      "type": "boolean"
+                    },
                     "apple_iap_fee_payer": {
                       "description": "Who pays Apple's 30% fee on one-time purchases made in the Whop iOS app. `buyer` (the default) adds about 43% to the iOS price, so the buyer pays the fee. `company` keeps the product's own price, and the fee comes out of the sale.",
                       "enum": [
@@ -66732,6 +66816,7 @@
                     "subscription_failure_behavior",
                     "customer_tracking",
                     "off_session_payment_rules",
+                    "allow_disabled_card_brands_on_rebills",
                     "apple_iap_fee_payer",
                     "pos_receipt"
                   ],
@@ -66794,7 +66879,7 @@
         }
       ],
       "patch": {
-        "description": "Updates the account's preferences. Keys left out keep their current values. In `affiliate_program` and `ads_triple_whale_integration`, only the fields you send change. `customer_tracking`, `card_surcharge` and `ads_payment_methods` replace their stored value as a whole.\n\nThe required scope depends on which preferences you update.\n\n- `ad_campaign:create`: `ads_payment_methods`, `ads_reporting_currency`, `ads_scheduling_timezone`, `ads_triple_whale_integration`, `ads_certifications`.\n- `payout:account:update`: `cards_auto_top_up`, `cards_notifications`, `card_application_image`, `covers_subaccount_negative_balances`, `merchant_of_record`, `card_present_enabled`.\n- `payment:manage`: `off_session_payment_rules`.\n- `payment:dispute`: `dispute_fighter_enabled`, `dispute_insurance`, `dispute_alert_auto_refund_threshold_usd`.\n- `company:update`: `economic_intelligence_duration_key`, `economic_intelligence_auto_renew`, `review_request_emails`, `cancellation_emails`, `renewal_reminder_emails`, `failed_payment_emails`, `invoice_reminder_emails`, `subaccount_notifications`, `subaccount_team_view_only`, `card_surcharge`, `apple_iap_fee_payer`.\n- `company:manage_checkout`: `feedback_options`, `customer_tracking`, `pos_receipt`.\n- `affiliate:update`: `affiliate_program`.\n\nTo update keys under more than one scope, the API key needs all of those scopes.\n",
+        "description": "Updates the account's preferences. Keys left out keep their current values. In `affiliate_program` and `ads_triple_whale_integration`, only the fields you send change. `customer_tracking`, `card_surcharge` and `ads_payment_methods` replace their stored value as a whole.\n\nThe required scope depends on which preferences you update.\n\n- `ad_campaign:create`: `ads_payment_methods`, `ads_reporting_currency`, `ads_scheduling_timezone`, `ads_triple_whale_integration`, `ads_certifications`.\n- `payout:account:update`: `cards_auto_top_up`, `cards_notifications`, `card_application_image`, `covers_subaccount_negative_balances`, `merchant_of_record`, `card_present_enabled`.\n- `payment:manage`: `off_session_payment_rules`.\n- `payment:dispute`: `dispute_fighter_enabled`, `dispute_insurance`, `dispute_alert_auto_refund_threshold_usd`.\n- `company:update`: `economic_intelligence_duration_key`, `economic_intelligence_auto_renew`, `review_request_emails`, `cancellation_emails`, `renewal_reminder_emails`, `failed_payment_emails`, `invoice_reminder_emails`, `subaccount_notifications`, `subaccount_team_view_only`, `card_surcharge`, `apple_iap_fee_payer`.\n- `company:manage_checkout`: `feedback_options`, `allow_disabled_card_brands_on_rebills`, `customer_tracking`, `pos_receipt`.\n- `affiliate:update`: `affiliate_program`.\n\nTo update keys under more than one scope, the API key needs all of those scopes.\n",
         "operationId": "updateAccountPreferences",
         "parameters": [
           {
@@ -66981,6 +67066,11 @@
                       }
                     },
                     "type": "object"
+                  },
+                  "allow_disabled_card_brands_on_rebills": {
+                    "description": "Whether off-session charges, such as renewals, can use a saved card of a brand the account turned off. `false` by default. Checkouts still refuse that brand. Brands that Whop restricted for the account are always refused. Requires the `company:manage_checkout` scope on your API key.",
+                    "example": true,
+                    "type": "boolean"
                   },
                   "apple_iap_fee_payer": {
                     "description": "Who pays Apple's 30% fee on one-time purchases made in the Whop iOS app. Set it to `company` to sell at the product's own price and pay the fee from the sale. Set it to `buyer` to add about 43% to the iOS price, so the buyer pays the fee. Requires the `company:update` scope on your API key.",
@@ -67750,6 +67840,11 @@
                       "$ref": "#/components/schemas/AccountAffiliateProgram",
                       "description": "The account's affiliate program: its instructions, its application and the product it features for affiliates. `GET /accounts/{account_id}/affiliate_program` returns the same object without authentication."
                     },
+                    "allow_disabled_card_brands_on_rebills": {
+                      "description": "Whether off-session charges, such as renewals, can use a saved card of a brand the account turned off. `false` by default. Checkouts still refuse that brand. Brands that Whop restricted for the account are always refused.",
+                      "example": false,
+                      "type": "boolean"
+                    },
                     "apple_iap_fee_payer": {
                       "description": "Who pays Apple's 30% fee on one-time purchases made in the Whop iOS app. `buyer` (the default) adds about 43% to the iOS price, so the buyer pays the fee. `company` keeps the product's own price, and the fee comes out of the sale.",
                       "enum": [
@@ -68137,6 +68232,7 @@
                     "subscription_failure_behavior",
                     "customer_tracking",
                     "off_session_payment_rules",
+                    "allow_disabled_card_brands_on_rebills",
                     "apple_iap_fee_payer",
                     "pos_receipt"
                   ],
@@ -135034,14 +135130,14 @@
     },
     "/livestreams": {
       "get": {
-        "description": "Lists the livestreams in an experience, live and ended, newest first.",
+        "description": "Lists livestreams, the one that went live most recently first. Set `order` to `scheduled_at` and `direction` to `asc` to list scheduled livestreams soonest first. Without authentication, send `experience_id` for a public experience.",
         "operationId": "listLivestreams",
         "parameters": [
           {
-            "description": "ID of a livestreams experience, prefixed `exp_`.",
+            "description": "Only livestreams in this livestreams experience, prefixed `exp_`. Without it, lists livestreams in every livestreams experience the caller can access.",
             "in": "query",
             "name": "experience_id",
-            "required": true,
+            "required": false,
             "schema": {
               "type": "string"
             }
@@ -135056,12 +135152,65 @@
             }
           },
           {
-            "description": "When `true`, only ended livestreams that were recorded, including recordings still processing. `false` or omitted lists every livestream.",
+            "description": "Only livestreams whose `recording_status` is one of these.",
             "in": "query",
-            "name": "recorded",
+            "name": "recording_statuses",
             "required": false,
             "schema": {
-              "type": "boolean"
+              "items": {
+                "enum": [
+                  "recording",
+                  "processing",
+                  "completed",
+                  "failed"
+                ],
+                "example": "completed",
+                "type": "string"
+              },
+              "type": "array"
+            }
+          },
+          {
+            "description": "Only livestreams with this `status`.",
+            "in": "query",
+            "name": "status",
+            "required": false,
+            "schema": {
+              "enum": [
+                "scheduled",
+                "live",
+                "ended"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "The field to sort livestreams by. When `order` and `direction` are omitted, pinned livestreams keep their pinned order.",
+            "in": "query",
+            "name": "order",
+            "required": false,
+            "schema": {
+              "default": "started_at",
+              "enum": [
+                "created_at",
+                "started_at",
+                "scheduled_at"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "Sort direction.",
+            "in": "query",
+            "name": "direction",
+            "required": false,
+            "schema": {
+              "default": "desc",
+              "enum": [
+                "asc",
+                "desc"
+              ],
+              "type": "string"
             }
           },
           {
@@ -135102,6 +135251,25 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "description": "Set to `true` to return the number of matching results in `page_info.total_count`. Send `first=0` as well to return the count without any results.",
+            "in": "query",
+            "name": "include_total_count",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "deprecated": true,
+            "description": "Deprecated: send `status` set to `ended` with `recording_statuses` instead. When `true`, lists ended livestreams that were recorded, including recordings still processing.",
+            "in": "query",
+            "name": "recorded",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            }
           }
         ],
         "responses": {
@@ -135139,13 +135307,26 @@
                             "string",
                             "null"
                           ]
+                        },
+                        "total_count": {
+                          "description": "Number of results matching the filters, across every page. Counting stops at 10,000. `null` when `include_total_count` isn't `true`, or when the count ran out of time.",
+                          "type": [
+                            "integer",
+                            "null"
+                          ]
+                        },
+                        "total_count_capped": {
+                          "description": "Whether counting stopped at the limit. `true` means `total_count` is 10,000 or more.",
+                          "type": "boolean"
                         }
                       },
                       "required": [
                         "end_cursor",
                         "start_cursor",
                         "has_next_page",
-                        "has_previous_page"
+                        "has_previous_page",
+                        "total_count",
+                        "total_count_capped"
                       ],
                       "type": "object"
                     }
@@ -135162,7 +135343,7 @@
           },
           "401": {
             "$ref": "#/components/responses/Unauthorized",
-            "description": "missing or invalid authentication"
+            "description": "signed out without experience_id"
           },
           "403": {
             "$ref": "#/components/responses/Forbidden",
@@ -135174,6 +135355,7 @@
           }
         },
         "security": [
+          {},
           {
             "bearerAuth": [
               "livestream:chat:read"
@@ -135190,11 +135372,160 @@
           "$ref": "#/components/parameters/ApiVersionDate"
         }
       ],
+      "post": {
+        "description": "Goes live now, or schedules a livestream when you send `scheduled_at`. Going live starts a livestream hosted by you. Join it to get a token for your camera and microphone. When a scheduled livestream in the experience is due, going live starts that livestream. Members see a scheduled livestream as upcoming and get a reminder 15 minutes before `scheduled_at`. An experience can have up to 10 scheduled livestreams.",
+        "operationId": "createLivestream",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "experience_id": {
+                    "description": "ID of the livestreams experience to go live or schedule the livestream in, prefixed `exp_`.",
+                    "example": "exp_xxxxxxxxxxxxxx",
+                    "type": "string"
+                  },
+                  "notify_members": {
+                    "default": true,
+                    "description": "When `true`, members get a notification that the livestream is live. Defaults to `true`. Only for going live now, so you cannot send it with `scheduled_at`.",
+                    "type": "boolean"
+                  },
+                  "scheduled_at": {
+                    "description": "When the host plans to go live, as an ISO 8601 timestamp. Must be in the future and within one year. Leave it out to go live now.",
+                    "example": "2026-12-11T18:00:00Z",
+                    "format": "date-time",
+                    "type": "string"
+                  },
+                  "title": {
+                    "description": "Title members see before and during the livestream.",
+                    "example": "Ceramic coating walkthrough",
+                    "maxLength": 100,
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "experience_id",
+                  "title"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Livestream"
+                }
+              }
+            },
+            "description": "livestream scheduled"
+          },
+          "400": {
+            "$ref": "#/components/responses/InvalidParameters",
+            "description": "scheduled_at is in the past"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized",
+            "description": "missing or invalid authentication"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden",
+            "description": "missing the `livestream:moderate` permission"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound",
+            "description": "experience not found"
+          },
+          "409": {
+            "$ref": "#/components/responses/Conflict",
+            "description": "another livestream is already live in the experience"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": [
+              "livestream:moderate"
+            ]
+          }
+        ],
+        "summary": "Create Livestream",
+        "tags": [
+          "Livestreams"
+        ]
+      },
       "x-whop-surface": "native"
     },
     "/livestreams/{id}": {
+      "delete": {
+        "description": "Deletes a livestream. Deleting a livestream that has not started cancels the members' reminder. Deleting an ended livestream deletes its recording. End a live livestream before you delete it.",
+        "operationId": "deleteLivestream",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "deleted": {
+                      "description": "Always `true`.",
+                      "example": true,
+                      "type": "boolean"
+                    },
+                    "id": {
+                      "description": "ID of the deleted livestream, prefixed `lfeed_`.",
+                      "example": "lfeed_xxxxxxxxxxxxxxxxxxxxxx",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "deleted"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "livestream deleted"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized",
+            "description": "missing or invalid authentication"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden",
+            "description": "missing the `livestream:moderate` permission"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound",
+            "description": "livestream not found"
+          },
+          "409": {
+            "$ref": "#/components/responses/Conflict",
+            "description": "the livestream is live"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": [
+              "livestream:moderate"
+            ]
+          }
+        ],
+        "summary": "Delete Livestream",
+        "tags": [
+          "Livestreams"
+        ]
+      },
       "get": {
-        "description": "Retrieves a livestream by ID, with a `recap` of the top moments AI picked from chat. Callers with the `livestream:moderate` permission also get the chat activity in its `recap`.",
+        "description": "Retrieves a livestream by ID, with a `recap` of the top moments AI picked from chat. Callers with the `livestream:moderate` permission also get the chat activity in its `recap`. Without authentication, retrieves a livestream in a public experience, without its `recap`.",
         "operationId": "retrieveLivestream",
         "responses": {
           "200": {
@@ -135209,7 +135540,7 @@
           },
           "401": {
             "$ref": "#/components/responses/Unauthorized",
-            "description": "missing or invalid authentication"
+            "description": "invalid or expired authentication"
           },
           "403": {
             "$ref": "#/components/responses/Forbidden",
@@ -135221,6 +135552,7 @@
           }
         },
         "security": [
+          {},
           {
             "bearerAuth": [
               "livestream:chat:read"
@@ -135246,6 +135578,80 @@
           }
         }
       ],
+      "patch": {
+        "description": "Updates a livestream's title and live reactions, or reschedules a livestream that has not started. Rescheduling moves the members' reminder to the new time. Co-hosts of a live livestream can turn live reactions on or off.",
+        "operationId": "updateLivestream",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "live_reactions_enabled": {
+                    "description": "Whether viewers can send live reactions, the emoji that float over the video. Co-hosts can change it too.",
+                    "example": false,
+                    "type": "boolean"
+                  },
+                  "scheduled_at": {
+                    "description": "When the host plans to go live, as an ISO 8601 timestamp. Must be in the future and within one year. Only a livestream that has not started can change it.",
+                    "example": "2026-12-12T18:00:00Z",
+                    "format": "date-time",
+                    "type": "string"
+                  },
+                  "title": {
+                    "description": "Title members see before and during the livestream.",
+                    "example": "Ceramic coating walkthrough",
+                    "maxLength": 100,
+                    "type": "string"
+                  }
+                },
+                "required": [],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Livestream"
+                }
+              }
+            },
+            "description": "livestream rescheduled"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized",
+            "description": "missing or invalid authentication"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden",
+            "description": "missing the `livestream:moderate` permission"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound",
+            "description": "livestream not found"
+          },
+          "409": {
+            "$ref": "#/components/responses/Conflict",
+            "description": "the livestream has already started"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": [
+              "livestream:moderate"
+            ]
+          }
+        ],
+        "summary": "Update Livestream",
+        "tags": [
+          "Livestreams"
+        ]
+      },
       "x-whop-surface": "native"
     },
     "/livestreams/{id}/add_co_host": {
@@ -135330,6 +135736,128 @@
           }
         ],
         "summary": "Add Livestream Co-host",
+        "tags": [
+          "Livestreams"
+        ]
+      },
+      "x-whop-surface": "native"
+    },
+    "/livestreams/{id}/end": {
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/ApiVersionDate"
+        },
+        {
+          "description": "Livestream ID, prefixed `lfeed_`.",
+          "in": "path",
+          "name": "id",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "post": {
+        "description": "Ends a live livestream. Everyone in it is disconnected, and the recording starts processing. The host or a team admin can end it. Ending a livestream that already ended changes nothing.",
+        "operationId": "endLivestream",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Livestream"
+                }
+              }
+            },
+            "description": "livestream ended"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden",
+            "description": "not the host or a team admin"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound",
+            "description": "livestream not found"
+          },
+          "409": {
+            "$ref": "#/components/responses/Conflict",
+            "description": "the livestream has not started"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": [
+              "livestream:moderate"
+            ]
+          }
+        ],
+        "summary": "End Livestream",
+        "tags": [
+          "Livestreams"
+        ]
+      },
+      "x-whop-surface": "native"
+    },
+    "/livestreams/{id}/notify": {
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/ApiVersionDate"
+        },
+        {
+          "description": "Livestream ID, prefixed `lfeed_`.",
+          "in": "path",
+          "name": "id",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "post": {
+        "description": "Sends members a notification that the livestream is live. Only the host can send it, once every 20 minutes.",
+        "operationId": "notifyLivestream",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Livestream"
+                }
+              }
+            },
+            "description": "members notified"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden",
+            "description": "not the host"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound",
+            "description": "livestream not found"
+          },
+          "409": {
+            "$ref": "#/components/responses/Conflict",
+            "description": "members were notified less than 20 minutes ago"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": [
+              "livestream:moderate"
+            ]
+          }
+        ],
+        "summary": "Notify Livestream Members",
         "tags": [
           "Livestreams"
         ]
@@ -135509,6 +136037,89 @@
           }
         ],
         "summary": "Remove Livestream Co-host",
+        "tags": [
+          "Livestreams"
+        ]
+      },
+      "x-whop-surface": "native"
+    },
+    "/livestreams/{id}/start": {
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/ApiVersionDate"
+        },
+        {
+          "description": "Livestream ID, prefixed `lfeed_`.",
+          "in": "path",
+          "name": "id",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "post": {
+        "description": "Starts a scheduled livestream, from an hour before its `scheduled_at`. The caller becomes its host, and members waiting for it join the live stream.",
+        "operationId": "startLivestream",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "notify_members": {
+                    "default": true,
+                    "description": "When `true`, members get a notification that the livestream is live. Defaults to `true`.",
+                    "example": true,
+                    "type": "boolean"
+                  }
+                },
+                "required": [],
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Livestream"
+                }
+              }
+            },
+            "description": "livestream started"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized",
+            "description": "missing or invalid authentication"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden",
+            "description": "missing the `livestream:moderate` permission"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound",
+            "description": "livestream not found"
+          },
+          "409": {
+            "$ref": "#/components/responses/Conflict",
+            "description": "the livestream is not due yet"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": [
+              "livestream:moderate"
+            ]
+          }
+        ],
+        "summary": "Start Livestream",
         "tags": [
           "Livestreams"
         ]
@@ -184613,6 +185224,15 @@
                     "description": "Whether incoming funds, including pending balance, are automatically moved to the user's personal cards balance. Requires a cards balance and the `payout:account:update` permission.",
                     "type": "boolean"
                   },
+                  "partner_lead_message": {
+                    "description": "First message that each new lead receives from the user as a Whop partner. Use `null` to send Whop's standard message.",
+                    "maxLength": 5000,
+                    "pattern": "\\S",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
                   "show_joined_whops": {
                     "description": "Whether to show the whops the user joined on their profile.",
                     "type": "boolean"
@@ -194860,9 +195480,9 @@
       "x-whop-summary": "Messages in a user's Whop AI chat threads."
     },
     {
-      "description": "A Livestream represents a live video broadcast in an experience. After a recorded livestream ends, members can watch the replay, and moderators can pin the best recordings to feature them.\n\nUse the Livestreams API to [list an experience's livestreams](/api-reference/livestreams/list-livestreams), [retrieve one](/api-reference/livestreams/retrieve-livestream) with its recording, and [pin](/api-reference/livestreams/pin-livestream) or [unpin](/api-reference/livestreams/unpin-livestream) recordings.\n",
+      "description": "A Livestream represents a live video broadcast in an experience. Moderators can schedule a livestream ahead of time, so members see it coming up and get a reminder before it starts. After a recorded livestream ends, members can watch the replay, and moderators can pin the best recordings to feature them.\n\nUse the Livestreams API to [schedule a livestream](/api-reference/livestreams/create-livestream), [list an experience's livestreams](/api-reference/livestreams/list-livestreams), and [retrieve one](/api-reference/livestreams/retrieve-livestream) with its recording. Before a livestream starts, you can [reschedule it](/api-reference/livestreams/update-livestream) or [delete it](/api-reference/livestreams/delete-livestream). After it ends, you can [pin](/api-reference/livestreams/pin-livestream) or [unpin](/api-reference/livestreams/unpin-livestream) its recording.\n",
       "name": "Livestreams",
-      "x-whop-summary": "Live video broadcasts in an experience, and their recordings."
+      "x-whop-summary": "Live video broadcasts in an experience, scheduled ahead or live, and their recordings."
     },
     {
       "description": "An Article is a page of content in an experience, with a Markdown body, links, and attached files. Each article lists the names of the categories it belongs to, and can belong to more than one.\n\nUse the Articles API to [list articles](/api-reference/articles/list-articles), [retrieve one](/api-reference/articles/retrieve-article), and [create](/api-reference/articles/create-article), [update](/api-reference/articles/update-article) or [delete](/api-reference/articles/delete-article) articles. Filter the list by `category` to get one category's articles.\n",

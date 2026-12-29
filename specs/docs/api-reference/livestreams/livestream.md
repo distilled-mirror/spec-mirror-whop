@@ -25,9 +25,9 @@ agent:
 
 > A Livestream represents a live video broadcast in an experience.
 
-After a recorded livestream ends, members can watch the replay, and moderators can pin the best recordings to feature them.
+Moderators can schedule a livestream ahead of time, so members see it coming up and get a reminder before it starts. After a recorded livestream ends, members can watch the replay, and moderators can pin the best recordings to feature them.
 
-Use the Livestreams API to [list an experience's livestreams](https://docs.whop.com/api-reference/livestreams/list-livestreams.md), [retrieve one](https://docs.whop.com/api-reference/livestreams/retrieve-livestream.md) with its recording, and [pin](https://docs.whop.com/api-reference/livestreams/pin-livestream.md) or [unpin](https://docs.whop.com/api-reference/livestreams/unpin-livestream.md) recordings.
+Use the Livestreams API to [schedule a livestream](https://docs.whop.com/api-reference/livestreams/create-livestream.md), [list an experience's livestreams](https://docs.whop.com/api-reference/livestreams/list-livestreams.md), and [retrieve one](https://docs.whop.com/api-reference/livestreams/retrieve-livestream.md) with its recording. Before a livestream starts, you can [reschedule it](https://docs.whop.com/api-reference/livestreams/update-livestream.md) or [delete it](https://docs.whop.com/api-reference/livestreams/delete-livestream.md). After it ends, you can [pin](https://docs.whop.com/api-reference/livestreams/pin-livestream.md) or [unpin](https://docs.whop.com/api-reference/livestreams/unpin-livestream.md) its recording.
 
 ## Endpoints
 
@@ -36,16 +36,27 @@ Use the Livestreams API to [list an experience's livestreams](https://docs.whop.
 | [List Livestreams](https://docs.whop.com/api-reference/livestreams/list-livestreams.md) | GET `/livestreams` |
 | [Retrieve Livestream](https://docs.whop.com/api-reference/livestreams/retrieve-livestream.md) | GET `/livestreams/{id}` |
 | [Retrieve Livestream Viewership](https://docs.whop.com/api-reference/livestreams/retrieve-livestream-viewership.md) | GET `/livestreams/{id}/viewership` |
+| [Create Livestream](https://docs.whop.com/api-reference/livestreams/create-livestream.md) | POST `/livestreams` |
 | [Add Livestream Co-host](https://docs.whop.com/api-reference/livestreams/add-livestream-co-host.md) | POST `/livestreams/{id}/add_co_host` |
+| [End Livestream](https://docs.whop.com/api-reference/livestreams/end-livestream.md) | POST `/livestreams/{id}/end` |
+| [Notify Livestream Members](https://docs.whop.com/api-reference/livestreams/notify-livestream-members.md) | POST `/livestreams/{id}/notify` |
 | [Pin Livestream](https://docs.whop.com/api-reference/livestreams/pin-livestream.md) | POST `/livestreams/{id}/pin` |
 | [Remove Livestream Co-host](https://docs.whop.com/api-reference/livestreams/remove-livestream-co-host.md) | POST `/livestreams/{id}/remove_co_host` |
+| [Start Livestream](https://docs.whop.com/api-reference/livestreams/start-livestream.md) | POST `/livestreams/{id}/start` |
 | [Unpin Livestream](https://docs.whop.com/api-reference/livestreams/unpin-livestream.md) | POST `/livestreams/{id}/unpin` |
+| [Update Livestream](https://docs.whop.com/api-reference/livestreams/update-livestream.md) | PATCH `/livestreams/{id}` |
+| [Delete Livestream](https://docs.whop.com/api-reference/livestreams/delete-livestream.md) | DELETE `/livestreams/{id}` |
 
 ## Attributes
 
 **id** `string` *required*
 
 Livestream ID, prefixed `lfeed_`.
+
+**bounty\_submission\_id** `string | null` *required*
+
+ID of the bounty submission this livestream records proof for. `null` for a
+regular livestream.
 
 **created\_at** `string` *required*
 
@@ -55,6 +66,61 @@ When the livestream was created, as an ISO 8601 timestamp.
 
 When the livestream ended, as an ISO 8601 timestamp. `null` while it is live
 or before it starts.
+
+**experience\_id** `string | null` *required*
+
+ID of the livestreams experience the livestream is in, prefixed `exp_`. `null`
+when the experience no longer exists.
+
+**host** `object | null` *required*
+
+User who hosts the livestream. `null` when the host account no longer exists.
+
+> [accordion] Properties
+>
+> **id** `string` *required*
+>
+> User ID, prefixed `user_`.
+>
+> **badges** `object[]` *required*
+>
+> Public badges for the user, in display order. Empty when the user has no badges or is suspended.
+>
+> > [accordion] Properties
+> >
+> > **type** `string` *required*
+> >
+> > Badge category. `whop_team` identifies a Whop team member. `verified_partner` identifies a verified member of the Whop Partners program.
+> >
+> > Available options: `whop_team`, `verified_partner`
+>
+> **name** `string | null` *required*
+>
+> Display name.
+>
+> **profile\_picture** `object` *required*
+>
+> Avatar wrapper. Its `url` is always present, and is a generated placeholder when the user set no picture.
+>
+> > [accordion] Properties
+> >
+> > **url** `string` *required*
+> >
+> > Avatar image URL. Always present. It is a generated placeholder when the user set no picture.
+>
+> **username** `string` *required*
+>
+> Public username.
+
+**live\_reactions\_enabled** `boolean` *required*
+
+Whether viewers can send live reactions, the emoji that float over the video.
+
+**opens\_at** `string | null` *required*
+
+When members can start waiting for a scheduled livestream and the host can
+start it, as an ISO 8601 timestamp. `null` when the livestream was not
+scheduled.
 
 **pinned\_at** `string | null` *required*
 
@@ -158,12 +224,24 @@ Available options: `recording`, `processing`, `completed`, `failed`
 **recording\_url** `string | null` *required*
 
 A temporary link to the recording's video file. Retrieve the livestream again
-for a fresh link. `null` until the recording is ready, or when it was deleted.
+for a fresh link. `null` until the recording is ready, when it was deleted, or
+when it is still processing three hours after the livestream ended.
+
+**scheduled\_at** `string | null` *required*
+
+When the host plans to go live, as an ISO 8601 timestamp. `null` when the
+livestream was not scheduled.
 
 **started\_at** `string | null` *required*
 
 When the livestream went live, as an ISO 8601 timestamp. `null` before it
 starts.
+
+**status** `string` *required*
+
+Where the livestream is in its lifecycle. `scheduled` until the host goes live, `live` while it streams, and `ended` after. A scheduled livestream that does not start within an hour of `scheduled_at` is deleted.
+
+Available options: `scheduled`, `live`, `ended`
 
 **thumbnail\_url** `string | null` *required*
 
@@ -179,6 +257,23 @@ set one.
 {
 	"id": "lfeed_xxxxxxxxxxxxxxxxxxxxxx",
 	"title": "Live detail: ceramic coating",
+	"status": "ended",
+	"experience_id": "exp_xxxxxxxxxxxxxx",
+	"host": {
+		"id": "user_xxxxxxxxxxxx",
+		"username": "marcuswebb",
+		"name": "Marcus Webb",
+		"profile_picture": {
+			"url": "https://cdn.whop.com/user.png"
+		},
+		"badges": [
+			{
+				"type": "verified_partner"
+			}
+		]
+	},
+	"scheduled_at": "2026-09-26T19:00:00.000Z",
+	"opens_at": "2026-09-26T18:00:00.000Z",
 	"started_at": "2026-09-26T19:00:00.000Z",
 	"ended_at": "2026-09-26T20:45:48.000Z",
 	"recording_status": "completed",
@@ -186,6 +281,8 @@ set one.
 	"pinned_at": "2026-09-27T09:00:00.000Z",
 	"thumbnail_url": "https://img.whop.com/livestreams/lfeed_xxxxxxxxxxxxxxxxxxxxxx.jpg",
 	"recording_url": "https://whop-livestreams-example.s3.amazonaws.com/room/lfeed_xxxxxxxxxxxxxxxxxxxxxx.mp4",
+	"live_reactions_enabled": true,
+	"bounty_submission_id": null,
 	"created_at": "2026-09-26T18:59:41.000Z"
 }
 ```
@@ -193,6 +290,6 @@ set one.
 
 ## Related topics
 
-- [Unpin Livestream](https://docs.whop.com/api-reference/livestreams/unpin-livestream.md)
-- [Pin Livestream](https://docs.whop.com/api-reference/livestreams/pin-livestream.md)
-- [Retrieve Livestream](https://docs.whop.com/api-reference/livestreams/retrieve-livestream.md)
+- [Delete Livestream](https://docs.whop.com/api-reference/livestreams/delete-livestream.md)
+- [Create Livestream](https://docs.whop.com/api-reference/livestreams/create-livestream.md)
+- [End Livestream](https://docs.whop.com/api-reference/livestreams/end-livestream.md)

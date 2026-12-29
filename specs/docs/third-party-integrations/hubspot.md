@@ -88,6 +88,6 @@ For help with the app inside HubSpot, use the support link on the [HubSpot listi
 
 ## Related topics
 
-- [GoHighLevel](https://docs.whop.com/third-party-integrations/gohighlevel.md)
 - [Zapier](https://docs.whop.com/third-party-integrations/zapier.md)
+- [GoHighLevel](https://docs.whop.com/third-party-integrations/gohighlevel.md)
 - [Grow Sales with Whop](https://docs.whop.com/developer/growth/overview.md)

@@ -3,7 +3,7 @@
     "https://docs.whop.com/llms.txt",
     "https://docs.whop.com/sitemap.xml"
   ],
-  "count": 1267,
+  "count": 1273,
   "pages": [
     {
       "page": "https://docs.whop.com/account-settings/account-security/delete-your-account",
@@ -4622,6 +4622,30 @@
       ]
     },
     {
+      "page": "https://docs.whop.com/api-reference/livestreams/create-livestream",
+      "markdown": "https://docs.whop.com/api-reference/livestreams/create-livestream.md",
+      "file": "api-reference/livestreams/create-livestream.md",
+      "indexes": [
+        "sitemap"
+      ]
+    },
+    {
+      "page": "https://docs.whop.com/api-reference/livestreams/delete-livestream",
+      "markdown": "https://docs.whop.com/api-reference/livestreams/delete-livestream.md",
+      "file": "api-reference/livestreams/delete-livestream.md",
+      "indexes": [
+        "sitemap"
+      ]
+    },
+    {
+      "page": "https://docs.whop.com/api-reference/livestreams/end-livestream",
+      "markdown": "https://docs.whop.com/api-reference/livestreams/end-livestream.md",
+      "file": "api-reference/livestreams/end-livestream.md",
+      "indexes": [
+        "sitemap"
+      ]
+    },
+    {
       "page": "https://docs.whop.com/api-reference/livestreams/list-livestreams",
       "markdown": "https://docs.whop.com/api-reference/livestreams/list-livestreams.md",
       "file": "api-reference/livestreams/list-livestreams.md",
@@ -4633,6 +4657,14 @@
       "page": "https://docs.whop.com/api-reference/livestreams/livestream",
       "markdown": "https://docs.whop.com/api-reference/livestreams/livestream.md",
       "file": "api-reference/livestreams/livestream.md",
+      "indexes": [
+        "sitemap"
+      ]
+    },
+    {
+      "page": "https://docs.whop.com/api-reference/livestreams/notify-livestream-members",
+      "markdown": "https://docs.whop.com/api-reference/livestreams/notify-livestream-members.md",
+      "file": "api-reference/livestreams/notify-livestream-members.md",
       "indexes": [
         "sitemap"
       ]
@@ -4670,9 +4702,25 @@
       ]
     },
     {
+      "page": "https://docs.whop.com/api-reference/livestreams/start-livestream",
+      "markdown": "https://docs.whop.com/api-reference/livestreams/start-livestream.md",
+      "file": "api-reference/livestreams/start-livestream.md",
+      "indexes": [
+        "sitemap"
+      ]
+    },
+    {
       "page": "https://docs.whop.com/api-reference/livestreams/unpin-livestream",
       "markdown": "https://docs.whop.com/api-reference/livestreams/unpin-livestream.md",
       "file": "api-reference/livestreams/unpin-livestream.md",
+      "indexes": [
+        "sitemap"
+      ]
+    },
+    {
+      "page": "https://docs.whop.com/api-reference/livestreams/update-livestream",
+      "markdown": "https://docs.whop.com/api-reference/livestreams/update-livestream.md",
+      "file": "api-reference/livestreams/update-livestream.md",
       "indexes": [
         "sitemap"
       ]

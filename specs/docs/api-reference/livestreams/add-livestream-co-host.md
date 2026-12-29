@@ -35,4 +35,4 @@ agent:
 
 - [Livestreams API](https://docs.whop.com/api-reference/livestreams/livestream.md)
 - [Remove Livestream Co-host](https://docs.whop.com/api-reference/livestreams/remove-livestream-co-host.md)
-- [Retrieve Livestream Viewership](https://docs.whop.com/api-reference/livestreams/retrieve-livestream-viewership.md)
+- [Update Livestream](https://docs.whop.com/api-reference/livestreams/update-livestream.md)

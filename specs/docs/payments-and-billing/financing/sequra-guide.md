@@ -172,4 +172,4 @@ Sellers don't need to complete additional setup.
 
 - [Financing Options](https://docs.whop.com/payments-and-billing/financing/all-bnpl-options.md)
 - [Reserves](https://docs.whop.com/trust-and-safety/account-health/reserves.md)
-- [Local Payment Methods](https://docs.whop.com/payments-and-billing/local-payment-methods.md)
+- [Review Refund Claims in the Resolution Center](https://docs.whop.com/payments/resolution-center.md)

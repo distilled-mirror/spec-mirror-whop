@@ -44,5 +44,5 @@ Required permissions:
 ## Related topics
 
 - [Delete Invoice (Legacy API)](https://docs.whop.com/api-reference/legacy/invoices/delete-invoice.md)
-- [Void Invoice (Legacy API)](https://docs.whop.com/api-reference/legacy/invoices/void-invoice.md)
 - [Resend Invoice (Legacy API)](https://docs.whop.com/api-reference/legacy/invoices/resend-invoice.md)
+- [Void Invoice (Legacy API)](https://docs.whop.com/api-reference/legacy/invoices/void-invoice.md)

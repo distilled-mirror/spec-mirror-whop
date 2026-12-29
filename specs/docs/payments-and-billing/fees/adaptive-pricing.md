@@ -117,4 +117,4 @@ Adaptive pricing works for one-time payments and subscriptions. A subscriber's f
 
 - [Whop Pricing and Fees](https://docs.whop.com/payments-and-billing/fees/fees.md)
 - [Regional Fees](https://docs.whop.com/payments-and-billing/fees/regional-fees.md)
-- [Set Up Pricing](https://docs.whop.com/manage-your-business/payment-processing/set-up-pricing.md)
+- [Local Payment Methods](https://docs.whop.com/payments-and-billing/local-payment-methods.md)

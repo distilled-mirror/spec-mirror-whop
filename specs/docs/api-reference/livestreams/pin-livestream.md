@@ -34,5 +34,5 @@ agent:
 ## Related topics
 
 - [Livestreams API](https://docs.whop.com/api-reference/livestreams/livestream.md)
-- [Retrieve Livestream](https://docs.whop.com/api-reference/livestreams/retrieve-livestream.md)
-- [Unpin Livestream](https://docs.whop.com/api-reference/livestreams/unpin-livestream.md)
+- [Delete Livestream](https://docs.whop.com/api-reference/livestreams/delete-livestream.md)
+- [Retrieve Channel](https://docs.whop.com/api-reference/channels/retrieve-channel.md)

@@ -23,7 +23,7 @@ agent:
 
 # List Livestreams
 
-> Lists the livestreams in an experience, live and ended, newest first.
+> Lists livestreams, the one that went live most recently first. Set `order` to `scheduled_at` and `direction` to `asc` to list scheduled livestreams soonest first. Without authentication, send `experience_id` for a public experience.
 
 
 

@@ -41,6 +41,122 @@ Use the Cards API to issue cards and list the cards of an account or user. You c
 | [Create Card Session](https://docs.whop.com/api-reference/cards/create-card-session.md) | POST `/cards/{id}/session` |
 | [Update Card](https://docs.whop.com/api-reference/cards/update-card.md) | PATCH `/cards/{id}` |
 
+## Read card secrets
+
+A card's number, CVC, and PIN aren't fields on the card. To show them, create a [card session](https://docs.whop.com/api-reference/cards/create-card-session.md). Whop puts the values in a short-lived [Basis Theory](https://basistheory.com) token, and Basis Theory Elements shows them in secure fields. Your own code never sees them.
+
+### Basis Theory public key
+
+Set up Basis Theory Elements with Whop's public key:
+
+```text theme={null}
+key_prod_us_pub_3gzPRk4Fuomp1aXof2qYWw
+```
+
+You can ship this key in a web page or a mobile app. It can't read card details on its own.
+
+### Show the number and CVC
+
+1. In the browser or app, create a Basis Theory session and send its `nonce` to your server.
+2. On your server, check that the person may see this card. Then call Create Card Session with the `nonce`, and return `session.token_id`.
+3. In the browser or app, retrieve the token with the session key and put its values in the fields.
+
+```javascript Browser theme={null}
+import { basistheory } from "@basis-theory/web-elements";
+
+const bt = await basistheory("key_prod_us_pub_3gzPRk4Fuomp1aXof2qYWw");
+
+const number = bt.createElement("cardNumber", {
+	targetId: "card-number",
+	readOnly: true,
+});
+const cvc = bt.createElement("cardVerificationCode", {
+	targetId: "card-cvc",
+	readOnly: true,
+});
+await Promise.all([number.mount("#card-number"), cvc.mount("#card-cvc")]);
+
+const { sessionKey, nonce } = await bt.sessions.create();
+
+const response = await fetch("/card-session", {
+	method: "POST",
+	headers: { "Content-Type": "application/json" },
+	body: JSON.stringify({ nonce }),
+});
+const { token_id } = await response.json();
+
+const token = await bt.tokens.retrieve(token_id, { apiKey: sessionKey });
+number.setValue(token.data.number);
+cvc.setValue(token.data.cvc);
+```
+
+```swift Swift theme={null}
+@preconcurrency import BasisTheoryElements
+import UIKit
+
+func showCardSecrets(number: CardNumberUITextField, cvc: CardVerificationCodeUITextField) {
+    let publicKey = "key_prod_us_pub_3gzPRk4Fuomp1aXof2qYWw"
+
+    BasisTheoryElements.createSession(apiKey: publicKey) { @Sendable session, _ in
+        guard let nonce = session?.nonce, let sessionKey = session?.sessionKey else { return }
+
+        // Send the nonce to your server and get the token ID back.
+        fetchTokenId(nonce: nonce) { @Sendable tokenId in
+            BasisTheoryElements.getTokenById(id: tokenId, apiKey: sessionKey) { @Sendable token, _ in
+                let data = token?.data
+                DispatchQueue.main.async {
+                    number.isUserInteractionEnabled = false
+                    cvc.isUserInteractionEnabled = false
+                    number.setValue(elementValueReference: data?.number?.elementValueReference)
+                    cvc.setValue(elementValueReference: data?.cvc?.elementValueReference)
+                }
+            }
+        }
+    }
+}
+```
+
+```kotlin Kotlin theme={null}
+import com.basistheory.elements.model.ElementValueReference
+import com.basistheory.elements.service.BasisTheoryElements
+import com.basistheory.elements.view.CardNumberElement
+import com.basistheory.elements.view.CardVerificationCodeElement
+
+val bt = BasisTheoryElements.builder()
+    .apiKey("key_prod_us_pub_3gzPRk4Fuomp1aXof2qYWw")
+    .build()
+
+suspend fun showCardSecrets(number: CardNumberElement, cvc: CardVerificationCodeElement) {
+    val session = bt.createSession()
+
+    // Send the nonce to your server and get the token ID back.
+    val tokenId = fetchTokenId(session.nonce)
+
+    val token = bt.getToken(tokenId, session.sessionKey)
+    val data = token.data as Map<*, *>
+    number.isEditable = false
+    cvc.isEditable = false
+    number.setValueRef(data["number"] as ElementValueReference)
+    cvc.setValueRef(data["cvc"] as ElementValueReference)
+}
+```
+
+```bash Server theme={null}
+curl https://api.whop.com/api/v1/cards/icrd_xxxxxxxxxxxxx/session \
+  -H "Authorization: Bearer $WHOP_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{ "account_id": "biz_xxxxxxxxxxxxxx", "nonce": "NONCE_FROM_THE_BROWSER" }'
+```
+
+The Swift and Kotlin examples use Basis Theory's [iOS](https://developers.basistheory.com/docs/guides/collect/collect-data-with-ios) and [Android](https://developers.basistheory.com/docs/guides/collect/collect-data-with-android) SDKs.
+
+### Limits
+
+* The card must be `active`.
+* The session and the token expire after 3 minutes. Create a new session each time you show the card.
+* The token holds the PIN only when the cardholder makes the request, for example with their own OAuth token. An account API key doesn't get it. `session.pin_included` tells you whether the PIN is there.
+* Card sessions don't work in the sandbox yet. Create Card Session returns a `503` there.
+
 ## Attributes
 
 **id** `string` *required*
@@ -186,5 +302,5 @@ Cardholder user ID, prefixed `user_`, when assigned.
 ## Related topics
 
 - [Card Transaction (Legacy API)](https://docs.whop.com/api-reference/legacy/card-transactions/card-transaction.md)
-- [Card Transaction Completed (Legacy API)](https://docs.whop.com/api-reference/legacy/card-transactions/card-transaction-completed.md)
 - [Card Transaction Updated (Legacy API)](https://docs.whop.com/api-reference/legacy/card-transactions/card-transaction-updated.md)
+- [Retrieve Card Transaction (Legacy API)](https://docs.whop.com/api-reference/legacy/card-transactions/retrieve-card-transaction.md)

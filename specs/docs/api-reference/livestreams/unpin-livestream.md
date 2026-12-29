@@ -35,4 +35,4 @@ agent:
 
 - [Livestreams API](https://docs.whop.com/api-reference/livestreams/livestream.md)
 - [Unpin Message](https://docs.whop.com/api-reference/messages/unpin-message.md)
-- [Retrieve Livestream](https://docs.whop.com/api-reference/livestreams/retrieve-livestream.md)
+- [Create Livestream](https://docs.whop.com/api-reference/livestreams/create-livestream.md)

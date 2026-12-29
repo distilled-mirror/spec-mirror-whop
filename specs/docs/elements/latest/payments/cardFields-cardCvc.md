@@ -236,5 +236,5 @@ Renders as soon as its `CardFields` provider has a publishable key. Its validati
 ## Related topics
 
 - [CardFields](https://docs.whop.com/elements/latest/payments/cardFields.md)
+- [Cards API](https://docs.whop.com/api-reference/cards/card.md)
 - [Create Card Session](https://docs.whop.com/api-reference/cards/create-card-session.md)
-- [CardElement](https://docs.whop.com/elements/latest/payments/card.md)

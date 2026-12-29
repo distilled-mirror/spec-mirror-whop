@@ -201,7 +201,7 @@ Channels, the messages exchanged within them, livestreams, articles, the notific
 | [Channel Members](https://docs.whop.com/api-reference/channel-members/channel-member) | Channel participants and personal membership state. |
 | [Messages](https://docs.whop.com/api-reference/messages/message) | Chat messages, attachments, reactions and polls. |
 | [AI Chat Messages](https://docs.whop.com/api-reference/ai-chat-messages/ai-chat-message) | Messages in a user's Whop AI chat threads. |
-| [Livestreams](https://docs.whop.com/api-reference/livestreams/livestream) | Live video broadcasts in an experience, and their recordings. |
+| [Livestreams](https://docs.whop.com/api-reference/livestreams/livestream) | Live video broadcasts in an experience, scheduled ahead or live, and their recordings. |
 | [Articles](https://docs.whop.com/api-reference/articles/article) | Markdown articles in an experience, grouped by category. |
 | [Notifications](https://docs.whop.com/api-reference/notifications/notification) | The user's notification feed: unread badges, mark-read, app sends, and the topic catalog. |
 | [Email Addresses](https://docs.whop.com/api-reference/email-addresses/email-address) | Mailboxes on an account's domains, for sending and receiving email. |
