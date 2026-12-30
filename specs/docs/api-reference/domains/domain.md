@@ -341,7 +341,7 @@ Tracking page views on the domain with the Whop pixel, and its latest audit. `nu
 > > >
 > > > The parts of the site or campaign the fix changes. Empty for older fixes.
 > > >
-> > > Available options: `tracking`, `goal`, `landing_page`, `budget`, `settings`, `delivery`, `creative`, `other`
+> > > Available options: `tracking`, `goal`, `landing_page`, `budget`, `offer`, `settings`, `cost_target`, `network_copy`, `copy_delivery`, `delivery`, `creative`, `other`
 > > >
 > > > **last\_spend\_date** `string | null` *required*
 > > >

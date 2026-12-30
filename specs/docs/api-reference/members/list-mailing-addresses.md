@@ -34,5 +34,5 @@ agent:
 ## Related topics
 
 - [Members API](https://docs.whop.com/api-reference/members/member.md)
+- [Versioning](https://docs.whop.com/developer/api/versioning.md)
 - [List Email Addresses](https://docs.whop.com/api-reference/email-addresses/list-email-addresses.md)
-- [List Setup Intents (Legacy API)](https://docs.whop.com/api-reference/legacy/setup-intents/list-setup-intents.md)

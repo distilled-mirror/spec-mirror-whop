@@ -45,4 +45,4 @@ Required permissions:
 
 - [Setup intent requires action](https://docs.whop.com/api-reference/setup-intents/setup-intent-requires-action.md)
 - [Setup Intent (Legacy API)](https://docs.whop.com/api-reference/legacy/setup-intents/setup-intent.md)
-- [Setup Intent Succeeded (Legacy API)](https://docs.whop.com/api-reference/legacy/setup-intents/setup-intent-succeeded.md)
+- [Setup Intent Canceled (Legacy API)](https://docs.whop.com/api-reference/legacy/setup-intents/setup-intent-canceled.md)

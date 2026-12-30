@@ -58,6 +58,14 @@ When upgrading, review every entry after your current pin through your target ve
 
 The TypeScript SDK releases listed below use the API version in that entry by default. Overriding `apiVersionDate` changes the response version, but not the SDK types.
 
+**2026-12-25**
+
+Messages can be handwritten cards
+
+`external_message` on a message can be a `handwritten_card`. It has the ID of its payment, its `status`, its `mailing_address_id` and `mailed_at`. Earlier versions return `null` for it.
+
+Send one with `external_message` on [Create Message](https://docs.whop.com/api-reference/messages/create-message.md). [List Mailing Addresses](https://docs.whop.com/api-reference/members/list-mailing-addresses.md) returns the addresses you have for a member.
+
 **2026-12-23**
 
 Card secrets are read from Basis Theory

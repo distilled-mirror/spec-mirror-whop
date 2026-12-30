@@ -186,7 +186,9 @@ provided. Maximum 255 characters.
 
 **payer\_name** `string | null` *required*
 
-Name of the entity processing the payout.
+Display name of the payout rail this payout used, such as `ACH Bank Deposit`.
+It can differ from the saved payout method's rail when a US bank account is
+paid at its other speed.
 
 **payout\_method** `object | null` *required*
 

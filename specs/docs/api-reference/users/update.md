@@ -34,5 +34,5 @@ agent:
 ## Related topics
 
 - [Update User](https://docs.whop.com/api-reference/users/update-user.md)
-- [Retrieve User Preferences](https://docs.whop.com/api-reference/users/retrieve.md)
 - [Update Account Preferences](https://docs.whop.com/api-reference/accounts/update-account-preferences.md)
+- [Retrieve User Preferences](https://docs.whop.com/api-reference/users/retrieve.md)

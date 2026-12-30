@@ -350,5 +350,5 @@ Available options: `visible`, `hidden`
 ## Related topics
 
 - [Retrieve Course (Legacy API)](https://docs.whop.com/api-reference/legacy/courses/retrieve-course.md)
-- [Delete Course (Legacy API)](https://docs.whop.com/api-reference/legacy/courses/delete-course.md)
 - [Update Course (Legacy API)](https://docs.whop.com/api-reference/legacy/courses/update-course.md)
+- [Delete Course (Legacy API)](https://docs.whop.com/api-reference/legacy/courses/delete-course.md)

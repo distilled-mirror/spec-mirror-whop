@@ -155,4 +155,4 @@ Whether the social account is verified on the platform.
 
 - [Delete a Social Account](https://docs.whop.com/api-reference/social-accounts/delete-a-social-account.md)
 - [Refresh Social Account](https://docs.whop.com/api-reference/social-accounts/refresh.md)
-- [List Social Accounts](https://docs.whop.com/api-reference/social-accounts/list-social-accounts.md)
+- [Create a Social Account](https://docs.whop.com/api-reference/social-accounts/create-a-social-account.md)

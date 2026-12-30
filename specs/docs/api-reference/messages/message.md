@@ -436,47 +436,13 @@ Deletion time, or null for a live message.
 >
 > **url** `string | null` *required*
 
-**external\_message** `email_message | null` *required*
+**external\_message** `email_message or handwritten_card | null` *required*
 
-The message outside chat that this message was sent or received as. `object` says which kind it is, such as `email_message`. For an email, the first file in `attachments` named `email.html` holds the email's HTML body. The email's own attachments are also in `attachments`. `null` for a message that exists only in chat, or a deleted message.
-
-> [accordion] Properties
->
-> **id** `string` *required*
->
-> The email's ID, prefixed `emsg_`.
->
-> **clicked\_at** `string | null` *required*
->
-> When the recipient first clicked a link in the email, as an ISO 8601
-> timestamp. `null` when no click was reported.
->
-> **from\_address** `string | null` *required*
->
-> The address the email was sent from.
->
-> **object** `string` *required*
->
-> Always `email_message`.
->
-> **opened\_at** `string | null` *required*
->
-> When the recipient first opened the email, as an ISO 8601 timestamp. `null`
-> when no open was reported.
->
-> **status** `string` *required*
->
-> The delivery status for this email.
->
-> Available options: `received`, `spam`, `virus`, `queued`, `sent`, `delivered`, `bounced`, `complained`, `failed`, `refused_unsubscribed`, `refused_rate_limited`, `refused_spam`, `delayed`
->
-> **subject** `string | null` *required*
->
-> The email's subject.
->
-> **to\_address** `string | null` *required*
->
-> The address of the recipient this message is for.
+The message outside chat that this message was sent or received as. `object`
+says which kind it is, such as `email_message`. For an email, the first file
+in `attachments` named `email.html` holds the email's HTML body. The email's
+own attachments are also in `attachments`. `null` for a message that exists
+only in chat, or a deleted message.
 
 **gifs** `object[]` *required*
 

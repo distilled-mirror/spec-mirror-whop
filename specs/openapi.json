@@ -7,7 +7,7 @@
         "name": "Api-Version-Date",
         "required": false,
         "schema": {
-          "example": "2026-12-23",
+          "example": "2026-12-25",
           "type": "string"
         }
       },
@@ -4724,6 +4724,13 @@
             },
             "type": "array"
           },
+          "handwritten_cards_payment_method": {
+            "description": "How the account pays for handwritten cards. The account's balance unless a saved card is set. `null` when neither can pay, or when the caller lacks `payment:manage`.",
+            "type": [
+              "object",
+              "null"
+            ]
+          },
           "invoice_reminder_emails": {
             "description": "Whether Whop emails customers past due reminders for unpaid invoices, from the day after the due date up to 60 days after it. `true` by default. Set it to `false` to stop them, including ones already scheduled. The invoice itself is still sent.",
             "type": "boolean"
@@ -4808,6 +4815,7 @@
         },
         "required": [
           "ads_payment_methods",
+          "handwritten_cards_payment_method",
           "ads_reporting_currency",
           "ads_scheduling_timezone",
           "ads_agreement",
@@ -6696,6 +6704,14 @@
               "null"
             ]
           },
+          "effective_budget_amount": {
+            "description": "The campaign's daily budget in USD. It is the sum of its active ad groups' daily budgets, or the campaign's own daily budget when no ad group sets one. `null` when no daily budget is set.",
+            "example": 50,
+            "type": [
+              "number",
+              "null"
+            ]
+          },
           "ends_at": {
             "description": "When the campaign stops delivering, as an ISO 8601 timestamp. `null` when it runs until paused, or when its ad groups set their own schedule.",
             "example": "2026-01-01T12:00:00.000Z",
@@ -7011,6 +7027,7 @@
           "account",
           "account_ads_certifications",
           "allows_optimizations",
+          "effective_budget_amount",
           "target_cost_per_result",
           "target_result_event",
           "issues"
@@ -9554,9 +9571,10 @@
               "2026-12-19",
               "2026-12-22",
               "2026-12-22-1",
-              "2026-12-23"
+              "2026-12-23",
+              "2026-12-25"
             ],
-            "example": "2026-12-23",
+            "example": "2026-12-25",
             "type": "string"
           },
           "created_at": {
@@ -12231,11 +12249,12 @@
       "AutomationStep": {
         "properties": {
           "action_type": {
-            "description": "What the step does: `wait` holds the member for `config.delay_seconds`, `email` emails them, and `message` sends them a message from a team member. `logic_branch` sends them down one of `config.branches`. A draft step can switch between `email` and `message`, which clears `config.sender_id`. A `wait` or a `logic_branch` can't become another kind of step, or the other way round.",
+            "description": "What the step does: `wait` holds the member for `config.delay_seconds`, `email` emails them, and `message` sends them a message from a team member. `handwritten_card` mails them a handwritten card from the account owner for $3, paid with the account's `handwritten_cards_payment_method` preference. `logic_branch` sends them down one of `config.branches`. A draft step can switch between `email`, `message` and `handwritten_card`, which clears `config`. A `wait` or a `logic_branch` can't become another kind of step, or the other way round.",
             "enum": [
               "wait",
               "email",
               "message",
+              "handwritten_card",
               "logic_branch"
             ],
             "example": "email",
@@ -12248,7 +12267,7 @@
           },
           "config": {
             "$ref": "#/components/schemas/AutomationStepConfig",
-            "description": "The step's settings for its `action_type`: `delay_seconds` for a `wait`, `sender_id` and `attachment_ids` for an `email` or `message`, and `name` and `branches` for a `logic_branch`. Writing it replaces the whole object, except that a step keeps its `attachment_ids` when the write leaves them out."
+            "description": "The step's settings for its `action_type`: `delay_seconds` for a `wait`, `sender_id` and `attachment_ids` for an `email` or `message`, `design_id` for a `handwritten_card`, and `name` and `branches` for a `logic_branch`. Writing it replaces the whole object, except that a step keeps its `attachment_ids` when the write leaves them out."
           },
           "created_at": {
             "description": "When the step was created, as an ISO 8601 timestamp.",
@@ -12313,7 +12332,7 @@
             ]
           },
           "source_code": {
-            "description": "The TSX module for an `email`, `message` or `logic_branch` step. You can save incomplete drafts. To publish, export `example`, `load` and a default function. `example` is a preview object or a function that returns one. `load(input)` reads member data and returns an object with the same fields. For a sending step, `load` can also return `message.skip()` from `whop:message`. The default function receives the object and returns `message.send()` from `whop:message` or a branch name from `config.branches`. `message.exit()` is deprecated. To take members out of the automation, use a `logic_branch` step with a branch that has no steps. An `email` step sends its `subject`, its `react` element as the body and its `text` as the plain-text part. A `message` step sends its `text`. The code can import `react` and `@react-email/components`. It reads the account through the `whop` client from `whop:message`, which can only read. That client holds every account-level `:read` permission that both the admin role and Whop AI hold, except `payout:account:read`, as listed for previewing a step. Setting it, or previewing the step, needs every one of those permissions. Up to 64,000 characters. `null` on a `wait`, and until it is written.",
+            "description": "The TSX module for an `email`, `message`, `handwritten_card` or `logic_branch` step. You can save incomplete drafts. To publish, export `example`, `load` and a default function. `example` is a preview object or a function that returns one. `load(input)` reads member data and returns an object with the same fields. For a sending step, `load` can also return `message.skip()` from `whop:message`. The default function receives the object and returns `message.send()` from `whop:message` or a branch name from `config.branches`. `message.exit()` is deprecated. To take members out of the automation, use a `logic_branch` step with a branch that has no steps. An `email` step sends its `subject`, its `react` element as the body and its `text` as the plain-text part. A `message` step sends its `text`. A `handwritten_card` step writes its `text` on the card, up to 500 characters with no emoji. The code can import `react` and `@react-email/components`. It reads the account through the `whop` client from `whop:message`, which can only read. That client holds every account-level `:read` permission that both the admin role and Whop AI hold, except `payout:account:read`, as listed for previewing a step. Setting it, or previewing the step, needs every one of those permissions. Up to 64,000 characters. `null` on a `wait`, and until it is written.",
             "example": "import { message } from \"whop:message\";\nexport const example = {};\nexport const load = () => example;\nexport default () => message.send({ subject: \"Hi\", text: \"Hello\" });\n",
             "type": [
               "string",
@@ -12388,10 +12407,13 @@
             "$ref": "#/components/schemas/AutomationStepMessageConfig"
           },
           {
+            "$ref": "#/components/schemas/AutomationStepHandwrittenCardConfig"
+          },
+          {
             "$ref": "#/components/schemas/AutomationStepBranchConfig"
           }
         ],
-        "description": "The step's settings for its `action_type`: `delay_seconds` for a `wait`, `sender_id` and `attachment_ids` for an `email` or a `message`, and `name` and `branches` for a `logic_branch`. Writing it replaces the whole object, except that a step keeps its `attachment_ids` when the write leaves them out."
+        "description": "The step's settings for its `action_type`: `delay_seconds` for a `wait`, `sender_id` and `attachment_ids` for an `email` or a `message`, `design_id` for a `handwritten_card`, and `name` and `branches` for a `logic_branch`. Writing it replaces the whole object, except that a step keeps its `attachment_ids` when the write leaves them out."
       },
       "AutomationStepEmailAddressSender": {
         "properties": {
@@ -12444,6 +12466,22 @@
         "title": "Email",
         "type": "object"
       },
+      "AutomationStepHandwrittenCardConfig": {
+        "properties": {
+          "design_id": {
+            "description": "The design for the front of the card, as `external_message.design_id` on `POST /messages` takes it. Needed to publish.",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "design_id"
+        ],
+        "title": "Handwritten card",
+        "type": "object"
+      },
       "AutomationStepMessageConfig": {
         "properties": {
           "attachment_ids": {
@@ -12471,10 +12509,11 @@
       "AutomationStepPreview": {
         "properties": {
           "action_type": {
-            "description": "The step's action type: `email`, `message` or `logic_branch`.",
+            "description": "The step's action type: `email`, `message`, `handwritten_card` or `logic_branch`.",
             "enum": [
               "email",
               "message",
+              "handwritten_card",
               "logic_branch"
             ],
             "example": "email",
@@ -12539,7 +12578,7 @@
             ]
           },
           "text": {
-            "description": "The message as plain text: the message on a `message` step, or the email's plain-text version with Whop's footer. `null` unless the step sends.",
+            "description": "The message as plain text: the message on a `message` or `handwritten_card` step, or the email's plain-text version with Whop's footer. `null` unless the step sends.",
             "example": "Hi there\n\n--\nYou're receiving this because you're a member of Shine Time Auto Detailing on Whop (https://whop.com). Unsubscribe: {{whop_unsubscribe_url}}",
             "type": [
               "string",
@@ -22321,7 +22360,11 @@
                 "goal",
                 "landing_page",
                 "budget",
+                "offer",
                 "settings",
+                "cost_target",
+                "network_copy",
+                "copy_delivery",
                 "delivery",
                 "creative",
                 "other"
@@ -25570,8 +25613,22 @@
         "type": "object"
       },
       "ExternalMessage": {
-        "$ref": "#/components/schemas/ExternalMessageEmail",
-        "description": "The message outside chat that this message was sent or received as. `object` says which kind it is."
+        "description": "The message outside chat that this message was sent or received as. `object` says which kind it is.",
+        "discriminator": {
+          "mapping": {
+            "email_message": "#/components/schemas/ExternalMessageEmail",
+            "handwritten_card": "#/components/schemas/ExternalMessageHandwrittenCard"
+          },
+          "propertyName": "object"
+        },
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/ExternalMessageEmail"
+          },
+          {
+            "$ref": "#/components/schemas/ExternalMessageHandwrittenCard"
+          }
+        ]
       },
       "ExternalMessageEmail": {
         "properties": {
@@ -25652,6 +25709,51 @@
           "to_address",
           "opened_at",
           "clicked_at"
+        ],
+        "type": "object"
+      },
+      "ExternalMessageHandwrittenCard": {
+        "properties": {
+          "id": {
+            "description": "ID of the payment for the card, prefixed `pay_`.",
+            "type": "string"
+          },
+          "mailed_at": {
+            "description": "When the card was mailed, as an ISO 8601 timestamp. `null` until then.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "mailing_address_id": {
+            "description": "ID of the address the card is mailed to, prefixed `ma_`.",
+            "type": "string"
+          },
+          "object": {
+            "description": "Always `handwritten_card`.",
+            "enum": [
+              "handwritten_card"
+            ],
+            "example": "handwritten_card",
+            "type": "string"
+          },
+          "status": {
+            "description": "Status of the card. A `canceled` card is refunded and never mailed.",
+            "enum": [
+              "processing",
+              "mailed",
+              "canceled"
+            ],
+            "example": "processing",
+            "type": "string"
+          }
+        },
+        "required": [
+          "object",
+          "id",
+          "status",
+          "mailing_address_id",
+          "mailed_at"
         ],
         "type": "object"
       },
@@ -45767,6 +45869,9 @@
           "developer:manage_webhook",
           "developer:update_app",
           "developer:update_app_authorization",
+          "device:basic:read",
+          "device:fulfill",
+          "device:heartbeat",
           "dms:channel:manage",
           "dms:message:manage",
           "dms:read",
@@ -46091,6 +46196,9 @@
           "DeveloperManageWebhook",
           "DeveloperUpdateApp",
           "DeveloperUpdateAppAuthorization",
+          "DeviceBasicRead",
+          "DeviceFulfill",
+          "DeviceHeartbeat",
           "DmsChannelManage",
           "DmsMessageManage",
           "DmsRead",
@@ -49960,6 +50068,7 @@
               "create_email_automation",
               "send_message_blast",
               "send_email_blast",
+              "blast_customers_for_feedback",
               "test_revised_chat_automation",
               "test_revised_email_automation",
               "test_revised_automation",
@@ -49998,6 +50107,7 @@
               "add_payment_method",
               "test_branded_checkout",
               "create_and_launch_ad_campaign",
+              "launch_static_ad_campaign",
               "refresh_ad_creative",
               "create_ad_variation",
               "change_ad_conversion_event"
@@ -50089,6 +50199,13 @@
       },
       "RecommendedActionAdImagePreview": {
         "properties": {
+          "ads": {
+            "items": {
+              "$ref": "#/components/schemas/RecommendedActionAdImagePreviewAd",
+              "description": "Every image ad the action creates, in order. Present when the action launches a campaign with more than one image ad. The first one repeats `image_id`, `image_url`, `headline` and `primary_text`."
+            },
+            "type": "array"
+          },
           "call_to_action": {
             "description": "Button on the ad.",
             "enum": [
@@ -50106,7 +50223,7 @@
             "type": "string"
           },
           "image_id": {
-            "description": "File ID of the ad's image, prefixed `file_`. Running the action adds an ad with this image to the ad group of the ad it was made from.",
+            "description": "File ID of the ad's image, prefixed `file_`. Running the action creates an ad with this image.",
             "type": "string"
           },
           "image_url": {
@@ -50129,6 +50246,33 @@
           "primary_text",
           "call_to_action",
           "url"
+        ],
+        "type": "object"
+      },
+      "RecommendedActionAdImagePreviewAd": {
+        "properties": {
+          "headline": {
+            "description": "Words shown under the image, such as `Meal plans that fit your week`.",
+            "type": "string"
+          },
+          "image_id": {
+            "description": "File ID of the ad's image, prefixed `file_`.",
+            "type": "string"
+          },
+          "image_url": {
+            "description": "URL the ad's image loads from.",
+            "type": "string"
+          },
+          "primary_text": {
+            "description": "Sentence shown beside the image.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "image_id",
+          "image_url",
+          "headline",
+          "primary_text"
         ],
         "type": "object"
       },
@@ -62186,7 +62330,7 @@
     "termsOfService": "https://whop.com/tos-developer-api/",
     "title": "Whop API",
     "version": "1.0.0",
-    "x-api-version-date": "2026-12-23"
+    "x-api-version-date": "2026-12-25"
   },
   "openapi": "3.1.0",
   "paths": {
@@ -66686,6 +66830,81 @@
                       },
                       "type": "array"
                     },
+                    "handwritten_cards_payment_method": {
+                      "description": "How the account pays for handwritten cards. The account's balance unless a saved card is set. `null` when neither can pay, or when the caller lacks `payment:manage`.",
+                      "properties": {
+                        "card_brand": {
+                          "description": "Card brand, present for `card` entries.",
+                          "example": "visa",
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "exp_month": {
+                          "description": "Expiration month, present for `card` entries.",
+                          "example": 10,
+                          "type": [
+                            "integer",
+                            "null"
+                          ]
+                        },
+                        "exp_year": {
+                          "description": "Expiration year, present for `card` entries.",
+                          "example": 2031,
+                          "type": [
+                            "integer",
+                            "null"
+                          ]
+                        },
+                        "icon_url": {
+                          "description": "Balance owner icon URL, present for `platform_balance` entries.",
+                          "example": "https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "id": {
+                          "description": "The funding source ID: a Whop balance (`ldgr_`) for `platform_balance`, or a payment method (`payt_`) for `card`.",
+                          "example": "ldgr_xxxxxxxxxxxxxx",
+                          "type": "string"
+                        },
+                        "last4": {
+                          "description": "Last four digits, present for `card` entries.",
+                          "example": "4242",
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "title": {
+                          "description": "Balance name, present for account `platform_balance` entries (null for a personal balance).",
+                          "example": "Shine Time Auto Detailing",
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "type": {
+                          "description": "The funding source kind: a Whop balance or a saved card.",
+                          "enum": [
+                            "platform_balance",
+                            "card"
+                          ],
+                          "example": "platform_balance",
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "type",
+                        "id"
+                      ],
+                      "type": [
+                        "object",
+                        "null"
+                      ]
+                    },
                     "invoice_reminder_emails": {
                       "description": "Whether Whop emails customers past due reminders for unpaid invoices, from the day after the due date up to 60 days after it. `true` by default. Set it to `false` to stop them, including ones already scheduled. The invoice itself is still sent.",
                       "example": true,
@@ -66779,6 +66998,7 @@
                     "card_surcharge",
                     "affiliate_program",
                     "ads_payment_methods",
+                    "handwritten_cards_payment_method",
                     "ads_reporting_currency",
                     "ads_scheduling_timezone",
                     "ads_agreement",
@@ -66879,7 +67099,7 @@
         }
       ],
       "patch": {
-        "description": "Updates the account's preferences. Keys left out keep their current values. In `affiliate_program` and `ads_triple_whale_integration`, only the fields you send change. `customer_tracking`, `card_surcharge` and `ads_payment_methods` replace their stored value as a whole.\n\nThe required scope depends on which preferences you update.\n\n- `ad_campaign:create`: `ads_payment_methods`, `ads_reporting_currency`, `ads_scheduling_timezone`, `ads_triple_whale_integration`, `ads_certifications`.\n- `payout:account:update`: `cards_auto_top_up`, `cards_notifications`, `card_application_image`, `covers_subaccount_negative_balances`, `merchant_of_record`, `card_present_enabled`.\n- `payment:manage`: `off_session_payment_rules`.\n- `payment:dispute`: `dispute_fighter_enabled`, `dispute_insurance`, `dispute_alert_auto_refund_threshold_usd`.\n- `company:update`: `economic_intelligence_duration_key`, `economic_intelligence_auto_renew`, `review_request_emails`, `cancellation_emails`, `renewal_reminder_emails`, `failed_payment_emails`, `invoice_reminder_emails`, `subaccount_notifications`, `subaccount_team_view_only`, `card_surcharge`, `apple_iap_fee_payer`.\n- `company:manage_checkout`: `feedback_options`, `allow_disabled_card_brands_on_rebills`, `customer_tracking`, `pos_receipt`.\n- `affiliate:update`: `affiliate_program`.\n\nTo update keys under more than one scope, the API key needs all of those scopes.\n",
+        "description": "Updates the account's preferences. Keys left out keep their current values. In `affiliate_program` and `ads_triple_whale_integration`, only the fields you send change. `customer_tracking`, `card_surcharge`, `ads_payment_methods` and `handwritten_cards_payment_method` replace their stored value as a whole.\n\nThe required scope depends on which preferences you update.\n\n- `ad_campaign:create`: `ads_payment_methods`, `ads_reporting_currency`, `ads_scheduling_timezone`, `ads_triple_whale_integration`, `ads_certifications`.\n- `payout:account:update`: `cards_auto_top_up`, `cards_notifications`, `card_application_image`, `covers_subaccount_negative_balances`, `merchant_of_record`, `card_present_enabled`.\n- `payment:manage`: `off_session_payment_rules`, `handwritten_cards_payment_method`.\n- `payment:dispute`: `dispute_fighter_enabled`, `dispute_insurance`, `dispute_alert_auto_refund_threshold_usd`.\n- `company:update`: `economic_intelligence_duration_key`, `economic_intelligence_auto_renew`, `review_request_emails`, `cancellation_emails`, `renewal_reminder_emails`, `failed_payment_emails`, `invoice_reminder_emails`, `subaccount_notifications`, `subaccount_team_view_only`, `card_surcharge`, `apple_iap_fee_payer`.\n- `company:manage_checkout`: `feedback_options`, `allow_disabled_card_brands_on_rebills`, `customer_tracking`, `pos_receipt`.\n- `affiliate:update`: `affiliate_program`.\n\nTo update keys under more than one scope, the API key needs all of those scopes.\n",
         "operationId": "updateAccountPreferences",
         "parameters": [
           {
@@ -67280,6 +67500,31 @@
                     },
                     "maxItems": 10,
                     "type": "array"
+                  },
+                  "handwritten_cards_payment_method": {
+                    "additionalProperties": false,
+                    "description": "How the account pays for handwritten cards, replaced as a whole.",
+                    "properties": {
+                      "id": {
+                        "description": "The signed-in user's saved card, from `GET /payment_methods`, prefixed `payt_`. Required for `card`. Leave it out for the account's balance.",
+                        "example": "payt_xxxxxxxxxxxxxx",
+                        "type": "string"
+                      },
+                      "type": {
+                        "description": "The funding source kind.",
+                        "enum": [
+                          "platform_balance",
+                          "card"
+                        ],
+                        "example": "card",
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "type"
+                    ],
+                    "type": "object",
+                    "x-whop-patch": "replace"
                   },
                   "invoice_reminder_emails": {
                     "description": "Whether Whop emails customers past due reminders for unpaid invoices. Set it to `false` to stop them, including ones already scheduled. The invoice itself is still sent. Requires the `company:update` scope on your API key.",
@@ -68102,6 +68347,81 @@
                       },
                       "type": "array"
                     },
+                    "handwritten_cards_payment_method": {
+                      "description": "How the account pays for handwritten cards. The account's balance unless a saved card is set. `null` when neither can pay, or when the caller lacks `payment:manage`.",
+                      "properties": {
+                        "card_brand": {
+                          "description": "Card brand, present for `card` entries.",
+                          "example": "visa",
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "exp_month": {
+                          "description": "Expiration month, present for `card` entries.",
+                          "example": 10,
+                          "type": [
+                            "integer",
+                            "null"
+                          ]
+                        },
+                        "exp_year": {
+                          "description": "Expiration year, present for `card` entries.",
+                          "example": 2031,
+                          "type": [
+                            "integer",
+                            "null"
+                          ]
+                        },
+                        "icon_url": {
+                          "description": "Balance owner icon URL, present for `platform_balance` entries.",
+                          "example": "https://whop-assets-example.s3.amazonaws.com/uploads/image/2026-01-01/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "id": {
+                          "description": "The funding source ID: a Whop balance (`ldgr_`) for `platform_balance`, or a payment method (`payt_`) for `card`.",
+                          "example": "ldgr_xxxxxxxxxxxxxx",
+                          "type": "string"
+                        },
+                        "last4": {
+                          "description": "Last four digits, present for `card` entries.",
+                          "example": "4242",
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "title": {
+                          "description": "Balance name, present for account `platform_balance` entries (null for a personal balance).",
+                          "example": "Shine Time Auto Detailing",
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "type": {
+                          "description": "The funding source kind: a Whop balance or a saved card.",
+                          "enum": [
+                            "platform_balance",
+                            "card"
+                          ],
+                          "example": "platform_balance",
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "type",
+                        "id"
+                      ],
+                      "type": [
+                        "object",
+                        "null"
+                      ]
+                    },
                     "invoice_reminder_emails": {
                       "description": "Whether Whop emails customers past due reminders for unpaid invoices, from the day after the due date up to 60 days after it. `true` by default. Set it to `false` to stop them, including ones already scheduled. The invoice itself is still sent.",
                       "example": true,
@@ -68195,6 +68515,7 @@
                     "card_surcharge",
                     "affiliate_program",
                     "ads_payment_methods",
+                    "handwritten_cards_payment_method",
                     "ads_reporting_currency",
                     "ads_scheduling_timezone",
                     "ads_agreement",
@@ -82347,9 +82668,10 @@
                       "2026-12-19",
                       "2026-12-22",
                       "2026-12-22-1",
-                      "2026-12-23"
+                      "2026-12-23",
+                      "2026-12-25"
                     ],
-                    "example": "2026-12-23",
+                    "example": "2026-12-25",
                     "type": "string"
                   },
                   "expires_at": {
@@ -82414,7 +82736,7 @@
                         "type": "array"
                       },
                       "system_role": {
-                        "description": "A system role to inherit permissions from. Only Account API keys can use a system role.",
+                        "description": "A system role to inherit permissions from. Only Account API keys can use a system role. A key never inherits `authorized_role:manage`: to grant it, list the key's permissions in `statements`.",
                         "enum": [
                           "owner",
                           "admin",
@@ -82863,9 +83185,10 @@
                       "2026-12-19",
                       "2026-12-22",
                       "2026-12-22-1",
-                      "2026-12-23"
+                      "2026-12-23",
+                      "2026-12-25"
                     ],
-                    "example": "2026-12-23",
+                    "example": "2026-12-25",
                     "type": "string"
                   },
                   "expires_at": {
@@ -82933,7 +83256,7 @@
                         "type": "array"
                       },
                       "system_role": {
-                        "description": "A system role to inherit permissions from. Only Account API keys can use a system role.",
+                        "description": "A system role to inherit permissions from. Only Account API keys can use a system role. A key never inherits `authorized_role:manage`: to grant it, list the key's permissions in `statements`.",
                         "enum": [
                           "owner",
                           "admin",
@@ -86919,7 +87242,7 @@
         "operationId": "listAuthorizedRoles",
         "parameters": [
           {
-            "description": "Only roles on this account, prefixed `biz_`. Without it, lists the roles of every account whose team the caller can see.",
+            "description": "Only roles on this account, prefixed `biz_`. Without it, lists the roles of every account whose team the caller can see. An account API key lists its own account's.",
             "in": "query",
             "name": "account_id",
             "required": false,
@@ -87052,6 +87375,7 @@
           "Team Members"
         ],
         "x-whop-credentials": [
+          "account_api_key",
           "oauth_token"
         ]
       },
@@ -87061,7 +87385,7 @@
         }
       ],
       "post": {
-        "description": "Creates a custom role. The caller must hold every permission the role grants. An OAuth token needs the `authorized_role:manage` scope. Account API keys cannot create roles.",
+        "description": "Creates a custom role. The caller must hold every permission the role grants. An OAuth token needs the `authorized_role:manage` scope. An API key or a token from an OIDC trust needs `authorized_role:manage` named in its own permissions, because full access does not include it.",
         "operationId": "createAuthorizedRole",
         "parameters": [
           {
@@ -87191,6 +87515,7 @@
           "Team Members"
         ],
         "x-whop-credentials": [
+          "account_api_key",
           "oauth_token"
         ]
       },
@@ -87198,7 +87523,7 @@
     },
     "/authorized_roles/{id}": {
       "delete": {
-        "description": "Deletes a custom role and cancels the pending invites that would grant it. A role a team member still has, or an OIDC trust uses, can't be deleted. An OAuth token needs the `authorized_role:manage` scope.",
+        "description": "Deletes a custom role and cancels the pending invites that would grant it. A role a team member still has, or an OIDC trust uses, can't be deleted. An OAuth token needs the `authorized_role:manage` scope. An API key or a token from an OIDC trust needs `authorized_role:manage` named in its own permissions, because full access does not include it.",
         "operationId": "deleteAuthorizedRole",
         "responses": {
           "200": {
@@ -87256,6 +87581,7 @@
           "Team Members"
         ],
         "x-whop-credentials": [
+          "account_api_key",
           "oauth_token"
         ]
       },
@@ -87298,6 +87624,7 @@
           "Team Members"
         ],
         "x-whop-credentials": [
+          "account_api_key",
           "oauth_token"
         ]
       },
@@ -87316,7 +87643,7 @@
         }
       ],
       "patch": {
-        "description": "Renames a custom role or replaces its permissions. The caller must hold every permission the role grants, before and after the change. Changing a role an OIDC trust uses also needs `developer:manage_oidc_trust`, and changing its permissions requires a user session. An OAuth token needs the `authorized_role:manage` scope.",
+        "description": "Renames a custom role or replaces its permissions. The caller must hold every permission the role grants, before and after the change. Changing a role an OIDC trust uses also needs `developer:manage_oidc_trust`, and an OAuth token can't change its permissions. An OAuth token needs the `authorized_role:manage` scope. An API key or a token from an OIDC trust needs `authorized_role:manage` named in its own permissions, because full access does not include it.",
         "operationId": "updateAuthorizedRole",
         "parameters": [],
         "requestBody": {
@@ -87431,6 +87758,7 @@
           "Team Members"
         ],
         "x-whop-credentials": [
+          "account_api_key",
           "oauth_token"
         ]
       },
@@ -89735,11 +90063,12 @@
               "schema": {
                 "properties": {
                   "action_type": {
-                    "description": "What the step does: `wait` holds the member for `config.delay_seconds`, `email` emails them, and `message` sends them a message from a team member. `logic_branch` sends them down one of `config.branches`. A draft step can switch between `email` and `message`, which clears `config.sender_id`. A `wait` or a `logic_branch` can't become another kind of step, or the other way round.",
+                    "description": "What the step does: `wait` holds the member for `config.delay_seconds`, `email` emails them, and `message` sends them a message from a team member. `handwritten_card` mails them a handwritten card from the account owner for $3, paid with the account's `handwritten_cards_payment_method` preference. `logic_branch` sends them down one of `config.branches`. A draft step can switch between `email`, `message` and `handwritten_card`, which clears `config`. A `wait` or a `logic_branch` can't become another kind of step, or the other way round.",
                     "enum": [
                       "wait",
                       "email",
                       "message",
+                      "handwritten_card",
                       "logic_branch"
                     ],
                     "example": "message",
@@ -89769,7 +90098,7 @@
                     ]
                   },
                   "source_code": {
-                    "description": "The TSX module for an `email`, `message` or `logic_branch` step. You can save incomplete drafts. To publish, export `example`, `load` and a default function. `example` is a preview object or a function that returns one. `load(input)` reads member data and returns an object with the same fields. For a sending step, `load` can also return `message.skip()` from `whop:message`. The default function receives the object and returns `message.send()` from `whop:message` or a branch name from `config.branches`. `message.exit()` is deprecated. To take members out of the automation, use a `logic_branch` step with a branch that has no steps. An `email` step sends its `subject`, its `react` element as the body and its `text` as the plain-text part. A `message` step sends its `text`. The code can import `react` and `@react-email/components`. It reads the account through the `whop` client from `whop:message`, which can only read. That client holds every account-level `:read` permission that both the admin role and Whop AI hold, except `payout:account:read`, as listed for previewing a step. Setting it, or previewing the step, needs every one of those permissions. Up to 64,000 characters. `null` on a `wait`, and until it is written.",
+                    "description": "The TSX module for an `email`, `message`, `handwritten_card` or `logic_branch` step. You can save incomplete drafts. To publish, export `example`, `load` and a default function. `example` is a preview object or a function that returns one. `load(input)` reads member data and returns an object with the same fields. For a sending step, `load` can also return `message.skip()` from `whop:message`. The default function receives the object and returns `message.send()` from `whop:message` or a branch name from `config.branches`. `message.exit()` is deprecated. To take members out of the automation, use a `logic_branch` step with a branch that has no steps. An `email` step sends its `subject`, its `react` element as the body and its `text` as the plain-text part. A `message` step sends its `text`. A `handwritten_card` step writes its `text` on the card, up to 500 characters with no emoji. The code can import `react` and `@react-email/components`. It reads the account through the `whop` client from `whop:message`, which can only read. That client holds every account-level `:read` permission that both the admin role and Whop AI hold, except `payout:account:read`, as listed for previewing a step. Setting it, or previewing the step, needs every one of those permissions. Up to 64,000 characters. `null` on a `wait`, and until it is written.",
                     "example": "import { message } from \"whop:message\";\nexport const example = {};\nexport const load = () => example;\nexport default () => message.send({ subject: \"Thanks!\", text: \"Thanks for your order!\" });\n",
                     "type": [
                       "string",
@@ -89911,11 +90240,12 @@
               "schema": {
                 "properties": {
                   "action_type": {
-                    "description": "What the step does: `wait` holds the member for `config.delay_seconds`, `email` emails them, and `message` sends them a message from a team member. `logic_branch` sends them down one of `config.branches`. A draft step can switch between `email` and `message`, which clears `config.sender_id`. A `wait` or a `logic_branch` can't become another kind of step, or the other way round.",
+                    "description": "What the step does: `wait` holds the member for `config.delay_seconds`, `email` emails them, and `message` sends them a message from a team member. `handwritten_card` mails them a handwritten card from the account owner for $3, paid with the account's `handwritten_cards_payment_method` preference. `logic_branch` sends them down one of `config.branches`. A draft step can switch between `email`, `message` and `handwritten_card`, which clears `config`. A `wait` or a `logic_branch` can't become another kind of step, or the other way round.",
                     "enum": [
                       "wait",
                       "email",
                       "message",
+                      "handwritten_card",
                       "logic_branch"
                     ],
                     "example": "message",
@@ -89925,7 +90255,7 @@
                     "$ref": "#/components/schemas/AutomationStepConfig"
                   },
                   "source_code": {
-                    "description": "The TSX module for an `email`, `message` or `logic_branch` step. You can save incomplete drafts. To publish, export `example`, `load` and a default function. `example` is a preview object or a function that returns one. `load(input)` reads member data and returns an object with the same fields. For a sending step, `load` can also return `message.skip()` from `whop:message`. The default function receives the object and returns `message.send()` from `whop:message` or a branch name from `config.branches`. `message.exit()` is deprecated. To take members out of the automation, use a `logic_branch` step with a branch that has no steps. An `email` step sends its `subject`, its `react` element as the body and its `text` as the plain-text part. A `message` step sends its `text`. The code can import `react` and `@react-email/components`. It reads the account through the `whop` client from `whop:message`, which can only read. That client holds every account-level `:read` permission that both the admin role and Whop AI hold, except `payout:account:read`, as listed for previewing a step. Setting it, or previewing the step, needs every one of those permissions. Up to 64,000 characters. `null` on a `wait`, and until it is written.",
+                    "description": "The TSX module for an `email`, `message`, `handwritten_card` or `logic_branch` step. You can save incomplete drafts. To publish, export `example`, `load` and a default function. `example` is a preview object or a function that returns one. `load(input)` reads member data and returns an object with the same fields. For a sending step, `load` can also return `message.skip()` from `whop:message`. The default function receives the object and returns `message.send()` from `whop:message` or a branch name from `config.branches`. `message.exit()` is deprecated. To take members out of the automation, use a `logic_branch` step with a branch that has no steps. An `email` step sends its `subject`, its `react` element as the body and its `text` as the plain-text part. A `message` step sends its `text`. A `handwritten_card` step writes its `text` on the card, up to 500 characters with no emoji. The code can import `react` and `@react-email/components`. It reads the account through the `whop` client from `whop:message`, which can only read. That client holds every account-level `:read` permission that both the admin role and Whop AI hold, except `payout:account:read`, as listed for previewing a step. Setting it, or previewing the step, needs every one of those permissions. Up to 64,000 characters. `null` on a `wait`, and until it is written.",
                     "example": "import { message } from \"whop:message\";\nexport const example = {};\nexport const load = () => example;\nexport default () => message.send({ subject: \"Thanks!\", text: \"Thanks for your order!\" });\n",
                     "type": [
                       "string",
@@ -89985,7 +90315,7 @@
         }
       ],
       "post": {
-        "description": "Runs an `email`, `message` or `logic_branch` step's code for one member, as if they had reached it. Returns what it would send, or the branch it would take. Nothing is sent. The step's code reads the account with every account-level `:read` permission that both the admin role and Whop AI hold, except `payout:account:read`. So previewing, like setting `source_code`, needs `automation:write` and every one of those permissions. OAuth apps can't be granted all of them, so they can't preview or set step code.",
+        "description": "Runs an `email`, `message`, `handwritten_card` or `logic_branch` step's code for one member, as if they had reached it. Returns what it would send, or the branch it would take. Nothing is sent. The step's code reads the account with every account-level `:read` permission that both the admin role and Whop AI hold, except `payout:account:read`. So previewing, like setting `source_code`, needs `automation:write` and every one of those permissions. OAuth apps can't be granted all of them, so they can't preview or set step code.",
         "operationId": "previewAutomationStep",
         "parameters": [
           {
@@ -90590,7 +90920,7 @@
                       "closed",
                       "stopped"
                     ],
-                    "example": "stopped",
+                    "example": "active",
                     "type": "string"
                   },
                   "trigger_event": {
@@ -90730,7 +91060,7 @@
         }
       ],
       "post": {
-        "description": "Publishes the draft version: new members start on it, and the automation becomes `active`. Members already in the automation move onto it. A member stays on the same step when it's still there. When the draft removed that step, the member moves to the step that now follows the nearest earlier step the draft kept. The draft is then copied into the next draft version, whose steps get new IDs and keep their `key`. Every draft step's `issues` must be empty. When the draft has no edits since the last publish, no new version is made. Publishing then only makes a `closed` or `stopped` automation `active` again. Publishing requires Economic Intelligence unless this is the account's copy of a Whop default.",
+        "description": "Publishes the draft version: new members start on it, and the automation becomes `active`. Members already in the automation move onto it. A member stays on the same step when it's still there. When the draft removed that step, the member moves to the step that now follows the nearest earlier step the draft kept. The draft is then copied into the next draft version, whose steps get new IDs and keep their `key`. Every draft step's `issues` must be empty. When the draft has no edits since the last publish, no new version is made. Publishing then only makes a `closed` or `stopped` automation `active` again. Publishing requires Economic Intelligence unless this is the account's copy of a Whop default. Publishing a draft with a `handwritten_card` step also requires `payment:manage`.",
         "operationId": "publishAutomation",
         "parameters": [
           {
@@ -90790,7 +91120,7 @@
         }
       ],
       "post": {
-        "description": "Enrolls members into an active automation at the first step of its published version. These are the members you name, or every member `GET /members` lists with the filters you pass, as they match now. A member already in the automation enrolls again. Enrolling runs in the background, so this returns the automation right away and `active_enrollments_count` grows as members enroll.",
+        "description": "Enrolls members into an active automation at the first step of its published version. These are the members you name, or every member `GET /members` lists with the filters you pass, as they match now. A member already in the automation enrolls again. Enrolling runs in the background, so this returns the automation right away and `active_enrollments_count` grows as members enroll. An automation with a `handwritten_card` step also requires `payment:manage`.",
         "operationId": "triggerAutomation",
         "parameters": [
           {
@@ -90816,7 +91146,7 @@
                         "type": "array"
                       },
                       {
-                        "description": "Filters with the names and meaning of `GET /members` query parameters: `access_level`, `status`, `most_recent_actions`, `membership_status`, `product_ids`, `variant_ids`, `promo_code_ids`, `user_ids`, `query`, `metadata`, `created_before`, and `created_after`.",
+                        "description": "Filters with the names and meaning of `GET /members` query parameters: `access_level`, `status`, `most_recent_actions`, `membership_status`, `product_ids`, `variant_ids`, `promo_code_ids`, `user_ids`, `query`, `countries`, `states`, `cities`, `time_zone`, `locale`, `usd_total_spent`, `usd_total_spent_min`, `usd_total_spent_max`, `metadata`, `created_before`, and `created_after`.",
                         "type": "object"
                       }
                     ]
@@ -95597,6 +95927,10 @@
             },
             "description": "operation completed"
           },
+          "400": {
+            "$ref": "#/components/responses/InvalidParameters",
+            "description": "the account has banned the user"
+          },
           "401": {
             "$ref": "#/components/responses/Unauthorized",
             "description": "authentication required"
@@ -95982,6 +96316,24 @@
             }
           },
           {
+            "description": "Pass an experience ID prefixed `exp_` for one experience, `not_null` for any channel with an experience, or `null` for channels without one. Omit to return both.",
+            "in": "query",
+            "name": "experience_id",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "`true` returns channels where you have an active, accepted channel membership. `false` returns other channels you can access. Access through an experience or an account alone does not count. Requires authenticating as a user.",
+            "in": "query",
+            "name": "joined",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
             "description": "`true` returns your pending direct-message requests; `false` returns your accepted private channels. Requires `private` in `kind` and authenticating as a user. With `support` also in `kind`, `false` keeps support channels and `true` returns only pending requests.",
             "in": "query",
             "name": "requested",
@@ -96063,7 +96415,7 @@
             }
           },
           {
-            "description": "Return channels where the channel or your membership changed at or after this ISO 8601 timestamp. Cannot be more than one hour old, including on subsequent pages. For older changes, reload channels without updated_after. Results use ascending synchronized_at order. Cannot be combined with order, direction, query, status, awaiting_reply, unread, pinned, viewed, requested, has_messages, created_before, or created_after.",
+            "description": "Return channels where the channel or your membership changed at or after this ISO 8601 timestamp. Cannot be more than one hour old, including on subsequent pages. For older changes, reload channels without updated_after. Results use ascending synchronized_at order. Cannot be combined with order, direction, query, status, awaiting_reply, unread, pinned, viewed, requested, has_messages, experience_id, joined, created_before, or created_after.",
             "in": "query",
             "name": "updated_after",
             "required": false,
@@ -140398,6 +140750,34 @@
                     "description": "Send this message as an email from this email address. The customer does not see it in the chat. Pass the address, like `support@example.com`, or its ID, prefixed `emaddr_`.",
                     "type": "string"
                   },
+                  "external_message": {
+                    "additionalProperties": false,
+                    "description": "Mail `content` to the customer as a handwritten card. The customer does not see it in the chat. Works only in a support chat, with up to 500 characters and no emoji. The text can't be edited later. The account pays $3 with its `handwritten_cards_payment_method` preference, and gets a refund if the card can't be mailed. Requires `payment:manage`.",
+                    "properties": {
+                      "design_id": {
+                        "description": "The design for the front of the card: a product ID from `GET /products?account_id=biz_bCrnmdXBrGX4vB`, prefixed `prod_`.",
+                        "type": "string"
+                      },
+                      "mailing_address_id": {
+                        "description": "The address to mail the card to, from `GET /mailing_addresses?member_id=`, prefixed `ma_`.",
+                        "type": "string"
+                      },
+                      "object": {
+                        "description": "Always `handwritten_card`.",
+                        "enum": [
+                          "handwritten_card"
+                        ],
+                        "example": "handwritten_card",
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "object",
+                      "design_id",
+                      "mailing_address_id"
+                    ],
+                    "type": "object"
+                  },
                   "gifs": {
                     "description": "Up to 10 GIFs to attach. URLs must use HTTPS on static.klipy.com, static1.klipy.com, or static2.klipy.com. Omit to preserve on edit; an empty list clears them.",
                     "items": {
@@ -150723,7 +151103,7 @@
                         ]
                       },
                       "capture": {
-                        "description": "Whether to capture a card payment immediately. Defaults to true. Pass false to place an authorization hold that must be captured in full within five days via the capture endpoint, or automatically after `auto_capture_after_minutes`. With a `card_present` `payment_method`, false holds the sale so its line items can change after the tap with `PATCH /payments/{id}`. Capture it for its total, or Whop captures it after `auto_capture_after_minutes` (10 by default).",
+                        "description": "Whether to capture a card, Apple Pay or Google Pay payment immediately. Defaults to true. Pass false to place an authorization hold that must be captured in full within five days via the capture endpoint, or automatically after `auto_capture_after_minutes`. With a `card_present` `payment_method`, false holds the sale so its line items can change after the tap with `PATCH /payments/{id}`. Capture it for its total, or Whop captures it after `auto_capture_after_minutes` (10 by default).",
                         "example": false,
                         "type": [
                           "boolean",
@@ -155649,7 +156029,7 @@
                             "type": "string"
                           },
                           "payer_name": {
-                            "description": "Name of the entity processing the payout.",
+                            "description": "Display name of the payout rail this payout used, such as `ACH Bank Deposit`. It can differ from the saved payout method's rail when a US bank account is paid at its other speed.",
                             "example": "ACH Bank Deposit",
                             "type": [
                               "string",
@@ -156024,7 +156404,7 @@
                   },
                   "speed": {
                     "default": "standard",
-                    "description": "How fast the funds should arrive. `instant` is only accepted when the account and payout method are eligible; otherwise the payout is rejected.",
+                    "description": "How fast the funds should arrive. `instant` is only accepted when the account and payout method are eligible. Otherwise, the payout is rejected. A US bank account saved once can be paid at either speed: `standard` goes over ACH and `instant` over RTP, which the bank must support.",
                     "enum": [
                       "standard",
                       "instant"
@@ -156280,7 +156660,7 @@
                       "type": "string"
                     },
                     "payer_name": {
-                      "description": "Name of the entity processing the payout. Null until the payout settles.",
+                      "description": "Display name of the payout rail this payout used, such as `ACH Bank Deposit`. Null until the payout settles.",
                       "example": "MassPay",
                       "type": [
                         "string",
@@ -156731,7 +157111,7 @@
                             "type": "string"
                           },
                           "instant_unavailable_reason": {
-                            "description": "Why instant delivery is unavailable. `new_payout_method_hold` means the payout method is within its initial instant delivery hold. `minimum_crypto_sales_not_met` means the account has not reached the sales requirement for instant cryptocurrency payouts. `null` means neither restriction applies.",
+                            "description": "Why instant delivery is unavailable. `new_payout_method_hold` means the payout method was added less than 48 hours ago. `minimum_crypto_sales_not_met` means the account has not reached the sales requirement for instant cryptocurrency payouts. `null` means neither restriction applies.",
                             "enum": [
                               "minimum_crypto_sales_not_met",
                               "new_payout_method_hold",
@@ -156849,7 +157229,7 @@
                                 ]
                               },
                               "instant_unavailable_reason": {
-                                "description": "Why instant delivery is unavailable. `new_payout_method_hold` means the payout method is within its initial instant delivery hold. `minimum_crypto_sales_not_met` means the account has not reached the sales requirement for instant cryptocurrency payouts. `null` means neither restriction applies.",
+                                "description": "Why instant delivery is unavailable. `new_payout_method_hold` means the payout method was added less than 48 hours ago. `minimum_crypto_sales_not_met` means the account has not reached the sales requirement for instant cryptocurrency payouts. `null` means neither restriction applies.",
                                 "enum": [
                                   "minimum_crypto_sales_not_met",
                                   "new_payout_method_hold",
@@ -157569,7 +157949,7 @@
                       "type": "string"
                     },
                     "instant_unavailable_reason": {
-                      "description": "Why instant delivery is unavailable. `new_payout_method_hold` means the payout method is within its initial instant delivery hold. `minimum_crypto_sales_not_met` means the account has not reached the sales requirement for instant cryptocurrency payouts. `null` means neither restriction applies.",
+                      "description": "Why instant delivery is unavailable. `new_payout_method_hold` means the payout method was added less than 48 hours ago. `minimum_crypto_sales_not_met` means the account has not reached the sales requirement for instant cryptocurrency payouts. `null` means neither restriction applies.",
                       "enum": [
                         "minimum_crypto_sales_not_met",
                         "new_payout_method_hold",
@@ -158056,7 +158436,7 @@
                       "type": "string"
                     },
                     "instant_unavailable_reason": {
-                      "description": "Why instant delivery is unavailable. `new_payout_method_hold` means the payout method is within its initial instant delivery hold. `minimum_crypto_sales_not_met` means the account has not reached the sales requirement for instant cryptocurrency payouts. `null` means neither restriction applies.",
+                      "description": "Why instant delivery is unavailable. `new_payout_method_hold` means the payout method was added less than 48 hours ago. `minimum_crypto_sales_not_met` means the account has not reached the sales requirement for instant cryptocurrency payouts. `null` means neither restriction applies.",
                       "enum": [
                         "minimum_crypto_sales_not_met",
                         "new_payout_method_hold",
@@ -158547,7 +158927,7 @@
                   },
                   "speed": {
                     "default": "standard",
-                    "description": "How fast the funds should arrive.",
+                    "description": "How fast the funds should arrive. A US bank account saved once can be paid at either speed: `standard` goes over ACH and `instant` over RTP, which the bank must support.",
                     "enum": [
                       "standard",
                       "instant"
@@ -159628,7 +160008,7 @@
                       "type": "string"
                     },
                     "payer_name": {
-                      "description": "Name of the entity processing the payout.",
+                      "description": "Display name of the payout rail this payout used, such as `ACH Bank Deposit`. It can differ from the saved payout method's rail when a US bank account is paid at its other speed.",
                       "example": "ACH Bank Deposit",
                       "type": [
                         "string",
@@ -160187,7 +160567,7 @@
                       "type": "string"
                     },
                     "payer_name": {
-                      "description": "Name of the entity processing the payout.",
+                      "description": "Display name of the payout rail this payout used, such as `ACH Bank Deposit`. It can differ from the saved payout method's rail when a US bank account is paid at its other speed.",
                       "example": "ACH Bank Deposit",
                       "type": [
                         "string",
@@ -160620,7 +161000,7 @@
                       "type": "string"
                     },
                     "payer_name": {
-                      "description": "Name of the entity processing the payout.",
+                      "description": "Display name of the payout rail this payout used, such as `ACH Bank Deposit`. It can differ from the saved payout method's rail when a US bank account is paid at its other speed.",
                       "example": "ACH Bank Deposit",
                       "type": [
                         "string",
@@ -195500,14 +195880,14 @@
       "x-whop-summary": "Mailboxes on an account's domains, for sending and receiving email."
     },
     {
-      "description": "An Automation is a chain of steps that members move through one at a time. A member enrolls when the automation's `trigger_event` happens to them, such as `payment.succeeded`. You can also enroll a member with `POST /automations/{id}/trigger`. A `wait` step holds them for a set time. An `email` or `message` step runs its `source_code`, a TSX module that reads the member's data through the API. The module decides whether to send and what to say.\n\nSteps are versioned. You edit the draft version. `POST /automations/{id}/publish` makes it the version new members start on, then copies it into the next draft. Each publish moves members already in the automation onto the new version. Use the Automations API to create, publish and trigger automations, and to update them, including their status. Use the Automation steps and Automation enrollments APIs for their steps and members.\n",
+      "description": "An Automation is a chain of steps that members move through one at a time. A member enrolls when the automation's `trigger_event` happens to them, such as `payment.succeeded`. You can also enroll a member with `POST /automations/{id}/trigger`. A `wait` step holds them for a set time. An `email`, `message` or `handwritten_card` step runs its `source_code`, a TSX module that reads the member's data through the API. The module decides whether to send and what to say.\n\nSteps are versioned. You edit the draft version. `POST /automations/{id}/publish` makes it the version new members start on, then copies it into the next draft. Each publish moves members already in the automation onto the new version. Use the Automations API to create, publish and trigger automations, and to update them, including their status. Use the Automation steps and Automation enrollments APIs for their steps and members.\n",
       "name": "Automations",
       "x-whop-summary": "Workflows that a webhook event or a trigger request starts for each member, running timed steps that message them."
     },
     {
-      "description": "An Automation step is one step in a version of an automation. A `wait` step holds a member for `config.delay_seconds`. An `email` or `message` step runs its `source_code` to decide whether to send and what to say. A `branch` step runs its `source_code` to send the member down one of its branches. Each step names the step before it, and the first step on a branch also names that branch. Only the draft version can change.\n\nUse the Automation steps API to list a version's steps, and to add, update and remove steps in the draft. You can also preview what an `email` or `message` step would send a member, or which branch a `branch` step would take. A preview sends nothing.\n\nA step's code reads the account through the API. It holds every account-level `:read` permission that both the admin role and Whop AI hold, except `payout:account:read`. So it can't read cards. Setting a step's `source_code`, or previewing a step, needs every one of those permissions. So a credential can't write code that reads more than it can.\n",
+      "description": "An Automation step is one step in a version of an automation. A `wait` step holds a member for `config.delay_seconds`. An `email`, `message` or `handwritten_card` step runs its `source_code` to decide whether to send and what to say. A `branch` step runs its `source_code` to send the member down one of its branches. Each step names the step before it, and the first step on a branch also names that branch. Only the draft version can change.\n\nUse the Automation steps API to list a version's steps, and to add, update and remove steps in the draft. You can also preview what an `email`, `message` or `handwritten_card` step would send a member, or which branch a `branch` step would take. A preview sends nothing.\n\nA step's code reads the account through the API. It holds every account-level `:read` permission that both the admin role and Whop AI hold, except `payout:account:read`. So it can't read cards. Setting a step's `source_code`, or previewing a step, needs every one of those permissions. So a credential can't write code that reads more than it can.\n",
       "name": "Automation Steps",
-      "x-whop-summary": "The wait, email, message and branch steps of an automation's versions."
+      "x-whop-summary": "The wait, email, message, handwritten card and branch steps of an automation's versions."
     },
     {
       "description": "An Automation enrollment is one member's pass through an automation. It records the version the member is on, the step they reach next and when, and whether they are still going, finished, or canceled.\n\nUse the Automation enrollments API to list who is in an automation, or which automations a member is in. You can also retrieve one enrollment, and cancel one to stop that member's remaining steps.\n",
@@ -195622,7 +196002,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-23",
+                "api_version_date": "2026-12-25",
                 "data": {
                   "ads_spend_usd": null,
                   "average_review_rating": 0,
@@ -195974,7 +196354,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-23",
+                "api_version_date": "2026-12-25",
                 "data": {
                   "ads_spend_usd": null,
                   "average_review_rating": 0,
@@ -196326,7 +196706,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-23",
+                "api_version_date": "2026-12-25",
                 "data": {
                   "ads_spend_usd": null,
                   "average_review_rating": 0,
@@ -196678,7 +197058,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-23",
+                "api_version_date": "2026-12-25",
                 "data": {
                   "account_id": "biz_xxxxxxxxxxxxxx",
                   "disabled_at": "2026-01-01T12:00:00.000Z",
@@ -196811,7 +197191,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-23",
+                "api_version_date": "2026-12-25",
                 "data": {
                   "ads_spend_usd": null,
                   "average_review_rating": 0,
@@ -197169,7 +197549,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-23",
+                "api_version_date": "2026-12-25",
                 "data": {
                   "ad_campaign": {
                     "id": "adcamp_xxxxxxxxxxxxxx"
@@ -197553,7 +197933,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-23",
+                "api_version_date": "2026-12-25",
                 "data": {
                   "account": {
                     "banner_image_url": null,
@@ -197574,6 +197954,7 @@
                   "created_at": "2026-01-01T12:00:00.000Z",
                   "delivery_schedule": null,
                   "delivery_status": "payment_failed",
+                  "effective_budget_amount": 50,
                   "ends_at": null,
                   "id": "adcamp_xxxxxxxxxxxxxx",
                   "issues": [],
@@ -197755,6 +198136,14 @@
                           "null"
                         ]
                       },
+                      "effective_budget_amount": {
+                        "description": "The campaign's daily budget in USD. It is the sum of its active ad groups' daily budgets, or the campaign's own daily budget when no ad group sets one. `null` when no daily budget is set.",
+                        "example": 50,
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
                       "ends_at": {
                         "description": "When the campaign stops delivering, as an ISO 8601 timestamp. `null` when it runs until paused, or when its ad groups set their own schedule.",
                         "example": "2026-01-01T12:00:00.000Z",
@@ -197883,6 +198272,7 @@
                       "account",
                       "account_ads_certifications",
                       "allows_optimizations",
+                      "effective_budget_amount",
                       "target_cost_per_result",
                       "target_result_event",
                       "issues"
@@ -197977,7 +198367,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-23",
+                "api_version_date": "2026-12-25",
                 "data": {
                   "account": {
                     "banner_image_url": null,
@@ -197998,6 +198388,7 @@
                   "created_at": "2026-01-01T12:00:00.000Z",
                   "delivery_schedule": null,
                   "delivery_status": "active",
+                  "effective_budget_amount": 50,
                   "ends_at": null,
                   "id": "adcamp_xxxxxxxxxxxxxx",
                   "issues": [],
@@ -198182,6 +198573,14 @@
                           "null"
                         ]
                       },
+                      "effective_budget_amount": {
+                        "description": "The campaign's daily budget in USD. It is the sum of its active ad groups' daily budgets, or the campaign's own daily budget when no ad group sets one. `null` when no daily budget is set.",
+                        "example": 50,
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
                       "ends_at": {
                         "description": "When the campaign stops delivering, as an ISO 8601 timestamp. `null` when it runs until paused, or when its ad groups set their own schedule.",
                         "example": "2026-01-01T12:00:00.000Z",
@@ -198310,6 +198709,7 @@
                       "account",
                       "account_ads_certifications",
                       "allows_optimizations",
+                      "effective_budget_amount",
                       "target_cost_per_result",
                       "target_result_event",
                       "issues"
@@ -198407,7 +198807,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-23",
+                "api_version_date": "2026-12-25",
                 "data": {
                   "ad_campaign": {
                     "id": "adcamp_xxxxxxxxxxxxxx"
@@ -198840,7 +199240,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-23",
+                "api_version_date": "2026-12-25",
                 "data": {
                   "account": {
                     "id": "biz_xxxxxxxxxxxxx2",
@@ -198987,7 +199387,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-23",
+                "api_version_date": "2026-12-25",
                 "data": {
                   "account": {
                     "id": "biz_xxxxxxxxxxxxx2",
@@ -199134,7 +199534,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-23",
+                "api_version_date": "2026-12-25",
                 "data": {
                   "billing": null,
                   "canceled_at": null,
@@ -199516,7 +199916,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-23",
+                "api_version_date": "2026-12-25",
                 "data": {
                   "billing": null,
                   "canceled_at": null,
@@ -199898,7 +200298,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-23",
+                "api_version_date": "2026-12-25",
                 "data": {
                   "billing": null,
                   "canceled_at": null,
@@ -200280,7 +200680,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-23",
+                "api_version_date": "2026-12-25",
                 "data": {
                   "billing": null,
                   "canceled_at": null,
@@ -200662,7 +201062,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-23",
+                "api_version_date": "2026-12-25",
                 "data": {
                   "hosted_url": null,
                   "id": "ciac_xxxxxxxxxxxxxx",
@@ -200831,7 +201231,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-23",
+                "api_version_date": "2026-12-25",
                 "data": {
                   "hosted_url": null,
                   "id": "ciac_xxxxxxxxxxxxxx",
@@ -201000,7 +201400,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-23",
+                "api_version_date": "2026-12-25",
                 "data": {
                   "hosted_url": null,
                   "id": "ciac_xxxxxxxxxxxxxx",
@@ -201169,7 +201569,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-23",
+                "api_version_date": "2026-12-25",
                 "data": {
                   "hosted_url": null,
                   "id": "ciac_xxxxxxxxxxxxxx",
@@ -201338,7 +201738,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-23",
+                "api_version_date": "2026-12-25",
                 "data": {
                   "card_id": "icrd_xxxxxxxxxxxxxx",
                   "cardholder_id": null,
@@ -201479,7 +201879,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-23",
+                "api_version_date": "2026-12-25",
                 "data": {
                   "card_id": "icrd_xxxxxxxxxxxxxx",
                   "cardholder_id": null,
@@ -201620,7 +202020,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-23",
+                "api_version_date": "2026-12-25",
                 "data": {
                   "card_id": "icrd_xxxxxxxxxxxxxx",
                   "cardholder_id": null,
@@ -201761,7 +202161,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-23",
+                "api_version_date": "2026-12-25",
                 "data": {
                   "card_id": "icrd_xxxxxxxxxxxxxx",
                   "cardholder_id": null,
@@ -201902,7 +202302,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-23",
+                "api_version_date": "2026-12-25",
                 "data": {
                   "card_id": "icrd_xxxxxxxxxxxxxx",
                   "cardholder_id": null,
@@ -202043,7 +202443,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-23",
+                "api_version_date": "2026-12-25",
                 "data": {
                   "attachments": [],
                   "author": {
@@ -202200,7 +202600,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-23",
+                "api_version_date": "2026-12-25",
                 "data": {
                   "audience": {
                     "type": "channel",
@@ -202479,7 +202879,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-23",
+                "api_version_date": "2026-12-25",
                 "data": {
                   "completed": true,
                   "course": {
@@ -202623,7 +203023,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-23",
+                "api_version_date": "2026-12-25",
                 "data": {
                   "amount": "75000000000",
                   "available_at": null,
@@ -202764,7 +203164,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-23",
+                "api_version_date": "2026-12-25",
                 "data": {
                   "acceptable": true,
                   "account_id": "biz_xxxxxxxxxxxxxx",
@@ -202960,7 +203360,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-23",
+                "api_version_date": "2026-12-25",
                 "data": {
                   "acceptable": false,
                   "account_id": "biz_xxxxxxxxxxxxxx",
@@ -203156,7 +203556,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-23",
+                "api_version_date": "2026-12-25",
                 "data": {
                   "account_id": null,
                   "amount": 25,
@@ -203297,7 +203697,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-23",
+                "api_version_date": "2026-12-25",
                 "data": {
                   "account_id": "biz_xxxxxxxxxxxxxx",
                   "apple_pay": null,
@@ -203442,7 +203842,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-23",
+                "api_version_date": "2026-12-25",
                 "data": {
                   "account_id": "biz_xxxxxxxxxxxxxx",
                   "apple_pay": null,
@@ -203587,7 +203987,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-23",
+                "api_version_date": "2026-12-25",
                 "data": {
                   "account_id": "biz_xxxxxxxxxxxxxx",
                   "apple_pay": null,
@@ -203732,7 +204132,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-23",
+                "api_version_date": "2026-12-25",
                 "data": {
                   "created_at": "2026-01-01T12:00:00.000Z",
                   "custom_field_responses": [
@@ -203877,7 +204277,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-23",
+                "api_version_date": "2026-12-25",
                 "data": {
                   "created_at": "2026-01-01T12:00:00.000Z",
                   "custom_field_responses": [
@@ -204022,7 +204422,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-23",
+                "api_version_date": "2026-12-25",
                 "data": {
                   "created_at": "2026-01-01T12:00:00.000Z",
                   "custom_field_responses": [
@@ -204167,7 +204567,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-23",
+                "api_version_date": "2026-12-25",
                 "data": {
                   "created_at": "2026-01-01T12:00:00.000Z",
                   "custom_field_responses": [
@@ -204273,7 +204673,7 @@
     },
     "events.created": {
       "post": {
-        "description": "Sent with events recorded by the Whop pixel or `POST /events`: page views, standard events such as `view_content` and `add_to_cart`, and custom events. Each event carries the visitor's `wuid`, UTM parameters and ad click ids as the page reported them. Events are batched: each delivery carries up to 50 of the account's new events in `data.events`, a few minutes after they happen. An event can be delivered twice, so deduplicate on its `id` and `event_name` together. A `checkout_started` event is recorded once per checkout, when the buyer first signs in or enters an email in the checkout form. Its `id` ends with the checkout session ID, its `value` is the cart total before tax and fees, and `related.line_items` lists the cart. Its `url` reopens the cart on any device. It is null for checkouts opened from a payment link or transfer. A later `payment.succeeded` for the same buyer means they completed it. Its `user` email and phone need the `member:email:read` and `member:phone:read` permissions. `child_resource_events` does not apply to this event\n\nRequired permissions:\n - `webhook_receive:events`",
+        "description": "Sent with events recorded by the Whop pixel or `POST /events`: page views, standard events such as `view_content` and `add_to_cart`, and custom events. Each event carries the visitor's `wuid`, UTM parameters and ad click ids as the page reported them. Events are batched: each delivery carries up to 50 of the account's new events in `data.events`, a few minutes after they happen. An event can be delivered twice, so deduplicate on its `id` and `event_name` together. A `checkout_started` event is recorded once per checkout, when the buyer first signs in or enters an email in the checkout form. Its `id` ends with the checkout session ID, its `value` is the cart total before tax and fees, and `related.line_items` lists the cart. Its `url` reopens the cart on any device. It is null for checkouts opened from a payment link or transfer. A phone number entered after the event was recorded sends it again, to receivers that can read the phone, with the same `id` and `user.phone` filled in. Copies of one event share its `id`. Keep the copy with the highest `revision`. A later `payment.succeeded` for the same buyer means they completed it. Its `user` email and phone need the `member:email:read` and `member:phone:read` permissions. `child_resource_events` does not apply to this event\n\nRequired permissions:\n - `webhook_receive:events`",
         "parameters": [
           {
             "in": "header",
@@ -204312,7 +204712,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-23",
+                "api_version_date": "2026-12-25",
                 "data": {
                   "events": [
                     {
@@ -204577,6 +204977,11 @@
                               },
                               "type": "object"
                             },
+                            "revision": {
+                              "description": "On `checkout_started`, the copy's order. Copies of one event share its `id`. Keep the copy with the highest `revision`. Left out on other events, and without the `member:phone:read` permission.",
+                              "example": 2,
+                              "type": "integer"
+                            },
                             "title": {
                               "description": "The page title.",
                               "type": [
@@ -204772,7 +205177,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-23",
+                "api_version_date": "2026-12-25",
                 "data": {
                   "created_at": "2026-01-01T12:00:00.000Z",
                   "download_url": null,
@@ -204902,7 +205307,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-23",
+                "api_version_date": "2026-12-25",
                 "data": {
                   "created_at": "2026-01-01T12:00:00.000Z",
                   "download_url": null,
@@ -205032,7 +205437,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-23",
+                "api_version_date": "2026-12-25",
                 "data": {
                   "amount": "512345000000",
                   "available_at": "2026-01-01T12:00:00.000Z",
@@ -205176,7 +205581,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-23",
+                "api_version_date": "2026-12-25",
                 "data": {
                   "id": "idpf_xxxxxxxxxxxxxx"
                 },
@@ -205309,7 +205714,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-23",
+                "api_version_date": "2026-12-25",
                 "data": {
                   "automatically_finalizes_at": null,
                   "charge_buyer_fee": false,
@@ -205493,7 +205898,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-23",
+                "api_version_date": "2026-12-25",
                 "data": {
                   "automatically_finalizes_at": null,
                   "charge_buyer_fee": false,
@@ -205677,7 +206082,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-23",
+                "api_version_date": "2026-12-25",
                 "data": {
                   "automatically_finalizes_at": null,
                   "charge_buyer_fee": false,
@@ -205861,7 +206266,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-23",
+                "api_version_date": "2026-12-25",
                 "data": {
                   "automatically_finalizes_at": null,
                   "charge_buyer_fee": false,
@@ -206045,7 +206450,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-23",
+                "api_version_date": "2026-12-25",
                 "data": {
                   "automatically_finalizes_at": null,
                   "charge_buyer_fee": false,
@@ -206229,7 +206634,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-23",
+                "api_version_date": "2026-12-25",
                 "data": {
                   "balances": [
                     {
@@ -206373,7 +206778,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-23",
+                "api_version_date": "2026-12-25",
                 "data": {
                   "access_level": "customer",
                   "account_id": "biz_xxxxxxxxxxxxxx",
@@ -206543,7 +206948,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-23",
+                "api_version_date": "2026-12-25",
                 "data": {
                   "access_level": "customer",
                   "account_id": "biz_xxxxxxxxxxxxxx",
@@ -206713,7 +207118,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-23",
+                "api_version_date": "2026-12-25",
                 "data": {
                   "account": {
                     "banner_image_url": null,
@@ -206895,7 +207300,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-23",
+                "api_version_date": "2026-12-25",
                 "data": {
                   "account": {
                     "banner_image_url": null,
@@ -207077,7 +207482,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-23",
+                "api_version_date": "2026-12-25",
                 "data": {
                   "account": {
                     "banner_image_url": null,
@@ -207259,7 +207664,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-23",
+                "api_version_date": "2026-12-25",
                 "data": {
                   "account_id": "biz_xxxxxxxxxxxxxx",
                   "amount_after_fees": {
@@ -207581,7 +207986,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-23",
+                "api_version_date": "2026-12-25",
                 "data": {
                   "account_id": "biz_xxxxxxxxxxxxxx",
                   "amount_after_fees": {
@@ -207903,7 +208308,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-23",
+                "api_version_date": "2026-12-25",
                 "data": {
                   "account_id": "biz_xxxxxxxxxxxxxx",
                   "amount_after_fees": {
@@ -208225,7 +208630,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-23",
+                "api_version_date": "2026-12-25",
                 "data": {
                   "account_id": "biz_xxxxxxxxxxxxxx",
                   "amount_after_fees": {
@@ -208547,7 +208952,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-23",
+                "api_version_date": "2026-12-25",
                 "data": {
                   "account_id": "biz_xxxxxxxxxxxxxx",
                   "amount_after_fees": {
@@ -208861,7 +209266,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-23",
+                "api_version_date": "2026-12-25",
                 "data": {
                   "account_id": "biz_xxxxxxxxxxxxxx",
                   "amount_after_fees": {
@@ -209183,7 +209588,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-23",
+                "api_version_date": "2026-12-25",
                 "data": {
                   "account_id": "biz_xxxxxxxxxxxxxx",
                   "amount_after_fees": {
@@ -209505,7 +209910,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-23",
+                "api_version_date": "2026-12-25",
                 "data": {
                   "amount": "10.0",
                   "cancelable": false,
@@ -209787,7 +210192,7 @@
                         "type": "string"
                       },
                       "payer_name": {
-                        "description": "Name of the entity processing the payout.",
+                        "description": "Display name of the payout rail this payout used, such as `ACH Bank Deposit`. It can differ from the saved payout method's rail when a US bank account is paid at its other speed.",
                         "example": "ACH Bank Deposit",
                         "type": [
                           "string",
@@ -210060,7 +210465,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-23",
+                "api_version_date": "2026-12-25",
                 "data": {
                   "amount": "10.0",
                   "cancelable": false,
@@ -210340,7 +210745,7 @@
                         "type": "string"
                       },
                       "payer_name": {
-                        "description": "Name of the entity processing the payout.",
+                        "description": "Display name of the payout rail this payout used, such as `ACH Bank Deposit`. It can differ from the saved payout method's rail when a US bank account is paid at its other speed.",
                         "example": "ACH Bank Deposit",
                         "type": [
                           "string",
@@ -210613,7 +211018,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-23",
+                "api_version_date": "2026-12-25",
                 "data": {
                   "amount": "10.0",
                   "cancelable": false,
@@ -210887,7 +211292,7 @@
                         "type": "string"
                       },
                       "payer_name": {
-                        "description": "Name of the entity processing the payout.",
+                        "description": "Display name of the payout rail this payout used, such as `ACH Bank Deposit`. It can differ from the saved payout method's rail when a US bank account is paid at its other speed.",
                         "example": "ACH Bank Deposit",
                         "type": [
                           "string",
@@ -211160,7 +211565,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-23",
+                "api_version_date": "2026-12-25",
                 "data": {
                   "address": {
                     "city": "Austin",
@@ -211302,7 +211707,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-23",
+                "api_version_date": "2026-12-25",
                 "data": {
                   "account_reference": "4483",
                   "bank_verification_state": null,
@@ -211469,7 +211874,7 @@
                         "type": "string"
                       },
                       "instant_unavailable_reason": {
-                        "description": "Why instant delivery is unavailable. `new_payout_method_hold` means the payout method is within its initial instant delivery hold. `minimum_crypto_sales_not_met` means the account has not reached the sales requirement for instant cryptocurrency payouts. `null` means neither restriction applies.",
+                        "description": "Why instant delivery is unavailable. `new_payout_method_hold` means the payout method was added less than 48 hours ago. `minimum_crypto_sales_not_met` means the account has not reached the sales requirement for instant cryptocurrency payouts. `null` means neither restriction applies.",
                         "enum": [
                           "minimum_crypto_sales_not_met",
                           "new_payout_method_hold",
@@ -211587,7 +211992,7 @@
                             ]
                           },
                           "instant_unavailable_reason": {
-                            "description": "Why instant delivery is unavailable. `new_payout_method_hold` means the payout method is within its initial instant delivery hold. `minimum_crypto_sales_not_met` means the account has not reached the sales requirement for instant cryptocurrency payouts. `null` means neither restriction applies.",
+                            "description": "Why instant delivery is unavailable. `new_payout_method_hold` means the payout method was added less than 48 hours ago. `minimum_crypto_sales_not_met` means the account has not reached the sales requirement for instant cryptocurrency payouts. `null` means neither restriction applies.",
                             "enum": [
                               "minimum_crypto_sales_not_met",
                               "new_payout_method_hold",
@@ -211909,7 +212314,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-23",
+                "api_version_date": "2026-12-25",
                 "data": {
                   "account": {
                     "id": "biz_xxxxxxxxxxxxxx",
@@ -212230,7 +212635,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-23",
+                "api_version_date": "2026-12-25",
                 "data": {
                   "account": {
                     "id": "biz_xxxxxxxxxxxxxx",
@@ -212551,7 +212956,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-23",
+                "api_version_date": "2026-12-25",
                 "data": {
                   "account": {
                     "id": "biz_xxxxxxxxxxxxxx",
@@ -212872,7 +213277,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-23",
+                "api_version_date": "2026-12-25",
                 "data": {
                   "account": {
                     "id": "biz_xxxxxxxxxxxxxx",
@@ -213050,7 +213455,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-23",
+                "api_version_date": "2026-12-25",
                 "data": {
                   "account": {
                     "id": "biz_xxxxxxxxxxxxxx",
@@ -213228,7 +213633,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-23",
+                "api_version_date": "2026-12-25",
                 "data": {
                   "account": {
                     "id": "biz_xxxxxxxxxxxxxx",
@@ -213406,7 +213811,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-23",
+                "api_version_date": "2026-12-25",
                 "data": {
                   "account": {
                     "id": "biz_xxxxxxxxxxxxxx",
@@ -213584,7 +213989,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-23",
+                "api_version_date": "2026-12-25",
                 "data": {
                   "account": {
                     "id": "biz_xxxxxxxxxxxxxx",
@@ -213762,7 +214167,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-23",
+                "api_version_date": "2026-12-25",
                 "data": {
                   "amount": 50,
                   "created_at": "2026-01-01T12:00:00.000Z",
@@ -213932,7 +214337,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-23",
+                "api_version_date": "2026-12-25",
                 "data": {
                   "amount": 50,
                   "created_at": "2026-01-01T12:00:00.000Z",
@@ -214102,7 +214507,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-23",
+                "api_version_date": "2026-12-25",
                 "data": {
                   "account": {
                     "id": "biz_xxxxxxxxxxxxxx",
@@ -214281,7 +214686,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-23",
+                "api_version_date": "2026-12-25",
                 "data": {
                   "account": {
                     "id": "biz_xxxxxxxxxxxxxx",
@@ -214456,7 +214861,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-23",
+                "api_version_date": "2026-12-25",
                 "data": {
                   "account": {
                     "id": "biz_xxxxxxxxxxxxxx",
@@ -214631,7 +215036,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-23",
+                "api_version_date": "2026-12-25",
                 "data": {
                   "account_id": "biz_xxxxxxxxxxxxxx",
                   "checkout_configuration_id": null,
@@ -214782,7 +215187,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-23",
+                "api_version_date": "2026-12-25",
                 "data": {
                   "account_id": "biz_xxxxxxxxxxxxxx",
                   "checkout_configuration_id": null,
@@ -214930,7 +215335,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-23",
+                "api_version_date": "2026-12-25",
                 "data": {
                   "account_id": "biz_xxxxxxxxxxxxxx",
                   "checkout_configuration_id": null,
@@ -215122,7 +215527,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-23",
+                "api_version_date": "2026-12-25",
                 "data": {
                   "account_id": "biz_xxxxxxxxxxxxxx",
                   "checkpoints": [],
@@ -215279,7 +215684,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-23",
+                "api_version_date": "2026-12-25",
                 "data": {
                   "account_id": "biz_xxxxxxxxxxxxxx",
                   "checkpoints": [],
@@ -215436,7 +215841,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-23",
+                "api_version_date": "2026-12-25",
                 "data": {
                   "amount": {
                     "amount": "-1234.56",
@@ -215622,7 +216027,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-23",
+                "api_version_date": "2026-12-25",
                 "data": {
                   "account": {
                     "id": "biz_xxxxxxxxxxxxxx",
@@ -215880,7 +216285,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-23",
+                "api_version_date": "2026-12-25",
                 "data": {
                   "amount": {
                     "amount": "250.00",
@@ -216270,7 +216675,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-23",
+                "api_version_date": "2026-12-25",
                 "data": {
                   "amount": {
                     "amount": "250.00",
@@ -216660,7 +217065,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-23",
+                "api_version_date": "2026-12-25",
                 "data": {
                   "amount": null,
                   "created_at": "2026-01-01T12:00:00.000Z",
@@ -217038,7 +217443,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-23",
+                "api_version_date": "2026-12-25",
                 "data": {
                   "id": "verf_xxxxxxxxxxxxxx",
                   "last_error_code": null,

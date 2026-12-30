@@ -158,5 +158,5 @@ User ID
 ## Related topics
 
 - [Remove Channel Member](https://docs.whop.com/api-reference/channel-members/remove-channel-member.md)
-- [Add Channel Member](https://docs.whop.com/api-reference/channel-members/add-channel-member.md)
 - [List Channel Members](https://docs.whop.com/api-reference/channel-members/list-channel-members.md)
+- [Retrieve Channel Member](https://docs.whop.com/api-reference/channel-members/retrieve-channel-member.md)

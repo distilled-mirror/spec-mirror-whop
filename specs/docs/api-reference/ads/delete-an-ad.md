@@ -35,4 +35,4 @@ agent:
 
 - [Delete an Ad Campaign](https://docs.whop.com/api-reference/ad-campaigns/delete-an-ad-campaign.md)
 - [Delete an Ad Group](https://docs.whop.com/api-reference/ad-groups/delete-an-ad-group.md)
-- [Ad Campaigns API](https://docs.whop.com/api-reference/ad-campaigns/ad-campaign.md)
+- [Ad Groups API](https://docs.whop.com/api-reference/ad-groups/ad-group.md)

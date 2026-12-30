@@ -35,4 +35,4 @@ agent:
 
 - [Team Members API](https://docs.whop.com/api-reference/team-members/team-member.md)
 - [Create a Custom Role](https://docs.whop.com/api-reference/team-members/create-a-custom-role.md)
-- [Update a Custom Role](https://docs.whop.com/api-reference/team-members/update-a-custom-role.md)
+- [Delete a Custom Role](https://docs.whop.com/api-reference/team-members/delete-a-custom-role.md)

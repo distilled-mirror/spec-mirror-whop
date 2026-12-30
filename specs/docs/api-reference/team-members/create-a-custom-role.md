@@ -23,7 +23,7 @@ agent:
 
 # Create a Custom Role
 
-> Creates a custom role. The caller must hold every permission the role grants. An OAuth token needs the `authorized_role:manage` scope. Account API keys cannot create roles.
+> Creates a custom role. The caller must hold every permission the role grants. An OAuth token needs the `authorized_role:manage` scope. An API key or a token from an OIDC trust needs `authorized_role:manage` named in its own permissions, because full access does not include it.
 
 
 
@@ -34,5 +34,5 @@ agent:
 ## Related topics
 
 - [Team Members API](https://docs.whop.com/api-reference/team-members/team-member.md)
-- [Update a Custom Role](https://docs.whop.com/api-reference/team-members/update-a-custom-role.md)
 - [Delete a Custom Role](https://docs.whop.com/api-reference/team-members/delete-a-custom-role.md)
+- [Retrieve a Custom Role](https://docs.whop.com/api-reference/team-members/retrieve-a-custom-role.md)

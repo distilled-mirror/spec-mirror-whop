@@ -35,4 +35,4 @@ agent:
 
 - [Pause an Ad Group](https://docs.whop.com/api-reference/ad-groups/pause-an-ad-group.md)
 - [Pause an Ad Campaign](https://docs.whop.com/api-reference/ad-campaigns/pause-an-ad-campaign.md)
-- [Ad Campaigns API](https://docs.whop.com/api-reference/ad-campaigns/ad-campaign.md)
+- [Ad Groups API](https://docs.whop.com/api-reference/ad-groups/ad-group.md)

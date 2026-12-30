@@ -183,7 +183,7 @@ Set them on [Create Account](https://docs.whop.com/api-reference/accounts/create
 > `industrial_and_maintenance_supplies`, `international_groceries`,
 > `islamic_books_and_gifts`, `it_and_networking_equipment`,
 > `jewish_books_and_gifts`, `keychains_and_bag_charms`,
-> `kitchenware_and_tableware`, `knives_and_swords`, `kpop_merch`,
+> `kitchenware_and_tableware`, `collectible_knives_and_swords`, `kpop_merch`,
 > `lab_supplies`, `lingerie_and_bras`, `live_plants`,
 > `locksmith_and_lockpick_supplies`, `luggage_and_travel_goods`,
 > `magic_tricks_and_supplies`, `major_appliances`,

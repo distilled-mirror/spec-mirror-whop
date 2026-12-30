@@ -43,4 +43,4 @@ Required permissions:
 
 - [Resolution Center Case (Legacy API)](https://docs.whop.com/api-reference/legacy/resolution-center-cases/resolution-center-case.md)
 - [Resolution center case decided](https://docs.whop.com/api-reference/resolution-center-cases/resolution-center-case-decided.md)
-- [Retrieve Resolution Center Case (Legacy API)](https://docs.whop.com/api-reference/legacy/resolution-center-cases/retrieve-resolution-center-case.md)
+- [Resolution Center Case Created (Legacy API)](https://docs.whop.com/api-reference/legacy/resolution-center-cases/resolution-center-case-created.md)

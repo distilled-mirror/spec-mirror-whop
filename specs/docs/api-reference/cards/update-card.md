@@ -34,5 +34,5 @@ agent:
 ## Related topics
 
 - [Card updated](https://docs.whop.com/api-reference/cards/card-updated.md)
-- [Cards API](https://docs.whop.com/api-reference/cards/card.md)
 - [Update Account Preferences](https://docs.whop.com/api-reference/accounts/update-account-preferences.md)
+- [Cards API](https://docs.whop.com/api-reference/cards/card.md)

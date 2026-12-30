@@ -41,7 +41,7 @@ info:
   termsOfService: https://whop.com/tos-developer-api/
   title: Whop API
   version: 1.0.0
-  x-api-version-date: '2026-12-23'
+  x-api-version-date: '2026-12-25'
 servers:
   - description: Production Whop API
     url: https://api.whop.com/api/v1
@@ -986,9 +986,9 @@ tags:
       A member enrolls when the automation's `trigger_event` happens to them,
       such as `payment.succeeded`. You can also enroll a member with `POST
       /automations/{id}/trigger`. A `wait` step holds them for a set time. An
-      `email` or `message` step runs its `source_code`, a TSX module that reads
-      the member's data through the API. The module decides whether to send and
-      what to say.
+      `email`, `message` or `handwritten_card` step runs its `source_code`, a
+      TSX module that reads the member's data through the API. The module
+      decides whether to send and what to say.
 
 
       Steps are versioned. You edit the draft version. `POST
@@ -1004,17 +1004,18 @@ tags:
       member, running timed steps that message them.
   - description: >
       An Automation step is one step in a version of an automation. A `wait`
-      step holds a member for `config.delay_seconds`. An `email` or `message`
-      step runs its `source_code` to decide whether to send and what to say. A
-      `branch` step runs its `source_code` to send the member down one of its
-      branches. Each step names the step before it, and the first step on a
-      branch also names that branch. Only the draft version can change.
+      step holds a member for `config.delay_seconds`. An `email`, `message` or
+      `handwritten_card` step runs its `source_code` to decide whether to send
+      and what to say. A `branch` step runs its `source_code` to send the member
+      down one of its branches. Each step names the step before it, and the
+      first step on a branch also names that branch. Only the draft version can
+      change.
 
 
       Use the Automation steps API to list a version's steps, and to add, update
-      and remove steps in the draft. You can also preview what an `email` or
-      `message` step would send a member, or which branch a `branch` step would
-      take. A preview sends nothing.
+      and remove steps in the draft. You can also preview what an `email`,
+      `message` or `handwritten_card` step would send a member, or which branch
+      a `branch` step would take. A preview sends nothing.
 
 
       A step's code reads the account through the API. It holds every
@@ -1023,7 +1024,9 @@ tags:
       step's `source_code`, or previewing a step, needs every one of those
       permissions. So a credential can't write code that reads more than it can.
     name: Automation Steps
-    x-whop-summary: The wait, email, message and branch steps of an automation's versions.
+    x-whop-summary: >-
+      The wait, email, message, handwritten card and branch steps of an
+      automation's versions.
   - description: >
       An Automation enrollment is one member's pass through an automation. It
       records the version the member is on, the step they reach next and when,
@@ -1577,7 +1580,7 @@ components:
       name: Api-Version-Date
       required: false
       schema:
-        example: '2026-12-23'
+        example: '2026-12-25'
         type: string
     IdempotencyKey:
       description: >-

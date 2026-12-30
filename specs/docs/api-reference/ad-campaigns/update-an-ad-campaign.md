@@ -35,4 +35,4 @@ agent:
 
 - [Ad Campaigns API](https://docs.whop.com/api-reference/ad-campaigns/ad-campaign.md)
 - [Ads API Overview](https://docs.whop.com/api-reference/ads/overview.md)
-- [Update Account Preferences](https://docs.whop.com/api-reference/accounts/update-account-preferences.md)
+- [Ad campaign updated](https://docs.whop.com/api-reference/ad-campaigns/ad-campaign-updated.md)

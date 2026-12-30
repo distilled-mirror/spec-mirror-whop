@@ -392,6 +392,12 @@ target only, unless `bid_type` makes it a cost cap or a bid cap. An ad group's
 own `desired_cost_per_result` overrides it. For an `awareness` campaign, it's
 the cost per 1,000 impressions. `null` when no target is set.
 
+**effective\_budget\_amount** `number | null` *required*
+
+The campaign's daily budget in USD. It is the sum of its active ad groups'
+daily budgets, or the campaign's own daily budget when no ad group sets one.
+`null` when no daily budget is set.
+
 **ends\_at** `string | null` *required*
 
 When the campaign stops delivering, as an ISO 8601 timestamp. `null` when it
@@ -638,6 +644,7 @@ Whop pixel-attributed view-content events, last-click.
 	"delivery_schedule": null,
 	"next_schedule_change_at": null,
 	"delivery_status": "issues",
+	"effective_budget_amount": 250,
 	"ends_at": null,
 	"frequency": 2.1,
 	"impressions": 37500,

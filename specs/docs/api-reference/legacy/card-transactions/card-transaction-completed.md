@@ -41,6 +41,6 @@ Required permissions:
 
 ## Related topics
 
-- [Card Transaction Reversed (Legacy API)](https://docs.whop.com/api-reference/legacy/card-transactions/card-transaction-reversed.md)
 - [Card Transaction Created (Legacy API)](https://docs.whop.com/api-reference/legacy/card-transactions/card-transaction-created.md)
 - [Card Transaction Declined (Legacy API)](https://docs.whop.com/api-reference/legacy/card-transactions/card-transaction-declined.md)
+- [Card Transaction Reversed (Legacy API)](https://docs.whop.com/api-reference/legacy/card-transactions/card-transaction-reversed.md)

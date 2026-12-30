@@ -23,7 +23,7 @@ agent:
 
 # Delete a Custom Role
 
-> Deletes a custom role and cancels the pending invites that would grant it. A role a team member still has, or an OIDC trust uses, can't be deleted. An OAuth token needs the `authorized_role:manage` scope.
+> Deletes a custom role and cancels the pending invites that would grant it. A role a team member still has, or an OIDC trust uses, can't be deleted. An OAuth token needs the `authorized_role:manage` scope. An API key or a token from an OIDC trust needs `authorized_role:manage` named in its own permissions, because full access does not include it.
 
 
 
@@ -35,4 +35,4 @@ agent:
 
 - [Team Members API](https://docs.whop.com/api-reference/team-members/team-member.md)
 - [Create a Custom Role](https://docs.whop.com/api-reference/team-members/create-a-custom-role.md)
-- [Update a Custom Role](https://docs.whop.com/api-reference/team-members/update-a-custom-role.md)
+- [Retrieve a Custom Role](https://docs.whop.com/api-reference/team-members/retrieve-a-custom-role.md)

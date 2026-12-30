@@ -68,6 +68,9 @@ Errors come back as `{ "error": { "type": "...", "message": "...", "code": "..."
 | `400` | Quote expired or already used | The `quote_token` is past `expires_at`, was used, or no longer matches the payout. | Create a new quote and submit that. |
 | `400` | `payout_amount_below_method_minimum`, `payout_amount_above_method_maximum` | The amount is outside what this payout method accepts. | Change the amount or use another method. |
 | `400` | Idempotency-Key must be 1-255 non-blank bytes | The quote request had no `Idempotency-Key` header, or an empty one. | Send one on every quote request. |
+| `400` | `new_payout_method_hold` | Instant payouts are held for 48 hours after a payout method is added. | Send `standard` if the method supports it, or wait for the hold to end. |
+| `400` | `payout_method_speed_unsupported` | The payout method can't be paid at that `speed`. For a US bank account, `instant` needs a bank that supports RTP. | Send the other speed or use another method. |
+| `400` | `business_two_factor_required` | The request uses a user's OAuth token, and the account doesn't require two-factor authentication for its team. API key requests skip this check. | Turn on **Require 2FA** in the account's Team settings. |
 | `403` | Missing permission | The key lacks `payout:withdraw_funds`. | Add the permission to the key. |
 | `403` | `recipient_payout_requires_platform` | Only the parent platform can pay recipients from this account. | Send the request with the platform's key. |
 | `404` | Payout method not found | The `potk_` ID doesn't exist on this account. | List the account's payout methods and use one of those. |

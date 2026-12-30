@@ -302,5 +302,5 @@ Cardholder user ID, prefixed `user_`, when assigned.
 ## Related topics
 
 - [Card Transaction (Legacy API)](https://docs.whop.com/api-reference/legacy/card-transactions/card-transaction.md)
-- [Card Transaction Updated (Legacy API)](https://docs.whop.com/api-reference/legacy/card-transactions/card-transaction-updated.md)
-- [Retrieve Card Transaction (Legacy API)](https://docs.whop.com/api-reference/legacy/card-transactions/retrieve-card-transaction.md)
+- [Card Transaction Completed (Legacy API)](https://docs.whop.com/api-reference/legacy/card-transactions/card-transaction-completed.md)
+- [Card Transaction Created (Legacy API)](https://docs.whop.com/api-reference/legacy/card-transactions/card-transaction-created.md)

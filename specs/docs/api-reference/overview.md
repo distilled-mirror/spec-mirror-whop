@@ -206,7 +206,7 @@ Channels, the messages exchanged within them, livestreams, articles, the notific
 | [Notifications](https://docs.whop.com/api-reference/notifications/notification) | The user's notification feed: unread badges, mark-read, app sends, and the topic catalog. |
 | [Email Addresses](https://docs.whop.com/api-reference/email-addresses/email-address) | Mailboxes on an account's domains, for sending and receiving email. |
 | [Automations](https://docs.whop.com/api-reference/automations/automation) | Workflows that a webhook event or a trigger request starts for each member, running timed steps that message them. |
-| [Automation Steps](https://docs.whop.com/api-reference/automation-steps/automation-step) | The wait, email, message and branch steps of an automation's versions. |
+| [Automation Steps](https://docs.whop.com/api-reference/automation-steps/automation-step) | The wait, email, message, handwritten card and branch steps of an automation's versions. |
 | [Automation Enrollments](https://docs.whop.com/api-reference/automation-enrollments/automation-enrollment) | The members going through an automation, and the step each one is waiting on. |
 
 ### Partners

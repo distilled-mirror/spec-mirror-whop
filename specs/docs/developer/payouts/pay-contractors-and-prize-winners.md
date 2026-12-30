@@ -434,6 +434,7 @@ Each transfer pays one recipient, so send one request for each person on your li
 * **Set the recipient's country.** A new account takes your account's country unless you pass `country` to [Create Account](https://docs.whop.com/api-reference/accounts/create-account.md). Send the recipient's two-letter country code.
 * **Payout methods depend on the country.** [List Supported Payout Methods](https://docs.whop.com/api-reference/payouts/list-supported-payout-methods.md) returns the methods an account can add. Pass `country` for the bank account's or wallet's country. The required fields vary by country and destination currency.
 * **Speed.** A payout is `standard` or `instant`. `instant` is accepted only when the account and payout method are eligible.
+* **US bank accounts.** Save a US bank account once and choose the `speed` on each quote. `standard` goes over ACH and `instant` goes over RTP, which the bank must support.
 * **PayPal.** To accept a PayPal account only after its holder logs in to prove they own it, [connect a PayPal payout method](https://docs.whop.com/developer/guides/connect-paypal-payout-method.md).
 * **Settlement currency.** A subaccount doesn't get your [preferred settlement currency](https://docs.whop.com/developer/payouts/preferred-settlement-currency.md). The setting applies only to the account that sets it.
 

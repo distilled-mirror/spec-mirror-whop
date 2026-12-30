@@ -42,6 +42,16 @@ The trading API, including `include_trading` on accounts and users, is in beta. 
 | [Create Trade](https://docs.whop.com/api-reference/trades/create-trade.md) | POST `/trades` |
 | [Cancel Trade](https://docs.whop.com/api-reference/trades/cancel-trade.md) | POST `/trades/{id}/cancel` |
 
+## Trading fees
+
+Perpetual fees apply to the full notional value of each fill (quantity × execution price) when you open or close a position.
+
+| Trade | Standard fee |
+| - | - |
+| Spot buy or sell | 1% |
+| Perpetual taker (including market orders) | 0.145% |
+| Perpetual maker | 0.115% |
+
 ## Markets
 
 [List Markets](https://docs.whop.com/api-reference/trades/list-markets.md) returns every market you can trade on Whop.
