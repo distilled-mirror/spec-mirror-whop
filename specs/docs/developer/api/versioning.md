@@ -58,6 +58,14 @@ When upgrading, review every entry after your current pin through your target ve
 
 The TypeScript SDK releases listed below use the API version in that entry by default. Overriding `apiVersionDate` changes the response version, but not the SDK types.
 
+**2026-12-30**
+
+Invoice metadata updates merge
+
+Updating `metadata` on [Update Invoice](https://docs.whop.com/api-reference/invoices/update-invoice.md) sets the keys you send and keeps the rest. Send a key as `null` to remove it.
+
+Earlier versions still replace all the pairs, and an empty object clears them.
+
 **2026-12-25**
 
 Messages can be handwritten cards

@@ -697,7 +697,7 @@ When a buyer types a card in, the bank checks the CVV and the billing address. T
 
 A rule on `FAIL` matches only `FAIL`. To act on more than one result, use `in` with a list: `{ "field": "avs_check", "operator": "in", "value": ["FAIL", "PARTIAL"] }`. A partial match is common on real cards, so review it before you block it.
 
-To decline when either check fails, write one rule per check. To decline only when both fail, put both conditions in one rule. Apple Pay, Google Pay, saved cards, and renewals carry no checks and never match. A payment you hold yourself, with a `review` rule or `capture: false`, is left for you to capture or void.
+To decline when either check fails, write one rule per check. To decline only when both fail, put both conditions in one rule. A saved card is checked for its address on each charge, and uses the CVV result from its first charge. Apple Pay, Google Pay, and renewals carry no checks and never match. A payment you hold yourself, with a `review` rule or `capture: false`, is left for you to capture or void.
 
 ```bash cURL theme={null}
 curl "https://api.whop.com/api/v1/payment_rules" \

@@ -86,8 +86,8 @@ Checkout only offers Splitit when the billing address is in one of these countri
 
 > [!WARNING]
 >
-> Splitit only supports USD currency checkout links. If Splitit isn't appearing
-> on checkout, make sure the checkout link you created is in USD.
+> If Splitit isn't appearing on checkout, check your checkout link's currency.
+> Use USD if your default payout account is in the US, or GBP if it's in the UK.
 
 ## Why your payment might not be going through
 

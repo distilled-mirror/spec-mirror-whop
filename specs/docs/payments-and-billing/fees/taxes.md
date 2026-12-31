@@ -232,10 +232,3 @@ To tell Whop what each product sells, so it charges the right tax, see [Product 
 > > [accordion] How often does Whop remit the VAT?
 > >
 > > Tax authorities set filing schedules (monthly, quarterly, etc.), which can vary. Whop remits taxes on the schedule required by the relevant tax authority.
-
-
-## Related topics
-
-- [VAT and GST Registration Details](https://docs.whop.com/payments-and-billing/fees/vat-gst-registration.md)
-- [Product Tax Categories](https://docs.whop.com/payments-and-billing/fees/tax-categories.md)
-- [Whop Pricing and Fees](https://docs.whop.com/payments-and-billing/fees/fees.md)

@@ -34,5 +34,5 @@ agent:
 ## Related topics
 
 - [Cancel Bounty Submission](https://docs.whop.com/api-reference/bounty-submissions/cancel-bounty-submission.md)
-- [Bounty Submissions API](https://docs.whop.com/api-reference/bounty-submissions/bounty-submission.md)
 - [Run a Bounty Program](https://docs.whop.com/developer/bounties/run-a-bounty-program.md)
+- [Bounty Submissions API](https://docs.whop.com/api-reference/bounty-submissions/bounty-submission.md)

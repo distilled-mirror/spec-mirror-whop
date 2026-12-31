@@ -33,6 +33,6 @@ agent:
 
 ## Related topics
 
+- [Create a Payment Rule](https://docs.whop.com/api-reference/payment-rules/create-a-payment-rule.md)
 - [Create Payment Quote](https://docs.whop.com/api-reference/payment-quotes/create-payment-quote.md)
 - [Create Payment (Legacy API)](https://docs.whop.com/api-reference/legacy/payments/create-payment.md)
-- [Payments API](https://docs.whop.com/api-reference/payments/payment.md)

@@ -43,4 +43,4 @@ Required permissions:
 
 - [List Course Lessons (Legacy API)](https://docs.whop.com/api-reference/legacy/course-lessons/list-course-lessons.md)
 - [Course Lesson Interaction (Legacy API)](https://docs.whop.com/api-reference/legacy/course-lesson-interactions/course-lesson-interaction.md)
-- [Retrieve Course Lesson Interaction (Legacy API)](https://docs.whop.com/api-reference/legacy/course-lesson-interactions/retrieve-course-lesson-interaction.md)
+- [Course Lesson Interaction Completed (Legacy API)](https://docs.whop.com/api-reference/legacy/course-lesson-interactions/course-lesson-interaction-completed.md)

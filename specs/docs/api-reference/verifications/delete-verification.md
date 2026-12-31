@@ -33,6 +33,6 @@ agent:
 
 ## Related topics
 
+- [Update or Delete a Verification](https://docs.whop.com/developer/verification/manage.md)
 - [Verifications API](https://docs.whop.com/api-reference/verifications/verification.md)
 - [Verification (Legacy API)](https://docs.whop.com/api-reference/legacy/verifications/verification.md)
-- [Update or Delete a Verification](https://docs.whop.com/developer/verification/manage.md)

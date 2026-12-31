@@ -33,6 +33,6 @@ agent:
 
 ## Related topics
 
+- [Update a Payment Rule](https://docs.whop.com/api-reference/payment-rules/update-a-payment-rule.md)
 - [Update Payment Return URL](https://docs.whop.com/api-reference/payments/update-payment-return-url.md)
 - [Payments API](https://docs.whop.com/api-reference/payments/payment.md)
-- [Refund Payment](https://docs.whop.com/api-reference/payments/refund-payment.md)

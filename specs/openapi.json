@@ -7,7 +7,7 @@
         "name": "Api-Version-Date",
         "required": false,
         "schema": {
-          "example": "2026-12-25",
+          "example": "2026-12-30",
           "type": "string"
         }
       },
@@ -9572,9 +9572,10 @@
               "2026-12-22",
               "2026-12-22-1",
               "2026-12-23",
-              "2026-12-25"
+              "2026-12-25",
+              "2026-12-30"
             ],
-            "example": "2026-12-25",
+            "example": "2026-12-30",
             "type": "string"
           },
           "created_at": {
@@ -9829,6 +9830,11 @@
                 "type": "null"
               }
             ]
+          },
+          "created_at": {
+            "description": "When the app was created, as an ISO 8601 timestamp.",
+            "example": "2026-01-01T12:00:00.000Z",
+            "type": "string"
           },
           "creator": {
             "$ref": "#/components/schemas/AppCreator",
@@ -10198,6 +10204,7 @@
         },
         "required": [
           "id",
+          "created_at",
           "name",
           "description",
           "localized_name",
@@ -10816,6 +10823,11 @@
               }
             ]
           },
+          "created_at": {
+            "description": "When the app was created, as an ISO 8601 timestamp.",
+            "example": "2026-01-01T12:00:00.000Z",
+            "type": "string"
+          },
           "creator": {
             "$ref": "#/components/schemas/AppCreator",
             "description": "The user who owns the publishing account."
@@ -10980,6 +10992,7 @@
         },
         "required": [
           "id",
+          "created_at",
           "name",
           "description",
           "localized_name",
@@ -14553,10 +14566,53 @@
       },
       "CardTransaction": {
         "properties": {
+          "authorization_method": {
+            "description": "How the card was used. `presentment` is a normal purchase at a staffed terminal. `ecommerce` is online and `moto` is by mail or phone. Null for other methods.",
+            "enum": [
+              "ecommerce",
+              "presentment",
+              "moto",
+              "unattended_terminal",
+              "verification",
+              null
+            ],
+            "example": "ecommerce",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "authorized_amount": {
+            "description": "Amount the card network authorized, in USD. It can differ from `usd_amount`, which is the amount that settled. Null when the network sent no authorized amount.",
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Money"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "card_id": {
             "description": "The card this transaction was charged to, prefixed `icrd_`.",
             "example": "icrd_xxxxxxxxxxxxxx",
             "type": "string"
+          },
+          "card_last4": {
+            "description": "Last four digits of the card this transaction was charged to.",
+            "example": "4242",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "card_name": {
+            "description": "Name of the card this transaction was charged to. Null when the card has no name.",
+            "example": null,
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "cardholder_id": {
             "description": "The user the card is assigned to, prefixed `user_`. Null when the card has no assigned cardholder.",
@@ -14637,6 +14693,30 @@
               "null"
             ]
           },
+          "merchant_city": {
+            "description": "City of the merchant as the card network reported it. Null when the network sent a phone number, website or email address in its place.",
+            "example": "Austin",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "merchant_country": {
+            "description": "Country of the merchant, as an ISO 3166-1 alpha-2 code. Null when the card network sent no valid country.",
+            "example": "US",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "merchant_external_id": {
+            "description": "The card issuer's identifier for the merchant. It is the same for every transaction at that merchant. Null when the card issuer sent none.",
+            "example": "mer_lonestar_atx",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
           "merchant_icon_url": {
             "description": "URL of the enriched merchant logo. Null when no logo was matched.",
             "example": "https://shinetime.example/icons/lone-star-detail-supply.png",
@@ -14656,6 +14736,14 @@
           "posted_at": {
             "description": "When the card network settled the transaction, as an ISO 8601 timestamp. Null until it settles.",
             "example": "2026-01-01T12:00:00.000Z",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "statement_descriptor": {
+            "description": "Merchant name exactly as the card network reported it, before enrichment. Bank statements usually show this text.",
+            "example": "LONE STAR DETAIL SUPPLY",
             "type": [
               "string",
               "null"
@@ -14687,22 +14775,39 @@
               "number",
               "null"
             ]
+          },
+          "wallet_name": {
+            "description": "Digital wallet used for the purchase, as the card network reported it. Null when the network reported no wallet.",
+            "example": null,
+            "type": [
+              "string",
+              "null"
+            ]
           }
         },
         "required": [
           "id",
           "card_id",
+          "card_last4",
+          "card_name",
           "cardholder_id",
           "status",
           "transaction_type",
           "usd_amount",
+          "authorized_amount",
           "local_amount",
           "currency",
           "international",
           "merchant_name",
+          "statement_descriptor",
           "merchant_icon_url",
           "merchant_category",
           "merchant_category_code",
+          "merchant_city",
+          "merchant_country",
+          "merchant_external_id",
+          "authorization_method",
+          "wallet_name",
           "declined_reason",
           "cashback_usd_amount",
           "levels_points",
@@ -31532,6 +31637,33 @@
               },
               {
                 "properties": {
+                  "authorization_method": {
+                    "description": "How the card was used. `presentment` is a normal purchase at a staffed terminal. `ecommerce` is online and `moto` is by mail or phone. Null for other methods. Null when the caller cannot read this card. Reading it needs the payout:account:read scope, and a caller limited to their own cards cannot read other cards.",
+                    "enum": [
+                      "ecommerce",
+                      "presentment",
+                      "moto",
+                      "unattended_terminal",
+                      "verification",
+                      null
+                    ],
+                    "example": "presentment",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "authorized_amount": {
+                    "description": "Amount the card network authorized, in USD. It can differ from `usd_amount`, which is the amount that settled. Null when the network sent no authorized amount. Null when the caller cannot read this card. Reading it needs the payout:account:read scope, and a caller limited to their own cards cannot read other cards.",
+                    "oneOf": [
+                      {
+                        "$ref": "#/components/schemas/Money"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
                   "authorized_at": {
                     "description": "ISO 8601 timestamp the transaction was authorized.",
                     "example": "2026-01-01T12:00:00.000Z",
@@ -31544,6 +31676,22 @@
                   "card_id": {
                     "description": "Identifier of the card that the transaction was charged to.",
                     "example": "icrd_xxxxxxxxxxxxxx",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "card_last4": {
+                    "description": "Last four digits of the card this transaction was charged to. Null when the caller cannot read this card. Reading it needs the payout:account:read scope, and a caller limited to their own cards cannot read other cards.",
+                    "example": "4242",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "card_name": {
+                    "description": "Name of the card this transaction was charged to. Null when the card has no name, or when `card_last4` is null.",
+                    "example": null,
                     "type": [
                       "string",
                       "null"
@@ -31569,6 +31717,14 @@
                     "description": "Card transaction ID.",
                     "example": "citx_xxxxxxxxxxxxxx",
                     "type": "string"
+                  },
+                  "international": {
+                    "description": "True when the merchant is outside the card's home country. Null when the caller cannot read this card. Reading it needs the payout:account:read scope, and a caller limited to their own cards cannot read other cards.",
+                    "example": false,
+                    "type": [
+                      "boolean",
+                      "null"
+                    ]
                   },
                   "levels_points": {
                     "description": "Whop Levels points this transaction earned for the business, as a decimal string. Negative for a refund that takes them back. Null when it earns none: a transaction that hasn't settled, was declined, or was made on a personal card.",
@@ -31597,6 +31753,38 @@
                   "merchant_category": {
                     "description": "Merchant category.",
                     "example": "Car Care Supplies",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "merchant_category_code": {
+                    "description": "Four-digit ISO 18245 merchant category code (MCC). Null when the caller cannot read this card. Reading it needs the payout:account:read scope, and a caller limited to their own cards cannot read other cards.",
+                    "example": "5533",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "merchant_city": {
+                    "description": "City of the merchant as the card network reported it. Null when the network sent a phone number, website or email address in its place. Null when the caller cannot read this card. Reading it needs the payout:account:read scope, and a caller limited to their own cards cannot read other cards.",
+                    "example": "Austin",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "merchant_country": {
+                    "description": "Country of the merchant, as an ISO 3166-1 alpha-2 code. Null when the card network sent no valid country. Null when the caller cannot read this card. Reading it needs the payout:account:read scope, and a caller limited to their own cards cannot read other cards.",
+                    "example": "US",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "merchant_external_id": {
+                    "description": "The card issuer's identifier for the merchant. It is the same for every transaction at that merchant. Null when the card issuer sent none. Null when the caller cannot read this card. Reading it needs the payout:account:read scope, and a caller limited to their own cards cannot read other cards.",
+                    "example": "mer_lonestar_atx",
                     "type": [
                       "string",
                       "null"
@@ -31634,6 +31822,14 @@
                       "null"
                     ]
                   },
+                  "statement_descriptor": {
+                    "description": "Merchant name exactly as the card network reported it, before enrichment. Bank statements usually show this text. Null when the caller cannot read this card. Reading it needs the payout:account:read scope, and a caller limited to their own cards cannot read other cards.",
+                    "example": "LONE STAR DETAIL SUP",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
                   "status": {
                     "description": "Current card transaction status.",
                     "example": "completed",
@@ -31649,24 +31845,43 @@
                       "string",
                       "null"
                     ]
+                  },
+                  "wallet_name": {
+                    "description": "Digital wallet used for the purchase, as the card network reported it. Null when the network reported no wallet. Null when the caller cannot read this card. Reading it needs the payout:account:read scope, and a caller limited to their own cards cannot read other cards.",
+                    "example": null,
+                    "type": [
+                      "string",
+                      "null"
+                    ]
                   }
                 },
                 "required": [
                   "object",
                   "id",
                   "card_id",
+                  "card_last4",
+                  "card_name",
                   "merchant_name",
+                  "statement_descriptor",
                   "merchant_icon_url",
                   "merchant_category",
+                  "merchant_category_code",
+                  "merchant_city",
+                  "merchant_country",
+                  "merchant_external_id",
                   "status",
                   "usd_amount",
+                  "authorized_amount",
                   "local_amount",
                   "local_currency",
                   "cashback_usd",
                   "levels_points",
                   "authorized_at",
                   "posted_at",
-                  "declined_reason"
+                  "declined_reason",
+                  "authorization_method",
+                  "wallet_name",
+                  "international"
                 ],
                 "type": "object"
               },
@@ -44501,6 +44716,7 @@
               "card_brand",
               "card_funding",
               "card_bin",
+              "card_currency_match",
               "billing_country",
               "billing_postal_code",
               "billing_city",
@@ -44548,7 +44764,7 @@
         "type": "object"
       },
       "PaymentRuleConditionValue": {
-        "description": "The value to compare against. `risk_score` takes a whole number from 0 to 100, and `amount_in_usd` a number of at least 0. The `in` and `not_in` operators take an array of strings. Other fields take a string. `cvv_check` and `avs_check` take the bank's result for a card the buyer types in. `avs_check` is the address verification result for the billing postal code and street address. `PASS` means the detail matched and `FAIL` means it did not match. `UNAVAILABLE` means the bank could not check it and `UNCHECKED` means the bank did not check it. On `avs_check`, `PASS` means every checked part of the address matched and `FAIL` means none matched. `PARTIAL` means the postal code or the street address matched and the other did not. A condition on `FAIL` does not match the other results, so use `in` to match several results.",
+        "description": "The value to compare against. `risk_score` takes a whole number from 0 to 100, and `amount_in_usd` a number of at least 0. The `in` and `not_in` operators take an array of strings. Other fields take a string. A condition never matches a payment that has no value for its field, even with `neq` or `not_in`. `card_currency_match` compares the issuing bank's currency with the checkout currency, and takes `match` or `mismatch`. It is rolling out to some accounts. It has no value for a wallet such as Apple Pay or when the issuing bank's currency is not known. Most older saved cards have no currency, so it won't match them. `cvv_check` and `avs_check` take the bank's result for a card the buyer types in. `avs_check` is the address verification result for the billing postal code and street address. `PASS` means the detail matched and `FAIL` means it did not match. `UNAVAILABLE` means the bank could not check it and `UNCHECKED` means the bank did not check it. On `avs_check`, `PASS` means every checked part of the address matched and `FAIL` means none matched. `PARTIAL` means the postal code or the street address matched and the other did not. A condition on `FAIL` does not match the other results, so use `in` to match several results.",
         "oneOf": [
           {
             "minimum": 0,
@@ -44605,6 +44821,7 @@
               "card_brand",
               "card_funding",
               "card_bin",
+              "card_currency_match",
               "billing_country",
               "billing_postal_code",
               "billing_city",
@@ -62330,7 +62547,7 @@
     "termsOfService": "https://whop.com/tos-developer-api/",
     "title": "Whop API",
     "version": "1.0.0",
-    "x-api-version-date": "2026-12-25"
+    "x-api-version-date": "2026-12-30"
   },
   "openapi": "3.1.0",
   "paths": {
@@ -82669,9 +82886,10 @@
                       "2026-12-22",
                       "2026-12-22-1",
                       "2026-12-23",
-                      "2026-12-25"
+                      "2026-12-25",
+                      "2026-12-30"
                     ],
-                    "example": "2026-12-25",
+                    "example": "2026-12-30",
                     "type": "string"
                   },
                   "expires_at": {
@@ -83186,9 +83404,10 @@
                       "2026-12-22",
                       "2026-12-22-1",
                       "2026-12-23",
-                      "2026-12-25"
+                      "2026-12-25",
+                      "2026-12-30"
                     ],
-                    "example": "2026-12-25",
+                    "example": "2026-12-30",
                     "type": "string"
                   },
                   "expires_at": {
@@ -92932,6 +93151,15 @@
             "description": "Return only transactions authorized at or before this ISO 8601 timestamp.",
             "in": "query",
             "name": "created_before",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Return only transactions at this merchant, matched on the transaction's `merchant_external_id`. Requires `created_after` and `created_before`, no more than 92 days apart.",
+            "in": "query",
+            "name": "merchant_external_id",
             "required": false,
             "schema": {
               "type": "string"
@@ -133248,7 +133476,7 @@
                     "additionalProperties": {
                       "type": "string"
                     },
-                    "description": "Up to 50 caller-owned string key/value pairs. An update replaces all of the pairs, and an empty object clears them. The `invoice_memo` key is reserved and ignored. Set `memo` instead. Can be updated on draft, open, or uncollectible invoices. Keys that Whop manages can't be added or changed.",
+                    "description": "Up to 50 caller-owned string key/value pairs. The `invoice_memo` key is reserved and ignored. Set `memo` instead. Can be updated on draft, open, or uncollectible invoices. Keys that Whop manages can't be added or changed.",
                     "example": {
                       "purchase_order": "PO-42"
                     },
@@ -134068,9 +134296,12 @@
                   },
                   "metadata": {
                     "additionalProperties": {
-                      "type": "string"
+                      "type": [
+                        "string",
+                        "null"
+                      ]
                     },
-                    "description": "Up to 50 caller-owned string key/value pairs. An update replaces all of the pairs, and an empty object clears them. The `invoice_memo` key is reserved and ignored. Set `memo` instead. Can be updated on draft, open, or uncollectible invoices. Keys that Whop manages can't be added or changed.",
+                    "description": "An update sets the keys you send and keeps the rest. Send a key as `null` to remove it. Up to 50 caller-owned string key/value pairs. The `invoice_memo` key is reserved and ignored. Set `memo` instead. Can be updated on draft, open, or uncollectible invoices. Keys that Whop manages can't be added or changed.",
                     "example": {
                       "purchase_order": "PO-42"
                     },
@@ -139309,7 +139540,7 @@
                     "type": "string"
                   },
                   "metadata": {
-                    "description": "Key-value pairs to merge into the membership's metadata. Pass an empty object to clear it.",
+                    "description": "Key-value pairs to merge into the membership's metadata. Pass an empty object to clear it. Keys that Whop manages can't be added or changed.",
                     "example": {
                       "seat": "42"
                     },
@@ -149547,6 +149778,7 @@
                                 "card_brand",
                                 "card_funding",
                                 "card_bin",
+                                "card_currency_match",
                                 "billing_country",
                                 "billing_postal_code",
                                 "billing_city",
@@ -150085,6 +150317,7 @@
                                 "card_brand",
                                 "card_funding",
                                 "card_bin",
+                                "card_currency_match",
                                 "billing_country",
                                 "billing_postal_code",
                                 "billing_city",
@@ -196002,7 +196235,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-25",
+                "api_version_date": "2026-12-30",
                 "data": {
                   "ads_spend_usd": null,
                   "average_review_rating": 0,
@@ -196354,7 +196587,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-25",
+                "api_version_date": "2026-12-30",
                 "data": {
                   "ads_spend_usd": null,
                   "average_review_rating": 0,
@@ -196706,7 +196939,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-25",
+                "api_version_date": "2026-12-30",
                 "data": {
                   "ads_spend_usd": null,
                   "average_review_rating": 0,
@@ -197058,7 +197291,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-25",
+                "api_version_date": "2026-12-30",
                 "data": {
                   "account_id": "biz_xxxxxxxxxxxxxx",
                   "disabled_at": "2026-01-01T12:00:00.000Z",
@@ -197191,7 +197424,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-25",
+                "api_version_date": "2026-12-30",
                 "data": {
                   "ads_spend_usd": null,
                   "average_review_rating": 0,
@@ -197549,7 +197782,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-25",
+                "api_version_date": "2026-12-30",
                 "data": {
                   "ad_campaign": {
                     "id": "adcamp_xxxxxxxxxxxxxx"
@@ -197933,7 +198166,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-25",
+                "api_version_date": "2026-12-30",
                 "data": {
                   "account": {
                     "banner_image_url": null,
@@ -198367,7 +198600,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-25",
+                "api_version_date": "2026-12-30",
                 "data": {
                   "account": {
                     "banner_image_url": null,
@@ -198807,7 +199040,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-25",
+                "api_version_date": "2026-12-30",
                 "data": {
                   "ad_campaign": {
                     "id": "adcamp_xxxxxxxxxxxxxx"
@@ -199240,7 +199473,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-25",
+                "api_version_date": "2026-12-30",
                 "data": {
                   "account": {
                     "id": "biz_xxxxxxxxxxxxx2",
@@ -199387,7 +199620,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-25",
+                "api_version_date": "2026-12-30",
                 "data": {
                   "account": {
                     "id": "biz_xxxxxxxxxxxxx2",
@@ -199534,7 +199767,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-25",
+                "api_version_date": "2026-12-30",
                 "data": {
                   "billing": null,
                   "canceled_at": null,
@@ -199916,7 +200149,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-25",
+                "api_version_date": "2026-12-30",
                 "data": {
                   "billing": null,
                   "canceled_at": null,
@@ -200298,7 +200531,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-25",
+                "api_version_date": "2026-12-30",
                 "data": {
                   "billing": null,
                   "canceled_at": null,
@@ -200680,7 +200913,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-25",
+                "api_version_date": "2026-12-30",
                 "data": {
                   "billing": null,
                   "canceled_at": null,
@@ -201062,7 +201295,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-25",
+                "api_version_date": "2026-12-30",
                 "data": {
                   "hosted_url": null,
                   "id": "ciac_xxxxxxxxxxxxxx",
@@ -201231,7 +201464,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-25",
+                "api_version_date": "2026-12-30",
                 "data": {
                   "hosted_url": null,
                   "id": "ciac_xxxxxxxxxxxxxx",
@@ -201400,7 +201633,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-25",
+                "api_version_date": "2026-12-30",
                 "data": {
                   "hosted_url": null,
                   "id": "ciac_xxxxxxxxxxxxxx",
@@ -201569,7 +201802,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-25",
+                "api_version_date": "2026-12-30",
                 "data": {
                   "hosted_url": null,
                   "id": "ciac_xxxxxxxxxxxxxx",
@@ -201738,7 +201971,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-25",
+                "api_version_date": "2026-12-30",
                 "data": {
                   "card_id": "icrd_xxxxxxxxxxxxxx",
                   "cardholder_id": null,
@@ -201788,7 +202021,164 @@
                     ]
                   },
                   "data": {
-                    "$ref": "#/components/schemas/CardTransaction"
+                    "properties": {
+                      "card_id": {
+                        "description": "The card this transaction was charged to, prefixed `icrd_`.",
+                        "example": "icrd_xxxxxxxxxxxxxx",
+                        "type": "string"
+                      },
+                      "cardholder_id": {
+                        "description": "The user the card is assigned to, prefixed `user_`. Null when the card has no assigned cardholder.",
+                        "example": "user_xxxxxxxxxxxxxx",
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "cashback_usd_amount": {
+                        "description": "Cashback earned on this transaction as a USD amount. Zero for declined or ineligible transactions, and null when cashback has not been computed yet.",
+                        "example": 0.25,
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "created_at": {
+                        "description": "When the transaction was authorized, as an ISO 8601 timestamp.",
+                        "example": "2026-01-01T12:00:00.000Z",
+                        "type": "string"
+                      },
+                      "currency": {
+                        "description": "ISO 4217 currency code the merchant charged in.",
+                        "example": "EUR",
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "declined_reason": {
+                        "description": "Why the transaction was declined. Null unless `status` is `declined`.",
+                        "example": "account_credit_limit_exceeded",
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "id": {
+                        "description": "Card transaction ID, prefixed `citx_`.",
+                        "example": "citx_xxxxxxxxxxxxxx",
+                        "type": "string"
+                      },
+                      "international": {
+                        "description": "True when the merchant is outside the card's home country.",
+                        "example": true,
+                        "type": "boolean"
+                      },
+                      "levels_points": {
+                        "description": "Whop Levels points this transaction earned for the business. Negative for a refund that takes them back. For a pending transaction, the points it will earn once it settles. Null when it earns none, such as a declined transaction.",
+                        "example": null,
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "local_amount": {
+                        "description": "Amount the merchant charged in their own currency. Pair with `currency`.",
+                        "example": 22.5,
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "merchant_category": {
+                        "description": "Merchant category label, enriched where available and otherwise as the card network reported it.",
+                        "example": "Car Care Supplies",
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "merchant_category_code": {
+                        "description": "Four-digit ISO 18245 merchant category code (MCC).",
+                        "example": "5533",
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "merchant_icon_url": {
+                        "description": "URL of the enriched merchant logo. Null when no logo was matched.",
+                        "example": "https://shinetime.example/icons/lone-star-detail-supply.png",
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "merchant_name": {
+                        "description": "Merchant name, enriched where available and otherwise as the card network reported it.",
+                        "example": "Lone Star Detail Supply",
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "posted_at": {
+                        "description": "When the card network settled the transaction, as an ISO 8601 timestamp. Null until it settles.",
+                        "example": "2026-01-01T12:00:00.000Z",
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "status": {
+                        "description": "Current status of the transaction.",
+                        "enum": [
+                          "pending",
+                          "completed",
+                          "reversed",
+                          "declined"
+                        ],
+                        "example": "completed",
+                        "type": "string"
+                      },
+                      "transaction_type": {
+                        "description": "The kind of card transaction. Always `spend` today.",
+                        "enum": [
+                          "spend"
+                        ],
+                        "example": "spend",
+                        "type": "string"
+                      },
+                      "usd_amount": {
+                        "description": "Amount charged in USD. Negative when the merchant refunded the card.",
+                        "example": 24.99,
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "card_id",
+                      "cardholder_id",
+                      "status",
+                      "transaction_type",
+                      "usd_amount",
+                      "local_amount",
+                      "currency",
+                      "international",
+                      "merchant_name",
+                      "merchant_icon_url",
+                      "merchant_category",
+                      "merchant_category_code",
+                      "declined_reason",
+                      "cashback_usd_amount",
+                      "levels_points",
+                      "created_at",
+                      "posted_at"
+                    ],
+                    "type": "object"
                   },
                   "id": {
                     "description": "A unique ID for every single webhook request",
@@ -201879,7 +202269,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-25",
+                "api_version_date": "2026-12-30",
                 "data": {
                   "card_id": "icrd_xxxxxxxxxxxxxx",
                   "cardholder_id": null,
@@ -201929,7 +202319,164 @@
                     ]
                   },
                   "data": {
-                    "$ref": "#/components/schemas/CardTransaction"
+                    "properties": {
+                      "card_id": {
+                        "description": "The card this transaction was charged to, prefixed `icrd_`.",
+                        "example": "icrd_xxxxxxxxxxxxxx",
+                        "type": "string"
+                      },
+                      "cardholder_id": {
+                        "description": "The user the card is assigned to, prefixed `user_`. Null when the card has no assigned cardholder.",
+                        "example": "user_xxxxxxxxxxxxxx",
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "cashback_usd_amount": {
+                        "description": "Cashback earned on this transaction as a USD amount. Zero for declined or ineligible transactions, and null when cashback has not been computed yet.",
+                        "example": 0.25,
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "created_at": {
+                        "description": "When the transaction was authorized, as an ISO 8601 timestamp.",
+                        "example": "2026-01-01T12:00:00.000Z",
+                        "type": "string"
+                      },
+                      "currency": {
+                        "description": "ISO 4217 currency code the merchant charged in.",
+                        "example": "EUR",
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "declined_reason": {
+                        "description": "Why the transaction was declined. Null unless `status` is `declined`.",
+                        "example": "account_credit_limit_exceeded",
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "id": {
+                        "description": "Card transaction ID, prefixed `citx_`.",
+                        "example": "citx_xxxxxxxxxxxxxx",
+                        "type": "string"
+                      },
+                      "international": {
+                        "description": "True when the merchant is outside the card's home country.",
+                        "example": true,
+                        "type": "boolean"
+                      },
+                      "levels_points": {
+                        "description": "Whop Levels points this transaction earned for the business. Negative for a refund that takes them back. For a pending transaction, the points it will earn once it settles. Null when it earns none, such as a declined transaction.",
+                        "example": null,
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "local_amount": {
+                        "description": "Amount the merchant charged in their own currency. Pair with `currency`.",
+                        "example": 22.5,
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "merchant_category": {
+                        "description": "Merchant category label, enriched where available and otherwise as the card network reported it.",
+                        "example": "Car Care Supplies",
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "merchant_category_code": {
+                        "description": "Four-digit ISO 18245 merchant category code (MCC).",
+                        "example": "5533",
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "merchant_icon_url": {
+                        "description": "URL of the enriched merchant logo. Null when no logo was matched.",
+                        "example": "https://shinetime.example/icons/lone-star-detail-supply.png",
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "merchant_name": {
+                        "description": "Merchant name, enriched where available and otherwise as the card network reported it.",
+                        "example": "Lone Star Detail Supply",
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "posted_at": {
+                        "description": "When the card network settled the transaction, as an ISO 8601 timestamp. Null until it settles.",
+                        "example": "2026-01-01T12:00:00.000Z",
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "status": {
+                        "description": "Current status of the transaction.",
+                        "enum": [
+                          "pending",
+                          "completed",
+                          "reversed",
+                          "declined"
+                        ],
+                        "example": "completed",
+                        "type": "string"
+                      },
+                      "transaction_type": {
+                        "description": "The kind of card transaction. Always `spend` today.",
+                        "enum": [
+                          "spend"
+                        ],
+                        "example": "spend",
+                        "type": "string"
+                      },
+                      "usd_amount": {
+                        "description": "Amount charged in USD. Negative when the merchant refunded the card.",
+                        "example": 24.99,
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "card_id",
+                      "cardholder_id",
+                      "status",
+                      "transaction_type",
+                      "usd_amount",
+                      "local_amount",
+                      "currency",
+                      "international",
+                      "merchant_name",
+                      "merchant_icon_url",
+                      "merchant_category",
+                      "merchant_category_code",
+                      "declined_reason",
+                      "cashback_usd_amount",
+                      "levels_points",
+                      "created_at",
+                      "posted_at"
+                    ],
+                    "type": "object"
                   },
                   "id": {
                     "description": "A unique ID for every single webhook request",
@@ -202020,7 +202567,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-25",
+                "api_version_date": "2026-12-30",
                 "data": {
                   "card_id": "icrd_xxxxxxxxxxxxxx",
                   "cardholder_id": null,
@@ -202070,7 +202617,164 @@
                     ]
                   },
                   "data": {
-                    "$ref": "#/components/schemas/CardTransaction"
+                    "properties": {
+                      "card_id": {
+                        "description": "The card this transaction was charged to, prefixed `icrd_`.",
+                        "example": "icrd_xxxxxxxxxxxxxx",
+                        "type": "string"
+                      },
+                      "cardholder_id": {
+                        "description": "The user the card is assigned to, prefixed `user_`. Null when the card has no assigned cardholder.",
+                        "example": "user_xxxxxxxxxxxxxx",
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "cashback_usd_amount": {
+                        "description": "Cashback earned on this transaction as a USD amount. Zero for declined or ineligible transactions, and null when cashback has not been computed yet.",
+                        "example": 0.25,
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "created_at": {
+                        "description": "When the transaction was authorized, as an ISO 8601 timestamp.",
+                        "example": "2026-01-01T12:00:00.000Z",
+                        "type": "string"
+                      },
+                      "currency": {
+                        "description": "ISO 4217 currency code the merchant charged in.",
+                        "example": "EUR",
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "declined_reason": {
+                        "description": "Why the transaction was declined. Null unless `status` is `declined`.",
+                        "example": "account_credit_limit_exceeded",
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "id": {
+                        "description": "Card transaction ID, prefixed `citx_`.",
+                        "example": "citx_xxxxxxxxxxxxxx",
+                        "type": "string"
+                      },
+                      "international": {
+                        "description": "True when the merchant is outside the card's home country.",
+                        "example": true,
+                        "type": "boolean"
+                      },
+                      "levels_points": {
+                        "description": "Whop Levels points this transaction earned for the business. Negative for a refund that takes them back. For a pending transaction, the points it will earn once it settles. Null when it earns none, such as a declined transaction.",
+                        "example": null,
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "local_amount": {
+                        "description": "Amount the merchant charged in their own currency. Pair with `currency`.",
+                        "example": 22.5,
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "merchant_category": {
+                        "description": "Merchant category label, enriched where available and otherwise as the card network reported it.",
+                        "example": "Car Care Supplies",
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "merchant_category_code": {
+                        "description": "Four-digit ISO 18245 merchant category code (MCC).",
+                        "example": "5533",
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "merchant_icon_url": {
+                        "description": "URL of the enriched merchant logo. Null when no logo was matched.",
+                        "example": "https://shinetime.example/icons/lone-star-detail-supply.png",
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "merchant_name": {
+                        "description": "Merchant name, enriched where available and otherwise as the card network reported it.",
+                        "example": "Lone Star Detail Supply",
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "posted_at": {
+                        "description": "When the card network settled the transaction, as an ISO 8601 timestamp. Null until it settles.",
+                        "example": "2026-01-01T12:00:00.000Z",
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "status": {
+                        "description": "Current status of the transaction.",
+                        "enum": [
+                          "pending",
+                          "completed",
+                          "reversed",
+                          "declined"
+                        ],
+                        "example": "completed",
+                        "type": "string"
+                      },
+                      "transaction_type": {
+                        "description": "The kind of card transaction. Always `spend` today.",
+                        "enum": [
+                          "spend"
+                        ],
+                        "example": "spend",
+                        "type": "string"
+                      },
+                      "usd_amount": {
+                        "description": "Amount charged in USD. Negative when the merchant refunded the card.",
+                        "example": 24.99,
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "card_id",
+                      "cardholder_id",
+                      "status",
+                      "transaction_type",
+                      "usd_amount",
+                      "local_amount",
+                      "currency",
+                      "international",
+                      "merchant_name",
+                      "merchant_icon_url",
+                      "merchant_category",
+                      "merchant_category_code",
+                      "declined_reason",
+                      "cashback_usd_amount",
+                      "levels_points",
+                      "created_at",
+                      "posted_at"
+                    ],
+                    "type": "object"
                   },
                   "id": {
                     "description": "A unique ID for every single webhook request",
@@ -202161,7 +202865,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-25",
+                "api_version_date": "2026-12-30",
                 "data": {
                   "card_id": "icrd_xxxxxxxxxxxxxx",
                   "cardholder_id": null,
@@ -202211,7 +202915,164 @@
                     ]
                   },
                   "data": {
-                    "$ref": "#/components/schemas/CardTransaction"
+                    "properties": {
+                      "card_id": {
+                        "description": "The card this transaction was charged to, prefixed `icrd_`.",
+                        "example": "icrd_xxxxxxxxxxxxxx",
+                        "type": "string"
+                      },
+                      "cardholder_id": {
+                        "description": "The user the card is assigned to, prefixed `user_`. Null when the card has no assigned cardholder.",
+                        "example": "user_xxxxxxxxxxxxxx",
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "cashback_usd_amount": {
+                        "description": "Cashback earned on this transaction as a USD amount. Zero for declined or ineligible transactions, and null when cashback has not been computed yet.",
+                        "example": 0.25,
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "created_at": {
+                        "description": "When the transaction was authorized, as an ISO 8601 timestamp.",
+                        "example": "2026-01-01T12:00:00.000Z",
+                        "type": "string"
+                      },
+                      "currency": {
+                        "description": "ISO 4217 currency code the merchant charged in.",
+                        "example": "EUR",
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "declined_reason": {
+                        "description": "Why the transaction was declined. Null unless `status` is `declined`.",
+                        "example": "account_credit_limit_exceeded",
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "id": {
+                        "description": "Card transaction ID, prefixed `citx_`.",
+                        "example": "citx_xxxxxxxxxxxxxx",
+                        "type": "string"
+                      },
+                      "international": {
+                        "description": "True when the merchant is outside the card's home country.",
+                        "example": true,
+                        "type": "boolean"
+                      },
+                      "levels_points": {
+                        "description": "Whop Levels points this transaction earned for the business. Negative for a refund that takes them back. For a pending transaction, the points it will earn once it settles. Null when it earns none, such as a declined transaction.",
+                        "example": null,
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "local_amount": {
+                        "description": "Amount the merchant charged in their own currency. Pair with `currency`.",
+                        "example": 22.5,
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "merchant_category": {
+                        "description": "Merchant category label, enriched where available and otherwise as the card network reported it.",
+                        "example": "Car Care Supplies",
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "merchant_category_code": {
+                        "description": "Four-digit ISO 18245 merchant category code (MCC).",
+                        "example": "5533",
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "merchant_icon_url": {
+                        "description": "URL of the enriched merchant logo. Null when no logo was matched.",
+                        "example": "https://shinetime.example/icons/lone-star-detail-supply.png",
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "merchant_name": {
+                        "description": "Merchant name, enriched where available and otherwise as the card network reported it.",
+                        "example": "Lone Star Detail Supply",
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "posted_at": {
+                        "description": "When the card network settled the transaction, as an ISO 8601 timestamp. Null until it settles.",
+                        "example": "2026-01-01T12:00:00.000Z",
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "status": {
+                        "description": "Current status of the transaction.",
+                        "enum": [
+                          "pending",
+                          "completed",
+                          "reversed",
+                          "declined"
+                        ],
+                        "example": "completed",
+                        "type": "string"
+                      },
+                      "transaction_type": {
+                        "description": "The kind of card transaction. Always `spend` today.",
+                        "enum": [
+                          "spend"
+                        ],
+                        "example": "spend",
+                        "type": "string"
+                      },
+                      "usd_amount": {
+                        "description": "Amount charged in USD. Negative when the merchant refunded the card.",
+                        "example": 24.99,
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "card_id",
+                      "cardholder_id",
+                      "status",
+                      "transaction_type",
+                      "usd_amount",
+                      "local_amount",
+                      "currency",
+                      "international",
+                      "merchant_name",
+                      "merchant_icon_url",
+                      "merchant_category",
+                      "merchant_category_code",
+                      "declined_reason",
+                      "cashback_usd_amount",
+                      "levels_points",
+                      "created_at",
+                      "posted_at"
+                    ],
+                    "type": "object"
                   },
                   "id": {
                     "description": "A unique ID for every single webhook request",
@@ -202302,7 +203163,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-25",
+                "api_version_date": "2026-12-30",
                 "data": {
                   "card_id": "icrd_xxxxxxxxxxxxxx",
                   "cardholder_id": null,
@@ -202352,7 +203213,164 @@
                     ]
                   },
                   "data": {
-                    "$ref": "#/components/schemas/CardTransaction"
+                    "properties": {
+                      "card_id": {
+                        "description": "The card this transaction was charged to, prefixed `icrd_`.",
+                        "example": "icrd_xxxxxxxxxxxxxx",
+                        "type": "string"
+                      },
+                      "cardholder_id": {
+                        "description": "The user the card is assigned to, prefixed `user_`. Null when the card has no assigned cardholder.",
+                        "example": "user_xxxxxxxxxxxxxx",
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "cashback_usd_amount": {
+                        "description": "Cashback earned on this transaction as a USD amount. Zero for declined or ineligible transactions, and null when cashback has not been computed yet.",
+                        "example": 0.25,
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "created_at": {
+                        "description": "When the transaction was authorized, as an ISO 8601 timestamp.",
+                        "example": "2026-01-01T12:00:00.000Z",
+                        "type": "string"
+                      },
+                      "currency": {
+                        "description": "ISO 4217 currency code the merchant charged in.",
+                        "example": "EUR",
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "declined_reason": {
+                        "description": "Why the transaction was declined. Null unless `status` is `declined`.",
+                        "example": "account_credit_limit_exceeded",
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "id": {
+                        "description": "Card transaction ID, prefixed `citx_`.",
+                        "example": "citx_xxxxxxxxxxxxxx",
+                        "type": "string"
+                      },
+                      "international": {
+                        "description": "True when the merchant is outside the card's home country.",
+                        "example": true,
+                        "type": "boolean"
+                      },
+                      "levels_points": {
+                        "description": "Whop Levels points this transaction earned for the business. Negative for a refund that takes them back. For a pending transaction, the points it will earn once it settles. Null when it earns none, such as a declined transaction.",
+                        "example": null,
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "local_amount": {
+                        "description": "Amount the merchant charged in their own currency. Pair with `currency`.",
+                        "example": 22.5,
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "merchant_category": {
+                        "description": "Merchant category label, enriched where available and otherwise as the card network reported it.",
+                        "example": "Car Care Supplies",
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "merchant_category_code": {
+                        "description": "Four-digit ISO 18245 merchant category code (MCC).",
+                        "example": "5533",
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "merchant_icon_url": {
+                        "description": "URL of the enriched merchant logo. Null when no logo was matched.",
+                        "example": "https://shinetime.example/icons/lone-star-detail-supply.png",
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "merchant_name": {
+                        "description": "Merchant name, enriched where available and otherwise as the card network reported it.",
+                        "example": "Lone Star Detail Supply",
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "posted_at": {
+                        "description": "When the card network settled the transaction, as an ISO 8601 timestamp. Null until it settles.",
+                        "example": "2026-01-01T12:00:00.000Z",
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "status": {
+                        "description": "Current status of the transaction.",
+                        "enum": [
+                          "pending",
+                          "completed",
+                          "reversed",
+                          "declined"
+                        ],
+                        "example": "completed",
+                        "type": "string"
+                      },
+                      "transaction_type": {
+                        "description": "The kind of card transaction. Always `spend` today.",
+                        "enum": [
+                          "spend"
+                        ],
+                        "example": "spend",
+                        "type": "string"
+                      },
+                      "usd_amount": {
+                        "description": "Amount charged in USD. Negative when the merchant refunded the card.",
+                        "example": 24.99,
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "card_id",
+                      "cardholder_id",
+                      "status",
+                      "transaction_type",
+                      "usd_amount",
+                      "local_amount",
+                      "currency",
+                      "international",
+                      "merchant_name",
+                      "merchant_icon_url",
+                      "merchant_category",
+                      "merchant_category_code",
+                      "declined_reason",
+                      "cashback_usd_amount",
+                      "levels_points",
+                      "created_at",
+                      "posted_at"
+                    ],
+                    "type": "object"
                   },
                   "id": {
                     "description": "A unique ID for every single webhook request",
@@ -202443,7 +203461,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-25",
+                "api_version_date": "2026-12-30",
                 "data": {
                   "attachments": [],
                   "author": {
@@ -202600,7 +203618,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-25",
+                "api_version_date": "2026-12-30",
                 "data": {
                   "audience": {
                     "type": "channel",
@@ -202879,7 +203897,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-25",
+                "api_version_date": "2026-12-30",
                 "data": {
                   "completed": true,
                   "course": {
@@ -203023,7 +204041,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-25",
+                "api_version_date": "2026-12-30",
                 "data": {
                   "amount": "75000000000",
                   "available_at": null,
@@ -203164,7 +204182,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-25",
+                "api_version_date": "2026-12-30",
                 "data": {
                   "acceptable": true,
                   "account_id": "biz_xxxxxxxxxxxxxx",
@@ -203360,7 +204378,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-25",
+                "api_version_date": "2026-12-30",
                 "data": {
                   "acceptable": false,
                   "account_id": "biz_xxxxxxxxxxxxxx",
@@ -203556,7 +204574,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-25",
+                "api_version_date": "2026-12-30",
                 "data": {
                   "account_id": null,
                   "amount": 25,
@@ -203697,7 +204715,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-25",
+                "api_version_date": "2026-12-30",
                 "data": {
                   "account_id": "biz_xxxxxxxxxxxxxx",
                   "apple_pay": null,
@@ -203842,7 +204860,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-25",
+                "api_version_date": "2026-12-30",
                 "data": {
                   "account_id": "biz_xxxxxxxxxxxxxx",
                   "apple_pay": null,
@@ -203987,7 +205005,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-25",
+                "api_version_date": "2026-12-30",
                 "data": {
                   "account_id": "biz_xxxxxxxxxxxxxx",
                   "apple_pay": null,
@@ -204132,7 +205150,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-25",
+                "api_version_date": "2026-12-30",
                 "data": {
                   "created_at": "2026-01-01T12:00:00.000Z",
                   "custom_field_responses": [
@@ -204277,7 +205295,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-25",
+                "api_version_date": "2026-12-30",
                 "data": {
                   "created_at": "2026-01-01T12:00:00.000Z",
                   "custom_field_responses": [
@@ -204422,7 +205440,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-25",
+                "api_version_date": "2026-12-30",
                 "data": {
                   "created_at": "2026-01-01T12:00:00.000Z",
                   "custom_field_responses": [
@@ -204567,7 +205585,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-25",
+                "api_version_date": "2026-12-30",
                 "data": {
                   "created_at": "2026-01-01T12:00:00.000Z",
                   "custom_field_responses": [
@@ -204712,7 +205730,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-25",
+                "api_version_date": "2026-12-30",
                 "data": {
                   "events": [
                     {
@@ -205177,7 +206195,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-25",
+                "api_version_date": "2026-12-30",
                 "data": {
                   "created_at": "2026-01-01T12:00:00.000Z",
                   "download_url": null,
@@ -205307,7 +206325,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-25",
+                "api_version_date": "2026-12-30",
                 "data": {
                   "created_at": "2026-01-01T12:00:00.000Z",
                   "download_url": null,
@@ -205437,7 +206455,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-25",
+                "api_version_date": "2026-12-30",
                 "data": {
                   "amount": "512345000000",
                   "available_at": "2026-01-01T12:00:00.000Z",
@@ -205581,7 +206599,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-25",
+                "api_version_date": "2026-12-30",
                 "data": {
                   "id": "idpf_xxxxxxxxxxxxxx"
                 },
@@ -205714,7 +206732,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-25",
+                "api_version_date": "2026-12-30",
                 "data": {
                   "automatically_finalizes_at": null,
                   "charge_buyer_fee": false,
@@ -205898,7 +206916,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-25",
+                "api_version_date": "2026-12-30",
                 "data": {
                   "automatically_finalizes_at": null,
                   "charge_buyer_fee": false,
@@ -206082,7 +207100,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-25",
+                "api_version_date": "2026-12-30",
                 "data": {
                   "automatically_finalizes_at": null,
                   "charge_buyer_fee": false,
@@ -206266,7 +207284,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-25",
+                "api_version_date": "2026-12-30",
                 "data": {
                   "automatically_finalizes_at": null,
                   "charge_buyer_fee": false,
@@ -206450,7 +207468,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-25",
+                "api_version_date": "2026-12-30",
                 "data": {
                   "automatically_finalizes_at": null,
                   "charge_buyer_fee": false,
@@ -206634,7 +207652,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-25",
+                "api_version_date": "2026-12-30",
                 "data": {
                   "balances": [
                     {
@@ -206778,7 +207796,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-25",
+                "api_version_date": "2026-12-30",
                 "data": {
                   "access_level": "customer",
                   "account_id": "biz_xxxxxxxxxxxxxx",
@@ -206948,7 +207966,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-25",
+                "api_version_date": "2026-12-30",
                 "data": {
                   "access_level": "customer",
                   "account_id": "biz_xxxxxxxxxxxxxx",
@@ -207118,7 +208136,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-25",
+                "api_version_date": "2026-12-30",
                 "data": {
                   "account": {
                     "banner_image_url": null,
@@ -207300,7 +208318,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-25",
+                "api_version_date": "2026-12-30",
                 "data": {
                   "account": {
                     "banner_image_url": null,
@@ -207482,7 +208500,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-25",
+                "api_version_date": "2026-12-30",
                 "data": {
                   "account": {
                     "banner_image_url": null,
@@ -207664,7 +208682,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-25",
+                "api_version_date": "2026-12-30",
                 "data": {
                   "account_id": "biz_xxxxxxxxxxxxxx",
                   "amount_after_fees": {
@@ -207986,7 +209004,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-25",
+                "api_version_date": "2026-12-30",
                 "data": {
                   "account_id": "biz_xxxxxxxxxxxxxx",
                   "amount_after_fees": {
@@ -208308,7 +209326,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-25",
+                "api_version_date": "2026-12-30",
                 "data": {
                   "account_id": "biz_xxxxxxxxxxxxxx",
                   "amount_after_fees": {
@@ -208630,7 +209648,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-25",
+                "api_version_date": "2026-12-30",
                 "data": {
                   "account_id": "biz_xxxxxxxxxxxxxx",
                   "amount_after_fees": {
@@ -208952,7 +209970,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-25",
+                "api_version_date": "2026-12-30",
                 "data": {
                   "account_id": "biz_xxxxxxxxxxxxxx",
                   "amount_after_fees": {
@@ -209266,7 +210284,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-25",
+                "api_version_date": "2026-12-30",
                 "data": {
                   "account_id": "biz_xxxxxxxxxxxxxx",
                   "amount_after_fees": {
@@ -209588,7 +210606,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-25",
+                "api_version_date": "2026-12-30",
                 "data": {
                   "account_id": "biz_xxxxxxxxxxxxxx",
                   "amount_after_fees": {
@@ -209910,7 +210928,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-25",
+                "api_version_date": "2026-12-30",
                 "data": {
                   "amount": "10.0",
                   "cancelable": false,
@@ -210465,7 +211483,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-25",
+                "api_version_date": "2026-12-30",
                 "data": {
                   "amount": "10.0",
                   "cancelable": false,
@@ -211018,7 +212036,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-25",
+                "api_version_date": "2026-12-30",
                 "data": {
                   "amount": "10.0",
                   "cancelable": false,
@@ -211565,7 +212583,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-25",
+                "api_version_date": "2026-12-30",
                 "data": {
                   "address": {
                     "city": "Austin",
@@ -211707,7 +212725,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-25",
+                "api_version_date": "2026-12-30",
                 "data": {
                   "account_reference": "4483",
                   "bank_verification_state": null,
@@ -212314,7 +213332,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-25",
+                "api_version_date": "2026-12-30",
                 "data": {
                   "account": {
                     "id": "biz_xxxxxxxxxxxxxx",
@@ -212635,7 +213653,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-25",
+                "api_version_date": "2026-12-30",
                 "data": {
                   "account": {
                     "id": "biz_xxxxxxxxxxxxxx",
@@ -212956,7 +213974,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-25",
+                "api_version_date": "2026-12-30",
                 "data": {
                   "account": {
                     "id": "biz_xxxxxxxxxxxxxx",
@@ -213277,7 +214295,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-25",
+                "api_version_date": "2026-12-30",
                 "data": {
                   "account": {
                     "id": "biz_xxxxxxxxxxxxxx",
@@ -213455,7 +214473,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-25",
+                "api_version_date": "2026-12-30",
                 "data": {
                   "account": {
                     "id": "biz_xxxxxxxxxxxxxx",
@@ -213633,7 +214651,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-25",
+                "api_version_date": "2026-12-30",
                 "data": {
                   "account": {
                     "id": "biz_xxxxxxxxxxxxxx",
@@ -213811,7 +214829,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-25",
+                "api_version_date": "2026-12-30",
                 "data": {
                   "account": {
                     "id": "biz_xxxxxxxxxxxxxx",
@@ -213989,7 +215007,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-25",
+                "api_version_date": "2026-12-30",
                 "data": {
                   "account": {
                     "id": "biz_xxxxxxxxxxxxxx",
@@ -214167,7 +215185,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-25",
+                "api_version_date": "2026-12-30",
                 "data": {
                   "amount": 50,
                   "created_at": "2026-01-01T12:00:00.000Z",
@@ -214337,7 +215355,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-25",
+                "api_version_date": "2026-12-30",
                 "data": {
                   "amount": 50,
                   "created_at": "2026-01-01T12:00:00.000Z",
@@ -214507,7 +215525,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-25",
+                "api_version_date": "2026-12-30",
                 "data": {
                   "account": {
                     "id": "biz_xxxxxxxxxxxxxx",
@@ -214686,7 +215704,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-25",
+                "api_version_date": "2026-12-30",
                 "data": {
                   "account": {
                     "id": "biz_xxxxxxxxxxxxxx",
@@ -214861,7 +215879,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-25",
+                "api_version_date": "2026-12-30",
                 "data": {
                   "account": {
                     "id": "biz_xxxxxxxxxxxxxx",
@@ -215036,7 +216054,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-25",
+                "api_version_date": "2026-12-30",
                 "data": {
                   "account_id": "biz_xxxxxxxxxxxxxx",
                   "checkout_configuration_id": null,
@@ -215187,7 +216205,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-25",
+                "api_version_date": "2026-12-30",
                 "data": {
                   "account_id": "biz_xxxxxxxxxxxxxx",
                   "checkout_configuration_id": null,
@@ -215335,7 +216353,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-25",
+                "api_version_date": "2026-12-30",
                 "data": {
                   "account_id": "biz_xxxxxxxxxxxxxx",
                   "checkout_configuration_id": null,
@@ -215527,7 +216545,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-25",
+                "api_version_date": "2026-12-30",
                 "data": {
                   "account_id": "biz_xxxxxxxxxxxxxx",
                   "checkpoints": [],
@@ -215684,7 +216702,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-25",
+                "api_version_date": "2026-12-30",
                 "data": {
                   "account_id": "biz_xxxxxxxxxxxxxx",
                   "checkpoints": [],
@@ -215841,7 +216859,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-25",
+                "api_version_date": "2026-12-30",
                 "data": {
                   "amount": {
                     "amount": "-1234.56",
@@ -216027,7 +217045,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-25",
+                "api_version_date": "2026-12-30",
                 "data": {
                   "account": {
                     "id": "biz_xxxxxxxxxxxxxx",
@@ -216285,7 +217303,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-25",
+                "api_version_date": "2026-12-30",
                 "data": {
                   "amount": {
                     "amount": "250.00",
@@ -216675,7 +217693,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-25",
+                "api_version_date": "2026-12-30",
                 "data": {
                   "amount": {
                     "amount": "250.00",
@@ -217065,7 +218083,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-25",
+                "api_version_date": "2026-12-30",
                 "data": {
                   "amount": null,
                   "created_at": "2026-01-01T12:00:00.000Z",
@@ -217443,7 +218461,7 @@
               "example": {
                 "account_id": "biz_xxxxxxxxxxxxxx",
                 "api_version": "v1",
-                "api_version_date": "2026-12-25",
+                "api_version_date": "2026-12-30",
                 "data": {
                   "id": "verf_xxxxxxxxxxxxxx",
                   "last_error_code": null,

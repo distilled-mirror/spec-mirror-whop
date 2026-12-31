@@ -43,4 +43,4 @@ Required permissions:
 
 - [Membership Updated (Legacy API)](https://docs.whop.com/api-reference/legacy/memberships/membership-updated.md)
 - [Refund Updated (Legacy API)](https://docs.whop.com/api-reference/legacy/refunds/refund-updated.md)
-- [Product Published (Legacy API)](https://docs.whop.com/api-reference/legacy/products/product-published.md)
+- [Product Created (Legacy API)](https://docs.whop.com/api-reference/legacy/products/product-created.md)

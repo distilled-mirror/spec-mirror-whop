@@ -42,4 +42,4 @@ Required permissions:
 
 - [Create Experience (Legacy API)](https://docs.whop.com/api-reference/legacy/experiences/create-experience.md)
 - [Create AI Chat (Legacy API)](https://docs.whop.com/api-reference/legacy/ai-chats/create-ai-chat.md)
-- [Create Webhook (Legacy API)](https://docs.whop.com/api-reference/legacy/webhooks/create-webhook.md)
+- [Create Override (Legacy API)](https://docs.whop.com/api-reference/legacy/affiliates/create-override.md)
