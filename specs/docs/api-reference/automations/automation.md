@@ -179,4 +179,4 @@ When the automation was last updated, as an ISO 8601 timestamp.
 
 - [Automation Steps API](https://docs.whop.com/api-reference/automation-steps/automation-step.md)
 - [Automation Enrollments API](https://docs.whop.com/api-reference/automation-enrollments/automation-enrollment.md)
-- [Retrieve Automation](https://docs.whop.com/api-reference/automations/retrieve-automation.md)
+- [Delete Automation](https://docs.whop.com/api-reference/automations/delete-automation.md)

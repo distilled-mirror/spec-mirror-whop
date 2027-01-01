@@ -41,5 +41,5 @@ Required permissions:
 ## Related topics
 
 - [List Course Chapters (Legacy API)](https://docs.whop.com/api-reference/legacy/course-chapters/list-course-chapters.md)
-- [List Course Students (Legacy API)](https://docs.whop.com/api-reference/legacy/course-students/list-course-students.md)
 - [List Course Lessons (Legacy API)](https://docs.whop.com/api-reference/legacy/course-lessons/list-course-lessons.md)
+- [List Course Students (Legacy API)](https://docs.whop.com/api-reference/legacy/course-students/list-course-students.md)

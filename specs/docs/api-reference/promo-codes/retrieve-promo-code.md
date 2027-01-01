@@ -30,9 +30,3 @@ agent:
 ## OpenAPI
 
 <!-- OpenAPI source: `get /promo_codes/{id}`, docs.whop.com/openapi/api-v1-native.json (inlined by docs.whop.com; stripped on download; see specs/openapi.json) -->
-
-## Related topics
-
-- [Retrieve Promo Code (Legacy API)](https://docs.whop.com/api-reference/legacy/promo-codes/retrieve-promo-code.md)
-- [Promo Codes API](https://docs.whop.com/api-reference/promo-codes/promo-code.md)
-- [Create Promo Codes](https://docs.whop.com/developer/payments/create-promo-codes.md)

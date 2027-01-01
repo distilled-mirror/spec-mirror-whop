@@ -30,9 +30,3 @@ agent:
 ## OpenAPI
 
 <!-- OpenAPI source: `get /partner_referral_requests`, docs.whop.com/openapi/api-v1-native.json (inlined by docs.whop.com; stripped on download; see specs/openapi.json) -->
-
-## Related topics
-
-- [Partner Referral Requests API](https://docs.whop.com/api-reference/partner-referral-requests/partner-referral-request.md)
-- [Versioning](https://docs.whop.com/developer/api/versioning.md)
-- [Retrieve a Partner Referral Request](https://docs.whop.com/api-reference/partner-referral-requests/retrieve-a-partner-referral-request.md)

@@ -41,5 +41,5 @@ Required permissions:
 ## Related topics
 
 - [Create Invoice (Legacy API)](https://docs.whop.com/api-reference/legacy/invoices/create-invoice.md)
-- [Retrieve Invoice (Legacy API)](https://docs.whop.com/api-reference/legacy/invoices/retrieve-invoice.md)
-- [Update Invoice (Legacy API)](https://docs.whop.com/api-reference/legacy/invoices/update-invoice.md)
+- [Invoice Created (Legacy API)](https://docs.whop.com/api-reference/legacy/invoices/invoice-created.md)
+- [Invoice Paid (Legacy API)](https://docs.whop.com/api-reference/legacy/invoices/invoice-paid.md)

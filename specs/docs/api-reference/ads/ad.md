@@ -99,6 +99,10 @@ Clicks divided by impressions, between 0 and 1.
 
 The number of clicks.
 
+**comments** `number` *required*
+
+Comments on the ad in this period, as reported. Zero when none were reported.
+
 **completed\_registration\_value** `number` *required*
 
 USD value attributed to complete-registration events. Sums the value sent with
@@ -391,10 +395,19 @@ normalized to USD; events without a value contribute 0.
 
 Whop pixel-attributed leads, last-click.
 
+**likes** `number` *required*
+
+Likes on the ad in this period, as reported. Zero when none were reported.
+
 **link\_clicks** `number` *required*
 
 Page views on your destination from people who clicked the ad, recorded by the
 Whop pixel. Counted the same way on every ad platform.
+
+**post\_url** `string | null` *required*
+
+An optional link to the live social post. Whop stores it and does not fetch
+the post. The ad still needs its uploaded creative.
 
 **primary\_texts** `object[]` *required*
 
@@ -568,6 +581,10 @@ normalized to USD; events without a value contribute 0.
 
 Whop pixel-attributed schedule events, last-click.
 
+**shares** `number` *required*
+
+Shares of the ad in this period, as reported. Zero when none were reported.
+
 **spend** `number` *required*
 
 The amount charged, in spend\_currency.
@@ -640,6 +657,7 @@ Whop pixel-attributed view-content events, last-click.
 	"call_to_action": "shop_now",
 	"click_through_rate": 0.034,
 	"clicks": 420,
+	"comments": 48,
 	"completed_registration_value": 0,
 	"completed_registrations": 12,
 	"contact_value": 0,
@@ -723,7 +741,9 @@ Whop pixel-attributed view-content events, last-click.
 	],
 	"lead_value": 700,
 	"leads": 14,
+	"likes": 640,
 	"link_clicks": 336,
+	"post_url": "https://www.instagram.com/p/xxxxxxxxxxx",
 	"primary_texts": [
 		{
 			"language": null,
@@ -759,6 +779,7 @@ Whop pixel-attributed view-content events, last-click.
 	"return_on_ad_spend": 14,
 	"schedule_value": 0,
 	"schedules": 0,
+	"shares": 22,
 	"spend": 130,
 	"spend_currency": "usd",
 	"status": "active",

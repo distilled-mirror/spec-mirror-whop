@@ -1017,7 +1017,8 @@ The account's active first-tier partner. Present on retrieve responses; null whe
 > **email** `string | null` *required*
 >
 > Email address for contacting the partner. Null when the partner has not added
-> their own email address.
+> their own email address. Also null for a subaccount whose partner came from an
+> `affiliate_code`.
 >
 > **name** `string | null` *required*
 >
@@ -1035,7 +1036,7 @@ The account's active first-tier partner. Present on retrieve responses; null whe
 >
 > **referring\_account** `object | null` *required*
 >
-> Business the partner referred this account on behalf of, when the referral belongs to their team. `null` for a personal referral.
+> Business the partner referred this account on behalf of, when the referral belongs to their team. `null` for a personal referral. Also `null` for a subaccount whose partner came from an `affiliate_code`.
 >
 > > [accordion] Properties
 > >
@@ -1239,7 +1240,7 @@ Payment health controls currently applied to the account. Computed only on `retr
 >
 > Card brands and payment methods blocked at checkout for this account. Empty when none are blocked. The account cannot re-enable them itself.
 >
-> Available options: `card_visa`, `card_mastercard`, `card_american_express`, `card_discover_global_network`, `addi`, `afterpay_clearpay`, `alipayhk`, `alma_3x`, `alma_4x`, `au_bank_transfer`, `bancolombia`, `bancontact`, `bank_wire`, `boleto`, `bre_b`, `ca_bank_transfer`, `card_installments_three`, `card_installments_six`, `card_installments_twelve`, `cashapp`, `claritypay`, `crypto`, `duitnow_qr`, `efecty`, `eu_bank_transfer`, `flex_pay`, `gb_bank_transfer`, `gcash`, `grabpay`, `ideal`, `international_bank_wire`, `klarna`, `klarna_pay_later`, `klarna_pay_now`, `kueski`, `mb_way`, `m_pesa`, `mercado_pago`, `mobilepay`, `modo`, `nequi`, `ng_bank_transfer`, `oney_3x`, `oney_4x`, `opay`, `oxxo`, `pago_efectivo`, `pse`, `paypal`, `payto_email`, `payto_phone`, `payto_bank_account`, `pix`, `pix_automatico`, `rapipago`, `satispay`, `scalapay`, `sencillito`, `sepa_debit`, `sequra`, `servipag`, `sezzle`, `shopeepay`, `spei`, `splitit`, `sunbit`, `tabby`, `tamara`, `touch_n_go`, `upi`, `us_bank_account`, `us_bank_transfer`, `webpay`, `wechat_pay`, `yape`, `zip`
+> Available options: `card_visa`, `card_mastercard`, `card_american_express`, `card_discover_global_network`, `addi`, `afterpay_clearpay`, `alipayhk`, `alma_3x`, `alma_4x`, `au_bank_transfer`, `bancolombia`, `bancontact`, `bank_wire`, `boleto`, `bre_b`, `ca_bank_transfer`, `card_installments_three`, `card_installments_six`, `card_installments_twelve`, `cashapp`, `claritypay`, `crypto`, `duitnow_qr`, `efecty`, `eu_bank_transfer`, `gb_bank_transfer`, `gcash`, `grabpay`, `ideal`, `international_bank_wire`, `klarna`, `klarna_pay_later`, `klarna_pay_now`, `kueski`, `mb_way`, `m_pesa`, `mercado_pago`, `mobilepay`, `modo`, `nequi`, `ng_bank_transfer`, `oney_3x`, `oney_4x`, `opay`, `oxxo`, `pago_efectivo`, `pse`, `paypal`, `payto_email`, `payto_phone`, `payto_bank_account`, `pix`, `pix_automatico`, `rapipago`, `satispay`, `scalapay`, `sencillito`, `sepa_debit`, `sequra`, `servipag`, `sezzle`, `shopeepay`, `spei`, `splitit`, `sunbit`, `tabby`, `tamara`, `touch_n_go`, `upi`, `us_bank_account`, `us_bank_transfer`, `webpay`, `wechat_pay`, `yape`, `zip`
 >
 > **undated\_pending\_reason** `string | null` *required*
 >
@@ -1249,7 +1250,7 @@ Payment health controls currently applied to the account. Computed only on `retr
 >
 > **withdrawal\_schedule** `object` *required*
 >
-> How the account's balance automatically withdraws.
+> How the account's balance automatically withdraws. You can change it with `PATCH /accounts/\{id}`.
 >
 > > [accordion] Properties
 > >
@@ -1266,7 +1267,12 @@ Payment health controls currently applied to the account. Computed only on `retr
 > >
 > > **next\_payout\_date** `string | null` *required*
 > >
-> > Next date the automatic withdrawal is scheduled to run, as an ISO 8601 date. `null` for `manual` and `daily`, where no single next date applies.
+> > Next date the automatic withdrawal is scheduled to run, as an ISO 8601 date.
+> > `null` for `manual` and `daily`, where no single next date applies.
+> >
+> > **payout\_method\_id** `string | null` *required*
+> >
+> > Payout method ID, prefixed `potk_`, that automatic withdrawals pay out to. `null` without the `payout:destination:read` scope, when no payout method is set, or when it can no longer receive payouts.
 
 **payment\_method\_configuration** `object | null` *required*
 
@@ -3198,6 +3204,7 @@ turns Whop Partner mode on by sending `whop_partner_enabled: true` on update.
 		"withdrawal_schedule": {
 			"frequency": "monthly",
 			"day": 1,
+			"payout_method_id": "potk_xxxxxxxxxxxxx",
 			"next_payout_date": "2026-09-01"
 		},
 		"undated_pending_reason": null

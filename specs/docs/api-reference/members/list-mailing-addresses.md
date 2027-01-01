@@ -35,4 +35,4 @@ agent:
 
 - [Members API](https://docs.whop.com/api-reference/members/member.md)
 - [Versioning](https://docs.whop.com/developer/api/versioning.md)
-- [List Email Addresses](https://docs.whop.com/api-reference/email-addresses/list-email-addresses.md)
+- [Create Mailing Address](https://docs.whop.com/api-reference/members/create-mailing-address.md)

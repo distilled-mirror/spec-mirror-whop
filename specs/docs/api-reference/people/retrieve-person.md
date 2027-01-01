@@ -30,9 +30,3 @@ agent:
 ## OpenAPI
 
 <!-- OpenAPI source: `get /people/{id}`, docs.whop.com/openapi/api-v1-native.json (inlined by docs.whop.com; stripped on download; see specs/openapi.json) -->
-
-## Related topics
-
-- [People API](https://docs.whop.com/api-reference/people/person.md)
-- [Retrieve Card Present Onboarding](https://docs.whop.com/api-reference/in-person-payments/retrieve-card-present-onboarding.md)
-- [In Person Payments API](https://docs.whop.com/api-reference/in-person-payments/in-person-payment.md)

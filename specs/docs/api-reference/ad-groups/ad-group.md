@@ -121,6 +121,10 @@ Clicks divided by impressions, between 0 and 1.
 
 The number of clicks.
 
+**comments** `number` *required*
+
+Comments on the ad in this period, as reported. Zero when none were reported.
+
 **completed\_registration\_value** `number` *required*
 
 USD value attributed to complete-registration events. Sums the value sent with
@@ -504,6 +508,10 @@ Progress toward the conversions this ad group's learning phase needs. Null unles
 >
 > Conversions divided by the threshold, as a percentage clamped to 0–100. The ad group's `delivery_status` remains authoritative.
 
+**likes** `number` *required*
+
+Likes on the ad in this period, as reported. Zero when none were reported.
+
 **link\_clicks** `number` *required*
 
 Page views on your destination from people who clicked the ad, recorded by the
@@ -717,6 +725,10 @@ normalized to USD; events without a value contribute 0.
 
 Whop pixel-attributed schedule events, last-click.
 
+**shares** `number` *required*
+
+Shares of the ad in this period, as reported. Zero when none were reported.
+
 **spend** `number` *required*
 
 The amount charged, in spend\_currency.
@@ -789,6 +801,7 @@ Whop pixel-attributed view-content events, last-click.
 	"budget_type": "daily",
 	"click_through_rate": 0.036,
 	"clicks": 720,
+	"comments": 70,
 	"completed_registration_value": 0,
 	"completed_registrations": 16,
 	"contact_value": 0,
@@ -900,6 +913,7 @@ Whop pixel-attributed view-content events, last-click.
 	"medium": null,
 	"lead_value": 750,
 	"leads": 15,
+	"likes": 980,
 	"link_clicks": 576,
 	"purchase_value": 5200,
 	"purchases": 8,
@@ -954,6 +968,7 @@ Whop pixel-attributed view-content events, last-click.
 	"return_on_ad_spend": 26,
 	"schedule_value": 0,
 	"schedules": 0,
+	"shares": 40,
 	"spend": 200,
 	"spend_currency": "usd",
 	"starts_at": "2026-06-01T12:00:00Z",

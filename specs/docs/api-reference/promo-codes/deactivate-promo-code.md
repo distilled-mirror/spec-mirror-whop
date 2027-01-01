@@ -30,9 +30,3 @@ agent:
 ## OpenAPI
 
 <!-- OpenAPI source: `post /promo_codes/{id}/deactivate`, docs.whop.com/openapi/api-v1-native.json (inlined by docs.whop.com; stripped on download; see specs/openapi.json) -->
-
-## Related topics
-
-- [Promo Codes API](https://docs.whop.com/api-reference/promo-codes/promo-code.md)
-- [Create Promo Codes](https://docs.whop.com/developer/payments/create-promo-codes.md)
-- [Delete Promo Code](https://docs.whop.com/api-reference/promo-codes/delete-promo-code.md)

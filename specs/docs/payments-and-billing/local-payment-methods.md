@@ -81,7 +81,7 @@ Every local payment method needs [Whop Payments](https://docs.whop.com/manage-yo
 * **Settlement time:** How long after a successful payment the funds reach your Whop balance. Your normal [payout timing](https://docs.whop.com/manage-your-business/manage-payouts/set-up-payouts.md) applies after that. Business days skip weekends and bank holidays. Calendar days include them. **Days** are calendar days. **Bus. days** are business days. A payout hold on your account can add calendar days.
 * **Refunds:** **Yes** means you can refund all or part of a payment. **No** means you can't refund the method.
 * **Disputes:** **Yes** means the customer can dispute the payment with their bank or the provider. **No** means the payment method has no dispute process.
-* **Payment window:** How long the customer has to finish paying after checkout. **Instant** means the customer pays during checkout.
+* **Payment window:** How long the payment code or instructions stay valid. **Instant** means the customer approves in their app or bank during checkout.
 
 ### Bank transfers and debits
 
@@ -101,11 +101,11 @@ Every local payment method needs [Whop Payments](https://docs.whop.com/manage-yo
 | **Bancontact** | EU | EUR | EUR 0.50–1M | 2.7% + \$0.30 | One-time | 2 bus. days | Instant | Yes | Yes | None |
 | **PayTo** | AU | AUD | AUD 5–10M | 2.9% + \$0.30 | One-time | Same bus. day | 5 days | Yes | No | Payout account |
 | **Pix** | BR | BRL | BRL 1–1M | 2.7% + \$0.30 | One-time | 2 days | 5 days | Yes | Yes | Payout account |
-| **Pix Automático** | BR | BRL | BRL 1–100M | 3.9% + \$0.30 | Saved, recurring | 2 days | Instant | Yes | Yes | Payout account ⁵ |
+| **Pix Automático** | BR | BRL | BRL 1–100M | 3.9% + \$0.30 | Saved, recurring | 2 days | Timed QR | Yes | Yes | Payout account ⁵ |
 | **SPEI** | MX | MXN | MXN 1–100M | 2.9% + \$0.30 | One-time | 7 days | 5 days | Yes | Yes | Payout account |
 | **PSE** | CO | COP | COP 1,600–100M | 2.9% + \$0.30 | One-time | 4 days | Instant | Yes | Yes | Payout account |
 | **Bancolombia** | CO | COP | COP 100–100M | 2.9% + \$0.30 | One-time | 4 days | Instant | Yes | Yes | Payout account |
-| **Bre-B** | CO | COP | COP 100–100M | 2.9% + \$0.30 | One-time | 4 days | Instant | Yes | Yes | Payout account |
+| **Bre-B** | CO | COP | COP 100–100M | 2.9% + \$0.30 | One-time | 4 days | 10 minutes | Yes | Yes | Payout account |
 | **Webpay** | CL | CLP | CLP 1–100M | 4.9% + \$0.30 | One-time | 7 days | Instant | Yes | Yes | Payout account |
 | **Nigerian bank transfer** | NG | NGN | NGN 51–100M | 3.9% + \$0.30 | One-time | 7 days | 5 days | Yes | Yes | Payout account |
 
@@ -131,9 +131,9 @@ Every local payment method needs [Whop Payments](https://docs.whop.com/manage-yo
 | **ShopeePay** | MY | MYR | MYR 5+ | 3.9% + \$0.30 | One-time | 10 days | Instant | Yes | Yes | Payout account |
 | **Touch 'n Go** | MY | MYR | MYR 0.01–1k | 2.9% + \$0.30 + 2.5% FX | One-time | 2 bus. days | Instant | Yes | Yes | None |
 | **DuitNow QR** | MY | MYR | MYR 5+ | 3.9% + \$0.30 | One-time | 10 days | Instant | Yes | Yes | Payout account |
-| **Nequi** | CO | COP | COP 1–999M | 2.9% + \$0.30 | One-time | 4 days | Instant | Yes | Yes | Payout account |
+| **Nequi** | CO | COP | COP 100–999M | 2.9% + \$0.30 | One-time | 4 days | 5 days | Yes | Yes | Payout account |
 | **Mercado Pago** | CL | CLP | CLP 1–100M | 4.9% + \$0.30 | One-time | 7 days | Instant | Yes | Yes | Payout account |
-| **MODO** | AR | ARS | ARS 1–100M | 2.9% + \$0.30 + 2% FX | One-time | 7 days | Instant | Yes | Yes | Payout account |
+| **MODO** | AR | ARS | ARS 1–100M | 2.9% + \$0.30 + 2% FX | One-time | 7 days | Timed QR | Yes | Yes | Payout account |
 | **Yape** | PE | PEN | PEN 1–100M | 3.9% + \$0.30 | One-time | 7 days | Instant | Yes | Yes | Payout account |
 | **OPay** | NG | NGN | NGN 51+ | 3.9% + \$0.30 | One-time | 7 days | Instant | Yes | Yes | Payout account |
 | **M-Pesa** | KE | KES | KES 51–100M | 3.9% + \$2.00 | One-time | 2 days | Instant | Yes | Yes | Payout account |
@@ -176,7 +176,6 @@ Buy now, pay later methods have no fixed fee unless the table lists one. See [Fi
 | **Afterpay / Clearpay** | US, UK, AU | USD, GBP, AUD | USD 1–4k ⁴ | 15% | One-time | 2 bus. days | Instant | Yes | Yes | Financing approval |
 | **Zip** | US | USD | USD 35–1.5k | 15% | One-time | 2 bus. days | Instant | Yes | Yes | Financing approval |
 | **Sezzle** | Global | USD | USD 0–2.5k | 15% | One-time | 15 days | Instant | Yes | Yes | Financing approval |
-| **Flex Pay** | US | USD | USD 50–10k | 15% | One-time | 2 bus. days | Instant | Yes | Yes | Financing approval |
 | **ClarityPay** | US, PR | USD | USD 500–30k | 15–25% ⁵ | One-time | 2 bus. days | Instant | Yes | Yes | Financing approval |
 | **Splitit** | US, UK | USD, GBP | Varies by country | 15% | One-time | 4 days | Instant | Yes | Yes | Financing approval |
 | **SeQura** | ES | EUR | EUR 50–5k | 3% | One-time | 14 days | Instant | Yes | Yes | Financing approval |

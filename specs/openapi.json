@@ -4171,7 +4171,7 @@
             "type": "array"
           },
           "email": {
-            "description": "Email address for contacting the partner. Null when the partner has not added their own email address.",
+            "description": "Email address for contacting the partner. Null when the partner has not added their own email address. Also null for a subaccount whose partner came from an `affiliate_code`.",
             "type": [
               "string",
               "null"
@@ -4193,7 +4193,7 @@
             "description": "Avatar wrapper. Its `url` is always present, and is a generated placeholder when the user set no picture."
           },
           "referring_account": {
-            "description": "Business the partner referred this account on behalf of, when the referral belongs to their team. `null` for a personal referral.",
+            "description": "Business the partner referred this account on behalf of, when the referral belongs to their team. `null` for a personal referral. Also `null` for a subaccount whose partner came from an `affiliate_code`.",
             "oneOf": [
               {
                 "$ref": "#/components/schemas/AccountSummary"
@@ -4516,7 +4516,7 @@
           },
           "withdrawal_schedule": {
             "$ref": "#/components/schemas/AccountWithdrawalScheduleControl",
-            "description": "How the account's balance automatically withdraws."
+            "description": "How the account's balance automatically withdraws. You can change it with `PATCH /accounts/{id}`."
           }
         },
         "required": [
@@ -5838,12 +5838,21 @@
               "string",
               "null"
             ]
+          },
+          "payout_method_id": {
+            "description": "Payout method ID, prefixed `potk_`, that automatic withdrawals pay out to. `null` without the `payout:destination:read` scope, when no payout method is set, or when it can no longer receive payouts.",
+            "example": null,
+            "type": [
+              "string",
+              "null"
+            ]
           }
         },
         "required": [
           "frequency",
           "day",
-          "next_payout_date"
+          "next_payout_date",
+          "payout_method_id"
         ],
         "type": "object"
       },
@@ -5928,6 +5937,11 @@
           "clicks": {
             "description": "The number of clicks.",
             "example": 1337,
+            "type": "number"
+          },
+          "comments": {
+            "description": "Comments on the ad in this period, as reported. Zero when none were reported.",
+            "example": 0,
             "type": "number"
           },
           "completed_registration_value": {
@@ -6170,10 +6184,23 @@
             "example": 121,
             "type": "number"
           },
+          "likes": {
+            "description": "Likes on the ad in this period, as reported. Zero when none were reported.",
+            "example": 0,
+            "type": "number"
+          },
           "link_clicks": {
             "description": "Page views on your destination from people who clicked the ad, recorded by the Whop pixel. Counted the same way on every ad platform.",
             "example": 1071,
             "type": "number"
+          },
+          "post_url": {
+            "description": "An optional link to the live social post. Whop stores it and does not fetch the post. The ad still needs its uploaded creative.",
+            "example": null,
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "primary_texts": {
             "items": {
@@ -6255,6 +6282,11 @@
           "schedules": {
             "description": "Whop pixel-attributed schedule events, last-click.",
             "example": 46,
+            "type": "number"
+          },
+          "shares": {
+            "description": "Shares of the ad in this period, as reported. Zero when none were reported.",
+            "example": 0,
             "type": "number"
           },
           "spend": {
@@ -6360,6 +6392,9 @@
           "cost_per_result",
           "frequency",
           "impressions",
+          "likes",
+          "comments",
+          "shares",
           "leads",
           "link_clicks",
           "purchase_value",
@@ -6398,6 +6433,7 @@
           "descriptions",
           "call_to_action",
           "url",
+          "post_url",
           "url_parameters",
           "ad_group",
           "ad_campaign",
@@ -6527,6 +6563,11 @@
           "clicks": {
             "description": "The number of clicks.",
             "example": 5500,
+            "type": "number"
+          },
+          "comments": {
+            "description": "Comments on the ad in this period, as reported. Zero when none were reported.",
+            "example": 0,
             "type": "number"
           },
           "completed_registration_value": {
@@ -6755,6 +6796,11 @@
             "example": 132,
             "type": "number"
           },
+          "likes": {
+            "description": "Likes on the ad in this period, as reported. Zero when none were reported.",
+            "example": 0,
+            "type": "number"
+          },
           "link_clicks": {
             "description": "Page views on your destination from people who clicked the ad, recorded by the Whop pixel. Counted the same way on every ad platform.",
             "example": 4400,
@@ -6850,6 +6896,11 @@
           "schedules": {
             "description": "Whop pixel-attributed schedule events, last-click.",
             "example": 60,
+            "type": "number"
+          },
+          "shares": {
+            "description": "Shares of the ad in this period, as reported. Zero when none were reported.",
+            "example": 0,
             "type": "number"
           },
           "special_ad_categories": {
@@ -6977,6 +7028,9 @@
           "cost_per_result",
           "frequency",
           "impressions",
+          "likes",
+          "comments",
+          "shares",
           "leads",
           "link_clicks",
           "purchase_value",
@@ -7301,6 +7355,11 @@
             "example": 5500,
             "type": "number"
           },
+          "comments": {
+            "description": "Comments on the ad in this period, as reported. Zero when none were reported.",
+            "example": 0,
+            "type": "number"
+          },
           "completed_registration_value": {
             "description": "USD value attributed to complete-registration events. Sums the value sent with each event, normalized to USD; events without a value contribute 0.",
             "example": 1650,
@@ -7555,6 +7614,11 @@
               }
             ]
           },
+          "likes": {
+            "description": "Likes on the ad in this period, as reported. Zero when none were reported.",
+            "example": 0,
+            "type": "number"
+          },
           "link_clicks": {
             "description": "Page views on your destination from people who clicked the ad, recorded by the Whop pixel. Counted the same way on every ad platform.",
             "example": 4400,
@@ -7657,6 +7721,11 @@
             "example": 60,
             "type": "number"
           },
+          "shares": {
+            "description": "Shares of the ad in this period, as reported. Zero when none were reported.",
+            "example": 0,
+            "type": "number"
+          },
           "spend": {
             "description": "The amount charged, in spend_currency.",
             "example": 1320,
@@ -7753,6 +7822,9 @@
           "cost_per_result",
           "frequency",
           "impressions",
+          "likes",
+          "comments",
+          "shares",
           "leads",
           "link_clicks",
           "purchase_value",
@@ -8694,6 +8766,11 @@
             "example": 0,
             "type": "integer"
           },
+          "comments": {
+            "description": "Comments on the ad in the hour. Zero when left out, which replaces comments already recorded for the hour.",
+            "example": 0,
+            "type": "integer"
+          },
           "cost_cap": {
             "description": "The cost cap the runner last reported for the ad. `null` when it reported none.",
             "oneOf": [
@@ -8715,6 +8792,16 @@
             "example": 6000,
             "type": "integer"
           },
+          "likes": {
+            "description": "Likes on the ad in the hour. Zero when left out, which replaces likes already recorded for the hour.",
+            "example": 0,
+            "type": "integer"
+          },
+          "shares": {
+            "description": "Shares of the ad in the hour. Zero when left out, which replaces shares already recorded for the hour.",
+            "example": 0,
+            "type": "integer"
+          },
           "spend": {
             "$ref": "#/components/schemas/Money",
             "description": "The spend recorded for the ad in the hour, exactly as reported."
@@ -8728,6 +8815,9 @@
           "spend",
           "impressions",
           "clicks",
+          "likes",
+          "comments",
+          "shares",
           "cost_cap",
           "bid_cap",
           "breakdowns"
@@ -26444,8 +26534,7 @@
               "oney",
               "alma",
               "splitit",
-              "claritypay",
-              "flex_pay"
+              "claritypay"
             ],
             "example": "zip",
             "type": "string"
@@ -44113,13 +44202,17 @@
             "type": "string"
           },
           "qr_code": {
-            "description": "The QR code's contents, ready to render as a scannable image. `qr_format` says how it is encoded.",
+            "description": "The QR code to show the buyer. `qr_format` says how to show it.",
             "example": "pix.shinetime.example/qr/dana-4417",
             "type": "string"
           },
           "qr_format": {
-            "description": "How `qr_code` is encoded.",
-            "example": "url",
+            "description": "How to show `qr_code`. `text` means draw a QR code from it. `png_base64` means it is a base64-encoded PNG image. Show it as it is. Present whenever `qr_code` is.",
+            "enum": [
+              "text",
+              "png_base64"
+            ],
+            "example": "text",
             "type": "string"
           }
         },
@@ -50325,7 +50418,6 @@
               "test_branded_checkout",
               "create_and_launch_ad_campaign",
               "launch_static_ad_campaign",
-              "refresh_ad_creative",
               "create_ad_variation",
               "change_ad_conversion_event"
             ],
@@ -63774,7 +63866,7 @@
         }
       ],
       "post": {
-        "description": "Creates an account. User tokens create business accounts; Account API keys create subaccounts. Tax fields (`tax_remitted_by`, `tax_type`, `product_tax_code_id`, `business_address`, `tax_identifiers`) are configured with Update Account, not at creation.",
+        "description": "Creates an account. User tokens create business accounts. Account API keys create subaccounts. Tax fields (`tax_remitted_by`, `tax_type`, `product_tax_code_id`, `business_address`, `tax_identifiers`) are configured with Update Account, not at creation. Partner codes for subaccounts are not available to all accounts yet.",
         "operationId": "createAccount",
         "parameters": [
           {
@@ -63787,8 +63879,8 @@
               "schema": {
                 "properties": {
                   "affiliate_code": {
-                    "description": "A saved partner referral link code for this new business account. An existing primary user referral takes priority. Used with user tokens creating top-level accounts.",
-                    "example": "account-partner-link",
+                    "description": "Code of a partner referral link. The link's partner becomes the new account's partner. The code cannot pay anyone on your platform's team. A code that cannot be used returns a 400 for a new subaccount and has no effect for other accounts. A request that returns an existing subaccount does not change its partner.",
+                    "example": "subaccount-partner-link",
                     "type": [
                       "string",
                       "null"
@@ -69341,7 +69433,7 @@
                   },
                   "payment_controls": {
                     "additionalProperties": false,
-                    "description": "Payment controls to change. Only `resolution_center_auto_refund` and `reserve` can change. Whop ignores the other fields, so you can send back the object from `GET`. `resolution_center_auto_refund` requires the `payment:resolution_center` and `company:balance:read` scopes. `reserve` requires `company:balance:read`.",
+                    "description": "Payment controls to change. Only `resolution_center_auto_refund`, `reserve` and `withdrawal_schedule` can change. Whop ignores the other fields, so you can send back the object from `GET`. `resolution_center_auto_refund` requires the `payment:resolution_center` and `company:balance:read` scopes. `reserve` requires `company:balance:read`. `withdrawal_schedule` requires `company:balance:read`, and `payout:account:update` to change it. Turning automatic withdrawals on, or changing them while on, also requires `payout:withdraw_funds`.",
                     "properties": {
                       "reserve": {
                         "description": "Who sets the subaccount's reserve, and the reserve itself. Send `set_by` `platform` with `percentage` to take the reserve, or `set_by` `whop` to hand it back to Whop. Only the platform that covers this subaccount's negative balances can change it, with its API key. Sending back the object from `GET` unchanged, or without `set_by`, changes nothing. A reserve applies to payments from now on and doesn't release funds already in reserve.",
@@ -69440,6 +69532,45 @@
                             "example": 0,
                             "type": [
                               "number",
+                              "null"
+                            ]
+                          }
+                        },
+                        "type": "object"
+                      },
+                      "withdrawal_schedule": {
+                        "additionalProperties": false,
+                        "description": "How often the account's balance withdraws automatically, and to which payout method. A platform can set it on its subaccounts. Sending back the object from `GET` unchanged changes nothing.",
+                        "properties": {
+                          "day": {
+                            "description": "Day the automatic withdrawal runs on. Required for `weekly`, from `0` (Sunday) to `6` (Saturday). Required for `monthly`, from `1` to `31`. Send it again when you change `frequency`. Whop ignores it for `daily` and `manual`.",
+                            "type": [
+                              "integer",
+                              "null"
+                            ]
+                          },
+                          "frequency": {
+                            "description": "How often the balance withdraws automatically. `manual` turns automatic withdrawals off.",
+                            "enum": [
+                              "manual",
+                              "weekly",
+                              "monthly",
+                              "daily"
+                            ],
+                            "example": "manual",
+                            "type": "string"
+                          },
+                          "next_payout_date": {
+                            "description": "Read only. Whop ignores it when you send it.",
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "payout_method_id": {
+                            "description": "Payout method ID, prefixed `potk_`, that automatic withdrawals pay out to. It must be one of the account's own payout methods. Required to turn automatic withdrawals on when the account has no payout method set for them. `null` keeps the current payout method.",
+                            "type": [
+                              "string",
                               "null"
                             ]
                           }
@@ -74143,7 +74274,7 @@
         }
       ],
       "post": {
-        "description": "Records hourly stats for a claimed ad and credits the caller for the reported spend. Send the ad's totals so far for an hour that has started. They replace what the ad held for that hour. Its ad group's and campaign's hours are rebuilt from their ads. The spend can go up but never down. Hours before the caller's first report on the campaign can be reported too. Only an ad with its own image or video can be reported, except on a search campaign. An ad the caller added can be reported once the business approves it. `breakdowns` can split the hour by audience or placement. They show how the hour spent and are never credited on their own. Whop credits the spend you report. Reserve your margin within the budget before you spend on ads. The API allows up to 25% above the daily budget for unexpected overages. That budget is the ad group's daily budget, or the campaign's when the campaign sets it. On a split campaign, it is the caller's held daily share. A report that would go past it is refused, and the error names the most the ad's hour can hold. Requires a user API key or a user OAuth token with `ad_campaign:update`. A token without that scope gets a 403. Anyone not holding the ad's campaign gets a 404.",
+        "description": "Records hourly stats for a claimed ad and credits the caller for the reported spend. Send the ad's totals so far for an hour that has started. They replace what the ad held for that hour. Its ad group's and campaign's hours are rebuilt from their ads. The spend can go up but never down. After the campaign is completed, send impressions, likes, comments, and shares without raising spend. Leave spend out then and Whop keeps the spend already recorded for the hour. A higher spend on a completed campaign is refused. Likes, comments, and shares are zero when left out, which replaces what the hour held. Hours before the caller's first report on the campaign can be reported too. Only an ad with its own image or video can be reported, except on a search campaign. An ad the caller added can be reported once the business approves it. `breakdowns` can split the hour by audience or placement. They show how the hour spent and are never credited on their own. Whop credits the spend you report. Reserve your margin within the budget before you spend on ads. The API allows up to 25% above the daily budget for unexpected overages. That budget is the ad group's daily budget, or the campaign's when the campaign sets it. On a split campaign, it is the caller's held daily share. A report that would go past it is refused, and the error names the most the ad's hour can hold. Requires a user API key or a user OAuth token with `ad_campaign:update`. A token without that scope gets a 403. Anyone not holding the ad's campaign gets a 404.",
         "operationId": "createAdStats",
         "parameters": [
           {
@@ -74217,6 +74348,13 @@
                     "maxItems": 300,
                     "type": "array"
                   },
+                  "comments": {
+                    "description": "Comments on the ad in the hour so far. Zero when left out, which replaces comments already recorded for the hour.",
+                    "type": [
+                      "integer",
+                      "string"
+                    ]
+                  },
                   "cost_cap": {
                     "description": "The cost cap the ad runs under on your network now, in USD to the cent. It's the average cost per result the network keeps the ad to. Omit or send `null` when it runs without one.",
                     "example": 40,
@@ -74240,8 +74378,22 @@
                       "string"
                     ]
                   },
+                  "likes": {
+                    "description": "Likes on the ad in the hour so far. Zero when left out, which replaces likes already recorded for the hour.",
+                    "type": [
+                      "integer",
+                      "string"
+                    ]
+                  },
+                  "shares": {
+                    "description": "Shares of the ad in the hour so far. Zero when left out, which replaces shares already recorded for the hour.",
+                    "type": [
+                      "integer",
+                      "string"
+                    ]
+                  },
                   "spend": {
-                    "description": "Total in USD for this ad so far this hour, to the cent, including your margin. For a 5% margin on a 100.00 daily budget, spend 95.00 on ads and report 100.00 across the day.",
+                    "description": "Total in USD for this ad so far this hour, to the cent, including your margin. Required while the campaign is still running. For a 5% margin on a 100.00 daily budget, spend 95.00 on ads and report 100.00 across the day. After the campaign is completed, leave it out to keep the spend already recorded, or send that same spend. A higher spend is refused.",
                     "example": 75.5,
                     "type": [
                       "number",
@@ -74251,8 +74403,7 @@
                 },
                 "required": [
                   "ad_id",
-                  "hour_started_at",
-                  "spend"
+                  "hour_started_at"
                 ],
                 "type": "object"
               }
@@ -74799,6 +74950,11 @@
                     },
                     "type": "array"
                   },
+                  "post_url": {
+                    "description": "An optional link to the live social post. Whop stores it and does not fetch the post. Send an empty string to clear it. The ad still needs its uploaded creative.",
+                    "nullable": true,
+                    "type": "string"
+                  },
                   "primary_texts": {
                     "description": "The primary text shown in the ad body. Several entries make text variations.",
                     "items": {
@@ -75160,6 +75316,11 @@
                       "type": "object"
                     },
                     "type": "array"
+                  },
+                  "post_url": {
+                    "description": "An optional link to the live social post. Whop stores it and does not fetch the post. Send an empty string to clear it. The ad still needs its uploaded creative.",
+                    "nullable": true,
+                    "type": "string"
                   },
                   "primary_texts": {
                     "description": "The primary text shown in the ad body. Several entries make text variations.",
@@ -136976,6 +137137,129 @@
           "$ref": "#/components/parameters/ApiVersionDate"
         }
       ],
+      "post": {
+        "description": "Adds a mailing address for a member of an account. The address is separate from the ones the member saved, which do not change. It comes first in the member's mailing addresses. If the same address was already added and the caller can list the member's addresses, that address is returned.",
+        "operationId": "createMailingAddress",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "additionalProperties": false,
+                "properties": {
+                  "city": {
+                    "description": "City name.",
+                    "example": "San Francisco",
+                    "type": "string"
+                  },
+                  "country": {
+                    "description": "ISO 3166-1 alpha-2 country code, such as `US`.",
+                    "example": "US",
+                    "type": "string"
+                  },
+                  "line1": {
+                    "description": "First line of the street address.",
+                    "example": "500 Howard St",
+                    "type": "string"
+                  },
+                  "line2": {
+                    "description": "Second line of the street address, such as an apartment or suite.",
+                    "example": "Apt 4B",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "member_id": {
+                    "description": "The member the address is for, prefixed `mber_`.",
+                    "example": "mber_xxxxxxxxxxxxx",
+                    "type": "string"
+                  },
+                  "name": {
+                    "description": "The recipient's full name.",
+                    "example": "Dana Whitfield",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "postal_code": {
+                    "description": "Postal or ZIP code. Required in countries that use one.",
+                    "example": "94105",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "state": {
+                    "description": "State, province, or region code, such as `CA`.",
+                    "example": "CA",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                },
+                "required": [
+                  "member_id",
+                  "line1",
+                  "city",
+                  "country"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MailingAddress"
+                }
+              }
+            },
+            "description": "mailing address created"
+          },
+          "400": {
+            "$ref": "#/components/responses/InvalidParameters",
+            "description": "address is incomplete"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized",
+            "description": "no credential"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden",
+            "description": "credential does not carry `member:manage` on the member's account"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound",
+            "description": "member not found"
+          },
+          "409": {
+            "$ref": "#/components/responses/Conflict"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": [
+              "member:manage"
+            ]
+          }
+        ],
+        "summary": "Create mailing address",
+        "tags": [
+          "Members"
+        ],
+        "x-whop-docs-subgroup": "Mailing addresses"
+      },
       "x-whop-surface": "native"
     },
     "/media/generate": {
@@ -137401,6 +137685,22 @@
             }
           },
           {
+            "description": "Only return members with at least one invoice in one of these statuses. A quote is a `draft` invoice. An overdue invoice is `open`. Legacy invoices do not count. A search that takes over 5 seconds returns a 400. Requires `payment:basic:read`.",
+            "in": "query",
+            "name": "invoice_statuses",
+            "required": false,
+            "schema": {
+              "items": {
+                "enum": [
+                  "draft",
+                  "open"
+                ],
+                "type": "string"
+              },
+              "type": "array"
+            }
+          },
+          {
             "description": "`active` returns members holding at least one membership that currently grants access; `inactive` returns members holding at least one membership that does not. Combined with `product_ids`, `variant_ids`, or `promo_code_ids`, one membership must match all of them.",
             "in": "query",
             "name": "membership_status",
@@ -137515,7 +137815,7 @@
             }
           },
           {
-            "description": "Search members by name or username. An exact email address also matches when the credential holds the member:email:read scope.",
+            "description": "Search members by name or username. An exact email address also matches when the credential holds the member:email:read scope. A phone number that matches returns only those members when the credential holds the member:phone:read scope. Numbers collected at checkout or imported into member metadata are searched on the account's newest 50,000 members. A phone search that takes over 5 seconds returns a 400, and more than 120 phone searches a minute return a 429.",
             "in": "query",
             "name": "query",
             "required": false,
@@ -137703,6 +138003,9 @@
           "403": {
             "$ref": "#/components/responses/Forbidden",
             "description": "credential lacks the member-read scope"
+          },
+          "429": {
+            "description": "too many phone searches"
           }
         },
         "security": [
@@ -196344,7 +196647,8 @@
                     "withdrawal_schedule": {
                       "day": null,
                       "frequency": "manual",
-                      "next_payout_date": null
+                      "next_payout_date": null,
+                      "payout_method_id": null
                     }
                   },
                   "payment_method_configuration": null,
@@ -196696,7 +197000,8 @@
                     "withdrawal_schedule": {
                       "day": null,
                       "frequency": "manual",
-                      "next_payout_date": null
+                      "next_payout_date": null,
+                      "payout_method_id": null
                     }
                   },
                   "payment_method_configuration": null,
@@ -197048,7 +197353,8 @@
                     "withdrawal_schedule": {
                       "day": null,
                       "frequency": "manual",
-                      "next_payout_date": null
+                      "next_payout_date": null,
+                      "payout_method_id": null
                     }
                   },
                   "payment_method_configuration": null,
@@ -197533,7 +197839,8 @@
                     "withdrawal_schedule": {
                       "day": null,
                       "frequency": "manual",
-                      "next_payout_date": null
+                      "next_payout_date": null,
+                      "payout_method_id": null
                     }
                   },
                   "payment_method_configuration": null,
@@ -197806,6 +198113,7 @@
                   "headlines": [],
                   "id": "ad_xxxxxxxxxxxxxx",
                   "issues": [],
+                  "post_url": null,
                   "primary_texts": [],
                   "reference_files": [],
                   "status": "rejected",
@@ -197996,6 +198304,14 @@
                         },
                         "type": "array"
                       },
+                      "post_url": {
+                        "description": "An optional link to the live social post. Whop stores it and does not fetch the post. The ad still needs its uploaded creative.",
+                        "example": null,
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
                       "primary_texts": {
                         "items": {
                           "$ref": "#/components/schemas/AdText",
@@ -198060,6 +198376,7 @@
                       "descriptions",
                       "call_to_action",
                       "url",
+                      "post_url",
                       "url_parameters",
                       "ad_group",
                       "ad_campaign",

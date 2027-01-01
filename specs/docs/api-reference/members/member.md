@@ -44,6 +44,7 @@ Use the Members API to list, search and retrieve an account's members, read a me
 | [Retrieve Member](https://docs.whop.com/api-reference/members/retrieve-member.md) | GET `/members/{id}` |
 | [List Member Logs](https://docs.whop.com/api-reference/members/list-member-logs.md) | GET `/members/{id}/logs` |
 | [List Member Notes](https://docs.whop.com/api-reference/members/list-member-notes.md) | GET `/members/{member_id}/notes` |
+| [Create mailing address](https://docs.whop.com/api-reference/members/create-mailing-address.md) | POST `/mailing_addresses` |
 | [Create Member](https://docs.whop.com/api-reference/members/create-member.md) | POST `/members` |
 | [Ban Member](https://docs.whop.com/api-reference/members/ban-member.md) | POST `/members/{id}/ban` |
 | [Create Member Note](https://docs.whop.com/api-reference/members/create-member-note.md) | POST `/members/{member_id}/notes` |

@@ -34,5 +34,5 @@ agent:
 ## Related topics
 
 - [Team Members API](https://docs.whop.com/api-reference/team-members/team-member.md)
-- [Retrieve a Custom Role](https://docs.whop.com/api-reference/team-members/retrieve-a-custom-role.md)
 - [Delete a Custom Role](https://docs.whop.com/api-reference/team-members/delete-a-custom-role.md)
+- [Retrieve a Custom Role](https://docs.whop.com/api-reference/team-members/retrieve-a-custom-role.md)

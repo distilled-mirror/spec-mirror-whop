@@ -169,6 +169,10 @@ Clicks divided by impressions, between 0 and 1.
 
 The number of clicks.
 
+**comments** `number` *required*
+
+Comments on the ad in this period, as reported. Zero when none were reported.
+
 **completed\_registration\_value** `number` *required*
 
 USD value attributed to complete-registration events. Sums the value sent with
@@ -454,6 +458,10 @@ normalized to USD; events without a value contribute 0.
 
 Whop pixel-attributed leads, last-click.
 
+**likes** `number` *required*
+
+Likes on the ad in this period, as reported. Zero when none were reported.
+
 **link\_clicks** `number` *required*
 
 Page views on your destination from people who clicked the ad, recorded by the
@@ -514,6 +522,10 @@ normalized to USD; events without a value contribute 0.
 **schedules** `number` *required*
 
 Whop pixel-attributed schedule events, last-click.
+
+**shares** `number` *required*
+
+Shares of the ad in this period, as reported. Zero when none were reported.
 
 **special\_ad\_categories** `string[]` *required*
 
@@ -615,6 +627,7 @@ Whop pixel-attributed view-content events, last-click.
 	"campaign_type": "standard",
 	"click_through_rate": 0.032,
 	"clicks": 1200,
+	"comments": 180,
 	"completed_registration_value": 0,
 	"completed_registrations": 28,
 	"contact_value": 0,
@@ -660,6 +673,7 @@ Whop pixel-attributed view-content events, last-click.
 	],
 	"lead_value": 1250,
 	"leads": 25,
+	"likes": 2100,
 	"link_clicks": 960,
 	"objective": "sales",
 	"purchase_value": 12600,
@@ -671,6 +685,7 @@ Whop pixel-attributed view-content events, last-click.
 	"return_on_ad_spend": 16.8,
 	"schedule_value": 0,
 	"schedules": 0,
+	"shares": 95,
 	"special_ad_categories": [],
 	"spend": 750,
 	"spend_currency": "usd",
