@@ -377,10 +377,3 @@ One skeleton pill while the session opens and the device is asked whether it can
 > [!NOTE]
 >
 > Wrap your app in `<WhopElements getToken={…}>` once, then mount `<Checkout>` around the element. `<Checkout>` takes `plan`, `items`, `checkoutConfiguration`, `quantity`, `promoCode`, `affiliateCode`, `attribution`, `metadata` and `returnUrl`, plus `onComplete`, `onError`, `onLoadingChange` and `fallback`. See [Getting started](https://docs.whop.com/elements/latest/getting-started.md) and [Appearance](https://docs.whop.com/elements/latest/appearance.md).
-
-
-## Related topics
-
-- [CheckoutElement](https://docs.whop.com/elements/latest/checkout/checkout.md)
-- [Checkout](https://docs.whop.com/elements/latest/checkout/overview.md)
-- [Getting Started with Elements](https://docs.whop.com/elements/latest/getting-started.md)

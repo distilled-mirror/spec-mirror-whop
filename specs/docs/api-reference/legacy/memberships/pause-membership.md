@@ -43,5 +43,5 @@ Required permissions:
 ## Related topics
 
 - [Membership (Legacy API)](https://docs.whop.com/api-reference/legacy/memberships/membership.md)
-- [Membership Activated (Legacy API)](https://docs.whop.com/api-reference/legacy/memberships/membership-activated.md)
 - [Retrieve Membership (Legacy API)](https://docs.whop.com/api-reference/legacy/memberships/retrieve-membership.md)
+- [Membership Activated (Legacy API)](https://docs.whop.com/api-reference/legacy/memberships/membership-activated.md)

@@ -603,6 +603,6 @@ Whop supports Egypt, Kenya, and Ghana. In light of the local regulatory landscap
 
 ## Related topics
 
-- [Local Payment Methods](https://docs.whop.com/payments-and-billing/local-payment-methods.md)
 - [Sanctioned Countries](https://docs.whop.com/trust-and-safety/trust-safety-overview/sanctioned-countries.md)
 - [Whop Cards](https://docs.whop.com/whop-finance/cards.md)
+- [Set Up Custom Affiliates](https://docs.whop.com/affiliates/setup-custom.md)

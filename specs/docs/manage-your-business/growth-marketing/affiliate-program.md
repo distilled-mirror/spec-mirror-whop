@@ -84,10 +84,3 @@ For special partnerships or top performers, you can create custom commission str
 Whop pays affiliates automatically. New affiliates usually wait 30 days after a sale to withdraw their commission. Established affiliates can qualify for a 7-day wait or immediate access on eligible renewals.
 
 A refund, chargeback, or bank return can reverse the full commission. This applies even if you refund only part of the sale.
-
-
-## Related topics
-
-- [Be an Affiliate](https://docs.whop.com/affiliates/be-an-affiliate.md)
-- [Promote Your Business](https://docs.whop.com/affiliates/promote-your-business.md)
-- [Troubleshoot Payouts](https://docs.whop.com/manage-your-business/manage-payouts/troubleshoot-payouts.md)

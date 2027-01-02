@@ -208,10 +208,3 @@ Sandbox and production share nothing. API keys, webhooks, and subaccounts made i
 > [card] [Payouts API](https://docs.whop.com/api-reference/payouts/payout)
 >
 > Every field on the payout object.
-
-
-## Related topics
-
-- [Go Live with Payouts](https://docs.whop.com/developer/payouts/go-live-with-payouts.md)
-- [Marketplace or Payouts Platform](https://docs.whop.com/developer/payouts/marketplace-or-payouts-platform.md)
-- [Pay Contractors and Prize Winners](https://docs.whop.com/developer/payouts/pay-contractors-and-prize-winners.md)

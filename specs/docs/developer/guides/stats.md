@@ -65,10 +65,3 @@ curl --get "https://api.whop.com/api/v1/stats/time_series/events" \
 ```
 
 Read the entry named `count` in `data.totals` for the whole week. For daily counts, look for `count` in each point's `breakdown` in `data.points`.
-
-
-## Related topics
-
-- [Grow Sales with Whop](https://docs.whop.com/developer/growth/overview.md)
-- [Pull Your Revenue Numbers](https://docs.whop.com/developer/growth/pull-revenue-numbers.md)
-- [Create Promo Codes](https://docs.whop.com/developer/payments/create-promo-codes.md)

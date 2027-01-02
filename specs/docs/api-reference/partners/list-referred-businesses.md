@@ -30,3 +30,9 @@ agent:
 ## OpenAPI
 
 <!-- OpenAPI source: `get /partners/businesses`, docs.whop.com/openapi/api-v1-native.json (inlined by docs.whop.com; stripped on download; see specs/openapi.json) -->
+
+## Related topics
+
+- [List Referred Business Earnings](https://docs.whop.com/api-reference/partners/list-referred-business-earnings.md)
+- [Partners API](https://docs.whop.com/api-reference/partners/partner.md)
+- [Read Partner Earnings](https://docs.whop.com/developer/partners/read-partner-earnings.md)

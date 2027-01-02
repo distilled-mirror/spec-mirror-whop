@@ -290,10 +290,3 @@ Same pattern in an API route. Swap `headers()` for `request.headers` and return 
 > [card] [Build an app view](https://docs.whop.com/developer/guides/app-views.md)
 >
 > Set up dashboard views, experiences, and discover listings.
-
-
-## Related topics
-
-- [Check User Access](https://docs.whop.com/api-reference/users/check-user-access.md)
-- [Check Verification Status](https://docs.whop.com/developer/verification/retrieve.md)
-- [Sell Multiple Items in One Checkout](https://docs.whop.com/developer/payments/sell-multiple-items.md)

@@ -173,6 +173,8 @@ checkout = client.checkout_configurations.create(
 
 The response has an `id` that starts with `ch_` and its own `purchase_url`. Redirect the buyer there.
 
+For a wire-only checkout in USD, [enable both US and international bank wires](https://docs.whop.com/api-reference/checkout-configurations/checkout-configuration#accept-us-and-international-bank-wires) so buyers outside the US can pay.
+
 To keep the buyer on your own page, pass the same `ch_` ID to the [Checkout element](https://docs.whop.com/developer/guides/embed-checkout.md). [Choose your checkout](https://docs.whop.com/developer/payments/overview.md#choose-your-checkout) compares every option.
 
 **4. Fulfill the order from a webhook**

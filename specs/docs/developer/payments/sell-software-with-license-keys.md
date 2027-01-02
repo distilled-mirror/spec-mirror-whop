@@ -179,10 +179,3 @@ Buy your own product in the [sandbox](https://docs.whop.com/developer/guides/san
 > [card] [Go live with payments](https://docs.whop.com/developer/payments/go-live-with-payments.md)
 >
 > Move from the sandbox to production.
-
-
-## Related topics
-
-- [Payments](https://docs.whop.com/developer/payments/overview.md)
-- [Migrate from Previous Versions](https://docs.whop.com/developer/api/migrate-from-previous-versions.md)
-- [Sell a Product](https://docs.whop.com/developer/payments/sell-a-product.md)

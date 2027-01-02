@@ -117,10 +117,3 @@ If you have no MCP client, [docs.whop.com/llms.txt](https://docs.whop.com/llms.t
 > [card] [Whop CLI](https://docs.whop.com/cli/overview.md)
 >
 > Build and manage Whop apps from your terminal.
-
-
-## Related topics
-
-- [Whop CLI Agent Mode](https://docs.whop.com/cli/agent-mode.md)
-- [Build with the CLI and Claude](https://docs.whop.com/developer/guides/cli-with-claude.md)
-- [Whop Shipping](https://docs.whop.com/developer/guides/shipping.md)

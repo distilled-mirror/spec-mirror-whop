@@ -30,3 +30,9 @@ agent:
 ## OpenAPI
 
 <!-- OpenAPI source: `post /messages`, docs.whop.com/openapi/api-v1-native.json (inlined by docs.whop.com; stripped on download; see specs/openapi.json) -->
+
+## Related topics
+
+- [Send and Read Messages from Your Server](https://docs.whop.com/developer/guides/chat.md)
+- [Messages API](https://docs.whop.com/api-reference/messages/message.md)
+- [Create Message (Legacy API)](https://docs.whop.com/api-reference/legacy/messages/create-message.md)

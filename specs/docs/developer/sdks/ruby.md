@@ -107,10 +107,3 @@ Pagination, typed errors, retries, and per-request options work the same way in 
 > [card] [API reference](https://docs.whop.com/api-reference/overview.md)
 >
 > The request and response fields of every resource and method.
-
-
-## Related topics
-
-- [Python SDK](https://docs.whop.com/developer/sdks/python.md)
-- [SDK Pagination, Errors, and Retries](https://docs.whop.com/developer/sdks/pagination-errors-and-retries.md)
-- [TypeScript SDK](https://docs.whop.com/developer/sdks/typescript.md)

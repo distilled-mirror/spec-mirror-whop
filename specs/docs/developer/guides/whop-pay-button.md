@@ -150,10 +150,3 @@ To match the theme of your site, use `appearance.theme`. If you set custom `appe
 > Tell me which tests passed.
 > List the changes I must make before release.
 > ```
-
-
-## Related topics
-
-- [Whop Pay and Buyer Recognition](https://docs.whop.com/developer/guides/whop-pay.md)
-- [Add Apple Pay and Google Pay Buttons](https://docs.whop.com/developer/guides/express-checkout.md)
-- [Build a Custom Wallet Button](https://docs.whop.com/developer/guides/payment-request.md)

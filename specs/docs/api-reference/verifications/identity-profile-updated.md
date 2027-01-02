@@ -34,9 +34,3 @@ Required permissions:
 ## OpenAPI
 
 <!-- OpenAPI source: `webhook identity_profile.updated`, docs.whop.com/openapi/api-v1-native.json (inlined by docs.whop.com; stripped on download; see specs/openapi.json) -->
-
-## Related topics
-
-- [Identity Profile Updated (Legacy API)](https://docs.whop.com/api-reference/legacy/identity-profiles/identity-profile-updated.md)
-- [Verify Identities (KYC)](https://docs.whop.com/developer/verification/overview.md)
-- [Answer a Verification Request](https://docs.whop.com/developer/verification/rfis.md)

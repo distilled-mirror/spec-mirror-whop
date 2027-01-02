@@ -153,10 +153,3 @@ Standalone installs on macOS and Linux update themselves in the background. Set 
 > [card] [Auth & API keys](https://docs.whop.com/developer/guides/auth-scoping.md)
 >
 > Scope the credential you sign the CLI in with.
-
-
-## Related topics
-
-- [Whop CLI Commands](https://docs.whop.com/cli/commands.md)
-- [Whop CLI Agent Mode](https://docs.whop.com/cli/agent-mode.md)
-- [Whop Shipping](https://docs.whop.com/developer/guides/shipping.md)

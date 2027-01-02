@@ -170,10 +170,3 @@ These examples use a $10 withdrawal and a $0.60 Whop fee. The \$0.60 is an examp
 For a withdrawal from a EUR balance, your platform needs EUR to fund the subsidy. A USD balance doesn't cover it automatically.
 
 Review a [payout quote](https://docs.whop.com/api-reference/payouts/create-payout-quote.md) before creating the payout. A quote shows fees but doesn't reserve platform funds. The platform's balance is checked when the payout is debited. Actual fees depend on the payout method and your account's pricing.
-
-
-## Related topics
-
-- [Marketplace or Payouts Platform](https://docs.whop.com/developer/payouts/marketplace-or-payouts-platform.md)
-- [Go Live with Payouts](https://docs.whop.com/developer/payouts/go-live-with-payouts.md)
-- [Run a Marketplace That Takes a Cut](https://docs.whop.com/developer/platforms/quickstart.md)

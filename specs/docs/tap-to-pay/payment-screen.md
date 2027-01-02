@@ -242,10 +242,3 @@ Your Info.plist must contain `NSLocationWhenInUseUsageDescription`. If it does n
 > [card] [Handle errors](https://docs.whop.com/tap-to-pay/errors.md)
 >
 > The message to show for each error code.
-
-
-## Related topics
-
-- [Accept Tap to Pay Payments](https://docs.whop.com/tap-to-pay/accept-payments.md)
-- [Tap to Pay SDK Reference](https://docs.whop.com/tap-to-pay/reference.md)
-- [Start with Tap to Pay](https://docs.whop.com/tap-to-pay/getting-started.md)

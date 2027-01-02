@@ -78,10 +78,3 @@ Support channels also support inbox-style workflows. You can build views for ope
 > [card] [Authentication](https://docs.whop.com/developer/guides/chat/authentication.md)
 >
 > Add support channel scopes to your token endpoint.
-
-
-## Related topics
-
-- [Add Channel Member](https://docs.whop.com/api-reference/channel-members/add-channel-member.md)
-- [Add Private Channels](https://docs.whop.com/developer/guides/chat/direct-messages.md)
-- [Resolve Support Channel](https://docs.whop.com/api-reference/channels/resolve-support-channel.md)

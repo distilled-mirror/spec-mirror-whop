@@ -283,10 +283,3 @@ Fix the underlying issue and resubmit with the same item `id`. The verification 
 > [card] [Check verification status](https://docs.whop.com/developer/verification/retrieve.md)
 >
 > Read a verification and its open requests.
-
-
-## Related topics
-
-- [Verification Request Reference](https://docs.whop.com/developer/verification/request-reference.md)
-- [Common Payout and Verification Errors](https://docs.whop.com/developer/payouts/common-payout-and-verification-errors.md)
-- [Go Live with Payouts](https://docs.whop.com/developer/payouts/go-live-with-payouts.md)

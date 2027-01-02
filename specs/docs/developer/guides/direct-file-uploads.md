@@ -262,10 +262,3 @@ Once a file is `ready`, pass its `id` anywhere Whop accepts a document — for e
 > [card] [API versions](https://docs.whop.com/developer/api/versioning.md)
 >
 > Why the `Api-Version-Date` header matters and how to pin it.
-
-
-## Related topics
-
-- [Upload Files](https://docs.whop.com/developer/guides/upload-files.md)
-- [Complete File Multipart Upload](https://docs.whop.com/api-reference/files/complete-file-multipart-upload.md)
-- [Files API](https://docs.whop.com/api-reference/files/file.md)

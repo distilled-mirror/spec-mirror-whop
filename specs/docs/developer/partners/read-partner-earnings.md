@@ -231,10 +231,3 @@ print(board.me.rank if board.me else None)
 > [card] [Grow sales with Whop](https://docs.whop.com/developer/growth/overview.md)
 >
 > Other ways to bring customers in.
-
-
-## Related topics
-
-- [Refer Businesses as a Partner](https://docs.whop.com/developer/partners/overview.md)
-- [Become a Whop Partner](https://docs.whop.com/developer/partners/become-a-partner.md)
-- [Grow Sales with Whop](https://docs.whop.com/developer/growth/overview.md)

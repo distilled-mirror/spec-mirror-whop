@@ -257,10 +257,3 @@ These match the examples shown in the Whop dashboard, which uses `eu_vat` for Po
 > [card] [Quote a business purchase](https://docs.whop.com/api-reference/payment-quotes/create-payment-quote.md)
 >
 > Price a purchase with the buyer's tax ID before charging it.
-
-
-## Related topics
-
-- [Payments](https://docs.whop.com/developer/payments/overview.md)
-- [Variants API](https://docs.whop.com/api-reference/variants/variant.md)
-- [Versioning](https://docs.whop.com/developer/api/versioning.md)

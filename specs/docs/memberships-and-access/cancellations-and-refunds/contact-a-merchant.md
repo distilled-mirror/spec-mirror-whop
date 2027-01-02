@@ -49,10 +49,3 @@ If the merchant doesn't respond to your requests for refunds or account reinstat
 * Refund success often depends on merchants' response times. Communicate clearly and provide evidence of your refund eligibility.
 * Repeated cases of unresponsiveness or unresolved disputes may impact your relationship with Whop and the creator.
 * Always attempt to resolve the matter through Whop's internal systems before resorting to external disputes.
-
-
-## Related topics
-
-- [WHOP* Charge on Your Card Statement](https://docs.whop.com/memberships-and-access/cancellations-and-refunds/whop-charge-on-card-statement.md)
-- [Blocked Categories & Merchants](https://docs.whop.com/whop-finance/blocked-categories-and-merchants.md)
-- [Failed Subscription Payments](https://docs.whop.com/payments-and-billing/payment-issues/troubleshoot-failed-payments.md)

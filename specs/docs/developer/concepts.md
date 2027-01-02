@@ -347,10 +347,3 @@ Every object carries a prefixed ID. When you are staring at a payload, this tabl
 > [card] [What you can build](https://docs.whop.com/developer/start.md)
 >
 > The full capability map, and the guide for what you're building.
-
-
-## Related topics
-
-- [Marketplace or Payouts Platform](https://docs.whop.com/developer/payouts/marketplace-or-payouts-platform.md)
-- [Whop Pay and Buyer Recognition](https://docs.whop.com/developer/guides/whop-pay.md)
-- [Whop CLI](https://docs.whop.com/cli/overview.md)

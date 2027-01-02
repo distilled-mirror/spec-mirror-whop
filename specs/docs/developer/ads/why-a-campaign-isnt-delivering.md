@@ -153,10 +153,3 @@ Whop doesn't allow ads to target Sudan (`SD`), Russia (`RU`), Cuba (`CU`), Iran 
 > [card] [Ad Campaigns API](https://docs.whop.com/api-reference/ad-campaigns/ad-campaign)
 >
 > Every field on the campaign object.
-
-
-## Related topics
-
-- [Advertise with Whop Ads](https://docs.whop.com/developer/ads/overview.md)
-- [Launch Your First Ad Campaign](https://docs.whop.com/developer/ads/launch-your-first-campaign.md)
-- [Grow Sales with Whop](https://docs.whop.com/developer/growth/overview.md)

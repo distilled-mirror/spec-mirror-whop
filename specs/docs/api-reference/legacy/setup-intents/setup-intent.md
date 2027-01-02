@@ -280,4 +280,4 @@ set up.
 
 - [Retrieve Setup Intent (Legacy API)](https://docs.whop.com/api-reference/legacy/setup-intents/retrieve-setup-intent.md)
 - [Create Setup Intent (Legacy API)](https://docs.whop.com/api-reference/legacy/setup-intents/create-setup-intent.md)
-- [List Setup Intents (Legacy API)](https://docs.whop.com/api-reference/legacy/setup-intents/list-setup-intents.md)
+- [Setup Intent Succeeded (Legacy API)](https://docs.whop.com/api-reference/legacy/setup-intents/setup-intent-succeeded.md)

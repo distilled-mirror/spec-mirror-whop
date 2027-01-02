@@ -45,6 +45,33 @@ Use the Checkout Configurations API to create a checkout link for an existing or
 | [Create a checkout configuration](https://docs.whop.com/api-reference/checkout-configurations/create-a-checkout-configuration.md) | POST `/checkout_configurations` |
 | [Delete a checkout configuration](https://docs.whop.com/api-reference/checkout-configurations/delete-a-checkout-configuration.md) | DELETE `/checkout_configurations/{id}` |
 
+## Accept US and international bank wires
+
+For one-time payments in USD, `bank_wire` is available only to buyers in the US.
+Buyers outside the US need `international_bank_wire`. If `bank_wire` is the
+only payment method on your checkout, buyers outside the US can't pay.
+
+To accept wires from both groups, include both types in
+`payment_method_configuration.enabled` when you [create a checkout
+configuration](https://docs.whop.com/api-reference/checkout-configurations/create-a-checkout-configuration.md).
+Replace the account and variant IDs with your own.
+
+```json theme={null}
+{
+	"account_id": "biz_xxxxxxxxxxxxxx",
+	"variant_id": "plan_xxxxxxxxxxxxxx",
+	"payment_method_configuration": {
+		"enabled": ["bank_wire", "international_bank_wire"],
+		"disabled": [],
+		"include_platform_defaults": false
+	}
+}
+```
+
+With `include_platform_defaults` set to `false`, this checkout accepts only
+wires. Set it to `true` to include other eligible default payment methods.
+See [bank wire requirements](https://docs.whop.com/payments-and-billing/local-payment-methods.md#bank-transfers-and-debits).
+
 ## Attributes
 
 **id** `string` *required*

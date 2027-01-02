@@ -87,6 +87,8 @@ Every local payment method needs [Whop Payments](https://docs.whop.com/manage-yo
 
 [Set up payouts](https://docs.whop.com/manage-your-business/manage-payouts/set-up-payouts.md) and verify your identity if prompted. Eligible accounts can accept US and international bank wires for one-time purchases in USD. Wires aren't available for items with limited stock, waitlists, or limited-use promo codes.
 
+In the API, use `bank_wire` for US buyers and `international_bank_wire` for buyers outside the US. You can [enable both on one checkout link](https://docs.whop.com/api-reference/checkout-configurations/checkout-configuration#accept-us-and-international-bank-wires).
+
 | Method | Country | Currency | Amounts | Fee | Supports | Settlement time | Payment window | Refunds | Disputes | Additional requirements |
 | - | - | - | - | - | - | - | - | - | - | - |
 | **US Bank Transfer (ACH)** | US | USD | USD 0.50–1M | 1.5% (capped at \$5) | One-time, saved, recurring | After the debit clears | Instant | Yes ¹ | Yes ² | None |

@@ -303,10 +303,3 @@ The `deduplication_key` identifies one action, not the type of action. Every lea
 **`400` that names an unsupported field.** The event has a field that Whop sets itself, such as `network.ip_address`, or a field from the previous format, such as `context`. Remove it.
 
 **`401`.** Whop doesn't recognize the API key. Production keys use `https://api.whop.com/api/v1`.
-
-
-## Related topics
-
-- [Grow Sales with Whop](https://docs.whop.com/developer/growth/overview.md)
-- [Launch Your First Ad Campaign](https://docs.whop.com/developer/ads/launch-your-first-campaign.md)
-- [Track Visitors](https://docs.whop.com/developer/websites/tracking.md)

@@ -92,6 +92,6 @@ These have no Current API successor. Using them is fine, and they stay supported
 
 ## Related topics
 
-- [Affiliate (Legacy API)](https://docs.whop.com/api-reference/legacy/affiliates/affiliate.md)
 - [Course (Legacy API)](https://docs.whop.com/api-reference/legacy/courses/course.md)
 - [Entry (Legacy API)](https://docs.whop.com/api-reference/legacy/entries/entry.md)
+- [Experience (Legacy API)](https://docs.whop.com/api-reference/legacy/experiences/experience.md)

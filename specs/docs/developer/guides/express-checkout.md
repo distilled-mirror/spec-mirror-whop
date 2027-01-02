@@ -389,10 +389,3 @@ def fulfill_order(payment):
 * [Build a custom wallet button](https://docs.whop.com/developer/guides/payment-request.md): render the button yourself and price the order yourself with the payment request resource.
 * [Enable Apple Pay and Google Pay](https://docs.whop.com/payments/apple-pay.md): add Apple Pay to your domain.
 * [Embed a checkout](https://docs.whop.com/developer/guides/embed-checkout.md): the full checkout form, which already shows the wallet buttons above it.
-
-
-## Related topics
-
-- [Build a Custom Wallet Button](https://docs.whop.com/developer/guides/payment-request.md)
-- [Payments](https://docs.whop.com/developer/payments/overview.md)
-- [Enable Apple Pay and Google Pay](https://docs.whop.com/payments/apple-pay.md)

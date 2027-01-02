@@ -206,10 +206,3 @@ Run the code on an iPhone. The first payment connects the reader. Thus, the firs
 > [card] [Go live](https://docs.whop.com/tap-to-pay/go-live.md)
 >
 > The checklist to complete before you send your app to the App Store.
-
-
-## Related topics
-
-- [Tap to Pay Problems and Questions](https://docs.whop.com/tap-to-pay/troubleshooting.md)
-- [Build the Tap to Pay Payment Screen](https://docs.whop.com/tap-to-pay/payment-screen.md)
-- [Authenticate the Tap to Pay SDK](https://docs.whop.com/tap-to-pay/authentication.md)

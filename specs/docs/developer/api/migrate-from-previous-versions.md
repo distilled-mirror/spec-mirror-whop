@@ -508,10 +508,3 @@ for membership in client.memberships.list(product_id="prod_xxxxxxxxxxxxx"):
 > [card] [Domains API](https://docs.whop.com/api-reference/domains/domain)
 >
 > Every field and request on a domain.
-
-
-## Related topics
-
-- [Whop API Overview](https://docs.whop.com/api-reference/overview.md)
-- [Migrate from Legacy Invoices](https://docs.whop.com/developer/guides/migrate-from-legacy-invoices.md)
-- [Versioning](https://docs.whop.com/developer/api/versioning.md)
